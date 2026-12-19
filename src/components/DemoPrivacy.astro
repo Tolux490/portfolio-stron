@@ -1,0 +1,96 @@
+---
+// Privacy note for concept demos: a native <dialog> opened by any link with data-privacy
+// (or href="#privacy"). Says what a real version of the site would collect and why,
+// that nothing is stored in the demo, and how to ask for data to be removed.
+// Props: lang (nl | en | pl), biz (business name), map (true when the page has a click-to-load map).
+const { lang = 'nl', biz = '', map = true } = Astro.props;
+const T = {
+  nl: {
+    h: 'Privacy', close: 'Sluiten',
+    demo: `Dit is een conceptwebsite. Formulieren versturen niets en er wordt niets opgeslagen.`,
+    real: `Op de echte website van ${biz}:`,
+    items: [
+      'We vragen alleen wat nodig is voor je afspraak of vraag: naam, telefoonnummer en wat je wilt laten doen.',
+      'Die gegevens gebruiken we alleen om je afspraak te regelen en je een herinnering te sturen. Niet voor reclame.',
+      'We bewaren ze tot je afspraak voorbij is, en daarna hoogstens 12 maanden voor onze administratie.',
+      'Geen tracking- of advertentiecookies.',
+    ],
+    map: 'De kaart van Google laadt pas als je erop klikt. Pas dan krijgt Google je IP-adres.',
+    rights: 'Wil je je gegevens inzien of laten verwijderen? Stuur een bericht of bel, dan regelen we het binnen een maand.',
+  },
+  en: {
+    h: 'Privacy', close: 'Close',
+    demo: `This is a concept website. Forms send nothing and nothing is stored.`,
+    real: `On the real ${biz} website:`,
+    items: [
+      'We only ask for what the booking or question needs: name, phone number and what you would like done.',
+      'We use it only to arrange your appointment and send a reminder. Never for marketing.',
+      'We keep it until your appointment is over, then at most 12 months for our records.',
+      'No tracking or advertising cookies.',
+    ],
+    map: 'The Google map only loads when you click it. Only then does Google receive your IP address.',
+    rights: 'Want to see your data or have it deleted? Send a message or call and we will sort it within a month.',
+  },
+  pl: {
+    h: 'Prywatność', close: 'Zamknij',
+    demo: `To strona koncepcyjna. Formularze niczego nie wysyłają i nic nie jest zapisywane.`,
+    real: `Na prawdziwej stronie ${biz}:`,
+    items: [
+      'Prosimy tylko o to, co potrzebne do wizyty lub pytania: imię, numer telefonu i czego dotyczy sprawa.',
+      'Używamy tych danych wyłącznie do umówienia wizyty i wysłania przypomnienia. Nigdy do reklamy.',
+      'Przechowujemy je do czasu wizyty, a potem najwyżej 12 miesięcy na potrzeby rozliczeń.',
+      'Bez cookies śledzących i reklamowych.',
+    ],
+    map: 'Mapa Google ładuje się dopiero po kliknięciu. Dopiero wtedy Google dostaje Twój adres IP.',
+    rights: 'Chcesz wgląd w swoje dane albo ich usunięcie? Napisz lub zadzwoń, załatwimy to w ciągu miesiąca.',
+  },
+}[lang] ?? null;
+const t = T ?? {};
+---
+<dialog class="dpriv" id="privacy" aria-labelledby="dpriv-h">
+  <form method="dialog" class="dpriv__in">
+    <div class="dpriv__top">
+      <h2 id="dpriv-h">{t.h}</h2>
+      <button class="dpriv__x" value="close" aria-label={t.close}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <p class="dpriv__demo">{t.demo}</p>
+    <p>{t.real}</p>
+    <ul>{t.items.map((i) => <li>{i}</li>)}</ul>
+    {map && <p>{t.map}</p>}
+    <p>{t.rights}</p>
+  </form>
+</dialog>
+<script is:inline>
+  (function () {
+    var d = document.getElementById('privacy');
+    if (!d || typeof d.showModal !== 'function') return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-privacy], a[href="#privacy"]');
+      if (!a) return;
+      e.preventDefault();
+      d.showModal();
+    });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  })();
+</script>
+<style is:global>
+  .dpriv {
+    width: min(100% - 2rem, 34rem); max-height: min(86svh, 44rem); margin: auto; padding: 0; border: 0; border-radius: 10px;
+    background: #f6f3ee; color: #1b1a18; box-shadow: 0 30px 80px -20px rgba(40, 28, 16, 0.45);
+    font: 400 15px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  .dpriv::backdrop { background: rgba(20, 18, 16, 0.55); backdrop-filter: blur(3px); }
+  .dpriv[open] { animation: dprivIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes dprivIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  .dpriv__in { padding: 1.4rem 1.5rem 1.6rem; display: grid; gap: 0.8rem; }
+  .dpriv__top { display: flex; justify-content: space-between; align-items: center; }
+  .dpriv h2 { font: 600 1.25rem/1.2 system-ui, sans-serif; margin: 0; }
+  .dpriv__x { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 0; background: rgba(27, 26, 24, 0.07); color: inherit; cursor: pointer; }
+  .dpriv__x:hover { background: rgba(27, 26, 24, 0.13); }
+  .dpriv__demo { padding: 0.7rem 0.9rem; border-radius: 6px; background: rgba(27, 26, 24, 0.06); font-weight: 500; }
+  .dpriv ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+  .dpriv p, .dpriv li { margin: 0; color: #34312d; }
+  @media (prefers-reduced-motion: reduce) { .dpriv[open] { animation: none; } }
+</style>
