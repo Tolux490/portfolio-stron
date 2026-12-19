@@ -6,6 +6,7 @@ import LabLayout from '../../../components/LabLayout.astro';
   description="An interactive sales dashboard for a fictional coffee roaster: KPIs with year-on-year change, revenue trend, channels, regions, products and a weekday by hour heatmap. Concept project with generated sample data."
   crumb="Sales dashboard"
   path="/lab/sales-dashboard/"
+  proves="Taking raw sales rows and making them answer questions: filters, sortable tables and charts that update together. Useful for any shop or service that wants to see what sells and when."
 >
   <section class="lab-head">
     <p class="lab mono"><span class="lab__n">01</span>Dashboard · JavaScript · SVG</p>
@@ -35,7 +36,7 @@ import LabLayout from '../../../components/LabLayout.astro';
   <div class="grid-a">
     <section class="panel">
       <div class="panel__h"><h2>Revenue per week</h2><div class="legend" id="lgTrend"></div></div>
-      <div class="chart" id="cTrend"></div>
+      <div class="chart" id="cTrend" role="img" aria-label="Line chart of revenue over time. The same figures are in the table on this page."></div>
     </section>
     <section class="panel">
       <div class="panel__h"><h2>What stands out</h2><span class="mono">Auto-generated</span></div>
@@ -46,11 +47,11 @@ import LabLayout from '../../../components/LabLayout.astro';
   <div class="grid-b">
     <section class="panel">
       <div class="panel__h"><h2>Revenue by channel per month</h2><div class="legend" id="lgChannel"></div></div>
-      <div class="chart" id="cChannel"></div>
+      <div class="chart" id="cChannel" role="img" aria-label="Bar chart of revenue by sales channel. The same figures are in the table on this page."></div>
     </section>
     <section class="panel">
       <div class="panel__h"><h2>Revenue by country</h2><span class="mono" id="regionNote"></span></div>
-      <div class="chart" id="cRegion"></div>
+      <div class="chart" id="cRegion" role="img" aria-label="Bar chart of revenue by region. The same figures are in the table on this page."></div>
     </section>
   </div>
 
@@ -61,7 +62,7 @@ import LabLayout from '../../../components/LabLayout.astro';
     </section>
     <section class="panel">
       <div class="panel__h"><h2>Orders by weekday and hour</h2><span class="mono">Darker = busier</span></div>
-      <div class="chart" id="cHeat"></div>
+      <div class="chart" id="cHeat" role="img" aria-label="Heatmap of orders by weekday and hour. The same figures are in the table on this page."></div>
     </section>
   </div>
 

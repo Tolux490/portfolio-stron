@@ -4,20 +4,20 @@
 export const mechanik = {
   name: 'Serwis Kołodziej',
   legalName: 'Serwis Kołodziej Marek Kołodziej',
-  tagline: 'Diagnostyka i mechanika aut osobowych. Wołomin, od 2011 roku.',
+  tagline: 'Diagnostyka i mechanika aut osobowych. Wołomin.',
   phone: '+48 123 456 789',
   email: 'kontakt@serwiskolodziej.example',
   street: 'ul. Lipińska 14',
   zip: '05-200',
   city: 'Wołomin',
-  nip: '1250000000',
+  nip: '', // wpisz prawdziwy NIP klienta; puste = nie pokazujemy (koncept)
   mapUrl: 'https://maps.google.com/?q=Wołomin+Lipińska+14',
   slug: 'mechanik',
   schemaType: 'AutoRepair',
   openingHours: ['Mo-Fr 08:00-18:00', 'Sa 08:00-13:00'],
   hours: ['pon.–pt. 8:00–18:00', 'sob. 8:00–13:00', 'niedz. nieczynne'],
   // Wersja angielska (podstrony /en/)
-  en: { tagline: 'Diagnostics and mechanical repair for passenger cars. Wołomin, since 2011.', hours: ['Mon–Fri 8:00–18:00', 'Sat 8:00–13:00', 'Sun closed'] },
+  en: { tagline: 'Diagnostics and mechanical repair for passenger cars. Wołomin.', hours: ['Mon–Fri 8:00–18:00', 'Sat 8:00–13:00', 'Sun closed'] },
 };
 
 export const restauracja = {
@@ -29,7 +29,7 @@ export const restauracja = {
   street: 'ul. Ogrodowa 3',
   zip: '05-200',
   city: 'Wołomin',
-  nip: '1250000001',
+  nip: '', // wpisz prawdziwy NIP klienta; puste = nie pokazujemy (koncept)
   mapUrl: 'https://maps.google.com/?q=Wołomin+Ogrodowa+3',
   facebook: 'https://www.facebook.com/',
   instagram: 'https://www.instagram.com/',
@@ -40,9 +40,6 @@ export const restauracja = {
   schemaType: 'Restaurant',
   cuisine: 'Polish, seasonal',
   priceRange: '$$$',
-  // Podsumowanie z wizytówki Google — fikcyjne, do demo portfolio.
-  googleRating: 4.9,
-  googleCount: 348,
   googleUrl: 'https://maps.google.com/?q=Wołomin+Ogrodowa+3',
   openingHours: ['We-Sa 16:00-22:00', 'Su 12:00-18:00'],
   hours: ['śr.–sob. 16:00–22:00', 'niedz. 12:00–18:00', 'pon.–wt. nieczynne'],
@@ -59,7 +56,7 @@ export const nieruchomosci = {
   street: 'ul. Legionów 8/3',
   zip: '05-200',
   city: 'Wołomin',
-  nip: '1250000002',
+  nip: '', // wpisz prawdziwy NIP klienta; puste = nie pokazujemy (koncept)
   mapUrl: 'https://maps.google.com/?q=Wołomin+Legionów+8',
   facebook: 'https://www.facebook.com/',
   instagram: 'https://www.instagram.com/',
@@ -83,7 +80,7 @@ export const kawiarnia = {
   street: 'ul. Kościelna 7',
   zip: '05-200',
   city: 'Wołomin',
-  nip: '1250000003',
+  nip: '', // wpisz prawdziwy NIP klienta; puste = nie pokazujemy (koncept)
   mapUrl: 'https://maps.google.com/?q=Wołomin+Kościelna+7',
   // Podmień na prawdziwe profile klienta:
   facebook: 'https://www.facebook.com/',
@@ -105,7 +102,7 @@ export const oktan = {
   street: 'ul. Grochowska 210',
   zip: '04-077',
   city: 'Warszawa',
-  nip: '1130000000',
+  nip: '', // wpisz prawdziwy NIP klienta; puste = nie pokazujemy (koncept)
   mapUrl: 'https://maps.google.com/?q=Warszawa+Grochowska+210',
   facebook: 'https://www.facebook.com/',
   instagram: 'https://www.instagram.com/',
@@ -115,8 +112,6 @@ export const oktan = {
   slug: 'oktan',
   schemaType: 'AutoRepair',
   priceRange: '$$',
-  googleRating: 4.9,
-  googleCount: 512,
   googleUrl: 'https://maps.google.com/?q=Warszawa+Grochowska+210',
   openingHours: ['Mo-Fr 08:00-18:00', 'Sa 08:00-14:00'],
   hours: ['pon.–pt. 8:00–18:00', 'sob. 8:00–14:00', 'niedz. nieczynne'],

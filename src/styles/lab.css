@@ -70,7 +70,15 @@
 .tbl td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tbl tr:hover td { background: color-mix(in srgb, var(--fg) 3%, transparent); }
 .tbl .bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--acc); vertical-align: middle; margin-right: 0.5rem; opacity: 0.85; }
-.tbl-wrap { overflow-x: auto; }
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+/* phones: first column stays put while the rest scrolls sideways */
+@media (max-width: 720px) {
+  .tbl th:first-child, .tbl td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg, #f4f2ee); box-shadow: 1px 0 0 var(--line); }
+}
+.lab-hire { margin: 3.5rem 0 0; padding: 1.6rem; border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 0.6rem; }
+.lab-hire p { margin: 0; }
+.lab-hire__k { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lab-hire a { justify-self: start; margin-top: 0.4rem; font-weight: 600; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--acc); }
 
 .insights { display: grid; gap: 0.8rem; }
 .insight { display: grid; grid-template-columns: 2rem 1fr; gap: 0.6rem; padding: 0.9rem 0; border-bottom: 1px dashed var(--line); }

@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 import DemoLang from '../components/DemoLang.astro';
 // Scheermes (demo): barbershop in Maastricht, NL + EN. Strony: src/pages/barbier/ (NL) i /en/ (EN).
 // Fikcyjna firma: numery, adres i opinie są przykładowe.
@@ -29,14 +28,16 @@ const BARBERS = [
 
 const T = {
   nl: {
-    title: 'Scheermes — barbershop in Wyck, Maastricht',
+    title: 'Scheermes: barbershop in Wyck, Maastricht',
     desc: 'Fades, knippen, baard en hot towel shaves in Wyck, Maastricht. Online je stoel boeken in 30 seconden.',
     nav: ['Prijzen', 'Werk', 'Team', 'Contact'], book: 'Boek je stoel', call: 'Bel',
     kicker: 'Barbershop · Wyck, Maastricht',
     h1: 'Fades, baarden & hot towel shaves',
-    lede: 'Fades, klassieke cuts en hot towel shaves. Boek online, kom binnen, je stoel staat klaar.',
+    lede: 'Drie stoelen aan de Rechtstraat in Wyck. Kies je barber, zie de eerstvolgende vrije stoel en boek in een minuut. Binnenlopen mag als er een stoel vrij is.',
     seePrices: 'Bekijk prijzen',
-    stats: [['4,9', 'gemiddeld op Google'], ['380+', 'reviews'], ['3', 'barbers, 6 dagen per week']],
+    stats: [['3', 'stoelen, 3 barbers'], ['6', 'dagen per week'], ['Do', 'koopavond tot 21:00']],
+    next: 'Eerstvolgende vrije stoel', today: 'vandaag', tomorrow: 'morgen',
+    sumDay: 'Dag', sumTime: 'Tijd', cancel: 'Gratis annuleren of verzetten tot 4 uur vooraf. Herinnering via WhatsApp de dag ervoor.', fullToday: 'vol',
     ticker: ['Skin fades', 'Klassieke cuts', 'Baard shapen', 'Hot towel shave', 'Kids cuts', 'Buzz cuts'],
     pricesLab: 'Prijzen', pricesH: 'Vaste prijzen, geen verrassingen',
     services: {
@@ -60,10 +61,10 @@ const T = {
     closed: 'dicht', noSlots: 'Vol, kies een andere dag',
     name: 'Naam', phoneL: 'Telefoon (voor de herinnering)', confirm: 'Bevestig afspraak', back: 'Terug',
     summary: 'Jouw afspraak', total: 'Totaal', pickFirst: 'Kies eerst een behandeling',
-    doneH: 'Gelukt, je stoel staat klaar.',
-    doneP: 'Demoversie: er is niets verstuurd. In de echte site krijgt de zaak de boeking en jij een bevestiging en herinnering via WhatsApp.',
+    doneH: 'Aanvraag verstuurd.',
+    doneP: 'Demoversie: er is niets verstuurd. In de echte site checkt het boekingssysteem de stoel en krijg je binnen een paar minuten een bevestiging via WhatsApp.',
     again: 'Nieuwe afspraak',
-    revLab: 'Reviews', revH: '4,9 uit 380+ reviews',
+    revLab: 'Reviews', revH: 'Wat klanten zeggen', revNote: 'Voorbeeldreviews voor dit concept.',
     reviews: [
       ['Eindelijk een barber waar je niet een uur hoeft te wachten. Geboekt in de trein, om 17:30 in de stoel. Fade is strak.', 'Thomas, Wyck'],
       ['Yusuf neemt echt de tijd om te vragen wat je wil. Beste fade die ik in Maastricht heb gehad.', 'Rachid'],
@@ -78,14 +79,16 @@ const T = {
     demo: 'Conceptwebsite voor een fictieve barbershop, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗', privacy: 'Privacy',
   },
   en: {
-    title: 'Scheermes — barbershop in Wyck, Maastricht',
+    title: 'Scheermes: barbershop in Wyck, Maastricht',
     desc: 'Fades, cuts, beards and hot towel shaves in Wyck, Maastricht. Book your chair online in 30 seconds.',
     nav: ['Prices', 'Work', 'Team', 'Contact'], book: 'Book your chair', call: 'Call',
     kicker: 'Barbershop · Wyck, Maastricht',
     h1: 'Fades, beards & hot towel shaves',
-    lede: 'Fades, classic cuts and hot towel shaves. Book online, walk in, your chair is ready.',
+    lede: 'Three chairs on Rechtstraat in Wyck. Pick your barber, see the next free chair and book in under a minute. Walk-ins welcome when a chair is free.',
     seePrices: 'See prices',
-    stats: [['4.9', 'average on Google'], ['380+', 'reviews'], ['3', 'barbers, 6 days a week']],
+    stats: [['3', 'chairs, 3 barbers'], ['6', 'days a week'], ['Thu', 'late opening to 21:00']],
+    next: 'Next free chair', today: 'today', tomorrow: 'tomorrow',
+    sumDay: 'Day', sumTime: 'Time', cancel: 'Free to cancel or move up to 4 hours before. Reminder on WhatsApp the day before.', fullToday: 'full',
     ticker: ['Skin fades', 'Classic cuts', 'Beard shaping', 'Hot towel shave', 'Kids cuts', 'Buzz cuts'],
     pricesLab: 'Prices', pricesH: 'Fixed prices, no surprises',
     services: {
@@ -109,10 +112,10 @@ const T = {
     closed: 'closed', noSlots: 'Fully booked, pick another day',
     name: 'Name', phoneL: 'Phone (for the reminder)', confirm: 'Confirm booking', back: 'Back',
     summary: 'Your booking', total: 'Total', pickFirst: 'Pick a service first',
-    doneH: 'Done, your chair is ready.',
-    doneP: 'Demo version: nothing was sent. On the real site the shop gets the booking and you get a confirmation and a reminder on WhatsApp.',
+    doneH: 'Booking request sent.',
+    doneP: 'Demo version: nothing was sent. On the real site the booking system checks the chair and you get a confirmation on WhatsApp within a few minutes.',
     again: 'New booking',
-    revLab: 'Reviews', revH: '4.9 from 380+ reviews',
+    revLab: 'Reviews', revH: 'What clients say', revNote: 'Sample reviews written for this concept.',
     reviews: [
       ['Finally a barber where you don’t wait an hour. Booked on the train, in the chair at 5:30. The fade is spot on.', 'Thomas, Wyck'],
       ['Yusuf really takes the time to ask what you want. Best fade I’ve had in Maastricht.', 'Rachid'],
@@ -127,14 +130,16 @@ const T = {
     demo: 'Concept website for a fictional barbershop, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗', privacy: 'Privacy',
   },
   pl: {
-    title: 'Scheermes — barber w Wyck, Maastricht',
+    title: 'Scheermes: barber w Wyck, Maastricht',
     desc: 'Fade’y, strzyżenie, broda i golenie na gorąco w dzielnicy Wyck w Maastricht. Zarezerwuj fotel online w 30 sekund.',
     nav: ['Cennik', 'Realizacje', 'Barberzy', 'Kontakt'], book: 'Zarezerwuj fotel', call: 'Zadzwoń',
     kicker: 'Barbershop · Wyck, Maastricht',
     h1: 'Fade, broda & golenie brzytwą',
-    lede: 'Fade’y, klasyczne cięcia i golenie z gorącym ręcznikiem. Rezerwujesz online, przychodzisz, a fotel już na Ciebie czeka.',
+    lede: 'Trzy fotele przy Rechtstraat w Wyck. Wybierz barbera, zobacz najbliższy wolny termin i zarezerwuj w minutę. Bez rezerwacji też można, jeśli fotel jest wolny.',
     seePrices: 'Zobacz cennik',
-    stats: [['4,9', 'średnia ocena w Google'], ['380+', 'opinii'], ['3', 'barberów, 6 dni w tygodniu']],
+    stats: [['3', 'fotele, 3 barberów'], ['6', 'dni w tygodniu'], ['Czw', 'otwarte do 21:00']],
+    next: 'Najbliższy wolny fotel', today: 'dziś', tomorrow: 'jutro',
+    sumDay: 'Dzień', sumTime: 'Godzina', cancel: 'Bezpłatne odwołanie lub zmiana do 4 godzin przed wizytą. Przypomnienie na WhatsAppie dzień wcześniej.', fullToday: 'brak miejsc',
     ticker: ['Skin fade', 'Klasyczne cięcia', 'Modelowanie brody', 'Golenie na gorąco', 'Strzyżenie dzieci', 'Buzz cut'],
     pricesLab: 'Cennik', pricesH: 'Stałe ceny, bez niespodzianek',
     services: {
@@ -158,10 +163,10 @@ const T = {
     closed: 'nieczynne', noSlots: 'Brak wolnych terminów, wybierz inny dzień',
     name: 'Imię', phoneL: 'Telefon (do przypomnienia)', confirm: 'Potwierdź rezerwację', back: 'Wstecz',
     summary: 'Twoja wizyta', total: 'Razem', pickFirst: 'Najpierw wybierz usługę',
-    doneH: 'Gotowe, fotel czeka.',
-    doneP: 'Wersja pokazowa: nic nie zostało wysłane. Na prawdziwej stronie salon dostaje rezerwację, a Ty potwierdzenie i przypomnienie na WhatsAppie.',
+    doneH: 'Prośba o rezerwację wysłana.',
+    doneP: 'Wersja pokazowa: nic nie zostało wysłane. Na prawdziwej stronie system sprawdza wolny fotel, a potwierdzenie przychodzi na WhatsAppie w ciągu kilku minut.',
     again: 'Nowa rezerwacja',
-    revLab: 'Opinie', revH: '4,9 z ponad 380 opinii',
+    revLab: 'Opinie', revH: 'Co mówią klienci', revNote: 'Przykładowe opinie napisane do tego konceptu.',
     reviews: [
       ['Wreszcie barber, u którego nie czekasz godziny. Zarezerwowałem w pociągu, o 17:30 siedziałem w fotelu. Fade idealny.', 'Thomas, Wyck'],
       ['Yusuf naprawdę dopytuje, czego chcesz. Najlepszy fade, jaki miałem w Maastricht.', 'Rachid'],
@@ -180,7 +185,7 @@ const t = T[lang];
 // godziny: [otwarcie, zamknięcie] w minutach od północy, pon = 0
 const HOURS = [[12 * 60, 19 * 60], [9 * 60, 19 * 60], [9 * 60, 19 * 60], [9 * 60, 21 * 60], [9 * 60, 19 * 60], [9 * 60, 17 * 60], null];
 const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-const cfg = { lang, services: SERVICES.map((s) => ({ ...s, name: t.services[s.id][0] })), barbers: BARBERS.map((b) => ({ id: b.id, name: t.barbers[b.id][0] })), hours: HOURS, t: { closed: t.closed, noSlots: t.noSlots, anyBarber: t.anyBarber, total: t.total, pickFirst: t.pickFirst, minutes: t.minutes, openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days } };
+const cfg = { lang, services: SERVICES.map((s) => ({ ...s, name: t.services[s.id][0] })), barbers: BARBERS.map((b) => ({ id: b.id, name: t.barbers[b.id][0] })), hours: HOURS, t: { closed: t.closed, noSlots: t.noSlots, anyBarber: t.anyBarber, total: t.total, pickFirst: t.pickFirst, minutes: t.minutes, openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days, next: t.next, today: t.today, tomorrow: t.tomorrow, sumDay: t.sumDay, sumTime: t.sumTime, cancel: t.cancel, fullToday: t.fullToday } };
 const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=embed';
 ---
 
@@ -207,8 +212,8 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
     <link rel="preload" as="image" href={img('hero.webp')} />
   </head>
   <body>
-    <Curtain />
-    <header class="hd" id="hd">
+    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
+    <header class="hd" id="hd" data-cb>
       <a class="hd__logo" href="#top">Scheermes</a>
       <nav class="hd__nav">
         {['#prijzen', '#werk', '#team', '#contact'].map((h, i) => <a href={h}>{t.nav[i]}</a>)}
@@ -228,6 +233,7 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
             <a class="btn btn--line" href="#prijzen">{t.seePrices}</a>
           </div>
           <p class="status" data-status></p>
+          <p class="next" data-next hidden></p>
         </div>
         <ul class="hero__stats">
           {t.stats.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}
@@ -357,7 +363,8 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
       <section class="sec" id="reviews">
         <div class="wrap">
           <p class="lab rv">{t.revLab}</p>
-          <h2 class="h2 rv"><span class="stars" aria-hidden="true">★★★★★</span> {t.revH}</h2>
+          <h2 class="h2 rv">{t.revH}</h2>
+          <p class="muted rv">{t.revNote}</p>
           <div class="revs">
             {t.reviews.map(([q, w]) => <blockquote class="rev rv"><p>“{q}”</p><cite>{w}</cite></blockquote>)}
           </div>
@@ -393,7 +400,7 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
     <footer class="ft">
       <div class="wrap ft__in">
         <p class="ft__logo">Scheermes</p>
-        <p>Rechtstraat · 6221 Maastricht · KvK 00000000 · BTW NL000000000B01</p>
+        <p>Rechtstraat · 6221 Maastricht</p>
         <p class="ft__demo">{t.demo} <a href={`${base}/`}>{t.credit}</a> · <a href="#top">{t.privacy}</a></p>
       </div>
     </footer>
@@ -402,7 +409,6 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
       <a href={`tel:${tel}`}>{t.call}</a>
       <a href="#boeken" class="mbar__go">{t.book}</a>
     </div>
-    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
   </body>
 </html>
@@ -426,21 +432,27 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
   .btn--full { width: 100%; margin-top: 0.6rem; }
   .link { background: none; border: 0; color: var(--mut); font: 500 0.88rem var(--ff-b); text-decoration: underline; cursor: pointer; margin-top: 1rem; }
 
-  .hd { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(1.2rem, 3vw, 2.4rem); transition: background 0.3s, border-color 0.3s; border-bottom: 1px solid transparent; }
+  .hd { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(1.2rem, 3vw, 2.4rem); transition: background 0.3s, border-color 0.3s; background: rgba(18, 17, 16, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(239, 230, 216, 0.08); }
   .hd.is-solid { background: rgba(18, 17, 16, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
   .hd__logo { font: 800 1.5rem/1 var(--ff-d); text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; }
   .hd__nav { display: none; gap: 2rem; font-size: 0.9rem; }
   .hd__nav a { text-decoration: none; color: var(--mut); transition: color 0.2s; }
   .hd__nav a:hover { color: var(--fg); }
   .hd__cta { padding: 0.7rem 1rem; font-size: 0.82rem; }
+  /* phones: the bottom bar is the one sticky call/book pair, so the header button goes */
+  @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 860px) { .hd__nav { display: flex; } }
 
   .hero { position: relative; min-height: 100svh; display: grid; align-content: end; padding: 7rem clamp(1.2rem, 4vw, 3rem) 2rem; isolation: isolate; overflow: hidden; }
   .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.06); animation: heroZoom 14s ease-out forwards; }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18, 17, 16, 0.55) 0%, rgba(18, 17, 16, 0.25) 35%, rgba(18, 17, 16, 0.85) 75%, #121110 100%); }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18, 17, 16, 0.35) 0%, rgba(18, 17, 16, 0.1) 35%, rgba(18, 17, 16, 0.8) 72%, #121110 100%); }
   @keyframes heroZoom { to { transform: scale(1); } }
   .kicker { font: 600 0.74rem/1 var(--ff-b); letter-spacing: 0.24em; text-transform: uppercase; color: var(--brass2); margin-bottom: 1.2rem; }
-  .hero h1 { font: 900 clamp(3.4rem, min(13.5vw, 14vh), 9.6rem)/0.84 var(--ff-d); text-transform: uppercase; letter-spacing: -0.005em; max-width: 11ch; }
+  .hero h1 { font: 900 clamp(3.2rem, min(12.5vw, 13vh), 9rem)/0.9 var(--ff-d); text-transform: uppercase; letter-spacing: 0.01em; max-width: 11ch; text-wrap: balance; }
+  .next { margin-top: 0.5rem; font-size: 0.92rem; color: var(--fg); }
+  .next b { color: var(--brass2); font-weight: 600; }
+  .next a { color: var(--brass2); }
+  .sum__note { font-size: 0.8rem; color: var(--mut); margin-top: 0.9rem; line-height: 1.45; }
   .hero h1 .amp { color: var(--brass2); }
   .hero__lede { max-width: 34rem; margin-top: 1.4rem; color: #ddd3c3; font-size: clamp(1rem, 1.5vw, 1.15rem); }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; }
@@ -629,7 +641,10 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
     for (let k = 0; out.length < 10 && k < 14; k++) {
       const d = new Date(base); d.setDate(base.getDate() + k);
       const idx = (d.getDay() + 6) % 7;
-      out.push({ k, idx, date: d, open: !!cfg.hours[idx] });
+      const hh = cfg.hours[idx];
+      // today only counts while there is still a slot left before closing
+      const open = !!hh && (k > 0 || nowNL().min + 30 < hh[1] - 20);
+      out.push({ k, idx, date: d, open, full: !!hh && !open });
     }
     return out;
   };
@@ -640,7 +655,7 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
     const box = $('[data-days]');
     box.innerHTML = dayList().map((d) => {
       const lab = d.date.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' });
-      return `<label class="chip"><input type="radio" name="day" value="${d.k}" ${d.open ? '' : 'disabled'} /><span><b>${lab}</b>${d.open ? '' : `<small>${T.closed}</small>`}</span></label>`;
+      return `<label class="chip"><input type="radio" name="day" value="${d.k}" ${d.open ? '' : 'disabled'} /><span><b>${lab}</b>${d.open ? '' : `<small>${d.full ? T.fullToday : T.closed}</small>`}</span></label>`;
     }).join('');
   };
   const renderTimes = () => {
@@ -666,9 +681,10 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
     $('[data-sum]').innerHTML = `
       <div class="sum__row"><span>${s.name}</span><span>${s.min} ${T.minutes}</span></div>
       <div class="sum__row"><span>Barber</span><span>${b}</span></div>
-      <div class="sum__row"><span>📅</span><span>${d}</span></div>
-      <div class="sum__row"><span>🕒</span><span>${tm}</span></div>
-      <div class="sum__tot"><span>${T.total}</span><b>€${s.price}</b></div>`;
+      <div class="sum__row"><span>${T.sumDay}</span><span>${d}</span></div>
+      <div class="sum__row"><span>${T.sumTime}</span><span>${state.time != null ? `${tm}–${fmt(state.time + s.min)}` : tm}</span></div>
+      <div class="sum__tot"><span>${T.total}</span><b>€${s.price}</b></div>
+      <p class="sum__note">${T.cancel}</p>`;
   };
 
   form.addEventListener('change', (e) => {
@@ -682,11 +698,11 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let ok = true;
-    ['naam', 'tel'].forEach((n) => { const bad = form[n].value.trim().length < 2; form[n].classList.toggle('is-bad', bad); if (bad) ok = false; });
+    ['naam', 'tel'].forEach((n) => { const v = form[n].value.trim(); const bad = n === 'tel' ? v.replace(/\D/g, '').length < 9 : v.length < 2; form[n].classList.toggle('is-bad', bad); if (bad) ok = false; });
     if (!ok) return;
     const s = svcOf(state.svc);
     const d = dayList().find((x) => x.k === state.day).date.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
-    $('[data-done-what]').textContent = `${s.name} · ${d} · ${fmt(state.time)}`;
+    $('[data-done-what]').textContent = `${s.name} · ${d} · ${fmt(state.time)}–${fmt(state.time + s.min)}`;
     steps.forEach((f) => (f.hidden = true));
     $('[data-done]').hidden = false;
     dots.forEach((x) => { x.classList.remove('is-on'); x.classList.add('is-done'); });
@@ -704,4 +720,24 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wyck%20Maastricht&z=15&output=e
     r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
   }));
   show(0);
+
+  // hero: next free chair (same rules as the booking: no past slots, the cut must end before closing)
+  const nextEl = $('[data-next]');
+  if (nextEl) {
+    const days = dayList();
+    for (const d of days) {
+      if (!d.open) continue;
+      const hh = cfg.hours[d.idx], rnd = seeded(`${d.date.toDateString()}-any`), { min } = nowNL();
+      let found = null;
+      for (let m = hh[0]; m + 30 <= hh[1]; m += 30) {
+        const past = d.k === 0 && m <= min + 30, taken = rnd() < 0.25;
+        if (!past && !taken) { found = m; break; }
+      }
+      if (found == null) continue;
+      const when = d.k === 0 ? T.today : d.k === 1 ? T.tomorrow : d.date.toLocaleDateString(locale, { weekday: 'long' });
+      nextEl.innerHTML = `${T.next}: <b>${when} ${fmt(found)}</b>`;
+      nextEl.hidden = false;
+      break;
+    }
+  }
 </script>

@@ -6,6 +6,7 @@ import LabLayout from '../../../components/LabLayout.astro';
   description="Customer retention for a fictional meal-kit subscription: monthly cohort heatmap, retention curves, revenue retention and lifetime value. Concept analysis on generated sample data."
   crumb="Cohort analysis"
   path="/lab/cohorts/"
+  proves="Reading customer behaviour over time: which months bring customers who stay. The same analysis helps any subscription or repeat-booking business."
 >
   <section class="lab-head">
     <p class="lab mono"><span class="lab__n">04</span>Analysis · Cohorts · Retention</p>
@@ -40,7 +41,7 @@ import LabLayout from '../../../components/LabLayout.astro';
   <div class="grid-b">
     <section class="panel">
       <div class="panel__h"><h2>Retention curves</h2><div class="legend" id="lgCurve"></div></div>
-      <div class="chart" id="curve"></div>
+      <div class="chart" id="curve" role="img" aria-label="Line chart of customer retention by month since sign-up"></div>
     </section>
     <section class="panel">
       <div class="panel__h"><h2>Findings</h2><span class="mono">Computed from the table</span></div>

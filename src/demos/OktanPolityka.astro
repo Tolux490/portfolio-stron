@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 // OKTAN — polityka prywatności w dwóch językach (PL: /oktan/polityka-prywatnosci/, EN: /oktan/en/polityka-prywatnosci/).
 import '../styles/oktan.css';
 import DemoLang from '../components/DemoLang.astro';
@@ -16,7 +15,7 @@ const root = en ? `${plRoot}/en` : plRoot;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{en ? 'Privacy policy — OKTAN Car Service, Warsaw' : 'Polityka prywatności — OKTAN Serwis, Warszawa'}</title>
+    <title>{en ? 'Privacy policy, OKTAN Car Service, Warsaw' : 'Polityka prywatności, OKTAN Serwis, Warszawa'}</title>
     <meta name="description" content={en ? 'How OKTAN processes personal data: server logs and the booking form.' : 'Zasady przetwarzania danych osobowych w serwisie OKTAN: logi serwera oraz formularz umawiania wizyt.'} />
     <link rel="canonical" href={Astro.url.href} />
     <link rel="alternate" hreflang="pl" href={new URL(`${plRoot}/polityka-prywatnosci/`, Astro.url).href} />
@@ -29,10 +28,10 @@ const root = en ? `${plRoot}/en` : plRoot;
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" />
   </head>
   <body>
-    <Curtain />
-    <header class="top stuck">
+    <DemoLang lang={lang} pl={`${plRoot}/polityka-prywatnosci/`} en={`${plRoot}/en/polityka-prywatnosci/`} />
+    <header class="top stuck" data-cb>
       <div class="wrap top__in">
-        <a class="logo" href={`${root}/`} aria-label={en ? 'OKTAN — homepage' : 'OKTAN — strona główna'}>
+        <a class="logo" href={`${root}/`} aria-label={en ? 'OKTAN, homepage' : 'OKTAN, strona główna'}>
           <span class="logo__dot"></span>
           <span>OKTAN<small>{en ? 'Car service · Warsaw' : 'Serwis · Warszawa'}</small></span>
         </a>
@@ -54,7 +53,7 @@ const root = en ? `${plRoot}/en` : plRoot;
           <p>This document describes which data is processed when you use the {biz.name} website, and on what basis. It is a working template, not legal advice, so for a larger rollout it is worth having a lawyer review it.</p>
 
           <h2>1. Data controller</h2>
-          <p>The data controller is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland, tax ID (NIP) {biz.nip}. Contact: {biz.email}, {biz.phone}.</p>
+          <p>The data controller is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland{biz.nip && `, tax ID (NIP) ${biz.nip}`}. Contact: {biz.email}, {biz.phone}.</p>
 
           <h2>2. What data we collect</h2>
           <ul>
@@ -85,7 +84,7 @@ const root = en ? `${plRoot}/en` : plRoot;
           <p>Dokument opisuje, jakie dane są przetwarzane w związku z korzystaniem ze strony internetowej {biz.name} i na jakich zasadach. To wzór roboczy, nie opinia prawna, więc przy większym wdrożeniu warto, żeby przejrzał go prawnik.</p>
 
           <h2>1. Administrator danych</h2>
-          <p>Administratorem danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, NIP {biz.nip}. Kontakt: {biz.email}, {biz.phone}.</p>
+          <p>Administratorem danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city}{biz.nip && `, NIP ${biz.nip}`}. Kontakt: {biz.email}, {biz.phone}.</p>
 
           <h2>2. Jakie dane zbieramy</h2>
           <ul>
@@ -95,10 +94,10 @@ const root = en ? `${plRoot}/en` : plRoot;
           </ul>
 
           <h2>3. Cel i podstawa prawna</h2>
-          <p>Dane z formularza przetwarzamy, aby umówić i potwierdzić wizytę w serwisie — podstawą są działania na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz nasz prawnie uzasadniony interes w kontakcie (art. 6 ust. 1 lit. f RODO). Dane z logów przetwarzamy dla bezpieczeństwa i poprawnego działania strony (art. 6 ust. 1 lit. f RODO).</p>
+          <p>Dane z formularza przetwarzamy, aby umówić i potwierdzić wizytę w serwisie: podstawą są działania na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz nasz prawnie uzasadniony interes w kontakcie (art. 6 ust. 1 lit. f RODO). Dane z logów przetwarzamy dla bezpieczeństwa i poprawnego działania strony (art. 6 ust. 1 lit. f RODO).</p>
 
           <h2>4. Okres przechowywania</h2>
-          <p>Dane z formularza przechowujemy do 12 miesięcy od ostatniego kontaktu, a w razie wykonania usługi — przez okres wymagany przepisami podatkowymi. Logi serwera trzymamy nie dłużej niż 12 miesięcy.</p>
+          <p>Dane z formularza przechowujemy do 12 miesięcy od ostatniego kontaktu, a w razie wykonania usługi: przez okres wymagany przepisami podatkowymi. Logi serwera trzymamy nie dłużej niż 12 miesięcy.</p>
 
           <h2>5. Odbiorcy danych</h2>
           <p>Dane mogą być powierzone dostawcy hostingu oraz dostawcy usługi obsługi formularza, działającym na podstawie umowy powierzenia przetwarzania danych.</p>
@@ -115,6 +114,5 @@ const root = en ? `${plRoot}/en` : plRoot;
       </section>
     </main>
 
-    <DemoLang lang={lang} pl={`${plRoot}/polityka-prywatnosci/`} en={`${plRoot}/en/polityka-prywatnosci/`} />
   </body>
 </html>

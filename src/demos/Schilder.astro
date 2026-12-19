@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 import DemoLang from '../components/DemoLang.astro';
 // Kwast & Kleur (demo): firma malarska w Maastricht, NL + EN. Strony: src/pages/schilder/ (NL) i /en/ (EN).
 // Fikcyjna firma: numery, adres, ceny i opinie są przykładowe.
@@ -9,19 +8,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const img = (f) => `${base}/img/schilder/${f}`;
 const root = (l) => `${base}/schilder/${l === 'nl' ? '' : `${l}/`}`;
 const tel = '+31430000000';
+const PHONE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg>';
 
 // stawki do kalkulatora (EUR, z VAT), orientacyjne
 const RATES = { wall: 13, ceiling: 16, door: 85, frameOut: 175, facade: 24, darkPct: 0.12 };
 const CHIPS = [['#e9e4d8', 'Kalkwit'], ['#c9b79c', 'Zandsteen'], ['#8a9a7b', 'Mergelgroen'], ['#3f5b4f', 'Maasgroen'], ['#1e3d33', 'Bosgroen'], ['#d39b2a', 'Oker'], ['#a9573a', 'Terracotta'], ['#2d3540', 'Leisteen']];
 const T = {
   nl: {
-    title: 'Kwast & Kleur — schildersbedrijf in Maastricht en Heuvelland',
+    title: 'Kwast & Kleur: schildersbedrijf in Maastricht en Heuvelland',
     desc: 'Binnen- en buitenschilderwerk in Maastricht en Heuvelland. Vaste prijs vooraf, 2 jaar garantie. Bereken direct een prijsindicatie.',
     nav: ['Diensten', 'Prijs berekenen', 'Projecten', 'Werkwijze'], quote: 'Gratis offerte', calcBtn: 'Bereken je prijs',
     kicker: 'Schildersbedrijf · Maastricht & Heuvelland',
     h1: 'Schilders die klaar zijn op de dag die ze beloven.',
     lede: 'Binnen- en buitenschilderwerk met een vaste prijs vooraf. We plakken alles af, werken netjes en laten je huis schoner achter dan we het vonden.',
-    rating: '4,8 uit 96 reviews',
+    rating: 'We werken met Sikkens en Sigma · start meestal binnen 3 tot 6 weken', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
     usp: ['Vaste prijs vooraf', '2 jaar garantie', 'Schoon opgeleverd', 'Binnenwerk ook in de winter'],
     cLab: 'Prijsindicatie', cH: 'Wat kost het ongeveer?',
     cLede: 'Vul in wat er geschilderd moet worden. Je ziet direct een indicatie; de exacte prijs krijg je na een gratis bezoek.',
@@ -49,13 +49,13 @@ const T = {
     demo: 'Conceptwebsite voor een fictief schildersbedrijf, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗',
   },
   en: {
-    title: 'Kwast & Kleur — painters in Maastricht and the Heuvelland',
+    title: 'Kwast & Kleur: painters in Maastricht and the Heuvelland',
     desc: 'Interior and exterior painting in Maastricht and the Heuvelland. Fixed price upfront, 2-year guarantee. Get an instant price estimate.',
     nav: ['Services', 'Price estimate', 'Projects', 'How we work'], quote: 'Free quote', calcBtn: 'Estimate your price',
     kicker: 'Painters · Maastricht & Heuvelland',
     h1: 'Painters who finish on the day they promised.',
     lede: 'Interior and exterior painting at a fixed price agreed upfront. We cover everything, work tidily and leave your home cleaner than we found it.',
-    rating: '4.8 from 96 reviews',
+    rating: 'We use Sikkens and Sigma paints · work usually starts within 3 to 6 weeks', rNote: 'Sample comments for this concept site, not real clients.',
     usp: ['Fixed price upfront', '2-year guarantee', 'Left spotless', 'Indoor work all winter'],
     cLab: 'Price estimate', cH: 'Roughly how much will it cost?',
     cLede: 'Fill in what needs painting. You see an estimate right away; you get the exact price after a free visit.',
@@ -83,13 +83,13 @@ const T = {
     demo: 'Concept website for a fictional painting company, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗',
   },
   pl: {
-    title: 'Kwast & Kleur — firma malarska w Maastricht i okolicach',
+    title: 'Kwast & Kleur: firma malarska w Maastricht i okolicach',
     desc: 'Malowanie wnętrz i elewacji w Maastricht i Heuvelland. Stała cena z góry, 2 lata gwarancji. Sprawdź od razu orientacyjny koszt.',
     nav: ['Usługi', 'Ile to kosztuje?', 'Realizacje', 'Jak pracujemy'], quote: 'Bezpłatna wycena', calcBtn: 'Oblicz koszt',
     kicker: 'Firma malarska · Maastricht i Heuvelland',
     h1: 'Malarze, którzy kończą w dniu, który obiecali.',
     lede: 'Malowanie wnętrz i elewacji za cenę ustaloną z góry. Wszystko zabezpieczamy, pracujemy czysto i zostawiamy dom w lepszym stanie, niż go zastaliśmy.',
-    rating: '4,8 z 96 opinii',
+    rating: 'Pracujemy na farbach Sikkens i Sigma · start zwykle w ciągu 3–6 tygodni', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
     usp: ['Stała cena z góry', '2 lata gwarancji', 'Sprzątamy po sobie', 'Wnętrza malujemy też zimą'],
     cLab: 'Orientacyjny koszt', cH: 'Ile to mniej więcej kosztuje?',
     cLede: 'Zaznacz, co trzeba pomalować, a od razu zobaczysz orientacyjną kwotę. Dokładną cenę podamy po bezpłatnych oględzinach.',
@@ -137,7 +137,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     <link rel="alternate" hreflang="pl" href={new URL(root('pl'), Astro.url).href} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
-    <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
+    <meta property="og:image" content={new URL(img('woonkamer.webp'), Astro.url).href} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#1e3d33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -146,10 +146,10 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" />
   </head>
   <body>
-    <Curtain />
+    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
     <div class="topbar">
       <span>{t.usp[0]} · {t.usp[1]}</span>
-      <a href={`tel:${tel}`}>☎ 043 000 00 00</a>
+      <a href={`tel:${tel}`}><Fragment set:html={PHONE} />043 000 00 00</a>
     </div>
     <header class="hd">
       <a class="hd__logo" href="#top"><i aria-hidden="true"></i>Kwast <b>&</b> Kleur</a>
@@ -167,10 +167,10 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
             <a class="btn btn--green" href="#prijs">{t.calcBtn}</a>
             <a class="btn btn--line" href="#offerte">{t.quote}</a>
           </div>
-          <p class="rating"><span>★★★★★</span> {t.rating}</p>
+          <p class="rating">{t.rating}</p>
         </div>
         <div class="hero__img">
-          <img src={img('hero.webp')} alt="" fetchpriority="high" />
+          <img src={img('woonkamer.webp')} alt="" fetchpriority="high" />
           <div class="chips" aria-hidden="true">{CHIPS.slice(2, 6).map(([c, n]) => <div class="chip" style={`--c:${c}`}><span>{n}</span></div>)}</div>
         </div>
       </section>
@@ -252,7 +252,8 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
         <div class="wrap">
           <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><span>★★★★★</span><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
+          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
+          <p class="rnote">{t.rNote}</p>
         </div>
       </section>
 
@@ -262,7 +263,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
             <p class="lab">{t.oLab}</p>
             <h2 class="h2">{t.oH}</h2>
             <p class="lede">{t.oP}</p>
-            <p class="offer__tel"><a href={`tel:${tel}`}>☎ 043 000 00 00</a></p>
+            <p class="offer__tel"><a href={`tel:${tel}`}><Fragment set:html={PHONE} />043 000 00 00</a></p>
           </div>
           <form class="form" data-form novalidate>
             <div class="f2">
@@ -283,12 +284,11 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     <footer class="ft">
       <div class="wrap ft__in">
         <p class="ft__logo">Kwast <b>&</b> Kleur</p>
-        <p>Maastricht · KvK 00000000 · BTW NL000000000B01 · VCA-gecertificeerd</p>
+        <p>Maastricht · VCA-gecertificeerd</p>
         <p>{t.demo} <a href={`${base}/`}>{t.credit}</a></p>
       </div>
     </footer>
-    <div class="mbar"><a href={`tel:${tel}`}>☎</a><a class="mbar__go" href="#offerte">{t.quote}</a></div>
-    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
+    <div class="mbar"><a href={`tel:${tel}`} aria-label={lang === 'pl' ? 'Zadzwoń' : lang === 'en' ? 'Call' : 'Bel'}><Fragment set:html={PHONE} /></a><a class="mbar__go" href="#offerte">{t.quote}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
   </body>
 </html>
@@ -321,6 +321,8 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .hd__nav a { text-decoration: none; }
   .hd__nav a:hover { color: var(--ink); }
   .hd__cta { padding: 0.7rem 1rem; font-size: 0.85rem; }
+  /* phones: the bottom bar is the one sticky call/book pair, so the header button goes */
+  @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 900px) { .hd__nav { display: flex; } }
 
   .hero { display: grid; gap: 2.4rem; align-items: center; padding: clamp(2.4rem, 6vw, 5rem) clamp(1.2rem, 4vw, 3rem); max-width: 84rem; margin-inline: auto; }
@@ -405,6 +407,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .revs blockquote { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; }
   .revs span { color: var(--ochre); letter-spacing: 0.08em; font-size: 0.9rem; }
   .revs p { margin: 0.6rem 0 0.8rem; font-size: 1.02rem; }
+  .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
   .revs cite { font-style: normal; color: var(--mut); font-size: 0.86rem; }
 
   .sec--offer { background: var(--green); color: #fff; }
@@ -431,18 +434,19 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .ft__in { display: grid; gap: 0.4rem; }
   .ft__logo { font: 700 1.8rem/1 var(--ff-d); color: var(--ink); letter-spacing: -0.03em; }
   .ft a { color: var(--green); font-weight: 600; }
-  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 8.6rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.4rem; }
+  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 0.8rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.4rem; }
   .mbar a { display: grid; place-items: center; padding: 0.95rem; border-radius: 12px; text-decoration: none; font: 600 0.95rem var(--ff); background: var(--green); color: #fff; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.5); }
   .mbar__go { background: var(--ochre) !important; color: #1d1a12 !important; }
   @media (min-width: 1000px) { .mbar { display: none; } .ft { padding-bottom: 3rem; } }
-  .dlang { bottom: calc(0.9rem + env(safe-area-inset-bottom, 0)) !important; }
-  @media (max-width: 999px) { .dlang { right: 0.8rem !important; } }
-  @media (max-width: 599px) { .mbar { right: 0.8rem; } .dlang { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0)) !important; } }
+  @media (max-width: 599px) { .mbar { right: 0.8rem; } }
 
   .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .rv.is-in { opacity: 1; transform: none; }
   .fan__c.rv { transition-delay: calc(var(--i) * 60ms); }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  .ic { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; vertical-align: -0.15em; margin-right: 0.35rem; }
+  .mbar a { grid-auto-flow: column; gap: 0.35rem; }
+  .mbar a .ic { margin-right: 0; }
 </style>
 
 <script>

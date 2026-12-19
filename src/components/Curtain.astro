@@ -1,7 +1,7 @@
 ---
 // Kurtyna między stronami: przy kliknięciu w link panel wjeżdża od dołu z nazwą celu,
 // a na nowej stronie odjeżdża do góry. Bez bibliotek, działa na stronie Vervo, w Labie i w demach.
-// Wewnątrz jednego dema (np. podstrony restauracji) nie gra, żeby demo zachowywało się jak prawdziwa strona.
+// Nie gra przy wejściu do dema ani wyjściu z niego: demo ma się otwierać jak prawdziwa strona, bez czekania.
 ---
 <div class="vcur" id="vcur" aria-hidden="true">
   <div class="vcur__a"></div>
@@ -31,7 +31,7 @@
     // 1) wejście: jeśli poprzednia strona zasłoniła ekran, zaczynamy zasłonięci i odsłaniamy
     var data = null;
     try { data = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
-    if (data && Date.now() - data.ts < 6000 && !reduced) {
+    if (data && Date.now() - data.ts < 4000 && !reduced) {
       paint(data);
       el.classList.add('is-cover');
       var reveal = function () {
@@ -40,8 +40,8 @@
           setTimeout(function () { el.classList.remove('is-cover', 'is-leave'); }, 1100);
         });
       };
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(reveal, 140); });
-      else setTimeout(reveal, 140);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(reveal, 40); });
+      else setTimeout(reveal, 40);
     }
     // powrót przyciskiem „wstecz” z pamięci przeglądarki: kurtyna nie może zostać na ekranie
     window.addEventListener('pageshow', function (e) { if (e.persisted) el.classList.remove('is-cover', 'is-leave', 'is-enter'); });
@@ -57,7 +57,7 @@
       if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
       if (url.pathname === location.pathname) return; // kotwice na tej samej stronie
       var from = demoOf(location.pathname), to = demoOf(url.pathname);
-      if (from && from === to) return; // nawigacja wewnątrz jednego dema
+      if (from || to) return; // dema otwierają się od razu, bez kurtyny (jak prawdziwe strony)
       var th = 'paper';
       try { th = localStorage.getItem('vervo-theme') || 'paper'; } catch (err) {}
       var p = PAL[th] || PAL.paper;
@@ -70,7 +70,7 @@
       el.classList.remove('is-cover', 'is-leave');
       void el.offsetWidth;
       el.classList.add('is-enter');
-      setTimeout(function () { location.href = url.href; }, 720);
+      setTimeout(function () { location.href = url.href; }, 420);
     });
   })();
 </script>

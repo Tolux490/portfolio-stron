@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 import DemoLang from '../components/DemoLang.astro';
 // Mos bloemenatelier (demo): kwiaciarnia w Maastricht (Jekerkwartier). NL + EN + PL.
 // Fikcyjna firma: adres, ceny i opinie są przykładowe. Strony: src/pages/bloemist/ (+ en/, pl/).
@@ -9,6 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const img = (f) => `${base}/img/bloemist/${f}`;
 const root = (l) => `${base}/bloemist/${l === 'nl' ? '' : `${l}/`}`;
 const tel = '+31430000000';
+const PHONE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg>';
 const telShow = '043 000 00 00';
 // ma 12–18, di–vr 9–18, za 9–17, zo dicht
 const HOURS = [[720, 1080], [540, 1080], [540, 1080], [540, 1080], [540, 1080], [540, 1020], null];
@@ -19,13 +19,13 @@ const PRICES = { vase: 15, delivery: 6.95, deliveryOut: 9.95, freeFrom: 45 };
 
 const T = {
   nl: {
-    title: 'Mos bloemenatelier — verse bloemen en boeketten in Maastricht',
+    title: 'Mos bloemenatelier: verse bloemen en boeketten in Maastricht',
     desc: 'Boeketten, bloemenabonnementen, bruidswerk en rouwbloemen uit het Jekerkwartier. Voor 14:00 besteld, vandaag nog bezorgd in Maastricht.',
     nav: ['Boeket', 'Abonnement', 'Bruiloft en rouw', 'Winkel'], order: 'Bestel een boeket',
     h1: 'Verse bloemen, vandaag nog bezorgd in Maastricht.',
     lede: 'Een klein atelier in het Jekerkwartier. Drie keer per week halen we zelf bloemen op de veiling in Venlo, dus een boeket van ons staat ruim een week mooi.',
     cdBefore: 'Bestel binnen {t}, dan bezorgen we vandaag nog.', cdAfter: 'Voor vandaag zijn we vol. Bestel nu, dan bezorgen we {day}.', tomorrow: 'morgen', monday: 'maandag', hr: 'u', mn: 'min',
-    heroAlt: 'De bloemenkraam voor de winkel', tulipAlt: 'Roze tulpen in een glazen vaas',
+    heroAlt: 'Een veldboeket in kraftpapier, net gebonden', tulipAlt: 'Roze tulpen in een glazen vaas',
     bLab: 'Boeket samenstellen', bH: 'Stel je boeket samen',
     bLede: 'Kies een stijl en een formaat. Wij maken er in de winkel iets moois van met wat er die dag het verst is.',
     s1: 'Stijl', s2: 'Formaat', s3: 'Extra', s4: 'Kaartje', s5: 'Bezorging',
@@ -33,7 +33,7 @@ const T = {
     sizes: { s: ['Klein', 'zo’n 12 stelen'], m: ['Middel', 'zo’n 20 stelen'], l: ['Groot', 'zo’n 30 stelen'] },
     vase: 'Glazen vaas erbij', cardPh: 'Gefeliciteerd met je nieuwe huis! Liefs, Anouk', cardNote: 'Het kaartje is gratis. We schrijven het met de hand.', chars: 'tekens over',
     when: { today: 'Vandaag', tomorrow: 'Morgen', pickup: 'Ophalen in de winkel' }, todayFull: 'vol',
-    zip: 'Postcode', zipPh: '6211', zipNote: 'Gratis bezorgd in Maastricht vanaf €45. Daarbuiten €9,95.',
+    zip: 'Postcode', zipPh: '6211', zipNote: 'Gratis bezorgd in Maastricht vanaf €45. Daarbuiten €9,95.', slot: 'Tijdvak', slots: { am: 'Ochtend, 9:00–13:00', pm: 'Middag, 13:00–18:00' }, slotToday: 'Vandaag bezorgen we tussen 14:00 en 18:00.', fresh: 'Is een bloem die dag op, dan kiezen we iets in dezelfde kleur en stijl. Staat je boeket geen vijf dagen mooi? Stuur een foto, dan maken we een nieuwe.', prevAlt: 'Voorbeeld van de gekozen stijl',
     sum: 'Jouw boeket', sumDel: 'Bezorging', free: 'gratis', total: 'Totaal', buy: 'Bestellen',
     doneH: 'Dankjewel! Je boeket staat genoteerd.', doneP: 'Demoversie: er is niets besteld of betaald. Op de echte site reken je hier af met iDEAL.',
     aLab: 'Abonnement', aH: 'Elke week bloemen op tafel',
@@ -44,8 +44,8 @@ const T = {
     wed: ['Bruidswerk', 'Bruidsboeket, corsages en tafelstukken in jullie kleuren. Plan een gratis gesprek, het liefst een half jaar voor de grote dag.', 'Plan een gesprek'],
     fun: ['Rouwbloemen', 'Rouwstukken en linten met tekst. We bezorgen met zorg bij uitvaartcentra in Maastricht en omgeving, ook op zaterdag.', 'Bel ons gerust'],
     gLab: 'Deze week', gH: 'Nu in de winkel',
-    gallery: [['hand.webp', 'Veldboeket in kraftpapier'], ['calla.webp', 'Roze calla’s'], ['tulp.webp', 'Eén tulp, ook mooi'], ['hart.webp', 'Voor Moederdag'], ['rozen.webp', 'Tuinrozen en pioenen']],
-    rLab: 'Reviews', rH: 'Wat klanten zeggen',
+    gallery: [['tafel.webp', 'Wit en groen voor op tafel'], ['calla.webp', 'Roze calla’s'], ['tulp.webp', 'Eén tulp, ook mooi'], ['hart.webp', 'Voor iemand die je lief is'], ['rozen.webp', 'Tuinrozen en pioenen']],
+    rLab: 'Reviews', rH: 'Wat klanten zeggen', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
     reviews: [['Vanuit Rotterdam een boeket voor mijn moeder besteld. Ze stuurde een foto en het was nog mooier dan ik had gehoopt.', 'Femke'], ['Al een jaar een abonnement voor ons kantoor. Elke maandag staat er iets anders op de receptie en klanten vragen er steeds naar.', 'Studio Vier, Maastricht'], ['Voor de uitvaart van mijn vader hebben ze alles met zoveel zorg geregeld. Dat vergeet ik niet.', 'Jos']],
     vLab: 'De winkel', vH: 'Kom gerust binnen',
     hoursH: 'Openingstijden', days: ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'], closed: 'Gesloten',
@@ -53,13 +53,13 @@ const T = {
     demo: 'Conceptwebsite voor een fictieve bloemist, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗', call: 'Bel',
   },
   en: {
-    title: 'Mos flower studio — fresh flowers and bouquets in Maastricht',
+    title: 'Mos flower studio: fresh flowers and bouquets in Maastricht',
     desc: 'Bouquets, flower subscriptions, wedding and funeral flowers from the Jekerkwartier. Order before 14:00 for same-day delivery in Maastricht.',
     nav: ['Bouquets', 'Subscription', 'Weddings and funerals', 'Shop'], order: 'Order a bouquet',
     h1: 'Fresh flowers, delivered in Maastricht today.',
     lede: 'A small flower studio in the Jekerkwartier. Three times a week we pick our flowers ourselves at the auction in Venlo, so a bouquet from us stays lovely for well over a week.',
     cdBefore: 'Order within {t} and we’ll deliver today.', cdAfter: 'We’re fully booked for today. Order now and we’ll deliver {day}.', tomorrow: 'tomorrow', monday: 'on Monday', hr: 'h', mn: 'min',
-    heroAlt: 'The flower stand outside the shop', tulipAlt: 'Pink tulips in a glass vase',
+    heroAlt: 'A wildflower bouquet in kraft paper, just tied', tulipAlt: 'Pink tulips in a glass vase',
     bLab: 'Build a bouquet', bH: 'Put your bouquet together',
     bLede: 'Choose a style and a size. We make something lovely in the shop with whatever is freshest that day.',
     s1: 'Style', s2: 'Size', s3: 'Extra', s4: 'Card', s5: 'Delivery',
@@ -67,7 +67,7 @@ const T = {
     sizes: { s: ['Small', 'about 12 stems'], m: ['Medium', 'about 20 stems'], l: ['Large', 'about 30 stems'] },
     vase: 'Add a glass vase', cardPh: 'Congratulations on the new house! Love, Anouk', cardNote: 'The card is free. We write it by hand.', chars: 'characters left',
     when: { today: 'Today', tomorrow: 'Tomorrow', pickup: 'Collect from the shop' }, todayFull: 'full',
-    zip: 'Postcode', zipPh: '6211', zipNote: 'Free delivery in Maastricht from €45. Elsewhere €9.95.',
+    zip: 'Postcode', zipPh: '6211', zipNote: 'Free delivery in Maastricht from €45. Elsewhere €9.95.', slot: 'Time slot', slots: { am: 'Morning, 9:00–13:00', pm: 'Afternoon, 13:00–18:00' }, slotToday: 'Same-day orders arrive between 14:00 and 18:00.', fresh: 'If a flower has sold out that day, we pick something in the same colour and style. Bouquet not lasting five days? Send us a photo and we make a new one.', prevAlt: 'Preview of the chosen style',
     sum: 'Your bouquet', sumDel: 'Delivery', free: 'free', total: 'Total', buy: 'Order',
     doneH: 'Thank you! Your bouquet is booked in.', doneP: 'Demo version: nothing was ordered or paid. On the real site you pay here with iDEAL.',
     aLab: 'Subscription', aH: 'Flowers on the table every week',
@@ -78,8 +78,8 @@ const T = {
     wed: ['Wedding flowers', 'Bridal bouquet, buttonholes and table arrangements in your colours. Book a free chat, ideally six months before the big day.', 'Book a chat'],
     fun: ['Funeral flowers', 'Wreaths, sprays and ribbons with a message. We deliver with care to funeral homes in and around Maastricht, Saturdays included.', 'Give us a call'],
     gLab: 'This week', gH: 'In the shop now',
-    gallery: [['hand.webp', 'Wildflower bouquet in kraft paper'], ['calla.webp', 'Pink calla lilies'], ['tulp.webp', 'One tulip is enough too'], ['hart.webp', 'For Mother’s Day'], ['rozen.webp', 'Garden roses and peonies']],
-    rLab: 'Reviews', rH: 'What customers say',
+    gallery: [['tafel.webp', 'White and green for the table'], ['calla.webp', 'Pink calla lilies'], ['tulp.webp', 'One tulip is enough too'], ['hart.webp', 'For someone you love'], ['rozen.webp', 'Garden roses and peonies']],
+    rLab: 'Reviews', rH: 'What customers say', rNote: 'Sample comments for this concept site, not real clients.',
     reviews: [['I ordered a bouquet for my mum from Rotterdam. She sent me a photo and it was even nicer than I’d hoped.', 'Femke'], ['We’ve had an office subscription for a year. There’s something different at reception every Monday and clients keep asking about it.', 'Studio Vier, Maastricht'], ['They arranged everything for my father’s funeral with so much care. I won’t forget that.', 'Jos']],
     vLab: 'The shop', vH: 'Come on in',
     hoursH: 'Opening hours', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], closed: 'Closed',
@@ -87,13 +87,13 @@ const T = {
     demo: 'Concept website for a fictional florist, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗', call: 'Call',
   },
   pl: {
-    title: 'Mos — kwiaciarnia i bukiety w Maastricht',
+    title: 'Mos: kwiaciarnia i bukiety w Maastricht',
     desc: 'Bukiety, abonament na kwiaty, florystyka ślubna i pogrzebowa z Jekerkwartier. Zamówienia do 14:00 dostarczamy w Maastricht jeszcze tego samego dnia.',
     nav: ['Bukiety', 'Abonament', 'Śluby i pogrzeby', 'Kwiaciarnia'], order: 'Zamów bukiet',
     h1: 'Świeże kwiaty z dostawą w Maastricht jeszcze dziś.',
     lede: 'Mała pracownia florystyczna w Jekerkwartier. Trzy razy w tygodniu sami wybieramy kwiaty na giełdzie w Venlo, dlatego nasze bukiety długo, często ponad tydzień, wyglądają pięknie.',
     cdBefore: 'Zamów w ciągu {t}, a dostarczymy jeszcze dziś.', cdAfter: 'Na dziś nie mamy już miejsc. Zamów teraz, a dostarczymy {day}.', tomorrow: 'jutro', monday: 'w poniedziałek', hr: 'godz.', mn: 'min',
-    heroAlt: 'Stoisko z kwiatami przed kwiaciarnią', tulipAlt: 'Różowe tulipany w szklanym wazonie',
+    heroAlt: 'Polny bukiet w szarym papierze, świeżo związany', tulipAlt: 'Różowe tulipany w szklanym wazonie',
     bLab: 'Skomponuj bukiet', bH: 'Skomponuj swój bukiet',
     bLede: 'Wybierz styl i wielkość. Resztą zajmiemy się w pracowni, z kwiatów, które tego dnia są najświeższe.',
     s1: 'Styl', s2: 'Wielkość', s3: 'Dodatki', s4: 'Bilecik', s5: 'Dostawa',
@@ -101,7 +101,7 @@ const T = {
     sizes: { s: ['Mały', 'około 12 łodyg'], m: ['Średni', 'około 20 łodyg'], l: ['Duży', 'około 30 łodyg'] },
     vase: 'Dodaj szklany wazon', cardPh: 'Gratulacje z okazji nowego mieszkania! Ściskam, Anouk', cardNote: 'Bilecik jest gratis. Piszemy go odręcznie.', chars: 'znaków zostało',
     when: { today: 'Dziś', tomorrow: 'Jutro', pickup: 'Odbiór w kwiaciarni' }, todayFull: 'brak miejsc',
-    zip: 'Kod pocztowy', zipPh: '6211', zipNote: 'Dostawa w Maastricht gratis od 45 €. Poza miastem 9,95 €.',
+    zip: 'Kod pocztowy', zipPh: '6211', zipNote: 'Dostawa w Maastricht gratis od 45 €. Poza miastem 9,95 €.', slot: 'Przedział godzin', slots: { am: 'Rano, 9:00–13:00', pm: 'Po południu, 13:00–18:00' }, slotToday: 'Zamówienia na dziś dowozimy między 14:00 a 18:00.', fresh: 'Jeśli jakiegoś kwiatu danego dnia zabraknie, dobierzemy inny w tym samym kolorze i stylu. Bukiet nie postoi pięciu dni? Wyślij zdjęcie, a zrobimy nowy.', prevAlt: 'Podgląd wybranego stylu',
     sum: 'Twój bukiet', sumDel: 'Dostawa', free: 'gratis', total: 'Razem', buy: 'Zamów',
     doneH: 'Dziękujemy! Twoje zamówienie jest zapisane.', doneP: 'Wersja pokazowa: nic nie zostało zamówione ani opłacone. Na prawdziwej stronie płaci się tu przez iDEAL.',
     aLab: 'Abonament', aH: 'Kwiaty na stole co tydzień',
@@ -112,8 +112,8 @@ const T = {
     wed: ['Florystyka ślubna', 'Bukiet ślubny, butonierki i dekoracje stołów w Waszych kolorach. Umówcie się na bezpłatną rozmowę, najlepiej pół roku przed ślubem.', 'Umów rozmowę'],
     fun: ['Kwiaty na pogrzeb', 'Wieńce, wiązanki i szarfy z napisem. Dostarczamy z należytą troską do domów pogrzebowych w Maastricht i okolicy, także w soboty.', 'Zadzwoń do nas'],
     gLab: 'W tym tygodniu', gH: 'Teraz w kwiaciarni',
-    gallery: [['hand.webp', 'Polny bukiet w szarym papierze'], ['calla.webp', 'Różowe kalie'], ['tulp.webp', 'Czasem wystarczy jeden tulipan'], ['hart.webp', 'Na Dzień Matki'], ['rozen.webp', 'Róże ogrodowe i piwonie']],
-    rLab: 'Opinie', rH: 'Co mówią klienci',
+    gallery: [['tafel.webp', 'Biel i zieleń na stół'], ['calla.webp', 'Różowe kalie'], ['tulp.webp', 'Czasem wystarczy jeden tulipan'], ['hart.webp', 'Dla kogoś bliskiego'], ['rozen.webp', 'Róże ogrodowe i piwonie']],
+    rLab: 'Opinie', rH: 'Co mówią klienci', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
     reviews: [['Zamówiłam bukiet dla mamy z Rotterdamu. Przysłała mi zdjęcie i był jeszcze ładniejszy, niż się spodziewałam.', 'Femke'], ['Od roku mamy abonament do biura. W każdy poniedziałek na recepcji stoi coś innego, a klienci ciągle o to pytają.', 'Studio Vier, Maastricht'], ['Kwiaty na pogrzeb taty przygotowali z ogromną troską. Nie zapomnę tego.', 'Jos']],
     vLab: 'Kwiaciarnia', vH: 'Zapraszamy do środka',
     hoursH: 'Godziny otwarcia', days: ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'], closed: 'Zamknięte',
@@ -122,12 +122,15 @@ const T = {
   },
 };
 const t = T[lang];
+const DEF_TOTAL = new Intl.NumberFormat({ en: 'en-IE', nl: 'nl-NL', pl: 'pl-PL' }[lang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(SIZES[1][1]);
 const fmtH = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 const cfg = {
   lang, hours: HOURS, cutoff: CUTOFF, prices: PRICES,
   sizes: Object.fromEntries(SIZES.map(([k, p]) => [k, { price: p, name: t.sizes[k][0] }])),
   moods: Object.fromEntries(MOODS.map(([k]) => [k, t.moods[k]])),
-  t: { openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days, cdBefore: t.cdBefore, cdAfter: t.cdAfter, tomorrow: t.tomorrow, monday: t.monday, hr: t.hr, mn: t.mn, free: t.free, vase: t.vase, todayFull: t.todayFull, chars: t.chars, when: t.when },
+  moodImg: Object.fromEntries(MOODS.map(([k, f]) => [k, img(f)])),
+  scale: Object.fromEntries(SIZES.map(([k, , sc]) => [k, sc])),
+  t: { openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days, cdBefore: t.cdBefore, cdAfter: t.cdAfter, tomorrow: t.tomorrow, monday: t.monday, hr: t.hr, mn: t.mn, free: t.free, vase: t.vase, todayFull: t.todayFull, chars: t.chars, when: t.when, slots: t.slots },
 };
 ---
 
@@ -144,7 +147,7 @@ const cfg = {
     <link rel="alternate" hreflang="pl" href={new URL(root('pl'), Astro.url).href} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
-    <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
+    <meta property="og:image" content={new URL(img('hand.webp'), Astro.url).href} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#24372b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -153,7 +156,7 @@ const cfg = {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Karla:wght@400;500;600;700&display=swap" />
   </head>
   <body>
-    <Curtain />
+    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
     <header class="hd" id="hd">
       <a class="hd__logo" href="#top">mos<small>bloemenatelier</small></a>
       <nav class="hd__nav">{['#boeket', '#abonnement', '#bruiloft', '#winkel'].map((h, i) => <a href={h}>{t.nav[i]}</a>)}</nav>
@@ -164,7 +167,7 @@ const cfg = {
       <section class="hero">
         <h1 class="hero__h">{t.h1}</h1>
         <div class="hero__grid">
-          <img class="hero__big" src={img('hero.webp')} alt={t.heroAlt} fetchpriority="high" />
+          <img class="hero__big" src={img('hand.webp')} alt={t.heroAlt} fetchpriority="high" />
           <div class="hero__side">
             <p class="lede">{t.lede}</p>
             <p class="cd" data-cd aria-live="polite"></p>
@@ -213,16 +216,20 @@ const cfg = {
                 </div>
                 <label class="zip"><span>{t.zip}</span><input name="zip" inputmode="numeric" maxlength="7" placeholder={t.zipPh} autocomplete="postal-code" /></label>
                 <p class="hint">{t.zipNote}</p>
+                <label class="zip slot" data-slotw><span>{t.slot}</span><select name="slot">{Object.entries(t.slots).map(([k, v], i) => <option value={k} selected={i === 1}>{v}</option>)}</select></label>
+                <p class="hint" data-slot-today>{t.slotToday}</p>
               </fieldset>
             </div>
             <aside class="sum">
+              <div class="sum__prev"><img data-prev src={img(MOODS[0][1])} alt={t.prevAlt} style={`--s:${SIZES[1][2]}`} /></div>
               <div class="sum__card" aria-hidden="true">
                 <p class="sum__msg" data-msg>{t.cardPh}</p>
                 <p class="sum__from">mos</p>
               </div>
               <p class="sum__h">{t.sum}</p>
               <ul class="sum__lines" data-lines></ul>
-              <p class="sum__tot"><span>{t.total}</span><b data-total>€ –</b></p>
+              <p class="sum__tot"><span>{t.total}</span><b data-total>{DEF_TOTAL}</b></p>
+              <p class="sum__fresh">{t.fresh}</p>
               <button class="btn btn--moss btn--full" type="submit">{t.buy}</button>
               <div class="done" data-done hidden><h3>{t.doneH}</h3><p>{t.doneP}</p></div>
             </aside>
@@ -267,7 +274,8 @@ const cfg = {
         <div class="wrap">
           <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>“{q}”</p><cite>— {w}</cite></blockquote>)}</div>
+          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>“{q}”</p><cite>{w}</cite></blockquote>)}</div>
+          <p class="rnote">{t.rNote}</p>
         </div>
       </section>
 
@@ -276,7 +284,7 @@ const cfg = {
           <div>
             <p class="lab">{t.vLab}</p>
             <h2 class="h2">{t.vH}</h2>
-            <p class="visit__addr">Sint Pieterstraat 00<br />6211 JN Maastricht</p>
+            <p class="visit__addr">Sint Pieterstraat<br />Jekerkwartier, Maastricht</p>
             <p class="visit__st" data-status></p>
             <p class="visit__links"><a href={`tel:${tel}`}>{telShow}</a> · <a href="https://maps.google.com/?q=Sint+Pieterstraat+Maastricht" target="_blank" rel="noopener">{t.route} ↗</a></p>
           </div>
@@ -293,12 +301,11 @@ const cfg = {
     <footer class="ft">
       <div class="wrap ft__in">
         <p class="ft__logo">mos</p>
-        <p>Maastricht · KvK 00000000 · BTW NL000000000B01</p>
+        <p>Maastricht</p>
         <p>{t.demo} <a href={`${base}/`}>{t.credit}</a></p>
       </div>
     </footer>
-    <div class="mbar"><a href={`tel:${tel}`}>☎ {t.call}</a><a class="mbar__go" href="#boeket">{t.order}</a></div>
-    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
+    <div class="mbar"><a href={`tel:${tel}`}><Fragment set:html={PHONE} />{t.call}</a><a class="mbar__go" href="#boeket">{t.order}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
   </body>
 </html>
@@ -330,6 +337,8 @@ const cfg = {
   .hd__nav a { text-decoration: none; }
   .hd__nav a:hover { color: var(--ink); }
   .hd__cta { padding: 0.7rem 1rem; font-size: 0.86rem; }
+  /* phones: the bottom bar is the one sticky call/book pair, so the header button goes */
+  @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 560px) { .hd__logo small { display: inline; } }
   @media (min-width: 960px) { .hd__nav { display: flex; } }
 
@@ -374,8 +383,8 @@ const cfg = {
   .check { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; font-weight: 600; }
   .check input { width: 1.2rem; height: 1.2rem; accent-color: var(--moss); }
   .check em { font-style: normal; color: var(--mut); font-weight: 500; margin-left: auto; }
-  .step textarea, .zip input { font: 400 1rem var(--ff); border: 1.5px solid var(--line); padding: 0.85rem 0.95rem; background: #fff; width: 100%; color: var(--ink); border-radius: 0; resize: vertical; }
-  .step textarea:focus, .zip input:focus { outline: none; border-color: var(--moss); }
+  .step textarea, .zip input, .zip select { font: 400 1rem var(--ff); border: 1.5px solid var(--line); padding: 0.85rem 0.95rem; background: #fff; width: 100%; color: var(--ink); border-radius: 0; resize: vertical; }
+  .step textarea:focus, .zip input:focus, .zip select:focus { outline: none; border-color: var(--moss); }
   .hint { font-size: 0.82rem; color: var(--mut); }
   .seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .seg label { position: relative; }
@@ -384,6 +393,7 @@ const cfg = {
   .seg input:focus-visible + span { outline: 2px solid var(--rust); outline-offset: 2px; }
   .seg input:disabled + span { opacity: 0.45; text-decoration: line-through; cursor: not-allowed; }
   .zip { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.88rem; max-width: 14rem; }
+  .zip.slot { max-width: 18rem; margin-top: 0.9rem; }
   .sum { position: sticky; top: 5.5rem; background: var(--bg); border: 1px solid var(--line); padding: clamp(1.3rem, 3vw, 1.8rem); display: grid; gap: 1rem; }
   .sum__card { background: #fff; padding: 1.3rem 1.2rem 1rem; transform: rotate(-1.5deg); box-shadow: 0 18px 30px -20px rgba(31, 42, 34, 0.5); min-height: 8.5rem; display: grid; align-content: space-between; gap: 0.8rem; }
   .sum__msg { font: 400 1.12rem/1.4 var(--ff-d); color: #3d4639; overflow-wrap: anywhere; }
@@ -452,18 +462,22 @@ const cfg = {
   .ft__in { display: grid; gap: 0.4rem; }
   .ft__logo { font: 400 2.4rem/1 var(--ff-d); color: var(--ink); }
   .ft a { color: var(--moss); font-weight: 700; }
-  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 8.6rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; }
+  .sum__prev { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: rgba(0,0,0,0.04); display: grid; place-items: center; margin-bottom: 1rem; }
+  .sum__prev img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(0.55 + var(--s, 0.8) * 0.45)); transition: transform 0.35s ease; border-radius: 10px; }
+  .sum__fresh { font-size: 0.82rem; opacity: 0.8; margin: 0.8rem 0 1rem; }
+  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 0.8rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; }
   .mbar a { display: grid; place-items: center; padding: 0.95rem 1rem; text-decoration: none; font: 700 0.92rem var(--ff); background: var(--paper); color: var(--moss); border: 1.5px solid var(--moss); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.45); white-space: nowrap; }
   .mbar__go { background: var(--moss) !important; color: var(--paper) !important; }
   @media (min-width: 1000px) { .mbar { display: none; } .ft { padding-bottom: 3rem; } }
-  .dlang { bottom: calc(0.9rem + env(safe-area-inset-bottom, 0)) !important; }
-  @media (max-width: 999px) { .dlang { right: 0.8rem !important; } }
-  @media (max-width: 599px) { .mbar { right: 0.8rem; } .dlang { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0)) !important; } }
-  @media (min-width: 1000px) { .dlang { bottom: 1.2rem !important; } }
+  @media (max-width: 599px) { .mbar { right: 0.8rem; } }
 
   .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .rv.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
+  .ic { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; vertical-align: -0.15em; margin-right: 0.35rem; }
+  .mbar a { grid-auto-flow: column; gap: 0.35rem; }
+  .mbar a .ic { margin-right: 0; }
 </style>
 
 <script>
@@ -510,7 +524,8 @@ const cfg = {
       const inTown = !z || /^62\d\d$/.test(z);
       del = inTown ? (sum >= cfg.prices.freeFrom ? 0 : cfg.prices.delivery) : cfg.prices.deliveryOut;
     }
-    rows.push([L.when[when], when === 'pickup' || del === 0 ? L.free : eur(del)]);
+    const whenTxt = when === 'tomorrow' ? `${L.when[when]}, ${L.slots[form.slot.value].toLowerCase()}` : L.when[when];
+    rows.push([whenTxt, when === 'pickup' || del === 0 ? L.free : eur(del)]);
     sum += del;
     lines.replaceChildren(...rows.map(([a, b]) => { const li = document.createElement('li'); li.innerHTML = '<span></span><span></span>'; li.children[0].textContent = a; li.children[1].textContent = b; return li; }));
     total.textContent = eur0(Math.round(sum * 100) / 100);
@@ -518,6 +533,11 @@ const cfg = {
     msg.textContent = v || ph; msg.classList.toggle('is-ph', !v);
     chars.textContent = String(140 - form.card.value.length);
     form.zip.closest('.zip').style.display = when === 'pickup' ? 'none' : '';
+    $('[data-slotw]').style.display = when === 'tomorrow' ? '' : 'none';
+    $('[data-slot-today]').style.display = when === 'today' ? '' : 'none';
+    const pv = $('[data-prev]');
+    if (!pv.src.endsWith(cfg.moodImg[form.mood.value])) pv.src = cfg.moodImg[form.mood.value];
+    pv.style.setProperty('--s', cfg.scale[form.size.value]);
   }
   form.addEventListener('input', update);
   form.addEventListener('change', update);

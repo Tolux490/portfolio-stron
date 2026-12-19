@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 import DemoLang from '../components/DemoLang.astro';
 // Kapsalon Kruin (demo): salon fryzjerski w Maastricht (Boschstraatkwartier). NL + EN + PL.
 // Fikcyjna firma: adres, ceny, zespół i opinie są przykładowe. Strony: src/pages/kapsalon/ (+ en/, pl/).
@@ -26,18 +25,22 @@ const PRICE = {
 };
 // sylwetka: włosy kończą się na wysokości y
 const HAIR = { kort: 25, half: 34, lang: 41, xlang: 47 };
+// default estimate, printed in the HTML so the box never shows an empty price
+const DEF = { len: 'half', job: 'knip', who: 'lieke' };
+const defMin = PRICE.job[DEF.job].min[PRICE.len.indexOf(DEF.len)];
+const defEur = (l) => new Intl.NumberFormat({ en: 'en-IE', nl: 'nl-NL', pl: 'pl-PL' }[l], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(PRICE.job[DEF.job].eur[PRICE.len.indexOf(DEF.len)] * PRICE.who[DEF.who]);
 const hairSvg = (y) => `<path class="sh" d="M3 48 C4 40.5 10 37.5 16.5 36.5 V29 M23.5 29 V36.5 C30 37.5 36 40.5 37 48"/><path class="hair" d="M8 ${y} V17.5 C8 10 13 5 20 5 S32 10 32 17.5 V${y} Q29.6 ${y + 1.6} 27.2 ${y} V19 C25 15 15 15 12.8 19 V${y} Q10.4 ${y + 1.6} 8 ${y} Z"/><ellipse class="face" cx="20" cy="20.5" rx="6.6" ry="8"/>`;
 
 const T = {
   nl: {
-    title: 'Kapsalon Kruin — kapper in het Boschstraatkwartier, Maastricht',
+    title: 'Kapsalon Kruin: kapper in het Boschstraatkwartier, Maastricht',
     desc: 'Knippen, kleuren en balayage in Maastricht. We knippen op je haartype en laten zien hoe je het thuis stylt. Bereken direct wat je afspraak kost.',
     nav: ['Prijzen', 'Werk', 'Team', 'Afspraak'], book: 'Afspraak maken',
-    meta: ['Kapsalon', 'Boschstraatkwartier, Maastricht', 'Sinds 2014'],
+    meta: ['Kapsalon', 'Boschstraatkwartier, Maastricht'],
     h1: 'Haar dat ook goed valt als je het zelf föhnt.',
     lede: 'Een kapsalon in het Boschstraatkwartier. We knippen op je haartype en laten je zien hoe je het thuis in een paar minuten stylt, zonder een plank vol producten.',
-    calcBtn: 'Bereken je prijs', rating: '4,8 uit 312 Google-reviews', cap: 'Noor aan het föhnen',
-    trust: [['4,8', 'uit 312 Google-reviews'], ['2014', 'in het Boschstraatkwartier'], ['48 uur', 'gratis huidtest vóór je eerste kleuring'], ['7 dagen', 'zit iets niet goed? We passen het gratis aan']],
+    calcBtn: 'Bereken je prijs', rating: 'Kleuren? Altijd eerst een gratis allergietest.', cap: 'Noor aan het föhnen',
+    trust: [['3', 'stylisten, elk met een eigen specialiteit'], ['2014', 'in het Boschstraatkwartier'], ['48 uur', 'gratis huidtest vóór je eerste kleuring'], ['7 dagen', 'zit iets niet goed? We passen het gratis aan']],
     cLab: 'Wat kost het?', cH: 'Bereken je prijs',
     cLede: 'Bij ons hangt de prijs af van je haarlengte en van wie je knipt. Kies hieronder en je ziet meteen wat je betaalt en hoe lang je bij ons zit. Wassen en föhnen zitten er altijd bij.',
     qLen: 'Hoe lang is je haar?', qJob: 'Wat wil je laten doen?', qWho: 'Bij wie?', qExtra: 'Extra’s',
@@ -54,7 +57,7 @@ const T = {
     work: [['golven.webp', 'Zachte golven', 'Lang haar · 1 uur · Noor'], ['lila.webp', 'Pastel lila', 'Bleken en toner · 4 uur · Fleur'], ['krullen.webp', 'Krullen die mogen blijven', 'Droog geknipt, per krul · 1 uur · Noor'], ['kort.webp', 'Kort en naturel', 'Knippen · 40 min · Lieke'], ['vlecht.webp', 'Gevlochten knot', 'Bruiloft · 1,5 uur · Lieke'], ['opsteek.webp', 'Opsteken voor een gala', 'Met proefsessie · Fleur']],
     tLab: 'Team', tH: 'Drie stylisten, elk met een eigen vak',
     team: [['Fleur', 'Eigenaar en kleurspecialist', 'Begon Kruin in 2014. Doet de lastige kleuren: van zwart naar blond, of een mislukte thuiskleuring terug naar iets moois.'], ['Noor', 'Senior stylist', 'Knipt krullen droog, krul voor krul, zodat je ziet hoe ze echt vallen. Ook goed in korte coupes.'], ['Lieke', 'Stylist', 'Opsteken, vlechten en bruidskapsels. Altijd met een proefsessie, zodat er op de dag zelf geen verrassingen zijn.']],
-    rLab: 'Reviews', rH: 'Wat klanten zeggen',
+    rLab: 'Reviews', rH: 'Wat klanten zeggen', rNote: 'Voorbeeldreviews voor dit concept.', cancel: 'Gratis verzetten of annuleren tot 24 uur vooraf. Je afspraak staat pas vast als we hem bevestigen.', fTime: 'Liefst', times: ['Ochtend', 'Middag', 'Avond (alleen do)'],
     reviews: [['Eindelijk een kapper die vraagt hoe ik mijn haar ’s ochtends doe. Mijn pony zit nu ook goed als ik hem zelf föhn.', 'Sanne, Wyck'], ['Fleur heeft mijn oranje thuiskleuring weggewerkt zonder dat mijn haar kapotging. Twee afspraken, en ze zei vooraf precies wat het zou kosten.', 'Ilona, Heer'], ['Ik heb krullen en werd altijd te kort geknipt. Noor knipt ze droog. Nu weet ik pas hoe mijn haar eigenlijk valt.', 'Maud, Céramique']],
     bLab: 'Afspraak', bH: 'Maak een afspraak',
     bLede: 'Laat je gegevens achter. We bellen of appen je binnen een werkdag met een tijd die past.',
@@ -65,14 +68,14 @@ const T = {
     demo: 'Conceptwebsite voor een fictieve kapsalon, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗', call: 'Bel',
   },
   en: {
-    title: 'Kapsalon Kruin — hair salon in Maastricht’s Boschstraatkwartier',
+    title: 'Kapsalon Kruin: hair salon in Maastricht’s Boschstraatkwartier',
     desc: 'Cuts, colour and balayage in Maastricht. We cut for your hair type and show you how to style it at home. See straight away what your appointment costs.',
     nav: ['Prices', 'Work', 'Team', 'Book'], book: 'Book an appointment',
-    meta: ['Hair salon', 'Boschstraatkwartier, Maastricht', 'Since 2014'],
+    meta: ['Hair salon', 'Boschstraatkwartier, Maastricht'],
     h1: 'Hair that still sits right when you blow-dry it yourself.',
     lede: 'A hair salon in Maastricht’s Boschstraatkwartier. We cut for your hair type and show you how to style it at home in a few minutes, without a shelf full of products.',
-    calcBtn: 'Work out your price', rating: '4.8 from 312 Google reviews', cap: 'Noor at the blow-dry',
-    trust: [['4.8', 'from 312 Google reviews'], ['2014', 'in the Boschstraatkwartier'], ['48 hours', 'free patch test before your first colour'], ['7 days', 'something not right? We fix it for free']],
+    calcBtn: 'Work out your price', rating: 'Colouring? Always a free patch test first.', cap: 'Noor at the blow-dry',
+    trust: [['3', 'stylists, each with a speciality'], ['2014', 'in the Boschstraatkwartier'], ['48 hours', 'free patch test before your first colour'], ['7 days', 'something not right? We fix it for free']],
     cLab: 'What does it cost?', cH: 'Work out your price',
     cLede: 'Our prices depend on your hair length and on who does your hair. Choose below and you’ll see what you pay and how long you’ll be with us. A wash and blow-dry are always included.',
     qLen: 'How long is your hair?', qJob: 'What would you like done?', qWho: 'With whom?', qExtra: 'Extras',
@@ -89,7 +92,7 @@ const T = {
     work: [['golven.webp', 'Soft waves', 'Long hair · 1 hour · Noor'], ['lila.webp', 'Pastel lilac', 'Lightening and toner · 4 hours · Fleur'], ['krullen.webp', 'Curls left to be curls', 'Dry cut, curl by curl · 1 hour · Noor'], ['kort.webp', 'Short and natural', 'Cut · 40 min · Lieke'], ['vlecht.webp', 'Braided bun', 'Wedding · 1.5 hours · Lieke'], ['opsteek.webp', 'Updo for a gala', 'With a trial run · Fleur']],
     tLab: 'Team', tH: 'Three stylists, each with their own speciality',
     team: [['Fleur', 'Owner and colour specialist', 'Opened Kruin in 2014. Takes on the tricky colours: black to blonde, or a home dye gone wrong back to something lovely.'], ['Noor', 'Senior stylist', 'Cuts curls dry, one curl at a time, so you can see how they really fall. Great with short cuts too.'], ['Lieke', 'Stylist', 'Updos, braids and wedding hair. Always with a trial run, so there are no surprises on the day.']],
-    rLab: 'Reviews', rH: 'What clients say',
+    rLab: 'Reviews', rH: 'What clients say', rNote: 'Sample reviews written for this concept.', cancel: 'Free to move or cancel up to 24 hours before. Your appointment is only fixed once we confirm it.', fTime: 'Best time', times: ['Morning', 'Afternoon', 'Evening (Thu only)'],
     reviews: [['Finally a hairdresser who asks how I do my hair in the morning. My fringe now looks right when I blow-dry it myself too.', 'Sanne, Wyck'], ['Fleur sorted out my orange home dye without wrecking my hair. Two appointments, and she told me exactly what it would cost beforehand.', 'Ilona, Heer'], ['I have curls and always got cut too short. Noor cuts them dry. Only now do I know how my hair actually falls.', 'Maud, Céramique']],
     bLab: 'Book', bH: 'Book an appointment',
     bLede: 'Leave your details. We’ll call or message you within one working day with a time that suits you.',
@@ -100,14 +103,14 @@ const T = {
     demo: 'Concept website for a fictional hair salon, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗', call: 'Call',
   },
   pl: {
-    title: 'Kapsalon Kruin — salon fryzjerski w Maastricht, Boschstraatkwartier',
+    title: 'Kapsalon Kruin: salon fryzjerski w Maastricht, Boschstraatkwartier',
     desc: 'Strzyżenie, koloryzacja i balayage w Maastricht. Strzyżemy pod rodzaj włosów i pokazujemy, jak ułożyć je w domu. Sprawdź od razu, ile kosztuje wizyta.',
     nav: ['Cennik', 'Realizacje', 'Zespół', 'Wizyta'], book: 'Umów wizytę',
-    meta: ['Salon fryzjerski', 'Boschstraatkwartier, Maastricht', 'Od 2014 roku'],
+    meta: ['Salon fryzjerski', 'Boschstraatkwartier, Maastricht'],
     h1: 'Fryzura, która dobrze się układa także po suszeniu w domu.',
     lede: 'Salon fryzjerski w dzielnicy Boschstraatkwartier w Maastricht. Strzyżemy pod rodzaj włosów i pokazujemy, jak w kilka minut ułożyć je w domu, bez półki pełnej kosmetyków.',
-    calcBtn: 'Oblicz cenę', rating: '4,8 z 312 opinii w Google', cap: 'Noor przy suszeniu',
-    trust: [['4,8', 'z 312 opinii w Google'], ['2014', 'w Boschstraatkwartier'], ['48 godz.', 'bezpłatny test uczuleniowy przed pierwszą koloryzacją'], ['7 dni', 'coś jest nie tak? Poprawimy za darmo']],
+    calcBtn: 'Oblicz cenę', rating: 'Koloryzacja? Zawsze najpierw darmowy test uczuleniowy.', cap: 'Noor przy suszeniu',
+    trust: [['3', 'stylistki, każda z własną specjalnością'], ['2014', 'w Boschstraatkwartier'], ['48 godz.', 'bezpłatny test uczuleniowy przed pierwszą koloryzacją'], ['7 dni', 'coś jest nie tak? Poprawimy za darmo']],
     cLab: 'Ile to kosztuje?', cH: 'Oblicz swoją cenę',
     cLede: 'U nas cena zależy od długości włosów i od tego, kto się nimi zajmie. Wybierz poniżej, a od razu zobaczysz, ile zapłacisz i ile czasu spędzisz w fotelu. Mycie i suszenie są zawsze w cenie.',
     qLen: 'Jak długie są włosy?', qJob: 'Co robimy?', qWho: 'U kogo?', qExtra: 'Dodatki',
@@ -124,7 +127,7 @@ const T = {
     work: [['golven.webp', 'Miękkie fale', 'Długie włosy · 1 godz. · Noor'], ['lila.webp', 'Pastelowy liliowy', 'Rozjaśnianie i toner · 4 godz. · Fleur'], ['krullen.webp', 'Loki, które zostają lokami', 'Strzyżone na sucho, lok po loku · 1 godz. · Noor'], ['kort.webp', 'Krótko i naturalnie', 'Strzyżenie · 40 min · Lieke'], ['vlecht.webp', 'Kok z warkoczy', 'Ślub · 1,5 godz. · Lieke'], ['opsteek.webp', 'Upięcie na bal', 'Z próbną fryzurą · Fleur']],
     tLab: 'Zespół', tH: 'Trzy stylistki, każda z własną specjalnością',
     team: [['Fleur', 'Właścicielka i specjalistka od koloru', 'Otworzyła Kruin w 2014 roku. Bierze trudne koloryzacje: z czarnego w blond albo nieudane farbowanie w domu z powrotem w coś ładnego.'], ['Noor', 'Starsza stylistka', 'Strzyże loki na sucho, lok po loku, żeby było widać, jak naprawdę się układają. Świetnie radzi sobie też z krótkimi fryzurami.'], ['Lieke', 'Stylistka', 'Upięcia, warkocze i fryzury ślubne. Zawsze z próbną fryzurą, żeby w dniu uroczystości nie było niespodzianek.']],
-    rLab: 'Opinie', rH: 'Co mówią klienci',
+    rLab: 'Opinie', rH: 'Co mówią klienci', rNote: 'Przykładowe opinie napisane do tego konceptu.', cancel: 'Bezpłatna zmiana lub odwołanie do 24 godzin przed wizytą. Termin jest pewny dopiero po naszym potwierdzeniu.', fTime: 'Pora dnia', times: ['Rano', 'Po południu', 'Wieczorem (tylko czw.)'],
     reviews: [['Wreszcie fryzjerka, która pyta, jak układam włosy rano. Grzywka wygląda dobrze także wtedy, gdy suszę ją sama.', 'Sanne, Wyck'], ['Fleur uratowała moje rude domowe farbowanie i nie zniszczyła przy tym włosów. Dwie wizyty, a koszt znałam z góry co do euro.', 'Ilona, Heer'], ['Mam loki i zawsze ścinano mi je za krótko. Noor strzyże je na sucho. Dopiero teraz wiem, jak moje włosy naprawdę się układają.', 'Maud, Céramique']],
     bLab: 'Wizyta', bH: 'Umów wizytę',
     bLede: 'Zostaw dane kontaktowe. W ciągu jednego dnia roboczego zadzwonimy albo napiszemy z pasującym terminem.',
@@ -141,7 +144,7 @@ const nameMap = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, 
 const cfg = {
   lang, hours: HOURS, price: PRICE,
   names: { len: nameMap(t.lens), job: nameMap(t.jobs), who: nameMap(t.who), extras: t.extras },
-  t: { openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days, min: t.min, hour: t.hour, tip: t.tip, pickedPre: t.pickedPre },
+  t: { openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days, min: t.min, hour: t.hour, tip: t.tip, pickedPre: t.pickedPre, anyDay: t.anyDay },
 };
 ---
 
@@ -167,7 +170,7 @@ const cfg = {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" />
   </head>
   <body>
-    <Curtain />
+    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
     <header class="hd">
       <a class="hd__logo" href="#top">kruin<span>.</span></a>
       <nav class="hd__nav">{['#prijzen', '#werk', '#team', '#afspraak'].map((h, i) => <a href={h}>{t.nav[i]}</a>)}</nav>
@@ -185,7 +188,7 @@ const cfg = {
               <a class="btn btn--wine" href="#afspraak">{t.book}</a>
               <a class="btn btn--line" href="#bereken">{t.calcBtn}</a>
             </div>
-            <p class="hero__st"><span class="st" data-status></span><span class="hero__rate"><b aria-hidden="true">★★★★★</b> {t.rating}</span></p>
+            <p class="hero__st"><span class="st" data-status></span><span class="hero__rate">{t.rating}</span></p>
           </div>
           <div class="hero__pics">
             <figure class="hero__main"><img src={img('hero.webp')} alt="" fetchpriority="high" /><figcaption>{t.cap}</figcaption></figure>
@@ -226,8 +229,8 @@ const cfg = {
             </div>
             <aside class="calc__res">
               <div class="calc__nums">
-                <p><small>{t.res}</small><b data-price>€ –</b></p>
-                <p><small>{t.resTime}</small><b data-time>–</b></p>
+                <p><small>{t.res}</small><b data-price set:html={defEur(lang).replace('€', '<span class="cur">€</span>')}></b></p>
+                <p><small>{t.resTime}</small><b data-time>{defMin} {t.min}</b></p>
               </div>
               <p class="calc__sum" data-sum></p>
               <p class="calc__tip" data-tip></p>
@@ -269,7 +272,8 @@ const cfg = {
         <div class="wrap">
           <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>“{q}”</p><cite><b aria-hidden="true">★★★★★</b>{w}</cite></blockquote>)}</div>
+          <p class="menu__note rv">{t.rNote}</p>
+          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>“{q}”</p><cite>{w}</cite></blockquote>)}</div>
         </div>
       </section>
 
@@ -285,22 +289,27 @@ const cfg = {
                 <caption class="sr">{t.hoursH}</caption>
                 <tbody>{t.days.map((d, i) => <tr data-day={i}><th scope="row">{d}{i === 3 && <small> · {t.koop}</small>}</th><td>{HOURS[i] ? `${fmtH(HOURS[i][0])} – ${fmtH(HOURS[i][1])}` : t.closed}</td></tr>)}</tbody>
               </table>
-              <p class="info__addr">Boschstraat 00 · 6211 AS Maastricht · {t.reach}</p>
+              <p class="info__addr">Boschstraat · 6211 AS Maastricht · {t.reach}</p>
               <a class="info__tel" href={`tel:${tel}`}>{telShow}</a>
             </div>
           </div>
           <form class="form" data-form novalidate>
             <p class="form__pick" data-pick hidden></p>
+            <input type="hidden" name="estimate" />
             <div class="f2">
               <label class="f"><span>{t.fName}</span><input name="name" autocomplete="name" required /></label>
               <label class="f"><span>{t.fPhone}</span><input name="phone" type="tel" autocomplete="tel" required /></label>
             </div>
             <div class="f2">
               <label class="f"><span>{t.fWho}</span><select name="who"><option value="">{t.anyone}</option>{Object.entries(t.who).map(([k, [n]]) => <option value={k}>{n}</option>)}</select></label>
-              <label class="f"><span>{t.fDay}</span><select name="day"><option>{t.anyDay}</option>{t.days.filter((_, i) => HOURS[i]).map((d) => <option>{d}</option>)}</select></label>
+              <label class="f"><span>{t.fDay}</span><select name="day" data-days><option value="">{t.anyDay}</option>{t.days.filter((_, i) => HOURS[i]).map((d) => <option>{d}</option>)}</select></label>
+            </div>
+            <div class="f2">
+              <label class="f"><span>{t.fTime}</span><select name="time" data-time-of-day><option value="">{t.anyDay}</option>{t.times.map((x, i) => <option value={i}>{x}</option>)}</select></label>
             </div>
             <label class="f"><span>{t.fNote}</span><textarea name="note" rows="3" placeholder={t.fNotePh}></textarea></label>
             <button class="btn btn--wine btn--full" type="submit">{t.send}</button>
+            <p class="form__note">{t.cancel}</p>
             <div class="done" data-done hidden><h3>{t.doneH}</h3><p>{t.doneP}</p></div>
           </form>
         </div>
@@ -310,12 +319,11 @@ const cfg = {
     <footer class="ft">
       <div class="wrap ft__in">
         <p class="ft__logo">kruin<span>.</span></p>
-        <p>Maastricht · KvK 00000000 · BTW NL000000000B01</p>
+        <p>Maastricht</p>
         <p>{t.demo} <a href={`${base}/`}>{t.credit}</a></p>
       </div>
     </footer>
     <div class="mbar"><a href={`tel:${tel}`}>{t.call}</a><a class="mbar__go" href="#afspraak">{t.book}</a></div>
-    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
   </body>
 </html>
@@ -348,6 +356,8 @@ const cfg = {
   .hd__nav a { text-decoration: none; }
   .hd__nav a:hover { color: var(--ink); }
   .hd__cta { padding: 0.75rem 1.1rem; font-size: 0.88rem; }
+  /* phones: the bottom bar is the one sticky call/book pair, so the header button goes */
+  @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 940px) { .hd__nav { display: flex; } }
 
   .hero { padding: clamp(1.6rem, 4vw, 3rem) clamp(1.2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); max-width: 84rem; margin-inline: auto; }
@@ -361,6 +371,7 @@ const cfg = {
   .hero h1 { font: 500 clamp(2.5rem, 5.4vw, 4.7rem)/1.03 var(--ff-d); letter-spacing: -0.015em; text-wrap: balance; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
   .hero__st { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin-top: 1.8rem; font-size: 0.9rem; }
+  .form__note { font-size: 0.84rem; color: var(--mut); }
   .hero__rate b { color: var(--wine); letter-spacing: 0.08em; font-weight: 400; margin-right: 0.2rem; }
   .st { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
   .st i { width: 8px; height: 8px; border-radius: 50%; background: #2f8a55; box-shadow: 0 0 0 4px rgba(47, 138, 85, 0.15); }
@@ -485,14 +496,11 @@ const cfg = {
   .ft__in { display: grid; gap: 0.4rem; }
   .ft__logo { font: 600 2.4rem/1 var(--ff-d); color: var(--ink); }
   .ft a { color: var(--ink); font-weight: 600; }
-  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 8.6rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; }
+  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 0.8rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; }
   .mbar a { display: grid; place-items: center; padding: 0.95rem 1.1rem; text-decoration: none; font: 600 0.95rem var(--ff); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.45); white-space: nowrap; }
   .mbar__go { background: var(--wine) !important; border-color: var(--wine) !important; color: #fff !important; }
   @media (min-width: 1000px) { .mbar { display: none; } .ft { padding-bottom: 3rem; } }
-  .dlang { bottom: calc(0.9rem + env(safe-area-inset-bottom, 0)) !important; }
-  @media (max-width: 999px) { .dlang { right: 0.8rem !important; } }
-  @media (max-width: 599px) { .mbar { right: 0.8rem; } .dlang { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0)) !important; } }
-  @media (min-width: 1000px) { .dlang { bottom: 1.2rem !important; } }
+  @media (max-width: 599px) { .mbar { right: 0.8rem; } }
 
   .rv { opacity: 0; translate: 0 16px; transition: opacity 0.7s, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .rv.is-in { opacity: 1; translate: 0 0; }
@@ -525,7 +533,7 @@ const cfg = {
     $('[data-time]').textContent = dur(mins);
     $('[data-sum]').textContent = text;
     $('[data-tip]').textContent = L.tip[job];
-    last = { text, price: eur(price), who };
+    last = { text, price: eur(price), who, mins, time: dur(mins) };
   };
   calc.addEventListener('change', compute);
   compute();
@@ -535,7 +543,38 @@ const cfg = {
     p.textContent = `${L.pickedPre}: ${last.text} (${last.price})`;
     p.hidden = false;
     form.elements.who.value = last.who;
+    form.elements.estimate.value = `${last.text} (${last.price}, ${last.time})`;
+    fillDays();
   });
+
+  // preferred day: the next open days only (no past dates, no Sunday or Monday),
+  // and evening is only offered for Thursday, the late opening
+  const daySel = $('[data-days]'), todSel = $('[data-time-of-day]');
+  const locale = { en: 'en-GB', nl: 'nl-NL', pl: 'pl-PL' }[cfg.lang];
+  const fillDays = () => {
+    const keep = daySel.value, out = [];
+    const now = new Date();
+    for (let k = 0; out.length < 12 && k < 21; k++) {
+      const d = new Date(now); d.setDate(now.getDate() + k);
+      const wd = (d.getDay() + 6) % 7, h = cfg.hours[wd];
+      if (!h) continue;
+      const left = k === 0 ? h[1] - (now.getHours() * 60 + now.getMinutes()) : h[1] - h[0];
+      const need = last?.mins || 45;
+      if (left < need + 30) continue; // not enough time left today for this appointment
+      out.push({ v: d.toISOString().slice(0, 10), wd, label: d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }) });
+    }
+    daySel.innerHTML = `<option value="">${L.anyDay}</option>` + out.map((o) => `<option value="${o.v}" data-wd="${o.wd}">${o.label}</option>`).join('');
+    if (out.some((o) => o.v === keep)) daySel.value = keep;
+    syncTod();
+  };
+  const syncTod = () => {
+    const wd = daySel.selectedOptions[0]?.dataset.wd;
+    const eve = todSel.querySelector('option[value="2"]');
+    eve.disabled = wd != null && wd !== '3';
+    if (eve.disabled && todSel.value === '2') todSel.value = '';
+  };
+  daySel.addEventListener('change', syncTod);
+  fillDays();
 
   demoForm(form, { required: ['name', 'phone'] });
 </script>

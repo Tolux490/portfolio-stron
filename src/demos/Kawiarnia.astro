@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 // Kawiarnia Prolog (demo) w dwóch językach. Strony: src/pages/kawiarnia/index.astro (PL) i /en/ (EN).
 import { kawiarnia as bizPl, inLang } from '../data/firmy.js';
 import Foto from '../components/Foto.astro';
@@ -15,12 +14,12 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wo%C5%82omin%20Ko%C5%9Bcielna%2
 
 const T = {
   pl: {
-    title: 'Prolog — kawa speciality i wypieki, Wołomin',
+    title: 'Prolog: kawa speciality i wypieki, Wołomin',
     desc: 'Kawiarnia speciality w Wołominie, ul. Kościelna 7. Przelewy single origin, matcha ceremonialna, wypieki z własnego pieca. Karta stałego gościa: ósma kawa gratis.',
     ogDesc: 'Przelewy single origin, matcha ceremonialna, wypieki z własnego pieca.',
     nav: ['Menu', 'Karta stałego gościa', 'Miejsce', 'Kontakt'],
-    h1: 'Dzień dobry, Wołomin.', stamp1: 'Bułki z pieca', stamp2: 'codziennie o 7:00',
-    lede: 'Przelewy z ziaren palonych dwa tygodnie przed zaparzeniem, matcha ceremonialna z Uji i wypieki, które wyjmujemy z pieca o siódmej rano.',
+    h1: 'Dzień dobry, Wołomin.', greet: { night: 'Dobry wieczór', morning: 'Dzień dobry', afternoon: 'Dzień dobry', evening: 'Dobry wieczór' }, place: 'Wołomin', stamp1: 'Bułki z pieca', stamp2: 'na otwarcie: 7:30, w weekend 9:00',
+    lede: 'Przelewy z ziaren palonych dwa tygodnie przed zaparzeniem, matcha ceremonialna z Uji i wypieki, które wyjmujemy z pieca tuż przed otwarciem.',
     ctaMenu: 'Zobacz menu', ctaWay: 'Jak trafić', heroAlt: 'Cynamonka i latte Café Prolog',
     menuH: 'Krótka karta, wszystko na miejscu', menuTabs: 'Kategorie menu', all: 'Wszystko',
     menu: [
@@ -29,14 +28,14 @@ const T = {
       ['sniadania', 'Śniadania', [['Owsianka na mleku owsianym', 'sezonowe owoce, masło orzechowe', '26'], ['Tost z awokado', 'zakwas własny, jajko poszetowe, chilli', '32'], ['Jajecznica na maśle', 'trzy jajka zero, zakwas, szczypior', '29']]],
       ['wypieki', 'Wypieki', [['Drożdżówka pistacjowa', 'pieczona rano na miejscu', '16'], ['Cynamonka', 'na zakwasie, lukier kardamonowy', '14'], ['Banana bread', 'bez cukru rafinowanego', '12']]],
     ],
-    menuNote: 'Ceny w złotych. Mleko roślinne do każdej kawy bez dopłaty. Skład i alergeny podamy przy barze.',
+    menuNote: 'Ceny w złotych. Mleko roślinne do każdej kawy bez dopłaty. Pełną listę alergenów każdego wypieku i napoju masz przy barze. Ziarna w tym miesiącu: Etiopia (Guji) i Kolumbia (Huila).',
     baristaAlt: 'Barista przy pracy',
     cardLab: 'Karta stałego gościa', cardH: 'Ósma kawa jest od nas',
     cardLede: 'Bez aplikacji i bez konta. Karta zapisuje się w Twoim telefonie, przy kasie pokazujesz ekran, a my przybijamy pieczątkę.',
     cardNote: 'Wersja pokazowa: pieczątkę „przybijasz" sam przyciskiem, żeby zobaczyć, jak to działa. U klienta pieczątka wpada po zeskanowaniu kodu przy kasie.',
     cardStart: 'Zbierz osiem pieczątek, ósma kawa dowolna, na nasz koszt.', stamp: 'Przybij pieczątkę', clear: 'Wyczyść kartę',
     galLab: 'Z naszego baru', galH: 'Codziennie świeżo', matchaAlt: 'Iced matcha latte Café Prolog', interiorAlt: 'Wnętrze kawiarni Prolog',
-    revLab: 'Z wizytówki Google',
+    revLab: 'Przykładowe opinie gości', revNote: 'Opinie napisane na potrzeby strony koncepcyjnej, nie prawdziwi goście.',
     opinie: [
       ['Jedyne miejsce w Wołominie, gdzie przelew nie jest z ekspresu przelewowego, tylko naprawdę parzony ręcznie. Drożdżówki znikają przed dziesiątą.', 'Karolina W.'],
       ['Matcha na poziomie warszawskich miejscówek, ale bez dojeżdżania pół godziny. Wnętrze ciche, da się popracować na laptopie rano.', 'Michał S.'],
@@ -46,12 +45,12 @@ const T = {
     contact: 'Kontakt', findUs: 'Znajdź nas', credit: 'Realizacja · Vervo Studio ↗', privacy: 'Polityka prywatności', directions: 'Dojazd',
   },
   en: {
-    title: 'Prolog — specialty coffee and baking, Wołomin',
+    title: 'Prolog: specialty coffee and baking, Wołomin',
     desc: 'A specialty coffee shop in Wołomin, Poland. Single-origin pour-overs, ceremonial matcha and baking from our own oven. Loyalty card: the eighth coffee is on us.',
     ogDesc: 'Single-origin pour-overs, ceremonial matcha and baking from our own oven.',
     nav: ['Menu', 'Loyalty card', 'Visit', 'Contact'],
-    h1: 'Good morning, Wołomin.', stamp1: 'Buns out of the oven', stamp2: 'every day at 7:00',
-    lede: 'Pour-overs from beans roasted two weeks before brewing, ceremonial matcha from Uji, and pastries that come out of the oven at seven in the morning.',
+    h1: 'Hello, Wołomin.', greet: { night: 'Hello', morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' }, place: 'Wołomin', stamp1: 'Buns out of the oven', stamp2: 'at opening: 7:30, weekends 9:00',
+    lede: 'Pour-overs from beans roasted two weeks before brewing, ceremonial matcha from Uji, and pastries that come out of the oven just before we open.',
     ctaMenu: 'See the menu', ctaWay: 'How to find us', heroAlt: 'Cinnamon bun and latte at Café Prolog',
     menuH: 'A short menu, all made in house', menuTabs: 'Menu categories', all: 'All',
     menu: [
@@ -60,14 +59,14 @@ const T = {
       ['sniadania', 'Breakfast', [['Oat-milk porridge', 'seasonal fruit, peanut butter', '26'], ['Avocado toast', 'house sourdough, poached egg, chilli', '32'], ['Scrambled eggs in butter', 'three free-range eggs, sourdough, chives', '29']]],
       ['wypieki', 'Baking', [['Pistachio sweet bun', 'baked here every morning', '16'], ['Cinnamon bun', 'sourdough, cardamom glaze', '14'], ['Banana bread', 'no refined sugar', '12']]],
     ],
-    menuNote: 'Prices in Polish złoty (PLN). Plant milk in any coffee at no extra cost. Ask at the bar for ingredients and allergens.',
+    menuNote: 'Prices in Polish złoty (PLN). Plant milk in any coffee at no extra cost. The full allergen list for every bake and drink is at the bar. Beans this month: Ethiopia (Guji) and Colombia (Huila).',
     baristaAlt: 'Barista at work',
     cardLab: 'Loyalty card', cardH: 'Your eighth coffee is on us',
     cardLede: 'No app and no account. The card lives on your phone: show the screen at the till and we add a stamp.',
     cardNote: 'Demo version: press the button to add a stamp yourself and see how it works. In the live version, the stamp is added when we scan a code at the till.',
     cardStart: 'Collect eight stamps and your eighth coffee is on us.', stamp: 'Add a stamp', clear: 'Reset card',
     galLab: 'From our bar', galH: 'Fresh every day', matchaAlt: 'Iced matcha latte at Café Prolog', interiorAlt: 'Inside Café Prolog',
-    revLab: 'Google reviews',
+    revLab: 'Sample guest reviews', revNote: 'Reviews written for this concept site, not real guests.',
     opinie: [
       ['The only place in Wołomin where a pour-over is actually brewed by hand, not by a filter machine. The sweet buns are gone before ten.', 'Karolina W.'],
       ['Matcha as good as the best spots in Warsaw, without the half-hour drive. A quiet space where you can work on your laptop in the morning.', 'Michał S.'],
@@ -116,8 +115,8 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   </head>
 
   <body>
-    <Curtain />
-    <header class="hdr" id="hdr">
+    <DemoLang lang={lang} pl={`${base}/kawiarnia/`} en={`${base}/kawiarnia/en/`} />
+    <header class="hdr" id="hdr" data-cb>
       <div class="wrap hdr__in">
         <a class="hdr__mark" href="#gora">Prolog<span>.</span></a>
         <nav class="hdr__nav">
@@ -138,7 +137,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
     <!-- ============ HERO: dzielony, jasny ============ -->
     <section class="hero" id="gora">
       <div class="hero__tekst">
-        <h1>{t.h1}</h1>
+        <h1 data-greet={JSON.stringify({ ...t.greet, place: t.place })}>{t.h1}</h1>
         <p class="hero__lede">{t.lede}</p>
         <div class="hero__cta">
           <a class="btn btn--pelny" href="#menu">{t.ctaMenu}</a>
@@ -249,6 +248,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
             </figure>
           ))}
         </div>
+        <p class="onote">{t.revNote}</p>
       </div>
     </section>
 
@@ -301,7 +301,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
           </div>
         </div>
         <div class="stopka__dol">
-          <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city}</span>
+          <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city}</span>
           <span><a href={`${base}/${en ? '' : 'pl/'}`}>{t.credit}</a> &nbsp;·&nbsp; <a href={`${root}polityka-prywatnosci/`}>{t.privacy}</a></span>
         </div>
       </div>
@@ -312,7 +312,6 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
       <a href={biz.mapUrl} target="_blank" rel="noopener">{t.directions}</a>
     </div>
 
-    <DemoLang lang={lang} pl={`${base}/kawiarnia/`} en={`${base}/kawiarnia/en/`} />
   </body>
 </html>
 
@@ -480,6 +479,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .karta__panel.is-gotowe { border-color: var(--zielen); box-shadow: 0 0 0 4px rgba(70,84,58,0.35); }
 
   /* ---------- opinie ---------- */
+  .onote { margin-top: 2rem; font-size: 0.8rem; opacity: 0.7; }
   .opinie { display: grid; gap: 2.5rem; margin-top: 2rem; }
   @media (min-width: 820px) { .opinie { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
   .opinie figure { margin: 0; border-top: 1px solid var(--linia); padding-top: 1.6rem; }
@@ -533,6 +533,15 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 </style>
 
 <script>
+  // powitanie zależne od godziny (HTML ma neutralną wersję, gdyby JS nie zadziałał)
+  {
+    const h1 = document.querySelector('[data-greet]');
+    if (h1) {
+      const g = JSON.parse(h1.dataset.greet), hr = new Date().getHours();
+      const k = hr < 5 ? 'night' : hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening';
+      h1.textContent = `${g[k]}, ${g.place}.`;
+    }
+  }
   // ---- nagłówek po scrollu ----
   const hdr = document.getElementById('hdr');
   const przelaczHdr = () => hdr?.classList.toggle('is-stuck', window.scrollY > 60);

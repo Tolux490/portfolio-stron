@@ -144,7 +144,7 @@ body.nav-open .drawer { opacity: 1; visibility: visible; transform: none; }
 .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-top: clamp(6rem, 12vh, 8rem); padding-bottom: clamp(2.5rem, 6vh, 4.5rem); overflow: hidden; }
 .hero__media { position: absolute; inset: 0; z-index: 0; }
 .hero__media img, .hero__media .ph { width: 100%; height: 100%; object-fit: cover; border: 0; }
-.hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,16,19,0.94) 0%, rgba(14,16,19,0.7) 45%, rgba(14,16,19,0.35) 100%), linear-gradient(0deg, rgba(14,16,19,0.95) 0%, rgba(14,16,19,0.2) 45%); }
+.hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,16,19,0.88) 0%, rgba(14,16,19,0.5) 45%, rgba(14,16,19,0.05) 100%), linear-gradient(0deg, rgba(14,16,19,0.92) 0%, rgba(14,16,19,0) 45%); }
 .hero__in { position: relative; z-index: 2; width: 100%; }
 .hero__tag { font-family: var(--font-body); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-hot); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 .hero h1 { font-size: clamp(2.3rem, 9vw, 7rem); max-width: 16ch; overflow-wrap: break-word; }
@@ -298,6 +298,8 @@ body.nav-open .drawer { opacity: 1; visibility: visible; transform: none; }
 .consent { display: flex; gap: 0.7rem; margin: 1.1rem 0; font-size: 0.8rem; color: var(--muted); cursor: pointer; }
 .consent input { margin-top: 0.2rem; accent-color: var(--red); width: 1rem; height: 1rem; flex: none; }
 .consent a { color: var(--red-hot); }
+.revnote { margin-top: 1.2rem; font-size: 0.84rem; opacity: 0.7; }
+.booknote { font-size: 0.86rem; opacity: 0.8; margin: 0 0 1rem; border-left: 2px solid var(--red); padding-left: 0.8rem; }
 .formstat { margin-top: 0.9rem; font-size: 0.86rem; min-height: 1.3em; }
 .formstat.ok { color: #6fd389; } .formstat.bad { color: var(--red-hot); }
 .book__side { border: 1px solid var(--line); border-radius: 4px; background: var(--card); padding: 1.8rem; display: grid; gap: 1.4rem; }
@@ -396,4 +398,3 @@ body { padding-bottom: 3.3rem; }
 .center { text-align: center; }
 .mt-l { margin-top: 3rem; } .mt-m { margin-top: 2rem; }
 /* przełącznik języka nad paskiem „Zadzwoń", gdy pasek jeszcze widać (1000–1079 px) */
-@media (min-width: 1000px) and (max-width: 1079px) { .dlang { bottom: 4.6rem !important; } }

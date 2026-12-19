@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 import '../styles/restauracja.css';
 import DemoLang from '../components/DemoLang.astro';
 import { restauracja as bizPl, inLang } from '../data/firmy.js';
@@ -53,7 +52,6 @@ const schema = {
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '16:00', closes: '22:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '12:00', closes: '18:00' },
   ],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: biz.googleRating, reviewCount: biz.googleCount, bestRating: 5 },
 };
 ---
 <!doctype html>
@@ -78,13 +76,13 @@ const schema = {
     <meta name="twitter:image" content={new URL(`${base}/og/restauracja.png`, Astro.url).href} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
 
   <body>
-    <Curtain />
-    <header class="site" id="site">
+    <DemoLang lang={lang} pl={`${plRoot}/${path}`} en={`${plRoot}/en/${path}`} />
+    <header class="site" id="site" data-cb>
       <div class="wrap site__in">
         <a class="brand" href={`${root}/`} aria-label={`${biz.name}, ${t.home}`}>
           <span class="brand__name">Ogrodowa <em>3</em></span>
@@ -152,7 +150,7 @@ const schema = {
         </div>
 
         <div class="foot__legal">
-          <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city}</span>
+          <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city}</span>
           <span><a href={`${base}/${en ? '' : 'pl/'}`}>{t.credit}</a> &nbsp;·&nbsp; <a href={`${root}/polityka-prywatnosci/`}>{t.privacy}</a></span>
         </div>
       </div>
@@ -163,7 +161,6 @@ const schema = {
       <a href={`tel:${tel}`}>{t.call}</a>
     </div>
 
-    <DemoLang lang={lang} pl={`${plRoot}/${path}`} en={`${plRoot}/en/${path}`} />
 
     <script>
       // sticky header

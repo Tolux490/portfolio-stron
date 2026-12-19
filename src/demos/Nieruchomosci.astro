@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 // Kontur Nieruchomości (demo) w dwóch językach. Strony: src/pages/nieruchomosci/index.astro (PL)
 // i src/pages/nieruchomosci/en/index.astro (EN). Style i skrypt wspólne, różni się tylko tekst.
 import Foto from '../components/Foto.astro';
@@ -46,7 +45,7 @@ const ofertyPl = [
     id: 'cen-62', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Wołomin, centrum', cena: 549000,
     m: 62, pok: 3, pietro: '1/3', rok: '1998', fotos: ['kontur/m3-salon.webp', 'kontur/m3-pokoj.webp', 'kontur/m3-blok.webp'], rynek: 'wtórny',
     stan: 'do odświeżenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
-    opis: 'Trzy pokoje w kamienicy z 1998 roku, pierwsze piętro. Wysokie sufity, duże okna od strony ulicy. Mieszkanie wymaga odświeżenia — instalacje sprawne, do wymiany podłogi i kuchnia.',
+    opis: 'Trzy pokoje w kamienicy z 1998 roku, pierwsze piętro. Wysokie sufity, duże okna od strony ulicy. Mieszkanie wymaga odświeżenia: instalacje sprawne, do wymiany podłogi i kuchnia.',
     atuty: ['Wysokość 2,9 m', 'Piwnica 8 m²', 'Balkon', 'Niski czynsz'],
     okolica: [['Rynek', '200 m'], ['PKP Wołomin', '700 m'], ['Przychodnia', '450 m'], ['Liceum', '800 m']],
     agent: 'Marta Sienkiewicz', agentTel: '+48 123 456 789',
@@ -64,7 +63,7 @@ const ofertyPl = [
     id: 'kob-31', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Kobyłka', cena: 339000,
     m: 31, pok: 1, pietro: '2/5', rok: '2021', fotos: ['kontur/kawalerka.webp', 'kontur/kawalerka-kacik.webp', 'kontur/kawalerka-budynek.webp'], rynek: 'wtórny',
     stan: 'do wprowadzenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
-    opis: 'Kawalerka 31 m² w budynku z 2021 roku, drugie piętro z windą. Aneks kuchenny, duży balkon, okna na wschód. Idealna pod wynajem — czynsz najmu w okolicy to 1900–2200 zł.',
+    opis: 'Kawalerka 31 m² w budynku z 2021 roku, drugie piętro z windą. Aneks kuchenny, duży balkon, okna na wschód. Idealna pod wynajem: czynsz najmu w okolicy to 1900–2200 zł.',
     atuty: ['Balkon 5 m²', 'Winda', 'Rowerownia w budynku', 'Pod wynajem'],
     okolica: [['PKP Kobyłka', '800 m'], ['Sklep', '100 m'], ['Park', '450 m'], ['Szkoła', '700 m']],
     agent: 'Marta Sienkiewicz', agentTel: '+48 123 456 789',
@@ -73,7 +72,7 @@ const ofertyPl = [
     id: 'mar-118', kat: 'Dom', typ: 'Dom', gdzie: 'Marki', cena: 985000,
     m: 118, pok: 4, pietro: '—', rok: '2016', fotos: ['kontur/blizniak.webp', 'kontur/blizniak-salon.webp', 'kontur/blizniak-bryla.webp'], rynek: 'wtórny',
     stan: 'bardzo dobry', ogrzewanie: 'pompa ciepła', dostepne: 'od marca',
-    opis: 'Dom w zabudowie bliźniaczej z 2016 roku, działka 320 m². Pompa ciepła i fotowoltaika 6 kWp — rachunki za ogrzewanie poniżej 200 zł miesięcznie. Salon z wyjściem na taras, cztery sypialnie na piętrze.',
+    opis: 'Dom w zabudowie bliźniaczej z 2016 roku, działka 320 m². Pompa ciepła i fotowoltaika 6 kWp: rachunki za ogrzewanie poniżej 200 zł miesięcznie. Salon z wyjściem na taras, cztery sypialnie na piętrze.',
     atuty: ['Fotowoltaika 6 kWp', 'Pompa ciepła', 'Działka 320 m²', 'Dwa miejsca postojowe', 'Rekuperacja'],
     okolica: [['Trasa S8', '1,5 km'], ['Szkoła', '600 m'], ['Galeria handlowa', '2 km'], ['Przystanek', '300 m']],
     agent: 'Tomasz Rybak', agentTel: '+48 123 456 788',
@@ -124,7 +123,7 @@ const oferty = en ? ofertyPl.map((o) => ({ ...o, ...ofertyEn[o.id] })) : ofertyP
 
 const T = {
   pl: {
-    title: 'Kontur — nieruchomości w powiecie wołomińskim',
+    title: 'Kontur: nieruchomości w powiecie wołomińskim',
     desc: 'Biuro nieruchomości w Wołominie. Mieszkania, domy i działki. Prowizja 2% + VAT, umowa na trzy miesiące. Umów oglądanie online.',
     ogDesc: 'Mieszkania, domy i działki. Prowizja 2% + VAT, umowa na trzy miesiące.',
     nav: ['Oferty', 'Zasady', 'Zespół', 'Umów oglądanie'],
@@ -132,8 +131,10 @@ const T = {
     kicker: 'Biuro nieruchomości · Wołomin',
     h1: ['Sprzedajemy nieruchomości', 'w powiecie wołomińskim.'],
     lede: 'Jedna stawka, umowa na trzy miesiące, bez automatycznego przedłużania. Sześć nieruchomości w aktualnej sprzedaży.',
-    seeOffers: 'Zobacz oferty',
-    stats: ['ofert w sprzedaży', 'prowizji + VAT, płatne po akcie', 'dni — mediana do aktu w 2025', 'gmin, w których pracujemy'],
+    seeOffers: 'Kupuję: zobacz oferty', sell: 'Sprzedaję: bezpłatna wycena',
+    stats: ['ofert w sprzedaży', 'prowizji + VAT, płatne po akcie', 'umowa, bez automatycznego przedłużania', 'gmin, w których pracujemy'],
+    heroAlt: 'Dom w zabudowie bliźniaczej pod Wołominem',
+    val: { label: 'Sprzedajesz?', h: ['Bezpłatna wycena', 'w ciągu 48 godzin.'], lede: 'Podaj kilka danych. Oddzwonimy, umówimy oględziny i przygotujemy wycenę z porównaniem do transakcji z okolicy. Bez zobowiązań.', type: 'Rodzaj', types: ['Mieszkanie', 'Dom', 'Działka'], where: 'Miejscowość i ulica', area: 'Powierzchnia (m²)', phone: 'Telefon', send: 'Poproś o wycenę', done: 'Dziękujemy. To prośba o kontakt: oddzwonimy w ciągu dnia roboczego. (Wersja pokazowa, nic nie zostało wysłane.)', bad: 'Uzupełnij miejscowość i poprawny numer telefonu.' },
     offersLabel: 'Oferty', offersH2: 'W sprzedaży',
     filterLabel: 'Filtruj oferty', chips: ['Wszystkie', 'Mieszkania', 'Domy', 'Działki'], saved: 'Zapisane',
     upTo: 'Do', priceLabel: 'Maksymalna cena', sort: 'Sortuj',
@@ -142,7 +143,7 @@ const T = {
     details: 'Zobacz szczegóły', save: 'Zapisz ofertę',
     area: 'Powierzchnia', rooms: 'Pokoje', floor: 'Piętro', perM: 'Cena za m²',
     more: 'Szczegóły →', compare: 'Do porównania',
-    empty: 'Żadna oferta nie spełnia tych kryteriów. Zmień filtr albo zadzwoń — mamy też oferty przed publikacją.',
+    empty: 'Żadna oferta nie spełnia tych kryteriów. Zmień filtr albo zadzwoń: mamy też oferty przed publikacją.',
     fine: 'Ceny ofertowe. Zdjęcia i opisy publikujemy wyłącznie za pisemną zgodą właściciela.',
     rulesLabel: 'Zasady', rulesH2: 'Cztery liczby zamiast czterech akapitów.',
     zasady: [
@@ -153,7 +154,7 @@ const T = {
     ],
     teamLabel: 'Zespół', teamH2: ['Dzwonisz do osoby,', 'która prowadzi daną nieruchomość.'],
     teamLede: 'Bez centrali i bez przekierowań. Każda oferta ma jednego opiekuna od pierwszego telefonu do aktu.',
-    roles: ['Mieszkania — Wołomin, Kobyłka', 'Domy i działki — powiat wołomiński'],
+    roles: ['Mieszkania, Wołomin, Kobyłka', 'Domy i działki, powiat wołomiński'],
     viewLabel2: 'Oglądanie', viewH2: ['Wybierz termin,', 'potwierdzimy telefonicznie.'],
     viewLede: 'Oglądania prowadzimy od poniedziałku do piątku oraz w soboty po ustaleniu. Odpowiadamy tego samego dnia roboczego.',
     viewAlt: 'Wolisz od razu porozmawiać?',
@@ -163,11 +164,11 @@ const T = {
       name: 'Imię i nazwisko', phone: 'Telefon', email: 'E-mail', optional: '(opcjonalnie)', notes: 'Uwagi',
       notesPh: 'Np. interesuje mnie też garaż, mogę tylko po 16:00',
       more: 'Rozwiń pełną informację', privacy: 'polityka prywatności',
-      consent: 'Chcę dostawać powiadomienia o nowych ofertach dopasowanych do moich kryteriów. Zgoda dobrowolna, możesz ją wycofać w każdej chwili — nie wpływa na umówienie oglądania.',
+      consent: 'Chcę dostawać powiadomienia o nowych ofertach dopasowanych do moich kryteriów. Zgoda dobrowolna, możesz ją wycofać w każdej chwili: nie wpływa na umówienie oglądania.',
       submit: 'Umów oglądanie',
     },
     officeLabel: 'Biuro',
-    mapNote: ['Mapa Google ładuje się po kliknięciu —', 'strona nie zapisuje cookies bez Twojej decyzji.'],
+    mapNote: ['Mapa Google ładuje się po kliknięciu:', 'strona nie zapisuje cookies bez Twojej decyzji.'],
     showMap: 'Pokaż mapę',
     credit: 'Realizacja · Vervo Studio ↗', privacy: 'Polityka prywatności',
     porNone: 'Wybrano 0', clear: 'Wyczyść', compareBtn: 'Porównaj',
@@ -180,20 +181,20 @@ const T = {
       data: 'Dane nieruchomości', area: 'Powierzchnia', rooms: 'Pokoje', floor: 'Piętro', year: 'Rok / status',
       cond: 'Stan', heating: 'Ogrzewanie', perks: 'Atuty', around: 'Okolica',
       loan: 'Szacunkowa rata kredytu', deposit: 'Wkład własny', term: 'Okres', rate: 'Oprocentowanie', monthly: 'Rata miesięczna',
-      loanNote: 'Wyliczenie orientacyjne, rata równa, bez ubezpieczeń, prowizji i kosztów okołokredytowych. Nie stanowi oferty w rozumieniu Kodeksu cywilnego ani doradztwa finansowego — zdolność kredytową ocenia bank.',
+      loanNote: 'Wyliczenie orientacyjne, rata równa, bez ubezpieczeń, prowizji i kosztów okołokredytowych. Nie stanowi oferty w rozumieniu Kodeksu cywilnego ani doradztwa finansowego: zdolność kredytową ocenia bank.',
       agent: 'Opiekun oferty', book: 'Umów oglądanie', call: 'Zadzwoń',
       cmp: 'Porównanie', side: 'obok siebie', price: 'Cena', perM: 'Cena za m²', availableCol: 'Dostępne',
       cmpNote: 'Kropką oznaczyliśmy najkorzystniejszą wartość w wierszu tam, gdzie da się ją policzyć.',
       req: ['Wybierz nieruchomość', 'Podaj dzień', 'Wybierz godzinę', 'Podaj imię i nazwisko', 'Podaj numer telefonu'],
       badPhone: 'Numer wygląda na niepełny', badMail: 'Sprawdź adres e-mail', fix: 'Uzupełnij zaznaczone pola.',
-      demo: 'Tryb pokazowy — formularz działa poprawnie, ale wiadomość nie została wysłana. Po podaniu klucza usługi trafi na {mail}.',
+      demo: 'Tryb pokazowy: formularz działa poprawnie, ale wiadomość nie została wysłana. Po podaniu klucza usługi trafi na {mail}.',
       sending: 'Wysyłam…', ok: 'Dziękujemy. Potwierdzimy termin telefonicznie w ciągu dnia roboczego.',
       fail: 'Nie udało się wysłać. Zadzwoń albo napisz na {mail}.',
       mapTitle: 'Mapa dojazdu do biura Kontur Nieruchomości',
     },
   },
   en: {
-    title: 'Kontur — real estate in the Wołomin area',
+    title: 'Kontur: real estate in the Wołomin area',
     desc: 'A real estate agency in Wołomin, near Warsaw. Apartments, houses and building plots. 2% + VAT commission, a three-month agreement. Book a viewing online.',
     ogDesc: 'Apartments, houses and building plots. 2% + VAT commission, a three-month agreement.',
     nav: ['Listings', 'Terms', 'Team', 'Book a viewing'],
@@ -201,8 +202,10 @@ const T = {
     kicker: 'Real estate agency · Wołomin',
     h1: ['We sell property', 'in the Wołomin area.'],
     lede: 'One flat rate, a three-month agreement, no automatic renewal. Six properties currently for sale.',
-    seeOffers: 'See listings',
-    stats: ['listings for sale', 'commission + VAT, paid after completion', 'days — median to completion in 2025', 'municipalities we cover'],
+    seeOffers: 'Buying: see listings', sell: 'Selling: free valuation',
+    stats: ['listings for sale', 'commission + VAT, paid after completion', 'agreement, no automatic renewal', 'municipalities we cover'],
+    heroAlt: 'A semi-detached house near Wołomin',
+    val: { label: 'Selling?', h: ['A free valuation', 'within 48 hours.'], lede: 'Give us a few details. We call back, arrange a viewing and prepare a valuation compared with recent sales nearby. No obligation.', type: 'Type', types: ['Apartment', 'House', 'Plot'], where: 'Town and street', area: 'Floor area (m²)', phone: 'Phone', send: 'Request a valuation', done: 'Thank you. This is a request for contact: we will call back within one working day. (Demo version, nothing was sent.)', bad: 'Please add the town and a valid phone number.' },
     offersLabel: 'Listings', offersH2: 'For sale',
     filterLabel: 'Filter listings', chips: ['All', 'Apartments', 'Houses', 'Plots'], saved: 'Saved',
     upTo: 'Up to', priceLabel: 'Maximum price', sort: 'Sort',
@@ -211,7 +214,7 @@ const T = {
     details: 'See details', save: 'Save listing',
     area: 'Area', rooms: 'Rooms', floor: 'Floor', perM: 'Price per m²',
     more: 'Details →', compare: 'Compare',
-    empty: 'No listing matches these filters. Change the filter or give us a call — we also have properties that are not published yet.',
+    empty: 'No listing matches these filters. Change the filter or give us a call: we also have properties that are not published yet.',
     fine: 'Asking prices. We publish photos and descriptions only with the owner\'s written consent.',
     rulesLabel: 'Terms', rulesH2: 'Four numbers instead of four paragraphs.',
     zasady: [
@@ -222,7 +225,7 @@ const T = {
     ],
     teamLabel: 'Team', teamH2: ['You call the person', 'who handles that property.'],
     teamLede: 'No switchboard and no transfers. Every listing has one agent from the first call to completion.',
-    roles: ['Apartments — Wołomin, Kobyłka', 'Houses and plots — Wołomin county'],
+    roles: ['Apartments, Wołomin, Kobyłka', 'Houses and plots, Wołomin county'],
     viewLabel2: 'Viewings', viewH2: ['Pick a time,', 'we confirm by phone.'],
     viewLede: 'We run viewings Monday to Friday, and on Saturdays by arrangement. We reply on the same working day.',
     viewAlt: 'Rather talk right away?',
@@ -236,7 +239,7 @@ const T = {
       submit: 'Book a viewing',
     },
     officeLabel: 'Office',
-    mapNote: ['The Google map loads only after you click —', 'the page sets no cookies without your choice.'],
+    mapNote: ['The Google map loads only after you click:', 'the page sets no cookies without your choice.'],
     showMap: 'Show map',
     credit: 'Website · Vervo Studio ↗', privacy: 'Privacy policy',
     porNone: '0 selected', clear: 'Clear', compareBtn: 'Compare',
@@ -255,7 +258,7 @@ const T = {
       cmpNote: 'A dot marks the best value in each row where it can be calculated.',
       req: ['Choose a property', 'Pick a day', 'Choose a time', 'Enter your full name', 'Enter your phone number'],
       badPhone: 'The number looks incomplete', badMail: 'Check the email address', fix: 'Please complete the highlighted fields.',
-      demo: 'Demo mode — the form works, but the message was not sent. Once a service key is added, it will go to {mail}.',
+      demo: 'Demo mode: the form works, but the message was not sent. Once a service key is added, it will go to {mail}.',
       sending: 'Sending…', ok: 'Thank you. We will confirm the time by phone within one working day.',
       fail: 'Sending failed. Please call us or write to {mail}.',
       mapTitle: 'Map to the Kontur Nieruchomości office',
@@ -307,8 +310,8 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   </head>
 
   <body>
-    <Curtain />
-    <header class="hdr" id="hdr">
+    <DemoLang lang={lang} pl={`${plRoot}/`} en={`${plRoot}/en/`} />
+    <header class="hdr" id="hdr" data-cb>
       <div class="wrap hdr__in">
         <a class="hdr__mark" href="#gora">Kontur</a>
         <nav class="hdr__nav" aria-label={t.navLabel}>
@@ -325,14 +328,18 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
         <h1>{t.h1[0]}<br />{t.h1[1]}</h1>
         <div class="hero__stopa">
           <p class="hero__lede">{t.lede}</p>
-          <a class="btn btn--pelny" href="#oferty">{t.seeOffers}</a>
+          <div class="hero__cta">
+            <a class="btn btn--pelny" href="#oferty">{t.seeOffers}</a>
+            <a class="btn" href="#wycena">{t.sell}</a>
+          </div>
         </div>
+        <div class="hero__foto"><Foto src="kontur/blizniak.webp" alt={t.heroAlt} ratio="21/9" label={t.heroAlt} eager={true} /></div>
       </div>
       <div class="hero__pasek">
         <div class="wrap hero__liczby">
           <div><span class="hero__l-wart" id="liczbaOfert">6</span><span class="hero__l-opis">{t.stats[0]}</span></div>
           <div><span class="hero__l-wart">2%</span><span class="hero__l-opis">{t.stats[1]}</span></div>
-          <div><span class="hero__l-wart">41</span><span class="hero__l-opis">{t.stats[2]}</span></div>
+          <div><span class="hero__l-wart">{en ? '3 mo.' : '3 mies.'}</span><span class="hero__l-opis">{t.stats[2]}</span></div>
           <div><span class="hero__l-wart">5</span><span class="hero__l-opis">{t.stats[3]}</span></div>
         </div>
       </div>
@@ -386,7 +393,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
             <article class="oferta reveal" data-typ={o.kat} data-cena={o.cena} data-m={o.m} data-id={o.id}>
               <div class="oferta__media">
                 <button class="oferta__otworz" type="button" data-otworz={o.id} aria-label={`${t.details}: ${o.typ}, ${o.gdzie}`}>
-                  <Foto src={o.fotos[0]} alt={`${o.typ} — ${o.gdzie}`} ratio="3/2" label={`${o.typ} · ${o.gdzie}`} />
+                  <Foto src={o.fotos[0]} alt={`${o.typ}, ${o.gdzie}`} ratio="3/2" label={`${o.typ} · ${o.gdzie}`} />
                 </button>
                 <button class="serce" type="button" data-serce={o.id} aria-label={t.save} aria-pressed="false">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -438,6 +445,33 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       </div>
     </section>
 
+    <!-- ============ WYCENA (sprzedający) ============ -->
+    <section id="wycena" class="band band--ciemny">
+      <div class="wrap oglad">
+        <div class="reveal">
+          <p class="label">{t.val.label}</p>
+          <h2 class="h2">{t.val.h[0]}<br />{t.val.h[1]}</h2>
+          <p class="lede">{t.val.lede}</p>
+        </div>
+        <form class="form reveal" id="formWycena" novalidate>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.type}</span><select name="rodzaj">{t.val.types.map((x) => <option>{x}</option>)}</select></label>
+          </div>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.where}</span><input name="adres" autocomplete="street-address" required /></label>
+          </div>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.area}</span><input name="metraz" inputmode="numeric" /></label>
+          </div>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.phone}</span><input name="telefon" type="tel" autocomplete="tel" required /></label>
+          </div>
+          <button class="btn btn--jasny" type="submit">{t.val.send}</button>
+          <p class="wyc__stat" id="wycStat" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- ============ ZESPÓŁ ============ -->
     <section id="zespol" class="band">
       <div class="wrap zespol">
@@ -477,7 +511,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
               <select name="nieruchomosc" id="polaNieruchomosc" required>
                 <option value="">{t.f.pick}</option>
                 {oferty.map((o) => (
-                  <option value={o.id}>{o.typ} — {o.gdzie}</option>
+                  <option value={o.id}>{o.typ} · {o.gdzie}</option>
                 ))}
                 <option value="inne">{t.f.other}</option>
               </select>
@@ -527,16 +561,14 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
           <div class="klauzula">
             {en ? (
               <p>
-                The controller of your data is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland,
-                tax ID (NIP) {biz.nip}. We process the data from this form only to arrange and confirm
+                The controller of your data is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland{biz.nip && `, tax ID (NIP) ${biz.nip}`}. We process the data from this form only to arrange and confirm
                 the viewing. The legal basis is taking steps at your request before entering into a contract
                 (Article 6(1)(b) GDPR) and our legitimate interest in corresponding with you (Article 6(1)(f) GDPR).
               </p>
             ) : (
               <p>
-                Administratorem Twoich danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city},
-                NIP {biz.nip}. Dane z tego formularza przetwarzamy wyłącznie po to, żeby umówić
-                i potwierdzić oglądanie — podstawą są działania podejmowane na Twoje żądanie przed
+                Administratorem Twoich danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city}{biz.nip && `, NIP ${biz.nip}`}. Dane z tego formularza przetwarzamy wyłącznie po to, żeby umówić
+                i potwierdzić oglądanie: podstawą są działania podejmowane na Twoje żądanie przed
                 zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz nasz prawnie uzasadniony interes
                 w prowadzeniu korespondencji (art. 6 ust. 1 lit. f RODO).
               </p>
@@ -604,7 +636,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
     <footer class="stopka">
       <div class="wrap stopka__dol">
-        <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city} · {biz.phone}</span>
+        <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city} · {biz.phone}</span>
         <span><a href={`${base}/${en ? '' : 'pl/'}`}>{t.credit}</a> &nbsp;·&nbsp; <a href={`${root}/polityka-prywatnosci/`}>{t.privacy}</a></span>
       </div>
     </footer>
@@ -634,8 +666,17 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       <a href={`tel:${tel}`}>{t.call}</a>
     </div>
 
-    <DemoLang lang={lang} pl={`${plRoot}/`} en={`${plRoot}/en/`} />
-  </body>
+    <script define:vars={{ V: t.val }}>
+    const wf = document.getElementById('formWycena');
+    wf?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = wf.adres.value.trim().length > 2 && wf.telefon.value.replace(/\D/g, '').length >= 9;
+      wf.adres.setAttribute('aria-invalid', String(wf.adres.value.trim().length <= 2));
+      wf.telefon.setAttribute('aria-invalid', String(wf.telefon.value.replace(/\D/g, '').length < 9));
+      document.getElementById('wycStat').textContent = ok ? V.done : V.bad;
+    });
+  </script>
+</body>
 </html>
 
 <style is:global>
@@ -721,6 +762,11 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .hero { padding-top: clamp(8rem, 20vh, 13rem); }
   .hero__kicker { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--szary); margin-bottom: 2rem; }
   .hero h1 { font-size: clamp(2.2rem, 6vw, 4.6rem); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero__foto { margin-bottom: clamp(2rem, 5vw, 3.5rem); overflow: hidden; }
+  .hero__foto :global(img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  @media (max-width: 719px) { .hero__foto :global(img) { aspect-ratio: 4 / 3; } }
+  .wyc__stat { margin-top: 1rem; font-size: 0.86rem; min-height: 1.3em; }
   .hero__stopa { display: grid; gap: 2rem; margin-top: clamp(3rem, 8vw, 5rem); padding-bottom: clamp(3rem, 8vw, 5rem); }
   @media (min-width: 880px) { .hero__stopa { grid-template-columns: 1fr auto; align-items: end; } }
   .hero__lede { color: var(--szary); max-width: 44ch; }
@@ -959,8 +1005,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   @media (min-width: 980px) { .pasek { display: none; } body { padding-bottom: 0; } }
 
   /* przełącznik języka nad paskiem porównania, gdy ten jest widoczny */
-  body:has(.porBar:not([hidden])) .dlang { bottom: 7.6rem; }
-  @media (min-width: 980px) { body:has(.porBar:not([hidden])) .dlang { bottom: 4.6rem; } }
 </style>
 
 <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, dane: oferty, base, L: t.js }}>
@@ -1366,7 +1410,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: formKey,
-          subject: 'Nowe zgłoszenie oglądania — strona Kontur',
+          subject: 'Nowe zgłoszenie oglądania, strona Kontur',
           from_name: 'Kontur Nieruchomości',
           ...Object.fromEntries(dane),
         }),

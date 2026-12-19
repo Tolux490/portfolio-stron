@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 // Serwis Kołodziej (demo) w dwóch językach. Strony: src/pages/mechanik/index.astro (PL) i src/pages/mechanik/en/index.astro (EN).
 import '../styles/premium.css';
 import { mechanik as bizPl, inLang } from '../data/firmy.js';
@@ -17,32 +16,32 @@ const marki = ['Volkswagen', 'Audi', 'BMW', 'Mercedes-Benz', 'Škoda', 'SEAT', '
 
 const T = {
   pl: {
-    title: 'Serwis Kołodziej — mechanika precyzyjna, Wołomin',
+    title: 'Serwis Kołodziej: mechanika precyzyjna, Wołomin',
     desc: 'Serwis samochodowy w Wołominie. Diagnostyka z protokołem, mechanika silnika, zawieszenie, serwis okresowy. Wycena przed naprawą, 12 miesięcy gwarancji na robociznę.',
     ogDesc: 'Diagnostyka z protokołem, wycena przed naprawą, 12 miesięcy gwarancji na robociznę.',
     nav: ['Zakres', 'Wycena', 'Cennik', 'Realizacje', 'Kontakt'],
     sub: 'Serwis · Wołomin',
     heroAlt: 'Mechanik dokręca śrubę w komorze silnika',
-    kicker: 'Diagnostyka bez zgadywania · Wołomin od 2011',
+    kicker: 'Diagnostyka bez zgadywania · Wołomin',
     h1: 'Diagnoza, zanim wymienimy choćby jedną część.',
     lede: 'Nie wymieniamy części na chybił trafił. Najpierw protokół z pomiarów, potem wycena, dopiero na końcu klucz.',
-    ctaCall: 'Umów termin', ctaCalc: 'Policz koszt',
-    facts: [['14', 'lat na Lipińskiej'], ['4', 'stanowiska z podnośnikiem'], ['12', 'miesięcy gwarancji na robociznę'], ['2 h', 'typowy czas do wyceny']],
+    ctaCall: 'Zadzwoń i umów termin', ctaCalc: 'Policz koszt',
+    facts: [['150 zł', 'diagnostyka, odliczana od naprawy'], ['12', 'miesięcy gwarancji na robociznę'], ['2 h', 'typowy czas do wyceny'], ['HV', 'hybrydy i elektryki, z uprawnieniami']],
     brands: 'Obsługiwane marki',
     zLab: 'Zakres', zH: ['Cztery obszary,', 'w których jesteśmy dokładni.'],
     zLede: 'Nie robimy blacharstwa ani lakiernictwa. Wolimy być bardzo dobrzy w wąskim zakresie niż przeciętni we wszystkim.',
     zakres: [
       ['Diagnostyka', 'Pełny odczyt sterowników, pomiar parametrów na żywo, weryfikacja pod obciążeniem. Protokół w formie pisemnej.'],
-      ['Mechanika silnika', 'Rozrząd, uszczelnienia, układ chłodzenia i doładowania. Części OEM albo zamienniki z tej samej fabryki — wybierasz świadomie.'],
+      ['Mechanika silnika', 'Rozrząd, uszczelnienia, układ chłodzenia i doładowania. Części OEM albo zamienniki z tej samej fabryki, wybierasz świadomie.'],
       ['Zawieszenie i hamulce', 'Amortyzacja, tuleje, tarcze i zaciski. Po każdej ingerencji geometria 3D w cenie robocizny.'],
       ['Serwis okresowy', 'Przeglądy zgodne z planem producenta, z wpisem do książki i historią w systemie warsztatu.'],
     ],
     toolsAlt: 'Ściana z kluczami i nasadkami',
     kLab: 'Wycena wstępna', kH: 'Sprawdź widełki, zanim zadzwonisz.',
-    kLede: 'Wybierz segment auta i zakres pracy. Kalkulator liczy samą robociznę według naszych stawek — koszt części doliczamy po ustaleniu producenta.',
-    segLegend: 'Segment auta', workLegend: 'Zakres pracy — możesz zaznaczyć kilka',
+    kLede: 'Wybierz segment auta i zakres pracy. Kalkulator liczy samą robociznę według naszych stawek: koszt części doliczamy po ustaleniu producenta.',
+    segLegend: 'Segment auta', workLegend: 'Zakres pracy, możesz zaznaczyć kilka',
     segmenty: [['Kompakt', 'Golf, A3, Octavia', 1], ['Limuzyna', 'Passat, A6, seria 5', 1.25], ['SUV / van', 'Tiguan, X5, GLC', 1.45]],
-    uslugi: [['olej', 'Serwis olejowy z filtrami', 180, 0.7], ['hamulce', 'Hamulce — oś przednia', 260, 1.2], ['rozrzad', 'Wymiana rozrządu', 1200, 6], ['diagnostyka', 'Diagnostyka komputerowa', 150, 0.6], ['zawieszenie', 'Zawieszenie — oś przednia', 520, 3], ['klima', 'Serwis klimatyzacji', 240, 0.8]],
+    uslugi: [['olej', 'Serwis olejowy z filtrami', 180, 0.7], ['hamulce', 'Hamulce, oś przednia', 260, 1.2], ['rozrzad', 'Wymiana rozrządu', 1200, 6], ['diagnostyka', 'Diagnostyka komputerowa', 150, 0.6], ['zawieszenie', 'Zawieszenie, oś przednia', 520, 3], ['klima', 'Serwis klimatyzacji', 240, 0.8]],
     from: (c) => `od ${c} zł`,
     est: 'Szacowana robocizna', time: 'Czas na stanowisku', items: 'Pozycji w zleceniu',
     note: 'Wynik orientacyjny, oparty na stawce 190 zł za roboczogodzinę. Ostateczną kwotę podajemy po oględzinach i zawsze przed rozpoczęciem pracy.',
@@ -51,8 +50,8 @@ const T = {
     cLede: 'Podane kwoty dotyczą wyłącznie robocizny. Koszt części przedstawiamy osobno, zawsze z numerem katalogowym i alternatywą tańszą oraz oryginalną.',
     cennik: [['Serwis olejowy z filtrami', 'od 180 zł', '40 min'], ['Klocki hamulcowe, oś przednia', 'od 260 zł', '1 godz.'], ['Diagnostyka komputerowa z protokołem', '150 zł', '30 min'], ['Wymiana rozrządu z pompą', 'od 1 200 zł', '1 dzień'], ['Geometria 3D', '190 zł', '45 min'], ['Serwis klimatyzacji z odgrzybianiem', 'od 240 zł', '40 min']],
     gLab: 'Realizacje', gH: 'Warsztat od środka.', gLede: 'Kliknij zdjęcie, żeby zobaczyć je w powiększeniu.',
-    galeria: [['kolodziej/komora.webp', 'Praca w komorze silnika'], ['kolodziej/hala.webp', 'Hala serwisu — auto na stanowisku'], ['kolodziej/elektryka.webp', 'Diagnostyka akumulatora i elektryki'], ['kolodziej/klucz.webp', 'Klucz przy silniku'], ['kolodziej/olej.webp', 'Wymiana oleju'], ['kolodziej/podwozie.webp', 'Praca przy podwoziu']],
-    oLab: 'Opinie z wizytówki Google',
+    galeria: [['kolodziej/komora.webp', 'Praca w komorze silnika'], ['kolodziej/hala.webp', 'Hala serwisu, auto na stanowisku'], ['kolodziej/elektryka.webp', 'Diagnostyka akumulatora i elektryki'], ['kolodziej/klucz.webp', 'Klucz przy silniku'], ['kolodziej/olej.webp', 'Wymiana oleju'], ['kolodziej/podwozie.webp', 'Praca przy podwoziu']],
+    oLab: 'Przykładowe opinie klientów', oNote: 'Opinie napisane na potrzeby strony koncepcyjnej, nie prawdziwi klienci. Na prawdziwej stronie podpinamy opinie z wizytówki Google.',
     opinie: [
       ['Przyjechałem z hałasem w zawieszeniu bez zapowiedzi. Zdiagnozowali przy mnie, pokazali luz na łączniku, wymienili i wyjechałem po godzinie z wydrukiem z geometrii.', 'Paweł M.'],
       ['Jedyny warsztat, w którym dostałem wycenę telefonicznie i po odbiorze kwota zgadzała się co do złotówki. Dostałem też stare części w kartonie, bez proszenia.', 'Anna K.'],
@@ -62,28 +61,28 @@ const T = {
     faq: [
       ['Czy mogę przywieźć własne części?', 'Tak. Na robociznę dajemy wtedy standardowe 12 miesięcy gwarancji, ale nie odpowiadamy za samą część. Przed montażem sprawdzamy zgodność numeru katalogowego i informujemy, jeśli coś budzi wątpliwości.'],
       ['Ile trwa wycena?', 'Diagnostykę wykonujemy w dniu przyjęcia auta. Wycenę podajemy telefonicznie, zwykle w ciągu dwóch godzin od oględzin. Do naprawy przystępujemy dopiero po Twoim potwierdzeniu.'],
-      ['Czy mam gwarancję na naprawę?', 'Na robociznę 12 miesięcy bez limitu przebiegu. Na części — gwarancja producenta, przeważnie 24 miesiące. Wszystko wpisujemy na zleceniu.'],
-      ['Co z autem na czas naprawy?', 'Przy naprawach powyżej jednego dnia udostępniamy auto zastępcze — dwa miejsca, warto zarezerwować przy umawianiu terminu.'],
+      ['Czy mam gwarancję na naprawę?', 'Na robociznę 12 miesięcy bez limitu przebiegu. Na części: gwarancja producenta, przeważnie 24 miesiące. Wszystko wpisujemy na zleceniu.'],
+      ['Co z autem na czas naprawy?', 'Przy naprawach powyżej jednego dnia udostępniamy auto zastępcze: dwa miejsca, warto zarezerwować przy umawianiu terminu.'],
     ],
     kontaktLab: 'Kontakt', kontaktH: ['Nie mamy formularza.', 'Mamy odebrany telefon.'],
-    kontaktLede: 'Jeśli nie odbieramy, jesteśmy pod autem — oddzwaniamy tego samego dnia.',
+    kontaktLede: 'Jeśli nie odbieramy, jesteśmy pod autem: oddzwaniamy tego samego dnia.',
     adres: 'Adres', wjazd: 'wjazd od podwórza', trasa: 'Wyznacz trasę →', godziny: 'Godziny',
     afterAlt: 'Auto po serwisie, gotowe do odbioru',
     credit: 'Realizacja · Vervo Studio ↗', privacy: 'Polityka prywatności',
     call: 'Zadzwoń', directions: 'Dojazd', close: 'Zamknij',
   },
   en: {
-    title: 'Serwis Kołodziej — precision car repair, Wołomin',
+    title: 'Serwis Kołodziej: precision car repair, Wołomin',
     desc: 'Car service in Wołomin, Poland. Diagnostics with a written report, engine work, suspension and scheduled servicing. A quote before any repair and a 12-month warranty on labour.',
     ogDesc: 'Diagnostics with a written report, a quote before any repair, 12-month warranty on labour.',
     nav: ['Services', 'Estimate', 'Prices', 'Workshop', 'Contact'],
     sub: 'Car service · Wołomin',
     heroAlt: 'A mechanic tightening a bolt in an engine bay',
-    kicker: 'Diagnostics, not guesswork · Wołomin since 2011',
+    kicker: 'Diagnostics, not guesswork · Wołomin',
     h1: 'We diagnose before we change a single part.',
     lede: 'We don’t replace parts on a hunch. First a measured report, then a quote, and only then the spanner.',
-    ctaCall: 'Book a slot', ctaCalc: 'Estimate the cost',
-    facts: [['14', 'years on Lipińska Street'], ['4', 'bays with lifts'], ['12', 'months warranty on labour'], ['2 h', 'typical time to a quote']],
+    ctaCall: 'Call to book a slot', ctaCalc: 'Estimate the cost',
+    facts: [['150 PLN', 'diagnostics, deducted from the repair'], ['12', 'months warranty on labour'], ['2 h', 'typical time to a quote'], ['HV', 'hybrids and EVs, certified']],
     brands: 'Makes we service',
     zLab: 'Services', zH: ['Four areas', 'where we are precise.'],
     zLede: 'We don’t do bodywork or paint. We would rather be very good at a narrow range than average at everything.',
@@ -96,7 +95,7 @@ const T = {
     toolsAlt: 'A wall of spanners and sockets',
     kLab: 'Quick estimate', kH: 'Check the price range before you call.',
     kLede: 'Choose your car type and the work you need. The calculator covers labour at our rates; parts are priced once the manufacturer is confirmed.',
-    segLegend: 'Car type', workLegend: 'Work needed — select as many as you like',
+    segLegend: 'Car type', workLegend: 'Work needed: select as many as you like',
     segmenty: [['Compact', 'Golf, A3, Octavia', 1], ['Saloon', 'Passat, A6, 5 Series', 1.25], ['SUV / van', 'Tiguan, X5, GLC', 1.45]],
     uslugi: [['olej', 'Oil service with filters', 180, 0.7], ['hamulce', 'Brakes, front axle', 260, 1.2], ['rozrzad', 'Timing belt replacement', 1200, 6], ['diagnostyka', 'Computer diagnostics', 150, 0.6], ['zawieszenie', 'Suspension, front axle', 520, 3], ['klima', 'Air-con service', 240, 0.8]],
     from: (c) => `from ${c} PLN`,
@@ -108,7 +107,7 @@ const T = {
     cennik: [['Oil service with filters', 'from 180 PLN', '40 min'], ['Brake pads, front axle', 'from 260 PLN', '1 hr'], ['Computer diagnostics with report', '150 PLN', '30 min'], ['Timing belt and water pump', 'from 1,200 PLN', '1 day'], ['3D wheel alignment', '190 PLN', '45 min'], ['Air-con service with disinfection', 'from 240 PLN', '40 min']],
     gLab: 'Workshop', gH: 'Inside the workshop.', gLede: 'Click a photo to see it larger.',
     galeria: [['kolodziej/komora.webp', 'Working in the engine bay'], ['kolodziej/hala.webp', 'Service hall, car in the bay'], ['kolodziej/elektryka.webp', 'Battery and electrics diagnostics'], ['kolodziej/klucz.webp', 'Spanner at the engine'], ['kolodziej/olej.webp', 'Oil change'], ['kolodziej/podwozie.webp', 'Underbody work']],
-    oLab: 'Google reviews',
+    oLab: 'Sample customer reviews', oNote: 'Reviews written for this concept site, not real customers. On a live site we pull them from the garage’s Google listing.',
     opinie: [
       ['I turned up unannounced with a noisy suspension. They diagnosed it in front of me, showed me the worn link, replaced it, and I drove off an hour later with an alignment printout.', 'Paweł M.'],
       ['The only garage where the quote I got on the phone matched the bill to the last złoty. They even handed me the old parts in a box without being asked.', 'Anna K.'],
@@ -130,6 +129,13 @@ const T = {
   },
 };
 const t = T[lang];
+// domyślny wynik kalkulatora w HTML (pierwsza usługa, kompakt), żeby bez JS nie było kresek
+const zlF = (n) => new Intl.NumberFormat(en ? 'en-GB' : 'pl-PL', { maximumFractionDigits: 0 }).format(Math.round(n / 10) * 10);
+const [, , c0, g0] = t.uslugi[0];
+const DEF = {
+  k: en ? `${zlF(c0)}–${zlF(c0 * 1.22)} PLN` : `${zlF(c0)}–${zlF(c0 * 1.22)} zł`,
+  c: en ? `approx. ${g0.toFixed(1)} h` : `ok. ${g0.toFixed(1).replace('.', ',')} h`,
+};
 const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((href, i) => ({ href, label: t.nav[i] }));
 ---
 
@@ -166,9 +172,9 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   </head>
 
   <body>
-    <Curtain />
+    <DemoLang lang={lang} pl={`${base}/mechanik/`} en={`${base}/mechanik/en/`} />
     <!-- ============ NAWIGACJA: przezroczysta nad hero, po scrollu zbita ============ -->
-    <header class="hdr" id="hdr">
+    <header class="hdr" id="hdr" data-cb>
       <div class="wrap hdr__in">
         <a class="hdr__mark" href="#gora">
           <span class="hdr__name">Kołodziej</span>
@@ -184,7 +190,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     <!-- ============ HERO ============ -->
     <section class="hero" id="gora">
       <div class="hero__media">
-        <Foto src="kolodziej/hero.webp" alt={t.heroAlt} ratio="16/9" label="Hero" />
+        <Foto src="kolodziej/hala.webp" alt={t.heroAlt} ratio="16/9" label="Hero" eager={true} />
       </div>
       <div class="hero__veil"></div>
 
@@ -244,7 +250,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
 
     <!-- ============ PASEK-PRZERYWNIK ============ -->
     <section class="przerywnik reveal" aria-hidden="true">
-      <Foto src="kolodziej/silnik-pas.webp" alt="" ratio="21/9" label="Pas — komora silnika" />
+      <Foto src="kolodziej/silnik-pas.webp" alt="" ratio="21/9" label="Pas, komora silnika" />
     </section>
 
     <!-- ============ KALKULATOR WYCENY ============ -->
@@ -278,7 +284,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
               <div class="kalk__opcje kalk__opcje--lista">
                 {t.uslugi.map(([id, nazwa, cena, godz]) => (
                   <label class="opcja">
-                    <input type="checkbox" name="usluga" value={id} data-cena={cena} data-godz={godz} />
+                    <input type="checkbox" name="usluga" value={id} data-cena={cena} data-godz={godz} checked={id === t.uslugi[0][0]} />
                     <span class="opcja__box opcja__box--rzad">
                       <span class="opcja__t">{nazwa}</span>
                       <span class="opcja__cena">{t.from(cena)}</span>
@@ -291,10 +297,10 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
 
           <aside class="kalk__wynik" aria-live="polite">
             <p class="kalk__etykieta">{t.est}</p>
-            <p class="kalk__kwota" id="kalkKwota">—</p>
+            <p class="kalk__kwota" id="kalkKwota">{DEF.k}</p>
             <dl class="kalk__meta">
-              <div><dt>{t.time}</dt><dd id="kalkCzas">—</dd></div>
-              <div><dt>{t.items}</dt><dd id="kalkIle">0</dd></div>
+              <div><dt>{t.time}</dt><dd id="kalkCzas">{DEF.c}</dd></div>
+              <div><dt>{t.items}</dt><dd id="kalkIle">1</dd></div>
             </dl>
             <p class="kalk__nota">{t.note}</p>
             <a class="btn btn--light kalk__btn" href={`tel:${tel}`}>{t.confirm}</a>
@@ -353,6 +359,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
             </figure>
           ))}
         </div>
+        <p class="onote">{t.oNote}</p>
       </div>
     </section>
 
@@ -411,7 +418,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
           </nav>
         </div>
         <div class="stopka__dol">
-          <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city} · {biz.phone}</span>
+          <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city} · {biz.phone}</span>
           <span><a href={`${base}/${en ? '' : 'pl/'}`}>{t.credit}</a> &nbsp;·&nbsp; <a href={`${root}polityka-prywatnosci/`}>{t.privacy}</a></span>
         </div>
       </div>
@@ -429,7 +436,6 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
       <div class="lightbox__tresc" id="lbTresc"></div>
     </div>
 
-    <DemoLang lang={lang} pl={`${base}/mechanik/`} en={`${base}/mechanik/en/`} />
   </body>
 </html>
 
@@ -444,7 +450,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     border-bottom: 1px solid transparent;
   }
   .hdr.is-stuck {
-    background: rgba(14, 16, 18, 0.92);
+    background: rgba(233, 230, 224, 0.94);
     backdrop-filter: blur(14px);
     padding-block: 0.9rem;
     border-bottom-color: var(--line);
@@ -468,8 +474,8 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .hero__veil {
     position: absolute; inset: 0;
     background:
-      linear-gradient(90deg, rgba(14,16,18,0.9) 0%, rgba(14,16,18,0.55) 45%, rgba(14,16,18,0.25) 100%),
-      linear-gradient(180deg, rgba(14,16,18,0.7) 0%, rgba(14,16,18,0.35) 40%, rgba(14,16,18,0.92) 100%);
+      linear-gradient(90deg, rgba(233,230,224,0.95) 0%, rgba(233,230,224,0.78) 45%, rgba(233,230,224,0.2) 100%),
+      linear-gradient(180deg, rgba(233,230,224,0.6) 0%, rgba(233,230,224,0) 40%, rgba(233,230,224,0.95) 100%);
   }
   .hero__in { position: relative; padding-top: 9rem; }
   .hero__kicker { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.74rem; color: var(--bone); margin-bottom: 1.6rem; padding: 0.45rem 0.8rem; border: 1px solid var(--line); border-radius: 4px; background: rgba(14, 16, 18, 0.55); }
@@ -598,6 +604,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .galeria__kafel:hover :global(img), .galeria__kafel:hover :global(.ph) { transform: scale(1.04); }
 
   /* ---------- opinie ---------- */
+  .onote { margin-top: 2rem; font-size: 0.8rem; color: var(--dim); }
   .opinie { display: grid; gap: 2.5rem; margin-top: 2rem; }
   @media (min-width: 900px) { .opinie { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
   .opinie figure { margin: 0; border-top: 1px solid var(--line); padding-top: 1.75rem; }
@@ -729,7 +736,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     ) as HTMLInputElement[];
 
     if (!zaznaczone.length) {
-      if (kwotaEl) kwotaEl.textContent = '—';
+      if (kwotaEl) kwotaEl.textContent = EN ? 'Pick a job' : 'Wybierz usługę';
       if (czasEl) czasEl.textContent = '—';
       if (ileEl) ileEl.textContent = '0';
       return;

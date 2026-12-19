@@ -4,7 +4,7 @@ import Polityka from '../../../../components/Polityka.astro';
 import { kawiarnia as biz } from '../../../../data/firmy.js';
 const fonts = 'https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap';
 ---
-<Site title={`Privacy policy — ${biz.name}`} description="How personal data is processed." fonts={fonts} biz={biz} lang="en" path="polityka-prywatnosci/">
+<Site title={`Privacy policy, ${biz.name}`} description="How personal data is processed." fonts={fonts} biz={biz} lang="en" path="polityka-prywatnosci/">
   <Polityka biz={biz} lang="en" />
   <section class="band" style="padding-top:0">
     <div class="wrap prose">
