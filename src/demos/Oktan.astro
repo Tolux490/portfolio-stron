@@ -37,6 +37,23 @@ const STARS = [5, 5, 5, 5, 4, 5];
 const NAMES = ['Michał R.', 'Katarzyna W.', 'Grzegorz P.', 'Anna S.', 'Tomasz L.', 'Paweł N.'];
 const GALLERY = ['warsztat-hero.webp', 'warsztat-galeria-2.webp', 'warsztat-detal.webp', 'warsztat-galeria-4.webp', 'warsztat-galeria-5.webp', 'warsztat-galeria-1.webp'];
 
+
+// Signature: tablica stanowisk jak pit wall. Przykładowe auta, nie prawdziwi klienci.
+const P = {
+  pl: {
+    kicker: 'Na stanowiskach', h: 'Wiesz, co dzieje się z Twoim autem.', lede: 'Każde auto ma swój status. Klient dostaje SMS z linkiem i widzi ten sam ekran co my w warsztacie.',
+    kroki: ['Przyjęte', 'Diagnoza', 'Wycena OK', 'Naprawa', 'Gotowe'], eta: 'Gotowe ok.', bay: 'Stanowisko',
+    note: 'Przykładowa tablica na potrzeby strony koncepcyjnej. Auta i godziny są wymyślone.',
+    auta: [['Škoda Octavia III', 'Rozrząd z pompą wody', 3, '15:30'], ['BMW 320d F31', 'Diagnostyka, kontrolka DPF', 1, '12:00'], ['Toyota Auris HSD', 'Hamulce, oś przednia', 4, '11:15'], ['VW Transporter T6', 'Serwis olejowy i filtry', 2, '13:45']],
+  },
+  en: {
+    kicker: 'In the bays', h: 'You always know what is happening with your car.', lede: 'Every car has a live status. You get a text with a link and see the same screen we use in the workshop.',
+    kroki: ['Checked in', 'Diagnosis', 'Quote OK', 'Repair', 'Ready'], eta: 'Ready around', bay: 'Bay',
+    note: 'A sample board for this concept site. The cars and times are made up.',
+    auta: [['Škoda Octavia III', 'Timing belt and water pump', 3, '15:30'], ['BMW 320d F31', 'Diagnostics, DPF warning light', 1, '12:00'], ['Toyota Auris HSD', 'Brakes, front axle', 4, '11:15'], ['VW Transporter T6', 'Oil service and filters', 2, '13:45']],
+  },
+}[lang];
+
 const T = {
   pl: {
     title: 'OKTAN: serwis samochodowy w Warszawie | wszystkie marki, uczciwa wycena',
@@ -308,6 +325,33 @@ const schema = {
         </div>
       </section>
 
+
+      <!-- ===================== PIT WALL ===================== -->
+      <section class="section pit" id="status-napraw">
+        <div class="wrap">
+          <div class="head reveal">
+            <div style="max-width:40ch">
+              <p class="kicker">{P.kicker}</p>
+              <h2 class="h2">{P.h}</h2>
+            </div>
+            <p class="pit__lede">{P.lede}</p>
+          </div>
+          <div class="pit__grid">
+            {P.auta.map(([auto, praca, krok, eta], i) => (
+              <article class="bay reveal" style={`--p:${krok / (P.kroki.length - 1)}`} data-krok={krok}>
+                <header class="bay__top"><span class="bay__nr">{P.bay} {String(i + 1).padStart(2, '0')}</span><span class={`bay__live${krok === 4 ? ' is-ready' : ''}`}>{P.kroki[krok]}</span></header>
+                <h3 class="bay__auto">{auto}</h3>
+                <p class="bay__praca">{praca}</p>
+                <div class="bay__bar"><i></i></div>
+                <ol class="bay__kroki">{P.kroki.map((k, j) => <li class:list={[{ 'is-done': j < krok, 'is-now': j === krok }]}><span></span>{k}</li>)}</ol>
+                <p class="bay__eta">{P.eta} <b>{eta}</b></p>
+              </article>
+            ))}
+          </div>
+          <p class="note mt-m">{P.note}</p>
+        </div>
+      </section>
+
       <!-- ===================== USŁUGI ===================== -->
       <section class="section" id="uslugi">
         <div class="wrap">
@@ -318,15 +362,16 @@ const schema = {
             </div>
             <a class="btn btn--ghost" href="#cennik">{t.seePrices}</a>
           </div>
-          <div class="services">
-            {uslugi.map((u) => (
-              <article class="svc reveal">
-                <span class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="${ico[u.i]}"/>`}></svg></span>
-                <h3>{u.t}</h3>
-                <p>{u.o}</p>
-              </article>
+          <ol class="idx">
+            {uslugi.map((u, i) => (
+              <li class="idx__row reveal">
+                <span class="idx__n">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="idx__t">{u.t}</h3>
+                <p class="idx__o">{u.o}</p>
+                <span class="idx__ar" aria-hidden="true">→</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -430,11 +475,8 @@ const schema = {
           <div class="reviews">
             {opinie.map((o) => (
               <figure class="rev reveal">
-                <div class="rev__top">
-                  <span class="rev__ava" aria-hidden="true">{o.a.charAt(0)}</span>
-                  <figcaption class="rev__who"><b>{o.a}</b><div>{t.sample}</div></figcaption>
-                </div>
                 <blockquote class="rev__t">{o.t}</blockquote>
+                <figcaption class="rev__who"><b>{o.a}</b> · {t.sample}</figcaption>
               </figure>
             ))}
           </div>
