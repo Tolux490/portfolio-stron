@@ -1,5 +1,6 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Studio Glans (demo): nagelstudio w Amsterdamie, NL + EN. Strony: src/pages/nagelstudio/ (NL) i /en/ (EN).
 // Fikcyjna firma: numery, adres i opinie są przykładowe.
 
@@ -163,6 +164,7 @@ const NAIL = {
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f6efe9" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -340,6 +342,7 @@ const NAIL = {
     </footer>
     <a class="mbar" href="#afspraak">{t.book}</a>
     <script type="application/json" id="cfg" set:html={JSON.stringify({ ...cfg, nail: NAIL })} />
+    <DemoPrivacy lang={lang} biz="Studio Glans" map={false} />
   </body>
 </html>
 

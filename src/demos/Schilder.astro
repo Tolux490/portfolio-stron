@@ -1,5 +1,6 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Kwast & Kleur (demo): firma malarska w Maastricht, NL + EN. Strony: src/pages/schilder/ (NL) i /en/ (EN).
 // Fikcyjna firma: numery, adres, ceny i opinie są przykładowe.
 
@@ -138,6 +139,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:image" content={new URL(img('woonkamer.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#1e3d33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -290,6 +292,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     </footer>
     <div class="mbar"><a href={`tel:${tel}`} aria-label={lang === 'pl' ? 'Zadzwoń' : lang === 'en' ? 'Call' : 'Bel'}><Fragment set:html={PHONE} /></a><a class="mbar__go" href="#offerte">{t.quote}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+    <DemoPrivacy lang={lang} biz="Kwast & Kleur" map={false} />
   </body>
 </html>
 

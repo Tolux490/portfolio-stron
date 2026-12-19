@@ -1,5 +1,6 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Bron Installatietechniek (demo): loodgieter / cv / badkamers in Heerlen en Parkstad. NL + EN + PL.
 // Fikcyjna firma: numery, adres, ceny i opinie są przykładowe. Strony: src/pages/installateur/ (+ en/, pl/).
 
@@ -158,6 +159,7 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:image" content={new URL(img('leidingen.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#0f1f2e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -308,6 +310,7 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
     </footer>
     <div class="mbar"><a href={`tel:${tel}`} class="mbar__call"><Fragment set:html={PHONE} />{t.call}</a><a href="#afspraak">{t.plan}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+    <DemoPrivacy lang={lang} biz="Bron Installatietechniek" map={false} />
   </body>
 </html>
 

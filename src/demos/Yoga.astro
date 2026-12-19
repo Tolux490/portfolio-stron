@@ -1,5 +1,6 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Studio Adem (demo): studio jogi w Maastricht. NL + EN + PL.
 // Fikcyjne studio: adres, ceny, nauczyciele i opinie są przykładowe. Strony: src/pages/yoga/ (+ en/, pl/).
 
@@ -140,6 +141,7 @@ const cfg = {
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:image" content={new URL(img('zit.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f1ebe2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -295,6 +297,7 @@ const cfg = {
     </footer>
     <div class="mbar"><a href="#rooster">{t.nav[0]}</a><a class="mbar__go" href="#prijzen">{t.cta}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+    <DemoPrivacy lang={lang} biz="Studio Adem" map={true} />
   </body>
 </html>
 

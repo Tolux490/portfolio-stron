@@ -4,6 +4,7 @@
 // that nothing is stored in the demo, and how to ask for data to be removed.
 // Props: lang (nl | en | pl), biz (business name), map (true when the page has a click-to-load map).
 const { lang = 'nl', biz = '', map = true } = Astro.props;
+const CONSENT = { nl: ['We gebruiken je gegevens alleen voor deze aanvraag.', 'Privacy'], en: ['We only use your details for this request.', 'Privacy'], pl: ['Dane wykorzystamy tylko do tej sprawy.', 'Prywatność'] }[lang] || ['', 'Privacy'];
 const T = {
   nl: {
     h: 'Privacy', close: 'Sluiten',
@@ -62,8 +63,20 @@ const t = T ?? {};
     <p>{t.rights}</p>
   </form>
 </dialog>
-<script is:inline>
+<script is:inline define:vars={{ CONSENT }}>
   (function () {
+    // Forms that ask for contact details get a short consent line with a link to the dialog,
+    // unless the page already wrote its own (a link to #privacy or [data-privacy] inside the form).
+    document.querySelectorAll('form:not([method="dialog"]):not([data-no-consent])').forEach(function (f) {
+      if (!f.querySelector('input[type="tel"], input[type="email"], input[name*="name"], input[name*="naam"]')) return;
+      if (f.querySelector('a[href="#privacy"], [data-privacy], .dpriv-consent')) return;
+      var p = document.createElement('p');
+      p.className = 'dpriv-consent';
+      p.append(CONSENT[0] + ' ');
+      var a = document.createElement('a'); a.href = '#privacy'; a.textContent = CONSENT[1]; p.append(a);
+      var btn = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
+      if (btn && btn.parentNode) btn.parentNode.insertBefore(p, btn); else f.append(p);
+    });
     var d = document.getElementById('privacy');
     if (!d || typeof d.showModal !== 'function') return;
     document.addEventListener('click', function (e) {
@@ -93,4 +106,6 @@ const t = T ?? {};
   .dpriv ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
   .dpriv p, .dpriv li { margin: 0; color: #34312d; }
   @media (prefers-reduced-motion: reduce) { .dpriv[open] { animation: none; } }
+  .dpriv-consent { font-size: 0.78rem; line-height: 1.5; opacity: 0.78; margin: 0.2rem 0 0.4rem; flex-basis: 100%; }
+  .dpriv-consent a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>

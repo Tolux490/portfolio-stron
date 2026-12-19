@@ -1,5 +1,6 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Trimsalon Pluis (demo): salon dla psów w Sittard. NL + EN + PL.
 // Fikcyjna firma: adres, ceny i opinie są przykładowe. Strony: src/pages/trimsalon/ (+ en/, pl/).
 
@@ -149,6 +150,7 @@ const cfg = {
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#fff4e8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -297,6 +299,7 @@ const cfg = {
     </footer>
     <div class="mbar"><a href={`tel:${tel}`}><Fragment set:html={PHONE} />{t.call}</a><a class="mbar__go" href="#afspraak">{t.book}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+    <DemoPrivacy lang={lang} biz="Trimsalon Pluis" map={false} />
   </body>
 </html>
 

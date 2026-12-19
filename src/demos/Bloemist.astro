@@ -1,5 +1,6 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Mos bloemenatelier (demo): kwiaciarnia w Maastricht (Jekerkwartier). NL + EN + PL.
 // Fikcyjna firma: adres, ceny i opinie są przykładowe. Strony: src/pages/bloemist/ (+ en/, pl/).
 
@@ -148,6 +149,7 @@ const cfg = {
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:image" content={new URL(img('hand.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#24372b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -307,6 +309,7 @@ const cfg = {
     </footer>
     <div class="mbar"><a href={`tel:${tel}`}><Fragment set:html={PHONE} />{t.call}</a><a class="mbar__go" href="#boeket">{t.order}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+    <DemoPrivacy lang={lang} biz="Mos" map={true} />
   </body>
 </html>
 

@@ -1,5 +1,6 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Kapsalon Kruin (demo): salon fryzjerski w Maastricht (Boschstraatkwartier). NL + EN + PL.
 // Fikcyjna firma: adres, ceny, zespół i opinie są przykładowe. Strony: src/pages/kapsalon/ (+ en/, pl/).
 
@@ -162,6 +163,7 @@ const cfg = {
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f6f1ea" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -325,6 +327,7 @@ const cfg = {
     </footer>
     <div class="mbar"><a href={`tel:${tel}`}>{t.call}</a><a class="mbar__go" href="#afspraak">{t.book}</a></div>
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+    <DemoPrivacy lang={lang} biz="Kapsalon Kruin" map={false} />
   </body>
 </html>
 

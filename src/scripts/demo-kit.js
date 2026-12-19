@@ -87,7 +87,11 @@ export function demoForm(form, { required = ['name', 'phone'], done, onDone } = 
       f.setAttribute('aria-invalid', String(bad));
       if (bad) ok = false;
     });
-    if (!ok) { form.querySelector('.is-bad')?.focus(); return; }
+    if (!ok) {
+      form.querySelector('.is-bad')?.focus();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) form.animate?.([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }], { duration: 360, easing: 'ease-out' });
+      return;
+    }
     onDone?.(form);
     const box = done || form.querySelector('[data-done]');
     if (box) { box.hidden = false; box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
