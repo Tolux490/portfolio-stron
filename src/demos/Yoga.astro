@@ -12,14 +12,22 @@ const telShow = '043 000 00 01';
 // rozkład: [godzina, typ, nauczyciel, minuty, wolne miejsca]; poziom wynika z typu
 const LEVEL = { vinyasa: 'all', lunch: 'all', hathaBeg: 'beg', yin: 'all', pilates: 'all', yinAdem: 'all', power: 'adv', rug: 'beg', hatha: 'all', herstel: 'all' };
 const WEEK = [
-  [['07:00', 'vinyasa', 'Iris', 60, 4], ['12:15', 'lunch', 'Bram', 45, 6], ['19:00', 'hathaBeg', 'Iris', 75, 2]],
+  [['07:00', 'vinyasa', 'Iris', 60, 4], ['12:15', 'lunch', 'Joris', 45, 6], ['19:00', 'hathaBeg', 'Iris', 75, 2]],
   [['09:30', 'yin', 'Noor', 75, 8], ['18:00', 'pilates', 'Sanne', 60, 0], ['20:00', 'yinAdem', 'Noor', 75, 5]],
-  [['07:00', 'power', 'Bram', 60, 3], ['12:15', 'lunch', 'Iris', 45, 7], ['19:00', 'rug', 'Sanne', 60, 1]],
-  [['09:30', 'hatha', 'Iris', 75, 7], ['18:00', 'vinyasa', 'Bram', 60, 5], ['20:00', 'yin', 'Noor', 75, 0]],
+  [['07:00', 'power', 'Joris', 60, 3], ['12:15', 'lunch', 'Iris', 45, 7], ['19:00', 'rug', 'Sanne', 60, 1]],
+  [['09:30', 'hatha', 'Iris', 75, 7], ['18:00', 'vinyasa', 'Joris', 60, 5], ['20:00', 'yin', 'Noor', 75, 0]],
   [['07:00', 'vinyasa', 'Iris', 60, 6], ['17:30', 'pilates', 'Sanne', 60, 4]],
-  [['09:00', 'hathaBeg', 'Iris', 75, 3], ['10:45', 'power', 'Bram', 75, 2]],
+  [['09:00', 'hathaBeg', 'Iris', 75, 3], ['10:45', 'power', 'Joris', 75, 2]],
   [['10:00', 'yin', 'Noor', 90, 6], ['17:00', 'herstel', 'Sanne', 75, 9]],
 ];
+
+
+// Signature: een ademhalingsgids (4 in, 4 vast, 6 uit). Alleen transform/opacity, stil zonder motion.
+const B = {
+  nl: { lab: 'Even tussendoor', h: 'Adem een minuut mee.', p: 'Zo begint elke les bij ons: vier tellen in, vier vasthouden, zes uit. Probeer het hier, met je schouders laag.', start: 'Begin', pause: 'Pauze', fase: ['Adem in', 'Houd vast', 'Adem uit'], ronde: (n) => `Ronde ${n} van 6`, klaar: 'Mooi. Zo voelt het begin van een les.', opnieuw: 'Nog een keer' },
+  en: { lab: 'A short pause', h: 'Breathe along for a minute.', p: 'Every class here starts like this: four counts in, hold for four, six out. Try it here, with your shoulders low.', start: 'Start', pause: 'Pause', fase: ['Breathe in', 'Hold', 'Breathe out'], ronde: (n) => `Round ${n} of 6`, klaar: 'Nice. That is how a class begins.', opnieuw: 'Once more' },
+  pl: { lab: 'Chwila przerwy', h: 'Pooddychaj z nami minutę.', p: 'Tak zaczyna się u nas każda lekcja: cztery na wdech, cztery zatrzymania, sześć na wydech. Spróbuj tutaj, z opuszczonymi ramionami.', start: 'Zacznij', pause: 'Pauza', fase: ['Wdech', 'Zatrzymaj', 'Wydech'], ronde: (n) => `Runda ${n} z 6`, klaar: 'Dobrze. Tak czuje się początek lekcji.', opnieuw: 'Jeszcze raz' },
+}[lang];
 
 const T = {
   nl: {
@@ -43,7 +51,7 @@ const T = {
     fLab: 'Eerste les', fH: 'Wat je kunt verwachten',
     first: [['Kom tien minuten eerder', 'Dan laten we je de studio zien en kies je rustig een plek.'], ['Neem niks mee', 'Matten, blokken, bolsters en dekens liggen klaar. Water kun je bij ons tappen.'], ['Vertel het als er iets is', 'Last van je rug, knie of zwanger? Zeg het voor de les, dan geven we je alternatieven. Yoga is geen behandeling: overleg bij klachten of een zwangerschap eerst met je huisarts, verloskundige of fysio.']],
     tLab: 'Docenten', tH: 'Wie je les geeft',
-    teachers: [['Iris', 'Hatha en vinyasa · RYT 500', 'Geeft al vijftien jaar les en legt elke houding uit alsof je hem voor het eerst doet.'], ['Noor', 'Yin en ademwerk · oud-fysiotherapeut', 'Was fysiotherapeut. Haar avondlessen zijn de beste manier om je week af te sluiten.'], ['Bram', 'Power vinyasa · RYT 200', 'Voor wie wil zweten. Streng op techniek, nooit op flexibiliteit.'], ['Sanne', 'Pilates en rugyoga · matpilates-docent', 'Specialist in lessen voor mensen die veel zitten.']],
+    teachers: [['Iris', 'Hatha en vinyasa · RYT 500', 'Geeft al vijftien jaar les en legt elke houding uit alsof je hem voor het eerst doet.'], ['Noor', 'Yin en ademwerk · oud-fysiotherapeut', 'Was fysiotherapeut. Haar avondlessen zijn de beste manier om je week af te sluiten.'], ['Joris', 'Power vinyasa · RYT 200', 'Voor wie wil zweten. Streng op techniek, nooit op flexibiliteit.'], ['Sanne', 'Pilates en rugyoga · matpilates-docent', 'Specialist in lessen voor mensen die veel zitten.']],
     rLab: 'Ervaringen', rH: 'Wat leden zeggen', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
     reviews: [['Na drie maanden twee keer per week voelt mijn rug na een werkdag een stuk soepeler.', 'Thomas, Wyck'], ['De groepen zijn echt klein. Iris kent na twee lessen je naam en weet waar je op moet letten.', 'Anna, Céramique'], ['Ik kwam voor de yin op zondagochtend en ben gebleven voor de hele sfeer.', 'Yara, Sint Pieter']],
     vLab: 'De studio', vH: 'Aan het water, vijf minuten van het station',
@@ -72,7 +80,7 @@ const T = {
     fLab: 'First class', fH: 'What to expect',
     first: [['Come ten minutes early', 'We’ll show you around and you can choose your spot without rushing.'], ['Bring nothing', 'Mats, blocks, bolsters and blankets are ready. You can refill your water here.'], ['Tell us if anything’s up', 'Back or knee trouble, or pregnant? Mention it before class and we’ll give you alternatives. Yoga is not treatment: with complaints or a pregnancy, check with your GP, midwife or physio first.']],
     tLab: 'Teachers', tH: 'Who teaches you',
-    teachers: [['Iris', 'Hatha and vinyasa · RYT 500', 'Has taught for fifteen years and explains every pose as if you’re doing it for the first time.'], ['Noor', 'Yin and breathwork · former physiotherapist', 'A former physiotherapist. Her evening classes are the best way to end your week.'], ['Bram', 'Power vinyasa · RYT 200', 'For those who want to sweat. Strict on technique, never on flexibility.'], ['Sanne', 'Pilates and back yoga · mat pilates instructor', 'Specialises in classes for people who sit a lot.']],
+    teachers: [['Iris', 'Hatha and vinyasa · RYT 500', 'Has taught for fifteen years and explains every pose as if you’re doing it for the first time.'], ['Noor', 'Yin and breathwork · former physiotherapist', 'A former physiotherapist. Her evening classes are the best way to end your week.'], ['Joris', 'Power vinyasa · RYT 200', 'For those who want to sweat. Strict on technique, never on flexibility.'], ['Sanne', 'Pilates and back yoga · mat pilates instructor', 'Specialises in classes for people who sit a lot.']],
     rLab: 'Reviews', rH: 'What members say', rNote: 'Sample comments for this concept site, not real clients.',
     reviews: [['After three months of going twice a week, my back feels a lot looser after a workday.', 'Thomas, Wyck'], ['The groups really are small. After two classes Iris knows your name and what to watch out for.', 'Anna, Céramique'], ['I came for the Sunday morning yin and stayed for the whole atmosphere.', 'Yara, Sint Pieter']],
     vLab: 'The studio', vH: 'By the water, five minutes from the station',
@@ -101,7 +109,7 @@ const T = {
     fLab: 'Pierwsze zajęcia', fH: 'Jak to wygląda',
     first: [['Przyjdź dziesięć minut wcześniej', 'Pokażemy Ci studio i spokojnie wybierzesz miejsce.'], ['Nic nie musisz zabierać', 'Maty, klocki, wałki i koce czekają na miejscu. Wodę można nalać u nas.'], ['Powiedz nam, jeśli coś dolega', 'Bolą plecy albo kolano, jesteś w ciąży? Powiedz przed zajęciami, a zaproponujemy inne warianty ćwiczeń. Joga nie jest leczeniem: przy dolegliwościach lub w ciąży najpierw skonsultuj się z lekarzem, położną lub fizjoterapeutą.']],
     tLab: 'Nauczyciele', tH: 'Kto prowadzi zajęcia',
-    teachers: [['Iris', 'Hatha i vinyasa · RYT 500', 'Uczy od piętnastu lat i tłumaczy każdą pozycję tak, jakby robiło się ją pierwszy raz.'], ['Noor', 'Yin i oddech · była fizjoterapeutka', 'Wcześniej fizjoterapeutka. Jej wieczorne zajęcia to najlepszy sposób na zakończenie tygodnia.'], ['Bram', 'Power vinyasa · RYT 200', 'Dla tych, którzy chcą się spocić. Wymagający, jeśli chodzi o technikę, nigdy o rozciągnięcie.'], ['Sanne', 'Pilates i joga na kręgosłup · instruktorka pilatesu', 'Specjalizuje się w zajęciach dla osób, które dużo siedzą.']],
+    teachers: [['Iris', 'Hatha i vinyasa · RYT 500', 'Uczy od piętnastu lat i tłumaczy każdą pozycję tak, jakby robiło się ją pierwszy raz.'], ['Noor', 'Yin i oddech · była fizjoterapeutka', 'Wcześniej fizjoterapeutka. Jej wieczorne zajęcia to najlepszy sposób na zakończenie tygodnia.'], ['Joris', 'Power vinyasa · RYT 200', 'Dla tych, którzy chcą się spocić. Wymagający, jeśli chodzi o technikę, nigdy o rozciągnięcie.'], ['Sanne', 'Pilates i joga na kręgosłup · instruktorka pilatesu', 'Specjalizuje się w zajęciach dla osób, które dużo siedzą.']],
     rLab: 'Opinie', rH: 'Co mówią nasi bywalcy', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
     reviews: [['Po trzech miesiącach, dwa razy w tygodniu, plecy po dniu pracy są dużo mniej sztywne.', 'Thomas, Wyck'], ['Grupy są naprawdę małe. Po dwóch zajęciach Iris zna Twoje imię i wie, na co masz uważać.', 'Anna, Céramique'], ['Przyszłam na niedzielną yin, a zostałam dla całej atmosfery.', 'Yara, Sint Pieter']],
     vLab: 'Studio', vH: 'Nad wodą, pięć minut od dworca',
@@ -162,6 +170,28 @@ const cfg = {
 
       <ul class="facts">{t.facts.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
 
+      <section class="adem" aria-labelledby="ademH">
+        <div class="wrap adem__in">
+          <div class="adem__txt">
+            <p class="lab">{B.lab}</p>
+            <h2 class="h2" id="ademH">{B.h}</h2>
+            <p class="adem__p">{B.p}</p>
+            <button type="button" class="btn btn--light adem__btn" data-adem-btn data-start={B.start} data-pause={B.pause} data-again={B.opnieuw}>{B.start}</button>
+          </div>
+          <div class="adem__vis" data-adem data-fase={JSON.stringify(B.fase)} data-klaar={B.klaar} data-ronde={B.ronde('{n}')}>
+            <div class="adem__ring adem__ring--3"></div>
+            <div class="adem__ring adem__ring--2"></div>
+            <div class="adem__bol" data-adem-bol></div>
+            <svg class="adem__klok" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" pathLength="1" /><circle class="adem__voort" data-adem-voort cx="100" cy="100" r="96" pathLength="1" /></svg>
+            <div class="adem__label">
+              <p class="adem__fase" data-adem-fase aria-live="polite">{B.fase[0]}</p>
+              <p class="adem__tel" data-adem-tel>4</p>
+              <p class="adem__ronde" data-adem-ronde>{B.ronde(1)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="sec" id="rooster">
         <div class="wrap">
           <div class="sched__head">
@@ -207,7 +237,7 @@ const cfg = {
 
       <section class="sec" id="eerste-les">
         <div class="wrap first">
-          <img class="first__img rv" src={img('zit.webp')} alt="" loading="lazy" />
+          <img class="first__img rv" src={img('hero.webp')} alt="" loading="lazy" />
           <div>
             <p class="lab rv">{t.fLab}</p>
             <h2 class="h2 rv">{t.fH}</h2>
@@ -427,6 +457,25 @@ const cfg = {
   .rv.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
   .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
+  /* ademhalingsgids */
+  .adem { background: var(--olive); color: #f3efe6; padding: clamp(4.5rem, 10vw, 8rem) 0; overflow: hidden; }
+  .adem .lab { color: #e3b394; }
+  .adem__in { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .adem__in { grid-template-columns: 1fr 1fr; } }
+  .adem__p { color: rgba(243, 239, 230, 0.8); max-width: 40ch; margin: 1rem 0 2rem; line-height: 1.65; }
+  .adem__btn { min-width: 8rem; }
+  .adem__vis { position: relative; width: min(100%, 26rem); aspect-ratio: 1; margin-inline: auto; display: grid; place-items: center; }
+  .adem__ring, .adem__bol { position: absolute; border-radius: 50%; }
+  .adem__ring--3 { inset: 0; border: 1px solid rgba(243, 239, 230, 0.12); }
+  .adem__ring--2 { inset: 14%; border: 1px solid rgba(243, 239, 230, 0.18); }
+  .adem__bol { inset: 22%; background: radial-gradient(circle at 38% 32%, #f6e3d3 0%, #d99a74 45%, #b0603a 100%); box-shadow: 0 30px 80px -20px rgba(40, 30, 20, 0.55), inset 0 -12px 40px rgba(120, 50, 20, 0.25); transform: scale(0.62); will-change: transform; }
+  .adem__klok { position: absolute; inset: 4%; width: 92%; height: 92%; transform: rotate(-90deg); fill: none; }
+  .adem__klok circle { stroke: rgba(243, 239, 230, 0.12); stroke-width: 1.2; }
+  .adem__klok .adem__voort { stroke: #f3efe6; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
+  .adem__label { position: relative; text-align: center; color: #2b2925; }
+  .adem__fase { font-family: var(--ff-d); font-size: clamp(1.15rem, 2.4vw, 1.5rem); transition: opacity 0.4s; }
+  .adem__tel { font-family: var(--ff-d); font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 1; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
+  .adem__ronde { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
 </style>
 
 <script>
@@ -496,4 +545,42 @@ const cfg = {
     $('[data-done]').hidden = false;
   });
   render();
+
+  // ---- ademhalingsgids ----
+  (() => {
+    const vis = document.querySelector<HTMLElement>('[data-adem]'); const btn = document.querySelector<HTMLButtonElement>('[data-adem-btn]');
+    if (!vis || !btn) return;
+    const bol = vis.querySelector<HTMLElement>('[data-adem-bol]')!, voort = vis.querySelector<SVGCircleElement>('[data-adem-voort]')!;
+    const faseEl = vis.querySelector<HTMLElement>('[data-adem-fase]')!, telEl = vis.querySelector<HTMLElement>('[data-adem-tel]')!, rondeEl = vis.querySelector<HTMLElement>('[data-adem-ronde]')!;
+    const FASE: string[] = JSON.parse(vis.dataset.fase || '[]');
+    const DUUR = [4, 4, 6], CYCLUS = 14, RONDES = 6;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t = 0, last = 0, raf = 0, loopt = false;
+    const ease = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2;
+    const teken = () => {
+      const ronde = Math.min(RONDES, Math.floor(t / CYCLUS) + 1), c = t % CYCLUS;
+      const f = c < 4 ? 0 : c < 8 ? 1 : 2, start = f === 0 ? 0 : f === 1 ? 4 : 8, p = (c - start) / DUUR[f];
+      const sc = f === 0 ? 0.62 + 0.38 * ease(p) : f === 1 ? 1 : 1 - 0.38 * ease(p);
+      if (!still) bol.style.transform = `scale(${sc})`;
+      voort.style.strokeDashoffset = String(1 - c / CYCLUS);
+      if (faseEl.textContent !== FASE[f]) faseEl.textContent = FASE[f];
+      telEl.textContent = String(Math.max(1, Math.ceil(DUUR[f] - (c - start))));
+      rondeEl.textContent = (vis.dataset.ronde || '').replace('{n}', String(ronde));
+    };
+    const stap = (now: number) => {
+      t += (now - last) / 1000; last = now;
+      if (t >= CYCLUS * RONDES) { stop(true); return; }
+      teken(); raf = requestAnimationFrame(stap);
+    };
+    const stop = (klaar = false) => {
+      loopt = false; cancelAnimationFrame(raf);
+      if (klaar) { t = 0; faseEl.textContent = vis.dataset.klaar || ''; telEl.textContent = '✓'; bol.style.transform = 'scale(0.62)'; voort.style.strokeDashoffset = '0'; btn.textContent = btn.dataset.again || ''; }
+      else btn.textContent = btn.dataset.start || '';
+    };
+    btn.addEventListener('click', () => {
+      if (loopt) { stop(); return; }
+      loopt = true; btn.textContent = btn.dataset.pause || ''; last = performance.now(); raf = requestAnimationFrame(stap);
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && loopt) stop(); });
+  })();
 </script>
