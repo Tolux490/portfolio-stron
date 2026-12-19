@@ -104,3 +104,26 @@ These were kept as they are:
    - Rebuild the hub thumbnails (`public/img/sites/<slug>-{nl,en,pl}.webp`, 960×600).
    - Run `npm run build`.
    - Check at 320, 375, 768 and 1440 px.
+
+## Design pass (December 2026, second round)
+
+Goal: demos that look hand made, not built from one template. Each site now has its own identity and one signature detail tied to its trade.
+
+| Demo | What changed | Signature detail |
+| --- | --- | --- |
+| Scheermes (barber) | Full redesign: ink and bone palette, Newsreader serif, editorial layout | Split-flap board with each barber's next free time; paper appointment card that gets stamped on booking |
+| Kern (trainer) | Full redesign: chalk and graphite, Archivo wide | Example 12-week squat chart that draws itself, with a week slider |
+| Kontur (real estate) | Honest claims (seller pays commission, no "41 days" median), team monograms, drawn office map | Purchase cost calculator: PCC, maximum notary fee + VAT, court fees, copies |
+| Kołodziej (mechanic) | Dark hero with the photo visible | "Where is the noise?" technical drawing; each spot adds the job to the estimate |
+| Adem (yoga) | Own studio photo for the first lesson, distinct teacher names | Breathe-along guide (4 in, 4 hold, 6 out) |
+| Bron (plumber) | One palette instead of neon orange, royal blue and navy: warm paper, slate ink, copper accent (copper like the pipes); bottom call bar icon fixed | Problem picker that says what to do now, rough cost and how fast |
+| OKTAN (garage) | Services as a numbered index instead of an icon grid; reviews without avatar cards | Pit-wall board with repair status per bay (marked as an example) |
+
+Shared, all demos (via `DemoLang` and `DemoPrivacy`):
+- Privacy dialog (`src/components/DemoPrivacy.astro`) on every demo with a contact form; a consent line is added automatically to forms that ask for name, phone or email.
+- Form errors shake the form and focus the first bad field (`demoForm` in `src/scripts/demo-kit.js`).
+- Safety net: visible focus ring where a demo sets none, `[hidden]` always hides, no sideways page scroll.
+- `twitter:card` on every demo.
+
+Checks: build OK; flow tests barb, kern, kruin, glans, mos, pluis pass; all demos at 390 px have no horizontal scroll and no page errors.
+Known gap: photos are still the repo stock set. Searching for new photos was blocked in this session.
