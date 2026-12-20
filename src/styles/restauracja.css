@@ -35,7 +35,7 @@
 
   /* Jeden minimalistyczny krój w całej stronie (Manrope). --serif zostawione jako alias. */
   --sans:  'Manrope', system-ui, -apple-system, sans-serif;
-  --serif: 'Manrope', system-ui, -apple-system, sans-serif;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --ease:  cubic-bezier(0.22, 0.61, 0.36, 1);
   --maxw:  1240px;
 }
@@ -74,7 +74,7 @@ h1, h2, h3, h4 {
   font-family: var(--serif);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.005em;
   margin: 0;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -105,7 +105,7 @@ p { margin: 0; text-wrap: pretty; }
   font-size: clamp(2.4rem, 6vw, 4.6rem);
   line-height: 1.02;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 .h2 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.025em; }
 .h3 { font-size: clamp(1.4rem, 2.8vw, 1.95rem); letter-spacing: -0.02em; }
@@ -216,10 +216,10 @@ body.menu-open .drawer { opacity: 1; visibility: visible; transform: none; }
 .hero__bg { position: absolute; inset: 0; z-index: 0; }
 .hero__bg img, .hero__bg .ph { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto !important; border: 0; }
 .hero__bg .ph { font-size: 0; }
-.hero__veil { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(14,12,10,0.82) 0%, rgba(14,12,10,0.34) 40%, rgba(14,12,10,0.6) 68%, rgba(14,12,10,0.96) 100%); }
+.hero__veil { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(14,12,10,0.6) 0%, rgba(14,12,10,0.08) 32%, rgba(14,12,10,0.38) 62%, rgba(14,12,10,0.92) 100%); }
 .hero__in { position: relative; z-index: 3; width: min(100% - 2.6rem, 60rem); }
 .hero__kicker { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--zloto); margin-bottom: 1.1rem; }
-.hero h1 { font-size: clamp(2.5rem, 6.6vw, 5.4rem); font-weight: 500; letter-spacing: -0.03em; }
+.hero h1 { font-size: clamp(2.5rem, 6.6vw, 5.4rem); font-weight: 500; letter-spacing: -0.005em; }
 .hero h1 em { font-style: normal; }
 .hero__lede { margin-top: 1.3rem; max-width: 40ch; color: var(--krem-2); font-size: clamp(1rem, 1.4vw, 1.15rem); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.9rem; }
@@ -442,6 +442,7 @@ body.menu-open .drawer { opacity: 1; visibility: visible; transform: none; }
 .consent { display: flex; gap: 0.75rem; margin-top: 1.4rem; cursor: pointer; }
 .consent input { margin-top: 0.25rem; accent-color: var(--zloto); flex: none; width: 1rem; height: 1rem; }
 .consent span { font-size: 0.78rem; line-height: 1.55; color: var(--cichy); }
+.rez-policy { font-size: 0.86rem; line-height: 1.6; color: var(--krem); border-left: 2px solid var(--zloto); padding-left: 0.9rem; margin: 0 0 1.2rem; }
 .klauzula { margin: 1.75rem 0; padding-top: 1.4rem; border-top: 1px solid var(--linia); }
 .klauzula p { font-size: 0.76rem; line-height: 1.6; color: var(--cichy); }
 .klauzula details { margin-top: 0.7rem; }
@@ -528,4 +529,3 @@ body { padding-bottom: 3.4rem; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq p { color: var(--cichy); padding-bottom: 1.4rem; max-width: 66ch; }
 /* przełącznik języka nad paskiem „Zadzwoń", gdy pasek jeszcze widać (1000–1079 px) */
-@media (min-width: 1000px) and (max-width: 1079px) { .dlang { bottom: 4.6rem !important; } }

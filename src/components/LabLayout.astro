@@ -7,7 +7,7 @@ import '@fontsource-variable/geist-mono';
 import '../styles/hub.css';
 import '../styles/lab.css';
 
-const { title, description, crumb, path } = Astro.props;
+const { title, description, crumb, path, proves } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const site = Astro.site ? Astro.site.origin : 'https://vervostudio.com';
 const og = new URL(`${b}/og/vervo.jpg`, Astro.site || 'https://vervostudio.com/').href;
@@ -48,6 +48,13 @@ const og = new URL(`${b}/og/vervo.jpg`, Astro.site || 'https://vervostudio.com/'
     </header>
     <main class="wrap">
       <slot />
+      {proves && (
+        <aside class="lab-hire">
+          <p class="lab-hire__k mono">What this shows</p>
+          <p>{proves}</p>
+          <a href={`${b}/#contact`}>Want something like this for your business? Get in touch →</a>
+        </aside>
+      )}
       <footer class="lab-foot mono">
         <span>Concept project by Anthony A. · Vervo Studio. All data is generated and fictional.</span>
         <a href={`${b}/#contact`}>Need something like this? Get in touch →</a>

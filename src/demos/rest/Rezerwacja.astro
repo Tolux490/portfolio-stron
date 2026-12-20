@@ -32,6 +32,7 @@ const t = en ? {
   openMaps: 'Open in Google Maps →',
   js: {
     required: 'This field is required', badPhone: 'Enter a valid phone number',
+    past: 'Choose today or a later date', closedDay: 'We are closed on Monday and Tuesday', sunLate: 'On Sunday the kitchen closes at 18:00, so the last table is at 17:00', tooSoon: 'For tonight, please call us',
     consent: 'Please tick the consent to data processing.', fix: 'Please complete the highlighted fields.',
     demo: 'Thank you! (demo mode, the request was not sent anywhere). Add a web3forms key to the business data to enable real sending.',
     sending: 'Sending…', ok: 'Thank you! Your request has arrived; we will confirm by phone the same working day.',
@@ -57,6 +58,7 @@ const t = en ? {
   openMaps: 'Otwórz w Google Maps →',
   js: {
     required: 'To pole jest wymagane', badPhone: 'Podaj poprawny numer telefonu',
+    past: 'Wybierz dzisiejszą lub późniejszą datę', closedDay: 'W poniedziałki i wtorki jest zamknięte', sunLate: 'W niedzielę kuchnia kończy o 18:00, ostatni stolik o 17:00', tooSoon: 'Na dziś wieczór prosimy o telefon',
     consent: 'Zaznacz zgodę na przetwarzanie danych.', fix: 'Uzupełnij zaznaczone pola.',
     demo: 'Dziękujemy! (tryb demo, prośba nie została nigdzie wysłana). Wpisz klucz web3forms w danych firmy, aby uruchomić realną wysyłkę.',
     sending: 'Wysyłanie…', ok: 'Dziękujemy! Prośba dotarła, potwierdzimy telefonicznie tego samego dnia roboczego.',
@@ -89,7 +91,7 @@ const t = en ? {
           </label>
           <label class="field">
             <span>{t.date}</span>
-            <input type="date" name="data" required />
+            <input type="date" name="data" required id="rezDate" />
           </label>
         </div>
 
@@ -129,15 +131,13 @@ const t = en ? {
         <div class="klauzula">
           {en ? (
             <p>
-              The controller of your data is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland,
-              tax ID (NIP) {biz.nip}. We process the data from this form only to accept and confirm your
+              The controller of your data is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland{biz.nip && `, tax ID (NIP) ${biz.nip}`}. We process the data from this form only to accept and confirm your
               booking. The legal basis is taking steps at your request before entering into a contract
               (Article 6(1)(b) GDPR) and our legitimate interest in contacting you (Article 6(1)(f) GDPR).
             </p>
           ) : (
             <p>
-              Administratorem Twoich danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city},
-              NIP {biz.nip}. Dane z formularza przetwarzamy wyłącznie po to, żeby przyjąć i potwierdzić
+              Administratorem Twoich danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city}{biz.nip && `, NIP ${biz.nip}`}. Dane z formularza przetwarzamy wyłącznie po to, żeby przyjąć i potwierdzić
               rezerwację. Podstawą są działania na Twoje żądanie przed zawarciem umowy
               (art. 6 ust. 1 lit. b RODO) oraz nasz uzasadniony interes w kontakcie (art. 6 ust. 1 lit. f RODO).
             </p>
@@ -170,6 +170,9 @@ const t = en ? {
           </label>
         </div>
 
+        <p class="rez-policy">{en
+          ? 'This is a booking request, not a confirmation: we call you back the same working day. For tasting dinners and groups of six or more we ask a deposit of 100 zł per person, deducted from the bill. Free to change or cancel up to 24 hours before; after that the deposit is kept.'
+          : 'To prośba o rezerwację, a nie potwierdzenie: oddzwonimy tego samego dnia roboczego. Przy kolacji degustacyjnej i grupach od sześciu osób prosimy o zadatek 100 zł od osoby, odliczany od rachunku. Zmiana lub odwołanie bez opłat do 24 godzin przed wizytą, później zadatek przepada.'}</p>
         <button class="btn btn--gold form__submit" type="submit" id="rezSubmit">{t.submit}</button>
         <p class="form__status" id="rezStatus" role="status" aria-live="polite"></p>
       </form>
@@ -212,6 +215,7 @@ const t = en ? {
 
   <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, nazwa: biz.name, L: t.js }}>
     const form = document.getElementById('rezForm');
+    const dMin = new Date(); document.getElementById('rezDate').min = `${dMin.getFullYear()}-${String(dMin.getMonth() + 1).padStart(2, '0')}-${String(dMin.getDate()).padStart(2, '0')}`;
     const status = document.getElementById('rezStatus');
     const submit = document.getElementById('rezSubmit');
 
@@ -247,6 +251,21 @@ const t = en ? {
       });
       const tel = form.querySelector('[name="telefon"]');
       if (tel?.value && tel.value.replace(/[^\d]/g, '').length < 9) { pokazBlad(tel, L.badPhone); ok = false; }
+      // daty: nie wstecz, pn–wt zamknięte, w niedzielę ostatni stolik 17:00, dziś tylko z wyprzedzeniem 2 h
+      const dIn = form.querySelector('[name="data"]'), gIn = form.querySelector('[name="godzina"]');
+      if (dIn.value) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const d = new Date(dIn.value + 'T00:00');
+        const wd = d.getDay();
+        if (d < today) { pokazBlad(dIn, L.past); ok = false; }
+        else if (wd === 1 || wd === 2) { pokazBlad(dIn, L.closedDay); ok = false; }
+        else if (gIn.value) {
+          const [h, m] = gIn.value.split(':').map(Number);
+          if (wd === 0 && h * 60 + m > 17 * 60) { pokazBlad(gIn, L.sunLate); ok = false; }
+          if (+d === +today && h * 60 + m < now.getHours() * 60 + now.getMinutes() + 120) { pokazBlad(gIn, L.tooSoon); ok = false; }
+        }
+      }
       const zgoda = form.querySelector('[name="zgoda"]');
       if (zgoda && !zgoda.checked) { status.textContent = L.consent; status.classList.add('is-err'); }
 

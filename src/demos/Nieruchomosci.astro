@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 // Kontur Nieruchomości (demo) w dwóch językach. Strony: src/pages/nieruchomosci/index.astro (PL)
 // i src/pages/nieruchomosci/en/index.astro (EN). Style i skrypt wspólne, różni się tylko tekst.
 import Foto from '../components/Foto.astro';
@@ -46,7 +45,7 @@ const ofertyPl = [
     id: 'cen-62', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Wołomin, centrum', cena: 549000,
     m: 62, pok: 3, pietro: '1/3', rok: '1998', fotos: ['kontur/m3-salon.webp', 'kontur/m3-pokoj.webp', 'kontur/m3-blok.webp'], rynek: 'wtórny',
     stan: 'do odświeżenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
-    opis: 'Trzy pokoje w kamienicy z 1998 roku, pierwsze piętro. Wysokie sufity, duże okna od strony ulicy. Mieszkanie wymaga odświeżenia — instalacje sprawne, do wymiany podłogi i kuchnia.',
+    opis: 'Trzy pokoje w kamienicy z 1998 roku, pierwsze piętro. Wysokie sufity, duże okna od strony ulicy. Mieszkanie wymaga odświeżenia: instalacje sprawne, do wymiany podłogi i kuchnia.',
     atuty: ['Wysokość 2,9 m', 'Piwnica 8 m²', 'Balkon', 'Niski czynsz'],
     okolica: [['Rynek', '200 m'], ['PKP Wołomin', '700 m'], ['Przychodnia', '450 m'], ['Liceum', '800 m']],
     agent: 'Marta Sienkiewicz', agentTel: '+48 123 456 789',
@@ -64,7 +63,7 @@ const ofertyPl = [
     id: 'kob-31', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Kobyłka', cena: 339000,
     m: 31, pok: 1, pietro: '2/5', rok: '2021', fotos: ['kontur/kawalerka.webp', 'kontur/kawalerka-kacik.webp', 'kontur/kawalerka-budynek.webp'], rynek: 'wtórny',
     stan: 'do wprowadzenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
-    opis: 'Kawalerka 31 m² w budynku z 2021 roku, drugie piętro z windą. Aneks kuchenny, duży balkon, okna na wschód. Idealna pod wynajem — czynsz najmu w okolicy to 1900–2200 zł.',
+    opis: 'Kawalerka 31 m² w budynku z 2021 roku, drugie piętro z windą. Aneks kuchenny, duży balkon, okna na wschód. Idealna pod wynajem: czynsz najmu w okolicy to 1900–2200 zł.',
     atuty: ['Balkon 5 m²', 'Winda', 'Rowerownia w budynku', 'Pod wynajem'],
     okolica: [['PKP Kobyłka', '800 m'], ['Sklep', '100 m'], ['Park', '450 m'], ['Szkoła', '700 m']],
     agent: 'Marta Sienkiewicz', agentTel: '+48 123 456 789',
@@ -73,7 +72,7 @@ const ofertyPl = [
     id: 'mar-118', kat: 'Dom', typ: 'Dom', gdzie: 'Marki', cena: 985000,
     m: 118, pok: 4, pietro: '—', rok: '2016', fotos: ['kontur/blizniak.webp', 'kontur/blizniak-salon.webp', 'kontur/blizniak-bryla.webp'], rynek: 'wtórny',
     stan: 'bardzo dobry', ogrzewanie: 'pompa ciepła', dostepne: 'od marca',
-    opis: 'Dom w zabudowie bliźniaczej z 2016 roku, działka 320 m². Pompa ciepła i fotowoltaika 6 kWp — rachunki za ogrzewanie poniżej 200 zł miesięcznie. Salon z wyjściem na taras, cztery sypialnie na piętrze.',
+    opis: 'Dom w zabudowie bliźniaczej z 2016 roku, działka 320 m². Pompa ciepła i fotowoltaika 6 kWp: rachunki za ogrzewanie poniżej 200 zł miesięcznie. Salon z wyjściem na taras, cztery sypialnie na piętrze.',
     atuty: ['Fotowoltaika 6 kWp', 'Pompa ciepła', 'Działka 320 m²', 'Dwa miejsca postojowe', 'Rekuperacja'],
     okolica: [['Trasa S8', '1,5 km'], ['Szkoła', '600 m'], ['Galeria handlowa', '2 km'], ['Przystanek', '300 m']],
     agent: 'Tomasz Rybak', agentTel: '+48 123 456 788',
@@ -124,7 +123,7 @@ const oferty = en ? ofertyPl.map((o) => ({ ...o, ...ofertyEn[o.id] })) : ofertyP
 
 const T = {
   pl: {
-    title: 'Kontur — nieruchomości w powiecie wołomińskim',
+    title: 'Kontur: nieruchomości w powiecie wołomińskim',
     desc: 'Biuro nieruchomości w Wołominie. Mieszkania, domy i działki. Prowizja 2% + VAT, umowa na trzy miesiące. Umów oglądanie online.',
     ogDesc: 'Mieszkania, domy i działki. Prowizja 2% + VAT, umowa na trzy miesiące.',
     nav: ['Oferty', 'Zasady', 'Zespół', 'Umów oglądanie'],
@@ -132,8 +131,10 @@ const T = {
     kicker: 'Biuro nieruchomości · Wołomin',
     h1: ['Sprzedajemy nieruchomości', 'w powiecie wołomińskim.'],
     lede: 'Jedna stawka, umowa na trzy miesiące, bez automatycznego przedłużania. Sześć nieruchomości w aktualnej sprzedaży.',
-    seeOffers: 'Zobacz oferty',
-    stats: ['ofert w sprzedaży', 'prowizji + VAT, płatne po akcie', 'dni — mediana do aktu w 2025', 'gmin, w których pracujemy'],
+    seeOffers: 'Kupuję: zobacz oferty', sell: 'Sprzedaję: bezpłatna wycena',
+    stats: ['ofert w sprzedaży', 'prowizji + VAT, płatne po akcie', 'umowa, bez automatycznego przedłużania', 'gmin, w których pracujemy'],
+    heroAlt: 'Dom w zabudowie bliźniaczej pod Wołominem',
+    val: { label: 'Sprzedajesz?', h: ['Bezpłatna wycena', 'w ciągu 48 godzin.'], lede: 'Podaj kilka danych. Oddzwonimy, umówimy oględziny i przygotujemy wycenę z porównaniem do transakcji z okolicy. Bez zobowiązań.', type: 'Rodzaj', types: ['Mieszkanie', 'Dom', 'Działka'], where: 'Miejscowość i ulica', area: 'Powierzchnia (m²)', phone: 'Telefon', send: 'Poproś o wycenę', done: 'Dziękujemy. To prośba o kontakt: oddzwonimy w ciągu dnia roboczego. (Wersja pokazowa, nic nie zostało wysłane.)', bad: 'Uzupełnij miejscowość i poprawny numer telefonu.' },
     offersLabel: 'Oferty', offersH2: 'W sprzedaży',
     filterLabel: 'Filtruj oferty', chips: ['Wszystkie', 'Mieszkania', 'Domy', 'Działki'], saved: 'Zapisane',
     upTo: 'Do', priceLabel: 'Maksymalna cena', sort: 'Sortuj',
@@ -142,18 +143,18 @@ const T = {
     details: 'Zobacz szczegóły', save: 'Zapisz ofertę',
     area: 'Powierzchnia', rooms: 'Pokoje', floor: 'Piętro', perM: 'Cena za m²',
     more: 'Szczegóły →', compare: 'Do porównania',
-    empty: 'Żadna oferta nie spełnia tych kryteriów. Zmień filtr albo zadzwoń — mamy też oferty przed publikacją.',
+    empty: 'Żadna oferta nie spełnia tych kryteriów. Zmień filtr albo zadzwoń: mamy też oferty przed publikacją.',
     fine: 'Ceny ofertowe. Zdjęcia i opisy publikujemy wyłącznie za pisemną zgodą właściciela.',
     rulesLabel: 'Zasady', rulesH2: 'Cztery liczby zamiast czterech akapitów.',
     zasady: [
-      { t: '2% + VAT', d: 'Jedna stawka od ceny transakcyjnej, płatna po akcie notarialnym. Bez opłat wstępnych i bez opłat za odstąpienie.' },
+      { t: '2% + VAT', d: 'Jedna stawka od ceny transakcyjnej, płaci sprzedający, po akcie notarialnym. Kupujący nie płaci nam prowizji. Bez opłat wstępnych i bez opłat za odstąpienie.' },
       { t: '3 miesiące', d: 'Umowa na czas określony, bez klauzuli automatycznego przedłużenia. Po tym terminie decydujesz od nowa.' },
       { t: '7 dni', d: 'Tyle zajmuje przygotowanie oferty: sprawdzenie księgi wieczystej, zdjęcia, opis, publikacja na portalach.' },
-      { t: '41 dni', d: 'Mediana czasu od podpisania umowy pośrednictwa do aktu notarialnego w 2025 roku.' },
+      { t: '1 osoba', d: 'Jeden opiekun prowadzi ofertę od pierwszego telefonu do aktu. Wiesz, do kogo dzwonić, i nikt nie przekazuje sprawy dalej.' },
     ],
     teamLabel: 'Zespół', teamH2: ['Dzwonisz do osoby,', 'która prowadzi daną nieruchomość.'],
     teamLede: 'Bez centrali i bez przekierowań. Każda oferta ma jednego opiekuna od pierwszego telefonu do aktu.',
-    roles: ['Mieszkania — Wołomin, Kobyłka', 'Domy i działki — powiat wołomiński'],
+    roles: ['Mieszkania, Wołomin, Kobyłka', 'Domy i działki, powiat wołomiński'],
     viewLabel2: 'Oglądanie', viewH2: ['Wybierz termin,', 'potwierdzimy telefonicznie.'],
     viewLede: 'Oglądania prowadzimy od poniedziałku do piątku oraz w soboty po ustaleniu. Odpowiadamy tego samego dnia roboczego.',
     viewAlt: 'Wolisz od razu porozmawiać?',
@@ -163,11 +164,11 @@ const T = {
       name: 'Imię i nazwisko', phone: 'Telefon', email: 'E-mail', optional: '(opcjonalnie)', notes: 'Uwagi',
       notesPh: 'Np. interesuje mnie też garaż, mogę tylko po 16:00',
       more: 'Rozwiń pełną informację', privacy: 'polityka prywatności',
-      consent: 'Chcę dostawać powiadomienia o nowych ofertach dopasowanych do moich kryteriów. Zgoda dobrowolna, możesz ją wycofać w każdej chwili — nie wpływa na umówienie oglądania.',
+      consent: 'Chcę dostawać powiadomienia o nowych ofertach dopasowanych do moich kryteriów. Zgoda dobrowolna, możesz ją wycofać w każdej chwili: nie wpływa na umówienie oglądania.',
       submit: 'Umów oglądanie',
     },
     officeLabel: 'Biuro',
-    mapNote: ['Mapa Google ładuje się po kliknięciu —', 'strona nie zapisuje cookies bez Twojej decyzji.'],
+    mapNote: ['Mapa Google ładuje się po kliknięciu:', 'strona nie zapisuje cookies bez Twojej decyzji.'],
     showMap: 'Pokaż mapę',
     credit: 'Realizacja · Vervo Studio ↗', privacy: 'Polityka prywatności',
     porNone: 'Wybrano 0', clear: 'Wyczyść', compareBtn: 'Porównaj',
@@ -180,20 +181,20 @@ const T = {
       data: 'Dane nieruchomości', area: 'Powierzchnia', rooms: 'Pokoje', floor: 'Piętro', year: 'Rok / status',
       cond: 'Stan', heating: 'Ogrzewanie', perks: 'Atuty', around: 'Okolica',
       loan: 'Szacunkowa rata kredytu', deposit: 'Wkład własny', term: 'Okres', rate: 'Oprocentowanie', monthly: 'Rata miesięczna',
-      loanNote: 'Wyliczenie orientacyjne, rata równa, bez ubezpieczeń, prowizji i kosztów okołokredytowych. Nie stanowi oferty w rozumieniu Kodeksu cywilnego ani doradztwa finansowego — zdolność kredytową ocenia bank.',
+      loanNote: 'Wyliczenie orientacyjne, rata równa, bez ubezpieczeń, prowizji i kosztów okołokredytowych. Nie stanowi oferty w rozumieniu Kodeksu cywilnego ani doradztwa finansowego: zdolność kredytową ocenia bank.',
       agent: 'Opiekun oferty', book: 'Umów oglądanie', call: 'Zadzwoń',
       cmp: 'Porównanie', side: 'obok siebie', price: 'Cena', perM: 'Cena za m²', availableCol: 'Dostępne',
       cmpNote: 'Kropką oznaczyliśmy najkorzystniejszą wartość w wierszu tam, gdzie da się ją policzyć.',
       req: ['Wybierz nieruchomość', 'Podaj dzień', 'Wybierz godzinę', 'Podaj imię i nazwisko', 'Podaj numer telefonu'],
       badPhone: 'Numer wygląda na niepełny', badMail: 'Sprawdź adres e-mail', fix: 'Uzupełnij zaznaczone pola.',
-      demo: 'Tryb pokazowy — formularz działa poprawnie, ale wiadomość nie została wysłana. Po podaniu klucza usługi trafi na {mail}.',
+      demo: 'Tryb pokazowy: formularz działa poprawnie, ale wiadomość nie została wysłana. Po podaniu klucza usługi trafi na {mail}.',
       sending: 'Wysyłam…', ok: 'Dziękujemy. Potwierdzimy termin telefonicznie w ciągu dnia roboczego.',
       fail: 'Nie udało się wysłać. Zadzwoń albo napisz na {mail}.',
       mapTitle: 'Mapa dojazdu do biura Kontur Nieruchomości',
     },
   },
   en: {
-    title: 'Kontur — real estate in the Wołomin area',
+    title: 'Kontur: real estate in the Wołomin area',
     desc: 'A real estate agency in Wołomin, near Warsaw. Apartments, houses and building plots. 2% + VAT commission, a three-month agreement. Book a viewing online.',
     ogDesc: 'Apartments, houses and building plots. 2% + VAT commission, a three-month agreement.',
     nav: ['Listings', 'Terms', 'Team', 'Book a viewing'],
@@ -201,8 +202,10 @@ const T = {
     kicker: 'Real estate agency · Wołomin',
     h1: ['We sell property', 'in the Wołomin area.'],
     lede: 'One flat rate, a three-month agreement, no automatic renewal. Six properties currently for sale.',
-    seeOffers: 'See listings',
-    stats: ['listings for sale', 'commission + VAT, paid after completion', 'days — median to completion in 2025', 'municipalities we cover'],
+    seeOffers: 'Buying: see listings', sell: 'Selling: free valuation',
+    stats: ['listings for sale', 'commission + VAT, paid after completion', 'agreement, no automatic renewal', 'municipalities we cover'],
+    heroAlt: 'A semi-detached house near Wołomin',
+    val: { label: 'Selling?', h: ['A free valuation', 'within 48 hours.'], lede: 'Give us a few details. We call back, arrange a viewing and prepare a valuation compared with recent sales nearby. No obligation.', type: 'Type', types: ['Apartment', 'House', 'Plot'], where: 'Town and street', area: 'Floor area (m²)', phone: 'Phone', send: 'Request a valuation', done: 'Thank you. This is a request for contact: we will call back within one working day. (Demo version, nothing was sent.)', bad: 'Please add the town and a valid phone number.' },
     offersLabel: 'Listings', offersH2: 'For sale',
     filterLabel: 'Filter listings', chips: ['All', 'Apartments', 'Houses', 'Plots'], saved: 'Saved',
     upTo: 'Up to', priceLabel: 'Maximum price', sort: 'Sort',
@@ -211,18 +214,18 @@ const T = {
     details: 'See details', save: 'Save listing',
     area: 'Area', rooms: 'Rooms', floor: 'Floor', perM: 'Price per m²',
     more: 'Details →', compare: 'Compare',
-    empty: 'No listing matches these filters. Change the filter or give us a call — we also have properties that are not published yet.',
+    empty: 'No listing matches these filters. Change the filter or give us a call: we also have properties that are not published yet.',
     fine: 'Asking prices. We publish photos and descriptions only with the owner\'s written consent.',
     rulesLabel: 'Terms', rulesH2: 'Four numbers instead of four paragraphs.',
     zasady: [
-      { t: '2% + VAT', d: 'One rate on the final sale price, paid after the notarial deed is signed. No upfront fees and no fees for pulling out.' },
+      { t: '2% + VAT', d: 'One rate on the final sale price, paid by the seller after the notarial deed is signed. Buyers pay us no commission. No upfront fees and no fees for pulling out.' },
       { t: '3 months', d: 'A fixed-term agreement with no automatic renewal clause. After that, you decide again.' },
       { t: '7 days', d: 'The time it takes to prepare a listing: land register check, photos, description and publication on property portals.' },
-      { t: '41 days', d: 'Median time from signing the agency agreement to the notarial deed in 2025.' },
+      { t: '1 person', d: 'One agent handles the listing from the first call to the deed. You know who to call, and nobody passes your file on.' },
     ],
     teamLabel: 'Team', teamH2: ['You call the person', 'who handles that property.'],
     teamLede: 'No switchboard and no transfers. Every listing has one agent from the first call to completion.',
-    roles: ['Apartments — Wołomin, Kobyłka', 'Houses and plots — Wołomin county'],
+    roles: ['Apartments, Wołomin, Kobyłka', 'Houses and plots, Wołomin county'],
     viewLabel2: 'Viewings', viewH2: ['Pick a time,', 'we confirm by phone.'],
     viewLede: 'We run viewings Monday to Friday, and on Saturdays by arrangement. We reply on the same working day.',
     viewAlt: 'Rather talk right away?',
@@ -236,7 +239,7 @@ const T = {
       submit: 'Book a viewing',
     },
     officeLabel: 'Office',
-    mapNote: ['The Google map loads only after you click —', 'the page sets no cookies without your choice.'],
+    mapNote: ['The Google map loads only after you click:', 'the page sets no cookies without your choice.'],
     showMap: 'Show map',
     credit: 'Website · Vervo Studio ↗', privacy: 'Privacy policy',
     porNone: '0 selected', clear: 'Clear', compareBtn: 'Compare',
@@ -255,7 +258,7 @@ const T = {
       cmpNote: 'A dot marks the best value in each row where it can be calculated.',
       req: ['Choose a property', 'Pick a day', 'Choose a time', 'Enter your full name', 'Enter your phone number'],
       badPhone: 'The number looks incomplete', badMail: 'Check the email address', fix: 'Please complete the highlighted fields.',
-      demo: 'Demo mode — the form works, but the message was not sent. Once a service key is added, it will go to {mail}.',
+      demo: 'Demo mode: the form works, but the message was not sent. Once a service key is added, it will go to {mail}.',
       sending: 'Sending…', ok: 'Thank you. We will confirm the time by phone within one working day.',
       fail: 'Sending failed. Please call us or write to {mail}.',
       mapTitle: 'Map to the Kontur Nieruchomości office',
@@ -263,6 +266,29 @@ const T = {
   },
 };
 const t = T[lang];
+const K = {
+  pl: {
+    label: 'Dla kupujących', h: 'Ile naprawdę kosztuje zakup?',
+    lede: 'Do ceny mieszkania dochodzą podatek, notariusz i sąd. Policz to przed oglądaniem, nie po.',
+    price: 'Cena nieruchomości', market: 'Rynek', markets: ['Wtórny', 'Pierwotny'],
+    loan: 'Kupuję na kredyt (wpis hipoteki)', first: 'Pierwsze mieszkanie lub dom (zwolnienie z PCC)',
+    rows: { pcc: 'Podatek PCC 2%', notary: 'Notariusz, maks. taksa + 23% VAT', court: 'Opłaty sądowe (księga wieczysta)', copies: 'Wypisy aktu, ok.', agency: 'Prowizja Kontur dla kupującego' },
+    sum: 'Koszty razem, orientacyjnie', all: 'Z ceną nieruchomości',
+    fine: 'Wyliczenie orientacyjne: maksymalna taksa notarialna z rozporządzenia, opłaty sądowe według stawek stałych. Dokładne kwoty poda notariusz. Zwolnienie z PCC ma warunki, sprawdzimy je przy umowie.',
+    zl: (n) => `${n.toLocaleString('pl-PL')} zł`,
+  },
+  en: {
+    label: 'For buyers', h: 'What does buying really cost?',
+    lede: 'On top of the price come tax, the notary and the land register. Work it out before the viewing, not after.',
+    price: 'Property price', market: 'Market', markets: ['Resale', 'New build'],
+    loan: 'Buying with a mortgage (mortgage entry)', first: 'First home (PCC tax exemption)',
+    rows: { pcc: 'PCC tax 2%', notary: 'Notary, max. fee + 23% VAT', court: 'Court fees (land register)', copies: 'Copies of the deed, approx.', agency: 'Kontur commission for buyers' },
+    sum: 'Total costs, approx.', all: 'Including the price',
+    fine: 'Rough estimate: the maximum notary fee set by regulation and fixed court fees. The notary gives the exact amounts. The PCC exemption has conditions, we check them before the deed.',
+    zl: (n) => `PLN ${n.toLocaleString('en-GB')}`,
+  },
+}[lang];
+
 
 const nawigacja = ['#oferty', '#zasady', '#zespol', '#oglad'].map((href, i) => ({ href, label: t.nav[i] }));
 const zespol = [
@@ -307,8 +333,8 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   </head>
 
   <body>
-    <Curtain />
-    <header class="hdr" id="hdr">
+    <DemoLang lang={lang} pl={`${plRoot}/`} en={`${plRoot}/en/`} />
+    <header class="hdr" id="hdr" data-cb>
       <div class="wrap hdr__in">
         <a class="hdr__mark" href="#gora">Kontur</a>
         <nav class="hdr__nav" aria-label={t.navLabel}>
@@ -325,14 +351,18 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
         <h1>{t.h1[0]}<br />{t.h1[1]}</h1>
         <div class="hero__stopa">
           <p class="hero__lede">{t.lede}</p>
-          <a class="btn btn--pelny" href="#oferty">{t.seeOffers}</a>
+          <div class="hero__cta">
+            <a class="btn btn--pelny" href="#oferty">{t.seeOffers}</a>
+            <a class="btn" href="#wycena">{t.sell}</a>
+          </div>
         </div>
+        <div class="hero__foto"><Foto src="kontur/blizniak.webp" alt={t.heroAlt} ratio="21/9" label={t.heroAlt} eager={true} /></div>
       </div>
       <div class="hero__pasek">
         <div class="wrap hero__liczby">
           <div><span class="hero__l-wart" id="liczbaOfert">6</span><span class="hero__l-opis">{t.stats[0]}</span></div>
           <div><span class="hero__l-wart">2%</span><span class="hero__l-opis">{t.stats[1]}</span></div>
-          <div><span class="hero__l-wart">41</span><span class="hero__l-opis">{t.stats[2]}</span></div>
+          <div><span class="hero__l-wart">{en ? '3 mo.' : '3 mies.'}</span><span class="hero__l-opis">{t.stats[2]}</span></div>
           <div><span class="hero__l-wart">5</span><span class="hero__l-opis">{t.stats[3]}</span></div>
         </div>
       </div>
@@ -386,7 +416,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
             <article class="oferta reveal" data-typ={o.kat} data-cena={o.cena} data-m={o.m} data-id={o.id}>
               <div class="oferta__media">
                 <button class="oferta__otworz" type="button" data-otworz={o.id} aria-label={`${t.details}: ${o.typ}, ${o.gdzie}`}>
-                  <Foto src={o.fotos[0]} alt={`${o.typ} — ${o.gdzie}`} ratio="3/2" label={`${o.typ} · ${o.gdzie}`} />
+                  <Foto src={o.fotos[0]} alt={`${o.typ}, ${o.gdzie}`} ratio="3/2" label={`${o.typ} · ${o.gdzie}`} />
                 </button>
                 <button class="serce" type="button" data-serce={o.id} aria-label={t.save} aria-pressed="false">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -438,6 +468,68 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       </div>
     </section>
 
+
+    <!-- ============ KOSZTY ZAKUPU (kupujący) ============ -->
+    <section id="koszty" class="band koszt">
+      <div class="wrap koszt__in">
+        <div class="reveal">
+          <p class="label">{K.label}</p>
+          <h2 class="h2">{K.h}</h2>
+          <p class="lede">{K.lede}</p>
+          <form class="koszt__form" id="kosztForm" onsubmit="return false">
+            <label class="kpole"><span>{K.price}</span><input id="kCena" inputmode="numeric" value="465 000" aria-describedby="kCenaS" /><em id="kCenaS">zł</em></label>
+            <input class="krange" id="kSuwak" type="range" min="150000" max="2000000" step="5000" value="465000" aria-label={K.price} />
+            <fieldset class="kseg"><legend>{K.market}</legend>
+              <label><input type="radio" name="rynek" value="wt" checked /><span>{K.markets[0]}</span></label>
+              <label><input type="radio" name="rynek" value="pi" /><span>{K.markets[1]}</span></label>
+            </fieldset>
+            <label class="kcheck"><input type="checkbox" id="kKredyt" checked /><span>{K.loan}</span></label>
+            <label class="kcheck" id="kPierwszeW"><input type="checkbox" id="kPierwsze" /><span>{K.first}</span></label>
+          </form>
+        </div>
+        <div class="koszt__wynik reveal" aria-live="polite">
+          <div class="kbar" aria-hidden="true"><i data-k="pcc"></i><i data-k="notariusz"></i><i data-k="sad"></i><i data-k="wypisy"></i></div>
+          <dl class="krows">
+            <div data-row="pcc"><dt><i class="kdot kdot--1"></i>{K.rows.pcc}</dt><dd data-v="pcc"></dd></div>
+            <div data-row="notariusz"><dt><i class="kdot kdot--2"></i>{K.rows.notary}</dt><dd data-v="notariusz"></dd></div>
+            <div data-row="sad"><dt><i class="kdot kdot--3"></i>{K.rows.court}</dt><dd data-v="sad"></dd></div>
+            <div data-row="wypisy"><dt><i class="kdot kdot--4"></i>{K.rows.copies}</dt><dd data-v="wypisy"></dd></div>
+            <div><dt>{K.rows.agency}</dt><dd>{lang === 'en' ? 'PLN 0' : '0 zł'}</dd></div>
+          </dl>
+          <p class="ksum"><span>{K.sum}</span><b id="kSuma">–</b></p>
+          <p class="ksum ksum--all"><span>{K.all}</span><b id="kRazem">–</b></p>
+          <p class="kfine">{K.fine}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WYCENA (sprzedający) ============ -->
+    <section id="wycena" class="band band--ciemny">
+      <div class="wrap oglad">
+        <div class="reveal">
+          <p class="label">{t.val.label}</p>
+          <h2 class="h2">{t.val.h[0]}<br />{t.val.h[1]}</h2>
+          <p class="lede">{t.val.lede}</p>
+        </div>
+        <form class="form reveal" id="formWycena" novalidate>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.type}</span><select name="rodzaj">{t.val.types.map((x) => <option>{x}</option>)}</select></label>
+          </div>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.where}</span><input name="adres" autocomplete="street-address" required /></label>
+          </div>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.area}</span><input name="metraz" inputmode="numeric" /></label>
+          </div>
+          <div class="form__rzad">
+            <label class="pole"><span>{t.val.phone}</span><input name="telefon" type="tel" autocomplete="tel" required /></label>
+          </div>
+          <button class="btn btn--jasny" type="submit">{t.val.send}</button>
+          <p class="wyc__stat" id="wycStat" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- ============ ZESPÓŁ ============ -->
     <section id="zespol" class="band">
       <div class="wrap zespol">
@@ -449,6 +541,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
         <div class="zespol__osoby">
           {zespol.map((o) => (
             <div class="osoba reveal">
+              <span class="osoba__mono" aria-hidden="true">{o.imie.split(' ').map((x) => x[0]).join('')}</span>
               <h3>{o.imie}</h3>
               <p>{o.rola}</p>
               <a href={`tel:${o.tel.replace(/[^+\d]/g, '')}`}>{o.tel}</a>
@@ -477,7 +570,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
               <select name="nieruchomosc" id="polaNieruchomosc" required>
                 <option value="">{t.f.pick}</option>
                 {oferty.map((o) => (
-                  <option value={o.id}>{o.typ} — {o.gdzie}</option>
+                  <option value={o.id}>{o.typ} · {o.gdzie}</option>
                 ))}
                 <option value="inne">{t.f.other}</option>
               </select>
@@ -527,16 +620,14 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
           <div class="klauzula">
             {en ? (
               <p>
-                The controller of your data is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland,
-                tax ID (NIP) {biz.nip}. We process the data from this form only to arrange and confirm
+                The controller of your data is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland{biz.nip && `, tax ID (NIP) ${biz.nip}`}. We process the data from this form only to arrange and confirm
                 the viewing. The legal basis is taking steps at your request before entering into a contract
                 (Article 6(1)(b) GDPR) and our legitimate interest in corresponding with you (Article 6(1)(f) GDPR).
               </p>
             ) : (
               <p>
-                Administratorem Twoich danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city},
-                NIP {biz.nip}. Dane z tego formularza przetwarzamy wyłącznie po to, żeby umówić
-                i potwierdzić oglądanie — podstawą są działania podejmowane na Twoje żądanie przed
+                Administratorem Twoich danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city}{biz.nip && `, NIP ${biz.nip}`}. Dane z tego formularza przetwarzamy wyłącznie po to, żeby umówić
+                i potwierdzić oglądanie: podstawą są działania podejmowane na Twoje żądanie przed
                 zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz nasz prawnie uzasadniony interes
                 w prowadzeniu korespondencji (art. 6 ust. 1 lit. f RODO).
               </p>
@@ -594,6 +685,15 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
           </div>
         </div>
         <div class="mapa reveal" id="mapa" data-src={mapEmbed}>
+          <svg class="mapa__rys" viewBox="0 0 480 360" aria-hidden="true">
+            <rect width="480" height="360" fill="#f1f1ee" />
+            <g stroke="#dcdcd7" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 120 C 140 110, 260 160, 480 140" /><path d="M210 0 L 250 360" /><path d="M0 260 L 480 230" /></g>
+            <g stroke="#e6e6e2" stroke-width="5" fill="none"><path d="M60 0v360M120 0v360M330 0v360M400 0v360M0 60h480M0 190h480M0 320h480" /></g>
+            <path d="M0 300 L 480 285" stroke="#101112" stroke-width="2" stroke-dasharray="10 6" fill="none" />
+            <text x="16" y="292" class="mapa__t">PKP</text>
+            <circle cx="232" cy="150" r="9" fill="#101112" /><circle cx="232" cy="150" r="22" fill="none" stroke="#101112" stroke-width="1.2" class="mapa__puls" />
+            <text x="250" y="140" class="mapa__t mapa__t--b">Kontur</text><text x="250" y="156" class="mapa__t">ul. Legionów 8/3</text>
+          </svg>
           <div class="mapa__zaslepka" id="mapaZaslepka">
             <p>{t.mapNote[0]}<br />{t.mapNote[1]}</p>
             <button class="btn btn--pelny" id="mapaPokaz" type="button">{t.showMap}</button>
@@ -604,7 +704,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
     <footer class="stopka">
       <div class="wrap stopka__dol">
-        <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city} · {biz.phone}</span>
+        <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city} · {biz.phone}</span>
         <span><a href={`${base}/${en ? '' : 'pl/'}`}>{t.credit}</a> &nbsp;·&nbsp; <a href={`${root}/polityka-prywatnosci/`}>{t.privacy}</a></span>
       </div>
     </footer>
@@ -634,9 +734,79 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       <a href={`tel:${tel}`}>{t.call}</a>
     </div>
 
-    <DemoLang lang={lang} pl={`${plRoot}/`} en={`${plRoot}/en/`} />
-  </body>
+    <script define:vars={{ V: t.val }}>
+    const wf = document.getElementById('formWycena');
+    wf?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = wf.adres.value.trim().length > 2 && wf.telefon.value.replace(/\D/g, '').length >= 9;
+      wf.adres.setAttribute('aria-invalid', String(wf.adres.value.trim().length <= 2));
+      wf.telefon.setAttribute('aria-invalid', String(wf.telefon.value.replace(/\D/g, '').length < 9));
+      document.getElementById('wycStat').textContent = ok ? V.done : V.bad;
+    });
+  </script>
+</body>
 </html>
+
+
+<script define:vars={{ KL: lang }}>
+  // koszty zakupu: PCC, maksymalna taksa notarialna (rozporządzenie MS), opłaty sądowe
+  (function () {
+    var f = document.getElementById('kosztForm'); if (!f) return;
+    var loc = KL === 'en' ? 'en-GB' : 'pl-PL';
+    var zl = function (n) { var s = Math.round(n).toLocaleString(loc); return KL === 'en' ? 'PLN ' + s : s + ' zł'; };
+    var cenaEl = document.getElementById('kCena'), suwak = document.getElementById('kSuwak');
+    var taksa = function (v) {
+      if (v <= 3000) return 100;
+      if (v <= 10000) return 100 + 0.03 * (v - 3000);
+      if (v <= 30000) return 310 + 0.02 * (v - 10000);
+      if (v <= 60000) return 710 + 0.01 * (v - 30000);
+      if (v <= 1000000) return 1010 + 0.004 * (v - 60000);
+      if (v <= 2000000) return 4770 + 0.002 * (v - 1000000);
+      return Math.min(10000, 6770 + 0.0025 * (v - 2000000));
+    };
+    var shown = {};
+    var roll = function (el, key, to) {
+      var from = shown[key] == null ? to : shown[key]; shown[key] = to;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { el.textContent = zl(to); return; }
+      var t0 = performance.now();
+      (function step(t) { var p = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - p, 3); el.textContent = zl(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+    };
+    var parse = function () { var n = parseInt(cenaEl.value.replace(/\D/g, ''), 10); return isFinite(n) ? Math.max(0, Math.min(n, 50000000)) : 0; };
+    var calc = function () {
+      var cena = parse();
+      var wt = f.rynek.value === 'wt';
+      document.getElementById('kPierwszeW').hidden = !wt;
+      var pierwsze = wt && document.getElementById('kPierwsze').checked;
+      var v = {
+        pcc: wt && !pierwsze ? cena * 0.02 : 0,
+        notariusz: cena ? taksa(cena) * 1.23 : 0,
+        sad: cena ? 200 + (wt ? 0 : 100) + (document.getElementById('kKredyt').checked ? 200 : 0) : 0,
+        wypisy: cena ? 300 : 0,
+      };
+      var sum = v.pcc + v.notariusz + v.sad + v.wypisy;
+      Object.keys(v).forEach(function (k) {
+        roll(document.querySelector('[data-v="' + k + '"]'), k, Math.round(v[k]));
+        document.querySelector('[data-row="' + k + '"]').classList.toggle('is-zero', !v[k]);
+        document.querySelector('.kbar [data-k="' + k + '"]').style.width = sum ? (v[k] / sum * 100) + '%' : '0';
+      });
+      roll(document.getElementById('kSuma'), 'sum', Math.round(sum));
+      roll(document.getElementById('kRazem'), 'all', Math.round(sum + cena));
+      suwak.style.setProperty('--p', ((Math.min(Math.max(cena, 150000), 2000000) - 150000) / 1850000 * 100) + '%');
+    };
+    cenaEl.addEventListener('input', function () {
+      var n = parse(); var pos = cenaEl.value.length - cenaEl.selectionStart;
+      cenaEl.value = n ? n.toLocaleString('pl-PL') : '';
+      cenaEl.setSelectionRange(cenaEl.value.length - pos, cenaEl.value.length - pos);
+      if (n >= 150000 && n <= 2000000) suwak.value = n;
+      calc();
+    });
+    suwak.addEventListener('input', function () { cenaEl.value = (+suwak.value).toLocaleString('pl-PL'); calc(); });
+    f.addEventListener('change', calc);
+    // "Szczegóły" w ofercie może przekazać cenę do kalkulatora
+    window.konturKoszt = function (c) { cenaEl.value = c.toLocaleString('pl-PL'); suwak.value = c; calc(); };
+    calc();
+  })();
+</script>
 
 <style is:global>
   /* =========================================================
@@ -721,6 +891,11 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .hero { padding-top: clamp(8rem, 20vh, 13rem); }
   .hero__kicker { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--szary); margin-bottom: 2rem; }
   .hero h1 { font-size: clamp(2.2rem, 6vw, 4.6rem); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero__foto { margin-bottom: clamp(2rem, 5vw, 3.5rem); overflow: hidden; }
+  .hero__foto :global(img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  @media (max-width: 719px) { .hero__foto :global(img) { aspect-ratio: 4 / 3; } }
+  .wyc__stat { margin-top: 1rem; font-size: 0.86rem; min-height: 1.3em; }
   .hero__stopa { display: grid; gap: 2rem; margin-top: clamp(3rem, 8vw, 5rem); padding-bottom: clamp(3rem, 8vw, 5rem); }
   @media (min-width: 880px) { .hero__stopa { grid-template-columns: 1fr auto; align-items: end; } }
   .hero__lede { color: var(--szary); max-width: 44ch; }
@@ -830,9 +1005,9 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .miejsce__linki a:hover { border-color: var(--atrament); }
   .mapa { position: relative; aspect-ratio: 4/3; border: 1px solid var(--linia); overflow: hidden; }
   .mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .mapa__zaslepka { position: absolute; inset: 0; display: grid; place-content: center; gap: 1.5rem; text-align: center; padding: 2rem; }
+  .mapa__zaslepka { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; padding: 2.5rem 1.25rem 1.25rem; background: linear-gradient(to top, rgba(251, 251, 250, 0.97) 55%, rgba(251, 251, 250, 0)); }
   .mapa__zaslepka p { font-size: 0.82rem; color: var(--szary); }
-  .mapa__zaslepka .btn { margin-inline: auto; }
+  .mapa__zaslepka .btn { margin: 0; }
 
   /* ---------- narzędzia: suwak, widok ---------- */
   .narzedzia__prawa { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
@@ -959,8 +1134,64 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   @media (min-width: 980px) { .pasek { display: none; } body { padding-bottom: 0; } }
 
   /* przełącznik języka nad paskiem porównania, gdy ten jest widoczny */
-  body:has(.porBar:not([hidden])) .dlang { bottom: 7.6rem; }
-  @media (min-width: 980px) { body:has(.porBar:not([hidden])) .dlang { bottom: 4.6rem; } }
+  /* koszty zakupu */
+  .koszt { background: #f4f4f1; border-top: 1px solid var(--linia); }
+  .koszt__in { display: grid; gap: 2.5rem; }
+  .koszt__in > * { min-width: 0; }
+  @media (min-width: 960px) { .koszt__in { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } }
+  .koszt__form { display: grid; gap: 1.1rem; margin-top: 2rem; max-width: 30rem; }
+  .kpole { display: flex; align-items: baseline; gap: 0.6rem; border-bottom: 1px solid var(--atrament); padding-bottom: 0.4rem; position: relative; }
+  .kpole span { position: absolute; top: -1.2rem; left: 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); }
+  .kpole input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; font: 500 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--font); letter-spacing: -0.03em; color: var(--atrament); padding: 0.6rem 0 0; font-variant-numeric: tabular-nums; }
+  .kpole input:focus { outline: none; }
+  .kpole:focus-within { border-color: var(--atrament); box-shadow: 0 1px 0 var(--atrament); }
+  .kpole em { font-style: normal; font-family: var(--mono); color: var(--szary); }
+  .krange { -webkit-appearance: none; appearance: none; width: 100%; height: 1.6rem; background: transparent; cursor: pointer; }
+  .krange::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--atrament) var(--p, 20%), var(--linia) var(--p, 20%)); }
+  .krange::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: -0.5rem; background: var(--atrament); border-radius: 50%; border: 3px solid #f4f4f1; box-shadow: 0 0 0 1px var(--atrament); }
+  .krange::-moz-range-track { height: 2px; background: var(--linia); }
+  .krange::-moz-range-progress { height: 2px; background: var(--atrament); }
+  .krange::-moz-range-thumb { width: 0.9rem; height: 0.9rem; background: var(--atrament); border-radius: 50%; border: 3px solid #f4f4f1; }
+  .kseg { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.4rem; }
+  .kseg legend { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); margin-bottom: 0.5rem; }
+  .kseg label { cursor: pointer; position: relative; }
+  .kseg input { position: absolute; opacity: 0; pointer-events: none; }
+  .kseg span { display: inline-block; padding: 0.55rem 1rem; border: 1px solid var(--linia); font-size: 0.88rem; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  .kseg input:checked + span { background: var(--atrament); color: var(--papier); border-color: var(--atrament); }
+  .kseg input:focus-visible + span, .kcheck input:focus-visible + span::before { outline: 2px solid var(--atrament); outline-offset: 2px; }
+  .kcheck { display: flex; gap: 0.7rem; align-items: center; font-size: 0.92rem; cursor: pointer; position: relative; }
+  .kcheck input { position: absolute; opacity: 0; pointer-events: none; }
+  .kcheck span { display: flex; gap: 0.7rem; align-items: center; }
+  .kcheck span::before { content: ''; width: 1.1rem; height: 1.1rem; border: 1px solid var(--atrament); flex: none; transition: background-color 0.2s; background: no-repeat center / 0.75rem; }
+  .kcheck input:checked + span::before { background-color: var(--atrament); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23fbfbfa' stroke-width='1.8'/%3E%3C/svg%3E"); }
+  .kcheck[hidden] { display: none; }
+  .koszt__wynik { background: var(--papier); border: 1px solid var(--linia); padding: clamp(1.25rem, 3vw, 2rem); }
+  .kbar { display: flex; height: 0.7rem; gap: 2px; margin-bottom: 1.6rem; background: var(--linia); }
+  .kbar i { height: 100%; flex: 0 0 auto; width: 0; transition: width 0.6s var(--ease); }
+  .kbar i[data-k='pcc'], .kdot--1 { background: #101112; }
+  .kbar i[data-k='notariusz'], .kdot--2 { background: #55595e; }
+  .kbar i[data-k='sad'], .kdot--3 { background: #9a9ea2; }
+  .kbar i[data-k='wypisy'], .kdot--4 { background: #c8cacc; }
+  .krows { margin: 0; }
+  .krows > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--linia); font-size: 0.94rem; transition: opacity 0.3s; }
+  .krows > div.is-zero { opacity: 0.4; }
+  .krows dt { display: flex; gap: 0.6rem; align-items: center; color: var(--szary); }
+  .krows dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kdot { width: 0.6rem; height: 0.6rem; flex: none; }
+  .ksum { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.2rem; }
+  .ksum span { font-size: 0.9rem; }
+  .ksum b { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1 var(--font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .ksum--all { margin-top: 0.6rem; color: var(--szary); }
+  .ksum--all b { font-size: 1.1rem; font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
+  .kfine { margin-top: 1.4rem; font-size: 0.78rem; color: var(--szary); line-height: 1.5; }
+  /* drawn map + monograms */
+  .mapa__rys { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mapa__t { font: 500 11px var(--mono); fill: var(--szary); letter-spacing: 0.04em; }
+  .mapa__t--b { fill: var(--atrament); font-size: 13px; }
+  .mapa__puls { transform-origin: 232px 150px; animation: mpuls 2.4s ease-out infinite; }
+  @keyframes mpuls { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(2.2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .mapa__puls { animation: none; } .kbar i { transition: none; } }
+  .osoba__mono { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--atrament); color: var(--papier); font: 500 0.85rem var(--mono); letter-spacing: 0.04em; margin-bottom: 0.9rem; }
 </style>
 
 <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, dane: oferty, base, L: t.js }}>
@@ -1366,7 +1597,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: formKey,
-          subject: 'Nowe zgłoszenie oglądania — strona Kontur',
+          subject: 'Nowe zgłoszenie oglądania, strona Kontur',
           from_name: 'Kontur Nieruchomości',
           ...Object.fromEntries(dane),
         }),

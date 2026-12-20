@@ -1,29 +1,77 @@
 ---
-// Przełącznik języka dla stron demo: mała pastylka w rogu ekranu.
-// pl / nl / en: pełne adresy tej samej podstrony; dema holenderskie podają nl zamiast pl.
-// links: [[kod, adres], ...] dla dem w trzech językach (nadpisuje pl / nl / en).
-// z-index 78: nad paskami „Zadzwoń" (70–75), pod lightboxami i panelami (85+).
+// Concept ribbon for every demo page: first thing in <body>, above the demo's own header.
+// It says plainly that the business, prices and reviews are made up, links back to Vervo,
+// and holds the language switch (so no floating pill covers prices, faces or buttons).
+//
+// pl / nl / en: full URLs of the same page in each language; Dutch demos pass nl instead of pl.
+// links: [[code, url], ...] for demos in three languages (overrides pl / nl / en).
+//
+// Fixed headers: give the demo's <header> the attribute data-cb. The script keeps
+// --cb-off on <html> equal to the part of the ribbon still on screen, and the global rule
+// below moves the header down by that much, so it sits under the ribbon at the top
+// and slides up to 0 as you scroll. Add style="--cb-gap: 0.8rem" for headers that float.
 const { lang = 'pl', pl, nl, en, links } = Astro.props;
 const list = links ?? [nl ? ['nl', nl] : ['pl', pl], ['en', en]];
-const label = { en: 'Language', nl: 'Taal', pl: 'Język' }[lang] ?? 'Language';
+const T = {
+  en: { label: 'Language', a: 'Concept website by', b: 'The business, prices and reviews are made up.', more: 'Vervo Studio' },
+  nl: { label: 'Taal', a: 'Conceptwebsite van', b: 'Bedrijf, prijzen en reviews zijn verzonnen.', more: 'Vervo Studio' },
+  pl: { label: 'Język', a: 'Strona koncepcyjna', b: 'Firma, ceny i opinie są fikcyjne.', more: 'Vervo Studio' },
+}[lang] ?? { label: 'Language', a: 'Concept website by', b: 'The business, prices and reviews are made up.', more: 'Vervo Studio' };
+const home = lang === 'pl' ? '/pl/websites/' : lang === 'nl' ? '/nl/websites/' : '/websites/';
 ---
-<nav class="dlang" aria-label={label}>
-  {list.map(([code, href]) => (
-    <a href={href} hreflang={code} lang={code} aria-current={lang === code ? 'page' : undefined}>{code.toUpperCase()}</a>
-  ))}
-</nav>
+<div class="cbar" id="cbar" lang={lang}>
+  <p class="cbar__t">{T.a} <a href={home}>{T.more}</a>. <span class="cbar__b">{T.b}</span></p>
+  <nav class="cbar__l" aria-label={T.label}>
+    {list.map(([code, href]) => (
+      <a href={href} hreflang={code} lang={code} aria-current={lang === code ? 'page' : undefined}>{code.toUpperCase()}</a>
+    ))}
+  </nav>
+</div>
+<script is:inline>
+  (function () {
+    var d = document.documentElement, bar = document.getElementById('cbar');
+    d.classList.add('js');
+    if (!bar) return;
+    var h = 0, raf = 0;
+    var set = function () { raf = 0; d.style.setProperty('--cb-off', Math.max(0, h - window.scrollY) + 'px'); };
+    var measure = function () { h = bar.offsetHeight; set(); };
+    measure();
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
+    window.addEventListener('resize', measure);
+  })();
+</script>
 
-<style>
-  .dlang {
-    position: fixed; z-index: 78; right: 1rem; bottom: 4.6rem;
-    display: flex; gap: 2px; padding: 3px; border-radius: 999px;
-    background: rgba(18, 18, 20, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-    font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em;
+<style is:global>
+  /* Shared safety net for every demo: a visible keyboard focus ring where a demo sets none,
+     [hidden] that always hides, and no sideways page scroll. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  html { overflow-x: clip; }
+  .cbar {
+    position: relative; z-index: 90;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.4rem max(0.9rem, env(safe-area-inset-left, 0px)) 0.4rem max(0.9rem, env(safe-area-inset-left, 0px));
+    background: #141414; color: rgba(241, 238, 231, 0.78);
+    font: 500 12px/1.35 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    letter-spacing: 0; text-transform: none;
   }
-  .dlang a { color: rgba(255, 255, 255, 0.62); padding: 0.55rem 0.7rem; border-radius: 999px; text-decoration: none; transition: color 0.2s, background 0.2s; }
-  .dlang a:hover { color: #fff; }
-  .dlang a[aria-current='page'] { background: #fff; color: #111; }
-  @media (max-width: 999px) { .dlang a { padding: 0.55rem 0.55rem; } }
-  @media (min-width: 1000px) { .dlang { bottom: 1.2rem; right: 1.2rem; } }
+  .cbar__t { margin: 0; min-width: 0; }
+  .cbar__t a { color: #f1eee7; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(241, 238, 231, 0.4); }
+  .cbar__t a:hover { text-decoration-color: #8a98ff; }
+  .cbar__l { display: flex; gap: 2px; flex: none; }
+  .cbar__l a {
+    display: grid; place-items: center; min-width: 2.25rem; min-height: 1.9rem; padding: 0 0.45rem; border-radius: 4px;
+    color: rgba(241, 238, 231, 0.7); text-decoration: none; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em;
+  }
+  .cbar__l a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+  .cbar__l a[aria-current='page'] { background: #f1eee7; color: #141414; }
+  @media (max-width: 420px) { .cbar__b { display: none; } }
+  /* the demo's fixed header sits under the ribbon and slides up with it */
+  [data-cb] { top: calc(var(--cb-off, 0px) + var(--cb-gap, 0px)) !important; }
+  /* content is visible without JavaScript; reveal animations only start once JS runs */
+  html:not(.js) .rv { opacity: 1 !important; transform: none !important; translate: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; }
+  }
+  @media print { .cbar { display: none; } }
 </style>

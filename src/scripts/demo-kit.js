@@ -79,11 +79,19 @@ export function demoForm(form, { required = ['name', 'phone'], done, onDone } = 
     required.forEach((n) => {
       const f = form.elements[n];
       if (!f) return;
-      const bad = f.type === 'email' ? !/^\S+@\S+\.\S+$/.test(f.value) : f.value.trim().length < 2;
+      const bad = f.type === 'email' ? !/^\S+@\S+\.\S+$/.test(f.value)
+        : f.type === 'tel' ? f.value.replace(/\D/g, '').length < 9
+        : f.type === 'checkbox' ? !f.checked
+        : f.value.trim().length < 2;
       f.classList.toggle('is-bad', bad);
+      f.setAttribute('aria-invalid', String(bad));
       if (bad) ok = false;
     });
-    if (!ok) { form.querySelector('.is-bad')?.focus(); return; }
+    if (!ok) {
+      form.querySelector('.is-bad')?.focus();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) form.animate?.([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }], { duration: 360, easing: 'ease-out' });
+      return;
+    }
     onDone?.(form);
     const box = done || form.querySelector('[data-done]');
     if (box) { box.hidden = false; box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }

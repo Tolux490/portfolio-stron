@@ -97,13 +97,20 @@ const INC_ICONS = [
   '<rect x="3.5" y="4.5" width="17" height="6" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',
   '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
 ];
-// karta studio.json w sekcji „O nas”
-const pj = [
-  ['name', '"Vervo Studio"'],
-  ...t.about.facts.map((f) => [f.k.toLowerCase().replace(/\s+/g, '_'), `"${f.v}"`]),
-  ['stack', `[${SKILLS.slice(0, 4).map((k) => `"${k}"`).join(', ')}]`],
-  ['templates', '0'],
-  ['status', `"${t.profile.status}"`, true],
+// dowód w hero na telefonie: trzy dema jako zrzuty z telefonu (czytelne, klikalne)
+const HPROOF = ['barbier', 'kapsalon', 'bloemist'].map((slug) => SITES.find((s) => s.slug === slug));
+const HPROOF_L = { en: 'Concept websites', pl: 'Strony koncepcyjne', nl: 'Conceptwebsites' }[lang];
+// karta z faktami o studiu w sekcji „O nas” (bez żartów w kodzie, same konkrety)
+const SF = {
+  en: { owner: 'Run by', reply: 'Replies', replyV: 'within 24 hours', kvk: 'KvK' },
+  pl: { owner: 'Prowadzi', reply: 'Odpowiedź', replyV: 'w ciągu 24 godzin', kvk: 'KvK' },
+  nl: { owner: 'Eigenaar', reply: 'Reactie', replyV: 'binnen 24 uur', kvk: 'KvK' },
+}[lang];
+const sfacts = [
+  ...t.about.facts.map((f) => [f.k, f.v]),
+  [SF.owner, 'Anthony A.'],
+  [SF.reply, SF.replyV],
+  ...(KVK ? [[SF.kvk, KVK]] : []),
 ];
 const wordmark = 'Vervo.'.split('');
 
@@ -176,14 +183,6 @@ const F = page === 'free' ? t.free.form : null;
     <a class="skip" href="#main">{ui.skip}</a>
     <div class="grain" aria-hidden="true"></div>
     <canvas class="world" id="world" aria-hidden="true"></canvas>
-
-    <!-- PRELOADER (tylko pierwsza wizyta w sesji) -->
-    <div class="pre" id="pre" aria-hidden="true">
-      <div class="pre__row mono"><span>Vervo Studio</span><span id="preStage">01 / {ui.loading[0]}</span></div>
-      <div class="pre__num"><span id="preNum">0</span><span class="pre__pct">%</span></div>
-      <div class="pre__bar"><i id="preBar"></i></div>
-      <div class="pre__row mono"><span>{t.jobTitle}</span><span>©{new Date().getFullYear()}</span></div>
-    </div>
 
     <!-- KURSOR -->
     <div class="cur" id="cur" aria-hidden="true"><span class="cur__dot"></span><span class="cur__ring"><b class="cur__lab" id="curLab"></b></span></div>
@@ -272,6 +271,14 @@ const F = page === 'free' ? t.free.form : null;
               <a class="btn btn--acc magnetic" href="#contact" data-cursor="hover"><span>{t.cta.quote}</span><span aria-hidden="true">→</span></a>
               <a class="btn btn--line magnetic" href={pageUrl('websites')} data-cursor="hover"><span>{t.cta.seeWork}</span><span aria-hidden="true">→</span></a>
             </div>
+            <ul class="hproof" aria-label={HPROOF_L}>
+              {HPROOF.map((s) => (
+                <li><a href={`${b}${siteHref(s, lang)}`}>
+                  <img src={asset(`img/sites/phone/${s.slug}-${lang}.webp`)} width="360" height="720" alt={`${s.name}: ${t.sites.items[s.slug].bran}`} loading="eager" decoding="async" />
+                  <span><b>{s.name}</b>{t.sites.items[s.slug].bran}</span>
+                </a></li>
+              ))}
+            </ul>
           </div>
           <a class="badge" href={pageUrl('about')} aria-label={t.about.h2} data-cursor="hover">
             <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -472,7 +479,7 @@ const F = page === 'free' ? t.free.form : null;
                 return (
                   <article class="case">
                     <div class="case__bar mono">
-                      <span>{ui.chapter} {pad(i + 1)} — {c.kicker}</span>
+                      <span>{ui.chapter} {pad(i + 1)}, {c.kicker}</span>
                       <span class="case__sample">{t.work.sample}</span>
                     </div>
                     <div class="case__grid">
@@ -530,7 +537,7 @@ const F = page === 'free' ? t.free.form : null;
                     <span class="labc__img"><img src={asset(LAB[i].img)} width="1280" height="800" alt={it.t} loading="lazy" decoding="async" /></span>
                   </span>
                   <span class="labc__meta">
-                    <span class="mono labc__k">{pad(i + 1)} — {it.k}</span>
+                    <span class="mono labc__k">{pad(i + 1)}, {it.k}</span>
                     <span class="mono labc__tag">{t.lab.tag}</span>
                     <span class="labc__h">{it.t}</span>
                     <span class="labc__p">{it.o}</span>
@@ -599,7 +606,7 @@ const F = page === 'free' ? t.free.form : null;
             <div class="wrap sites__cats" role="group" aria-label={t.sites.catsLabel}>
               {['all', ...SITE_CATS].map((c, i) => (
                 <button type="button" class="mono sites__cat" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>
-                  {t.sites.cats[c]}<span>{c === 'all' ? SITES.length + 1 : SITES.filter((x) => x.cat === c).length}</span>
+                  {t.sites.cats[c]}<span>{c === 'all' ? SITES.length : SITES.filter((x) => x.cat === c).length}</span>
                 </button>
               ))}
             </div>
@@ -614,7 +621,7 @@ const F = page === 'free' ? t.free.form : null;
                         <span class="site__img"><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${r.bran}`} loading="lazy" decoding="async" /></span>
                       </span>
                       <span class="site__meta">
-                        <span class="mono site__n">{pad(i + 1)} / {pad(SITES.length + 1)}</span>
+                        <span class="mono site__n">{pad(i + 1)} / {pad(SITES.length)}</span>
                         <span class="site__h">{s.name}</span>
                         <span class="mono site__bran">{r.bran} · {s.langs.map((x) => x.toUpperCase()).join(' / ')}</span>
                         <span class="site__p">{r.opis}</span>
@@ -629,10 +636,10 @@ const F = page === 'free' ? t.free.form : null;
                     <span class="fiche__card">le pain</span>
                   </span>
                   <span class="site__meta">
-                    <span class="mono site__n">{pad(SITES.length + 1)} / {pad(SITES.length + 1)}</span>
+                    <span class="mono site__n">{lang === 'pl' ? 'Aplikacja' : 'App'}</span>
                     <span class="site__h">Fiches</span>
-                    <span class="mono site__bran">App · AI</span>
-                    <span class="site__p">{lang === 'pl' ? 'Aplikacja do nauki francuskiego z fiszkami tworzonymi przez AI, nasz własny projekt.' : lang === 'nl' ? 'Een app om Frans te leren met flashcards die door AI worden gemaakt, ons eigen project.' : 'A French-learning app with AI-made flashcards, our own project.'}</span>
+                    <span class="mono site__bran">{lang === 'pl' ? 'Aplikacja · własny projekt' : lang === 'nl' ? 'App · eigen project' : 'App · own project'}</span>
+                    <span class="site__p">{lang === 'pl' ? 'Aplikacja do nauki francuskiego na fiszkach, nasz własny projekt.' : lang === 'nl' ? 'Een app om Frans te leren met flashcards, ons eigen project.' : 'A French-learning app built on flashcards, our own project.'}</span>
                   </span>
                 </a>
               </div>
@@ -646,9 +653,11 @@ const F = page === 'free' ? t.free.form : null;
         <section class="band band--first" id="about">
           <div class="wrap about">
             <div class="about__pic">
-              <figure class="pjson" aria-label={t.about.h2}>
-                <div class="pjson__bar mono"><span><i></i><i></i><i></i></span><span>studio.json</span><span class="live"></span></div>
-                <pre class="pjson__code"><code>{'{'}{pj.map(([k, v, ok], i) => <span>{'\n  '}<b>"{k}"</b>: {ok ? <strong>{v}</strong> : <em>{v}</em>}{i === pj.length - 1 ? '' : ','}</span>)}{'\n}'}</code></pre>
+              <figure class="sfacts" aria-label={t.about.h2}>
+                <figcaption class="sfacts__h"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M6 10 L34 48 L62 10" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Vervo Studio</figcaption>
+                <dl class="sfacts__dl">
+                  {sfacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
               </figure>
             </div>
             <div class="about__txt">
@@ -735,9 +744,6 @@ const F = page === 'free' ? t.free.form : null;
                   <label class="fld"><span class="mono">{t.kontakt.form.imie}</span><input type="text" name="imie" autocomplete="name" required /></label>
                   <label class="fld"><span class="mono">{t.kontakt.form.email}</span><input type="email" name="email" autocomplete="email" required /></label>
                 </div>
-                <label class="fld"><span class="mono">{t.kontakt.form.need}</span>
-                  <select name="potrzeba" required><option value="">{t.kontakt.form.needChoose}</option>{t.kontakt.form.needs.map((x) => <option value={x}>{x}</option>)}</select>
-                </label>
                 <label class="fld"><span class="mono">{t.kontakt.form.wiadomosc}</span><textarea name="wiadomosc" rows="4" placeholder={t.kontakt.form.wiadomoscPlaceholder} required></textarea></label>
                 <label class="consent"><input type="checkbox" name="zgoda" value="tak" required /><span>{t.kontakt.form.consent}</span></label>
                 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0" />

@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 // OKTAN (demo) w dwóch językach. Strony: src/pages/oktan/index.astro (PL) i src/pages/oktan/en/index.astro (EN).
 import '../styles/oktan.css';
 import Foto from '../components/Foto.astro';
@@ -38,22 +37,40 @@ const STARS = [5, 5, 5, 5, 4, 5];
 const NAMES = ['Michał R.', 'Katarzyna W.', 'Grzegorz P.', 'Anna S.', 'Tomasz L.', 'Paweł N.'];
 const GALLERY = ['warsztat-hero.webp', 'warsztat-galeria-2.webp', 'warsztat-detal.webp', 'warsztat-galeria-4.webp', 'warsztat-galeria-5.webp', 'warsztat-galeria-1.webp'];
 
+
+// Signature: tablica stanowisk jak pit wall. Przykładowe auta, nie prawdziwi klienci.
+const P = {
+  pl: {
+    kicker: 'Na stanowiskach', h: 'Wiesz, co dzieje się z Twoim autem.', lede: 'Każde auto ma swój status. Klient dostaje SMS z linkiem i widzi ten sam ekran co my w warsztacie.',
+    kroki: ['Przyjęte', 'Diagnoza', 'Wycena OK', 'Naprawa', 'Gotowe'], eta: 'Gotowe ok.', bay: 'Stanowisko',
+    note: 'Przykładowa tablica na potrzeby strony koncepcyjnej. Auta i godziny są wymyślone.',
+    auta: [['Škoda Octavia III', 'Rozrząd z pompą wody', 3, '15:30'], ['BMW 320d F31', 'Diagnostyka, kontrolka DPF', 1, '12:00'], ['Toyota Auris HSD', 'Hamulce, oś przednia', 4, '11:15'], ['VW Transporter T6', 'Serwis olejowy i filtry', 2, '13:45']],
+  },
+  en: {
+    kicker: 'In the bays', h: 'You always know what is happening with your car.', lede: 'Every car has a live status. You get a text with a link and see the same screen we use in the workshop.',
+    kroki: ['Checked in', 'Diagnosis', 'Quote OK', 'Repair', 'Ready'], eta: 'Ready around', bay: 'Bay',
+    note: 'A sample board for this concept site. The cars and times are made up.',
+    auta: [['Škoda Octavia III', 'Timing belt and water pump', 3, '15:30'], ['BMW 320d F31', 'Diagnostics, DPF warning light', 1, '12:00'], ['Toyota Auris HSD', 'Brakes, front axle', 4, '11:15'], ['VW Transporter T6', 'Oil service and filters', 2, '13:45']],
+  },
+}[lang];
+
 const T = {
   pl: {
-    title: 'OKTAN — serwis samochodowy w Warszawie | wszystkie marki, uczciwa wycena',
-    desc: 'OKTAN — serwis samochodowy na warszawskiej Pradze. Mechanika, diagnostyka, hamulce, klimatyzacja, rozrząd. Wycena z góry, gwarancja 24 miesiące, terminy 24–48 h. Umów wizytę online.',
-    ogTitle: 'OKTAN — serwis samochodowy w Warszawie', ogDesc: 'Wszystkie marki, wycena z góry, gwarancja 24 miesiące. Umów wizytę online.',
+    title: 'OKTAN: serwis samochodowy w Warszawie | wszystkie marki, uczciwa wycena',
+    desc: 'OKTAN: serwis samochodowy na warszawskiej Pradze. Mechanika, diagnostyka, hamulce, klimatyzacja, rozrząd. Wycena z góry, gwarancja 24 miesiące, terminy 24–48 h. Umów wizytę online.',
+    ogTitle: 'OKTAN: serwis samochodowy w Warszawie', ogDesc: 'Wszystkie marki, wycena z góry, gwarancja 24 miesiące. Umów wizytę online.',
     nav: ['Usługi', 'Cennik', 'Proces', 'O nas', 'Realizacje', 'Opinie', 'Kontakt'],
-    logoSub: 'Serwis · Warszawa', logoTop: 'OKTAN — góra strony', navLabel: 'Nawigacja', book: 'Umów wizytę',
+    logoSub: 'Serwis · Warszawa', logoTop: 'OKTAN, góra strony', navLabel: 'Nawigacja', book: 'Umów wizytę',
     hoursShort: 'pon.–pt. 8:00–18:00 · sob. 8:00–14:00',
     heroAlt: 'Sportowe auto na podnośniku w hali serwisu OKTAN', heroTag: 'Serwis samochodowy · Warszawa-Praga',
     h1: 'Serwis samochodowy', h1mark: 'bez ściemy',
     lede: 'Mechanika, diagnostyka i naprawy wszystkich marek. Wycenę podajemy z góry, dajemy 24 miesiące gwarancji na robociznę, a większość aut wraca do Ciebie w 24–48 godzin.',
-    call: 'Zadzwoń', rating: '4,9', chips: ['512 opinii Google', 'lat w Warszawie', 'mies. gwarancji'],
-    trust: ['lat na rynku', 'naprawionych aut', 'ocena Google', 'mies. gwarancji'],
+    call: 'Zadzwoń', chips: [['24', 'mies. gwarancji na robociznę'], ['Wycena', 'akceptujesz ją przed naprawą'], ['BLIK', 'karta, gotówka, przelew']],
+    trust: [['24', 'mies. gwarancji'], ['0 zł', 'za wycenę przed naprawą'], ['24–48 h', 'typowy czas naprawy'], ['Auto', 'zastępcze przy większych naprawach']],
+    revNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.', sample: 'Przykładowa opinia',
     svcKicker: 'Zakres', svcH: 'Co dla Ciebie zrobimy', seePrices: 'Zobacz cennik',
     uslugi: [
-      ['Mechanika ogólna', 'Naprawy bieżące i awarie — od wymiany filtra po remont zawieszenia.'],
+      ['Mechanika ogólna', 'Naprawy bieżące i awarie: od wymiany filtra po remont zawieszenia.'],
       ['Diagnostyka komputerowa', 'Odczyt błędów, żywe parametry, kasowanie kontrolek. Wiemy, co jest, zanim ruszymy.'],
       ['Układ hamulcowy', 'Klocki, tarcze, płyn, przewody. Bezpieczeństwo bez kompromisów.'],
       ['Oleje i płyny', 'Wymiana oleju, filtrów, płynów. Oryginalne oleje w cenie usługi.'],
@@ -66,31 +83,31 @@ const T = {
       ['Elektryka i elektronika', 'Rozruszniki, alternatory, akumulatory, czujniki, instalacja.'],
       ['Przygotowanie do przeglądu', 'Sprawdzimy auto przed badaniem technicznym i usuniemy usterki.'],
     ],
-    other: 'Inne / nie wiem — doradźcie',
+    other: 'Inne / nie wiem, doradźcie',
     priceKicker: 'Cennik', priceH: 'Ceny, które nie zaskakują', priceCta: 'Umów i poznaj dokładną cenę',
-    cennikA: [['Przegląd + diagnostyka komputerowa'], ['Wymiana oleju i filtra', 'olej syntetyczny w cenie'], ['Klocki hamulcowe — oś', 'robocizna + typowe klocki'], ['Tarcze + klocki — oś'], ['Geometria kół 3D'], ['Klimatyzacja — odgrzybianie', 'ozonowanie kabiny']],
-    cennikB: [['Klimatyzacja — nabicie czynnika', 'R134a / R1234yf'], ['Rozrząd — pasek, komplet'], ['Amortyzator — szt.', 'robocizna'], ['Wymiana opon — komplet 4 szt.'], ['Diagnostyka usterki', 'odliczana od naprawy'], ['Roboczogodzina']],
+    cennikA: [['Przegląd + diagnostyka komputerowa'], ['Wymiana oleju i filtra', 'olej syntetyczny w cenie'], ['Klocki hamulcowe, oś', 'robocizna + typowe klocki'], ['Tarcze + klocki, oś'], ['Geometria kół 3D'], ['Klimatyzacja, odgrzybianie', 'ozonowanie kabiny']],
+    cennikB: [['Klimatyzacja, nabicie czynnika', 'R134a / R1234yf'], ['Rozrząd, pasek, komplet'], ['Amortyzator, szt.', 'robocizna'], ['Wymiana opon, komplet 4 szt.'], ['Diagnostyka usterki', 'odliczana od naprawy'], ['Roboczogodzina']],
     cur: ' zł', from: 'od', perHour: 'za godzinę',
-    priceNote: 'Ceny orientacyjne (od) i typowe dla Warszawy. Dokładną wycenę podajemy po bezpłatnych oględzinach, zawsze przed rozpoczęciem naprawy. Części oryginalne lub porównywalne — wybierasz sam.',
+    priceNote: 'Ceny orientacyjne (od) i typowe dla Warszawy. Dokładną wycenę podajemy po bezpłatnych oględzinach, zawsze przed rozpoczęciem naprawy. Części oryginalne lub porównywalne, wybierasz sam.',
     procKicker: 'Jak to działa', procH: 'Cztery kroki i po sprawie',
     proces: [['Umów', 'Online w minutę albo telefonicznie. Wybierasz usługę i pasujący termin.'], ['Diagnoza i wycena', 'Sprawdzamy auto i podajemy cenę z góry, zanim cokolwiek ruszymy.'], ['Naprawa', 'Oryginalne lub porównywalne części, robota zrobiona na czas.'], ['Odbiór', 'Faktura, protokół i 24 miesiące gwarancji na robociznę. Gotowe.']],
     whyKicker: 'Dlaczego OKTAN', whyH: 'Serwis, do którego wracasz', whyLede: 'Nie musisz znać się na autach, żeby czuć, że nikt Cię tu nie robi w konia.',
     checks: [['Wycena z góry', 'Poznajesz cenę przed naprawą i płacisz dokładnie tyle. Zero dopisywania na fakturze.'], ['Gwarancja 24 miesiące', 'Na każdą robociznę. Coś nie tak po naprawie? Poprawiamy na nasz koszt.'], ['Wszystkie marki', 'Osobowe i dostawcze, benzyna, diesel, hybrydy. Jeden serwis do wszystkiego.'], ['Terminy 24–48 h', 'Nie oddajesz auta na tydzień. Większość napraw tego samego lub następnego dnia.']],
     mechAlt: 'Mechanik OKTAN przy pracy w komorze silnika', tagbox: 'Realny warsztat, realni ludzie',
     galKicker: 'Realizacje', galH: 'Zajrzyj do warsztatu', zoom: 'Powiększ',
-    galeria: ['Auto na podnośniku w hali serwisu', 'Diagnostyka komputerowa tabletem', 'Zestaw kluczy i nasadek', 'Praca w komorze silnika', 'Wymiana płynów', 'Hala serwisu — auta na stanowiskach'],
-    revKicker: 'Opinie', revH: 'Co mówią kierowcy', outOf: 'na 5', reviewsN: '· 512 opinii', seeGoogle: 'Zobacz na Google',
+    galeria: ['Auto na podnośniku w hali serwisu', 'Diagnostyka komputerowa tabletem', 'Zestaw kluczy i nasadek', 'Praca w komorze silnika', 'Wymiana płynów', 'Hala serwisu, auta na stanowiskach'],
+    revKicker: 'Opinie', revH: 'Co mówią kierowcy', outOf: 'na 5',
     opinie: [
       ['2 tygodnie temu', 'Zawiozłem z błędem silnika, w innym miejscu chcieli wymieniać pół auta. Tu zdiagnozowali czujnik za 200 zł i tyle. Uczciwie i konkretnie.'],
       ['miesiąc temu', 'Wycena podana z góry i ani grosza więcej. Auto zastępcze na czas, bo czekali na część. Wreszcie serwis, do którego się nie boję przyjechać.'],
       ['miesiąc temu', 'Wymiana rozrządu w jeden dzień, bez niespodzianek na fakturze. Mechanik wytłumaczył wszystko po ludzku, pokazał stare części.'],
       ['2 miesiące temu', 'Klocki i tarcze zrobione w godzinę, umówione online poprzedniego wieczoru. Szybko, czysto, profesjonalnie.'],
-      ['3 miesiące temu', 'Konkretnie i rzetelnie. Gwiazdka mniej, bo trzeba się umawiać z wyprzedzeniem — ale widać, że mają pełne ręce roboty.'],
+      ['3 miesiące temu', 'Konkretnie i rzetelnie. Gwiazdka mniej, bo trzeba się umawiać z wyprzedzeniem: ale widać, że mają pełne ręce roboty.'],
       ['4 miesiące temu', 'Robią wszystkie marki. Mam starego passata i hybrydę żony, oba ogarnięte w jednym miejscu. Ceny warszawskie, ale uczciwe.'],
     ],
-    bookKicker: 'Umów wizytę', bookH: 'Zarezerwuj termin online', bookLede: 'Wypełnij formularz — oddzwonimy, żeby potwierdzić godzinę i wstępny zakres. Zwykle jeszcze tego samego dnia.',
-    f: { service: 'Usługa', choose: 'Wybierz', car: 'Marka i model', carPh: 'np. Skoda Octavia', year: 'Rok produkcji', optional: '(opcjonalnie)', yearPh: 'np. 2016', day: 'Preferowany dzień', hour: 'Godzina', phone: 'Telefon', name: 'Imię', issue: 'Opis problemu', issuePh: 'Np. stukanie z przodu przy hamowaniu, zapaliła się kontrolka silnika', submit: 'Wyślij prośbę o termin' },
-    gdpr: (b) => `Administratorem danych jest ${b.legalName}, ${b.street}, ${b.zip} ${b.city}, NIP ${b.nip}. Dane z formularza służą wyłącznie do umówienia i potwierdzenia wizyty (art. 6 ust. 1 lit. b i f RODO).`,
+    bookKicker: 'Umów wizytę', bookH: 'Zarezerwuj termin online', bookLede: 'Wypełnij formularz: oddzwonimy, żeby potwierdzić godzinę i wstępny zakres. Zwykle jeszcze tego samego dnia.',
+    f: { plate: 'Nr rejestracyjny', platePh: 'np. WPR 12345', service: 'Usługa', choose: 'Wybierz', car: 'Marka i model', carPh: 'np. Skoda Octavia', year: 'Rok produkcji', optional: '(opcjonalnie)', yearPh: 'np. 2016', day: 'Preferowany dzień', hour: 'Godzina', phone: 'Telefon', name: 'Imię', issue: 'Opis problemu', issuePh: 'Np. stukanie z przodu przy hamowaniu, zapaliła się kontrolka silnika', submit: 'Wyślij prośbę o termin' },
+    gdpr: (b) => `Administratorem danych jest ${b.legalName}, ${b.street}, ${b.zip} ${b.city}${b.nip ? `, NIP ${b.nip}` : ''}. Dane z formularza służą wyłącznie do umówienia i potwierdzenia wizyty (art. 6 ust. 1 lit. b i f RODO).`,
     gdprMore: 'Rozwiń pełną informację',
     gdprFull: 'Podanie danych jest dobrowolne, ale bez imienia i telefonu nie potwierdzimy terminu. Dane przechowujemy do 12 miesięcy od ostatniego kontaktu. Masz prawo dostępu, sprostowania, usunięcia, ograniczenia i sprzeciwu oraz skargi do Prezesa UODO. Szczegóły:',
     privacyLow: 'polityka prywatności',
@@ -99,10 +116,10 @@ const T = {
     good1: 'Auto zastępcze przy większych naprawach (po ustaleniu).', good2: 'Płatność: gotówka, karta, BLIK, przelew. Faktury dla firm.',
     contactKicker: 'Kontakt', contactLede: 'Warszawa-Praga, przy Grochowskiej. Dojazd i parking dla klientów przed warsztatem.', openMaps: 'Otwórz w Google Maps →',
     week: [['Poniedziałek – piątek', '8:00 – 18:00'], ['Sobota', '8:00 – 14:00'], ['Niedziela', 'nieczynne']],
-    mapNote: ['Mapa Google wczyta się po kliknięciu —', 'do tego czasu strona nie zapisuje żadnych cookies.'], showMap: 'Pokaż mapę dojazdu',
+    mapNote: ['Mapa Google wczyta się po kliknięciu:', 'do tego czasu strona nie zapisuje żadnych cookies.'], showMap: 'Pokaż mapę dojazdu',
     faqH: 'Częste pytania',
     faq: [
-      ['Czy trzeba się umawiać?', 'Najlepiej tak — online lub telefonicznie. Dzięki temu masz konkretną godzinę i nie czekasz. Na drobne sprawy, jak zapalona kontrolka czy szybka diagnoza, często przyjmiemy od ręki.'],
+      ['Czy trzeba się umawiać?', 'Najlepiej tak: online lub telefonicznie. Dzięki temu masz konkretną godzinę i nie czekasz. Na drobne sprawy, jak zapalona kontrolka czy szybka diagnoza, często przyjmiemy od ręki.'],
       ['Ile kosztuje naprawa?', 'Cennik podaje ceny orientacyjne „od”. Dokładną kwotę podajemy po bezpłatnych oględzinach, zawsze przed rozpoczęciem pracy. U nas nie ma niespodzianek na fakturze.'],
       ['Części oryginalne czy zamienniki?', 'Wybór należy do Ciebie. Doradzamy uczciwie: gdzie warto dopłacić za oryginał (OEM), a gdzie dobry zamiennik da to samo taniej.'],
       ['Czy dostanę gwarancję?', 'Tak. 24 miesiące na robociznę oraz gwarancja producenta na części. Fakturę i protokół naprawy dostajesz na maila.'],
@@ -115,24 +132,25 @@ const T = {
     lbLabel: 'Powiększone zdjęcie', close: 'Zamknij', prev: 'Poprzednie', next: 'Następne',
     js: {
       open: 'Otwarte teraz', until: ' · dziś do ', closed: 'Teraz zamknięte · umów wizytę online o dowolnej porze', mapTitle: 'Mapa dojazdu do OKTAN, Warszawa',
-      fill: 'Uzupełnij to pole', badPhone: 'Podaj poprawny numer', consent: 'Zaznacz zgodę na przetwarzanie danych.', fields: 'Uzupełnij zaznaczone pola.',
-      demo: 'Dziękujemy! (tryb demo — prośba nie została nigdzie wysłana). Wpisz klucz web3forms w danych firmy, aby uruchomić realną wysyłkę.',
-      sending: 'Wysyłanie…', ok: 'Dziękujemy! Prośba dotarła — oddzwonimy, żeby potwierdzić termin.', fail: 'Nie udało się wysłać. Zadzwoń: {phone} albo napisz na {mail}.',
+      fill: 'Uzupełnij to pole', badPhone: 'Podaj poprawny numer', past: 'Wybierz dzisiejszą lub późniejszą datę', sunday: 'W niedziele serwis jest zamknięty', satLate: 'W sobotę pracujemy do 14:00, ostatnia wizyta o 13:00', tooSoon: 'Ta godzina już minęła, wybierz późniejszą', estimate: 'To prośba o termin. Oddzwonimy, potwierdzimy godzinę, a przed naprawą dostaniesz wycenę do akceptacji.', consent: 'Zaznacz zgodę na przetwarzanie danych.', fields: 'Uzupełnij zaznaczone pola.',
+      demo: 'Dziękujemy! (tryb demo: prośba nie została nigdzie wysłana). Wpisz klucz web3forms w danych firmy, aby uruchomić realną wysyłkę.',
+      sending: 'Wysyłanie…', ok: 'Dziękujemy! Prośba dotarła: oddzwonimy, żeby potwierdzić termin.', fail: 'Nie udało się wysłać. Zadzwoń: {phone} albo napisz na {mail}.',
       submit: 'Wyślij prośbę o termin', subject: 'Wizyta',
     },
   },
   en: {
-    title: 'OKTAN — car service in Warsaw | all makes, honest quotes',
-    desc: 'OKTAN — car service in Praga, Warsaw. Mechanical repairs, diagnostics, brakes, air-con and timing belts. A quote up front, 24-month warranty, most cars back in 24–48 hours. Book online.',
-    ogTitle: 'OKTAN — car service in Warsaw', ogDesc: 'All makes, a quote up front, 24-month warranty. Book online.',
+    title: 'OKTAN: car service in Warsaw | all makes, honest quotes',
+    desc: 'OKTAN: car service in Praga, Warsaw. Mechanical repairs, diagnostics, brakes, air-con and timing belts. A quote up front, 24-month warranty, most cars back in 24–48 hours. Book online.',
+    ogTitle: 'OKTAN, car service in Warsaw', ogDesc: 'All makes, a quote up front, 24-month warranty. Book online.',
     nav: ['Services', 'Prices', 'Process', 'About us', 'Workshop', 'Reviews', 'Contact'],
-    logoSub: 'Car service · Warsaw', logoTop: 'OKTAN — back to top', navLabel: 'Navigation', book: 'Book a visit',
+    logoSub: 'Car service · Warsaw', logoTop: 'OKTAN, back to top', navLabel: 'Navigation', book: 'Book a visit',
     hoursShort: 'Mon–Fri 8:00–18:00 · Sat 8:00–14:00',
     heroAlt: 'A sports car on a lift in the OKTAN service hall', heroTag: 'Car service · Warsaw-Praga',
     h1: 'Car servicing', h1mark: 'without the runaround',
     lede: 'Mechanical work, diagnostics and repairs for every make. You get the price up front, a 24-month warranty on labour, and most cars are back with you in 24–48 hours.',
-    call: 'Call', rating: '4.9', chips: ['512 Google reviews', 'years in Warsaw', 'months warranty'],
-    trust: ['years in business', 'cars repaired', 'Google rating', 'months warranty'],
+    call: 'Call', chips: [['24', 'months warranty on labour'], ['Estimate', 'you approve it before we repair'], ['BLIK', 'card, cash, transfer']],
+    trust: [['24', 'months warranty'], ['0 zł', 'for an estimate before work'], ['24–48 h', 'typical repair time'], ['Courtesy', 'car for bigger repairs']],
+    revNote: 'Sample reviews for this concept site, not real customers.', sample: 'Sample review',
     svcKicker: 'Services', svcH: 'What we can do for you', seePrices: 'See prices',
     uslugi: [
       ['General repairs', 'Everyday repairs and breakdowns, from a filter change to a suspension rebuild.'],
@@ -146,12 +164,12 @@ const T = {
       ['Turbo and DPF', 'Turbocharger reconditioning, DPF/FAP cleaning and repair.'],
       ['Tyres and seasonal swaps', 'Fitting, balancing and tyre storage. A full set in minutes.'],
       ['Electrics and electronics', 'Starters, alternators, batteries, sensors and wiring.'],
-      ['Pre-MOT check', 'We check your car before its roadworthiness test and fix any faults.'],
+      ['Pre-inspection check', 'Before your car’s periodic technical inspection (przegląd) we check it over and fix any faults.'],
     ],
-    other: 'Something else / not sure — advise me',
+    other: 'Something else / not sure, advise me',
     priceKicker: 'Prices', priceH: 'Prices without surprises', priceCta: 'Book and get the exact price',
-    cennikA: [['Inspection + computer diagnostics'], ['Oil and filter change', 'synthetic oil included'], ['Brake pads — one axle', 'labour + standard pads'], ['Discs + pads — one axle'], ['3D wheel alignment'], ['Air-con disinfection', 'cabin ozone treatment']],
-    cennikB: [['Air-con regas', 'R134a / R1234yf'], ['Timing belt kit'], ['Shock absorber — each', 'labour'], ['Tyre change — set of 4'], ['Fault diagnostics', 'deducted from the repair'], ['Labour rate']],
+    cennikA: [['Inspection + computer diagnostics'], ['Oil and filter change', 'synthetic oil included'], ['Brake pads, one axle', 'labour + standard pads'], ['Discs + pads, one axle'], ['3D wheel alignment'], ['Air-con disinfection', 'cabin ozone treatment']],
+    cennikB: [['Air-con regas', 'R134a / R1234yf'], ['Timing belt kit'], ['Shock absorber, each', 'labour'], ['Tyre change, set of 4'], ['Fault diagnostics', 'deducted from the repair'], ['Labour rate']],
     cur: ' PLN', from: 'from', perHour: 'per hour',
     priceNote: 'Indicative “from” prices, typical for Warsaw. We give the exact price after a free inspection and always before starting any repair. Original or equivalent parts: your choice.',
     procKicker: 'How it works', procH: 'Four steps and you’re done',
@@ -161,7 +179,7 @@ const T = {
     mechAlt: 'An OKTAN mechanic working in an engine bay', tagbox: 'A real workshop, real people',
     galKicker: 'Workshop', galH: 'Take a look inside', zoom: 'Enlarge',
     galeria: ['Car on a lift in the service hall', 'Computer diagnostics on a tablet', 'Set of spanners and sockets', 'Working in the engine bay', 'Fluid change', 'Service hall with cars in the bays'],
-    revKicker: 'Reviews', revH: 'What drivers say', outOf: 'out of 5', reviewsN: '· 512 reviews', seeGoogle: 'See on Google',
+    revKicker: 'Reviews', revH: 'What drivers say', outOf: 'out of 5',
     opinie: [
       ['2 weeks ago', 'I came in with an engine fault and another garage wanted to replace half the car. Here they found a PLN 200 sensor and that was it. Honest and to the point.'],
       ['a month ago', 'The quote came up front and not a penny more. They gave me a courtesy car while waiting for a part. Finally a garage I’m not nervous about visiting.'],
@@ -171,8 +189,8 @@ const T = {
       ['4 months ago', 'They do every make. My old Passat and my wife’s hybrid, both sorted in one place. Warsaw prices, but fair.'],
     ],
     bookKicker: 'Book a visit', bookH: 'Book a slot online', bookLede: 'Fill in the form and we’ll call you back to confirm the time and the initial scope, usually the same day.',
-    f: { service: 'Service', choose: 'Choose', car: 'Make and model', carPh: 'e.g. Skoda Octavia', year: 'Year', optional: '(optional)', yearPh: 'e.g. 2016', day: 'Preferred day', hour: 'Time', phone: 'Phone', name: 'Name', issue: 'Describe the problem', issuePh: 'E.g. knocking from the front when braking, engine warning light is on', submit: 'Request a slot' },
-    gdpr: (b) => `The data controller is ${b.legalName}, ${b.street}, ${b.zip} ${b.city}, tax ID (NIP) ${b.nip}. Form data is used only to arrange and confirm your visit (Art. 6(1)(b) and (f) GDPR).`,
+    f: { plate: 'Number plate', platePh: 'e.g. WPR 12345', service: 'Service', choose: 'Choose', car: 'Make and model', carPh: 'e.g. Skoda Octavia', year: 'Year', optional: '(optional)', yearPh: 'e.g. 2016', day: 'Preferred day', hour: 'Time', phone: 'Phone', name: 'Name', issue: 'Describe the problem', issuePh: 'E.g. knocking from the front when braking, engine warning light is on', submit: 'Request a slot' },
+    gdpr: (b) => `The data controller is ${b.legalName}, ${b.street}, ${b.zip} ${b.city}${b.nip ? `, tax ID (NIP) ${b.nip}` : ''}. Form data is used only to arrange and confirm your visit (Art. 6(1)(b) and (f) GDPR).`,
     gdprMore: 'Show full information',
     gdprFull: 'Providing your data is voluntary, but without your name and phone number we cannot confirm the slot. We keep the data for up to 12 months after our last contact. You have the right to access, correct, delete and restrict your data, to object, and to complain to the Polish data protection authority (UODO). Details:',
     privacyLow: 'privacy policy',
@@ -197,7 +215,7 @@ const T = {
     lbLabel: 'Enlarged photo', close: 'Close', prev: 'Previous', next: 'Next',
     js: {
       open: 'Open now', until: ' · today until ', closed: 'Closed now · book online any time', mapTitle: 'Map to OKTAN, Warsaw',
-      fill: 'Please fill in this field', badPhone: 'Enter a valid number', consent: 'Please tick the data processing consent.', fields: 'Please complete the highlighted fields.',
+      fill: 'Please fill in this field', badPhone: 'Enter a valid number', past: 'Choose today or a later date', sunday: 'We are closed on Sundays', satLate: 'On Saturday we work until 14:00, the last slot is 13:00', tooSoon: 'That time has passed, choose a later one', estimate: 'This is a request for a slot. We call back to confirm the time, and you approve the estimate before any repair.', consent: 'Please tick the data processing consent.', fields: 'Please complete the highlighted fields.',
       demo: 'Thank you! (demo mode: the request was not sent anywhere). Add a web3forms key to the business data to enable real sending.',
       sending: 'Sending…', ok: 'Thank you! Your request arrived. We’ll call you back to confirm the slot.', fail: 'Could not send. Call {phone} or email {mail}.',
       submit: 'Request a slot', subject: 'Visit',
@@ -224,7 +242,6 @@ const schema = {
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '14:00' },
   ],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: biz.googleRating, reviewCount: biz.googleCount, bestRating: 5 },
 };
 ---
 <!doctype html>
@@ -253,9 +270,9 @@ const schema = {
   </head>
 
   <body>
-    <Curtain />
+    <DemoLang lang={lang} pl={`${plRoot}/`} en={`${plRoot}/en/`} />
     <!-- ===================== NAGŁÓWEK ===================== -->
-    <header class="top" id="top">
+    <header class="top" id="top" data-cb>
       <div class="wrap top__in">
         <a class="logo" href="#gora" aria-label={t.logoTop}>
           <span class="logo__dot"></span>
@@ -296,11 +313,7 @@ const schema = {
             <a class="btn btn--red" href="#umow">{t.book}</a>
             <a class="btn btn--ghost" href={`tel:${tel}`}>{t.call}: {biz.phone}</a>
           </div>
-          <div class="hero__chips">
-            <span class="hero__chip"><b>{t.rating}<span class="mark">★</span></b> {t.chips[0]}</span>
-            <span class="hero__chip"><b>18</b> {t.chips[1]}</span>
-            <span class="hero__chip"><b>24</b> {t.chips[2]}</span>
-          </div>
+          <div class="hero__chips">{t.chips.map(([b, l]) => <span class="hero__chip"><b>{b}</b> {l}</span>)}</div>
           <p class="hero__status" id="status" aria-live="polite"></p>
         </div>
       </section>
@@ -308,10 +321,34 @@ const schema = {
       <!-- ===================== PASEK ZAUFANIA ===================== -->
       <section class="trust">
         <div class="wrap trust__in">
-          <div class="trust__cell"><span class="trust__num">18</span><span class="trust__lab">{t.trust[0]}</span></div>
-          <div class="trust__cell"><span class="trust__num">40<span class="mark">k+</span></span><span class="trust__lab">{t.trust[1]}</span></div>
-          <div class="trust__cell"><span class="trust__num">{t.rating}<span class="mark">★</span></span><span class="trust__lab">{t.trust[2]}</span></div>
-          <div class="trust__cell"><span class="trust__num">24</span><span class="trust__lab">{t.trust[3]}</span></div>
+          {t.trust.map(([n, l]) => <div class="trust__cell"><span class="trust__num">{n}</span><span class="trust__lab">{l}</span></div>)}
+        </div>
+      </section>
+
+
+      <!-- ===================== PIT WALL ===================== -->
+      <section class="section pit" id="status-napraw">
+        <div class="wrap">
+          <div class="head reveal">
+            <div style="max-width:40ch">
+              <p class="kicker">{P.kicker}</p>
+              <h2 class="h2">{P.h}</h2>
+            </div>
+            <p class="pit__lede">{P.lede}</p>
+          </div>
+          <div class="pit__grid">
+            {P.auta.map(([auto, praca, krok, eta], i) => (
+              <article class="bay reveal" style={`--p:${krok / (P.kroki.length - 1)}`} data-krok={krok}>
+                <header class="bay__top"><span class="bay__nr">{P.bay} {String(i + 1).padStart(2, '0')}</span><span class={`bay__live${krok === 4 ? ' is-ready' : ''}`}>{P.kroki[krok]}</span></header>
+                <h3 class="bay__auto">{auto}</h3>
+                <p class="bay__praca">{praca}</p>
+                <div class="bay__bar"><i></i></div>
+                <ol class="bay__kroki">{P.kroki.map((k, j) => <li class:list={[{ 'is-done': j < krok, 'is-now': j === krok }]}><span></span>{k}</li>)}</ol>
+                <p class="bay__eta">{P.eta} <b>{eta}</b></p>
+              </article>
+            ))}
+          </div>
+          <p class="note mt-m">{P.note}</p>
         </div>
       </section>
 
@@ -325,15 +362,16 @@ const schema = {
             </div>
             <a class="btn btn--ghost" href="#cennik">{t.seePrices}</a>
           </div>
-          <div class="services">
-            {uslugi.map((u) => (
-              <article class="svc reveal">
-                <span class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="${ico[u.i]}"/>`}></svg></span>
-                <h3>{u.t}</h3>
-                <p>{u.o}</p>
-              </article>
+          <ol class="idx">
+            {uslugi.map((u, i) => (
+              <li class="idx__row reveal">
+                <span class="idx__n">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="idx__t">{u.t}</h3>
+                <p class="idx__o">{u.o}</p>
+                <span class="idx__ar" aria-hidden="true">→</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -434,30 +472,15 @@ const schema = {
               <h2 class="h2">{t.revH}</h2>
             </div>
           </div>
-          <div class="gsum reveal">
-            <div class="gsum__score">{t.rating}</div>
-            <div>
-              <span class="stars" role="img" aria-label={`${t.rating} ${t.outOf}`}>
-                {Array.from({ length: 5 }).map(() => <svg viewBox="0 0 16 16" aria-hidden="true"><path d={star} fill="currentColor"/></svg>)}
-              </span>
-              <div class="gsum__meta"><span class="glogo"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span>{t.reviewsN}</span></div>
-            </div>
-            <a class="btn btn--ghost" href={biz.googleUrl} target="_blank" rel="noopener" style="margin-left:auto">{t.seeGoogle}</a>
-          </div>
           <div class="reviews">
             {opinie.map((o) => (
               <figure class="rev reveal">
-                <div class="rev__top">
-                  <span class="rev__ava" aria-hidden="true">{o.a.charAt(0)}</span>
-                  <figcaption class="rev__who"><b>{o.a}</b><div>{o.k}</div></figcaption>
-                </div>
-                <span class="stars" role="img" aria-label={`${o.g} ${t.outOf}`}>
-                  {Array.from({ length: 5 }).map((_, s) => <svg viewBox="0 0 16 16" class={s < o.g ? '' : 'off'} aria-hidden="true"><path d={star} fill="currentColor"/></svg>)}
-                </span>
                 <blockquote class="rev__t">{o.t}</blockquote>
+                <figcaption class="rev__who"><b>{o.a}</b> · {t.sample}</figcaption>
               </figure>
             ))}
           </div>
+          <p class="revnote">{t.revNote}</p>
         </div>
       </section>
 
@@ -483,11 +506,11 @@ const schema = {
                 </label>
               </div>
               <div class="row2">
-                <label class="field"><span>{t.f.year} <em>{t.f.optional}</em></span>
-                  <input type="text" name="rok" inputmode="numeric" placeholder={t.f.yearPh} />
+                <label class="field"><span>{t.f.plate} <em>{t.f.optional}</em></span>
+                  <input type="text" name="rejestracja" placeholder={t.f.platePh} autocapitalize="characters" maxlength="9" />
                 </label>
                 <label class="field"><span>{t.f.day}</span>
-                  <input type="date" name="data" required />
+                  <input type="date" name="data" required id="bookDate" />
                 </label>
               </div>
               <div class="row2">
@@ -519,6 +542,7 @@ const schema = {
                 </label>
               </div>
 
+              <p class="booknote">{t.js.estimate}</p>
               <button class="btn btn--red btn--block btn--auto" type="submit" id="bookSubmit">{t.f.submit}</button>
               <p class="formstat" id="bookStat" role="status" aria-live="polite"></p>
             </form>
@@ -628,7 +652,7 @@ const schema = {
           </div>
         </div>
         <div class="foot__legal">
-          <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city}</span>
+          <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city}</span>
           <span><a href={`${base}/${en ? '' : 'pl/'}`}>{t.credit}</a> &nbsp;·&nbsp; <a href={`${root}/polityka-prywatnosci/`}>{t.privacy}</a></span>
         </div>
       </div>
@@ -647,7 +671,6 @@ const schema = {
       <button class="lightbox__nav next" id="lbNext" aria-label={t.next}>›</button>
     </div>
 
-    <DemoLang lang={lang} pl={`${plRoot}/`} en={`${plRoot}/en/`} />
 
     <script define:vars={{ formKey: biz.formKey, mail: biz.email, nazwa: biz.name, phone: biz.phone, L: t.js }}>
       // sticky header
@@ -709,6 +732,7 @@ const schema = {
 
       // formularz
       const form = document.getElementById('bookForm');
+      const dm = new Date(); document.getElementById('bookDate').min = `${dm.getFullYear()}-${String(dm.getMonth() + 1).padStart(2, '0')}-${String(dm.getDate()).padStart(2, '0')}`;
       const stat = document.getElementById('bookStat');
       const submit = document.getElementById('bookSubmit');
       const err = (pole, txt) => { const f = pole.closest('.field'); f?.classList.add('err'); if (!f?.querySelector('.msg')) { const s = document.createElement('span'); s.className = 'msg'; s.textContent = txt; f?.appendChild(s); } };
@@ -722,6 +746,18 @@ const schema = {
         });
         const t = form.querySelector('[name="telefon"]');
         if (t?.value && t.value.replace(/[^\d]/g, '').length < 9) { err(t, L.badPhone); ok = false; }
+        const dIn = form.querySelector('[name="data"]'), hIn = form.querySelector('[name="godzina"]');
+        if (dIn.value) {
+          const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const d = new Date(dIn.value + 'T00:00'), wd = d.getDay();
+          if (d < today) { err(dIn, L.past); ok = false; }
+          else if (wd === 0) { err(dIn, L.sunday); ok = false; }
+          else if (hIn.value) {
+            const h = parseInt(hIn.value, 10);
+            if (wd === 6 && h > 13) { err(hIn, L.satLate); ok = false; }
+            if (+d === +today && h <= now.getHours()) { err(hIn, L.tooSoon); ok = false; }
+          }
+        }
         const zg = form.querySelector('[name="zgoda"]');
         if (zg && !zg.checked) { stat.textContent = L.consent; stat.classList.add('bad'); }
         if (!ok) { if (!stat.textContent) { stat.textContent = L.fields; stat.classList.add('bad'); } form.querySelector('.field.err input, .field.err select')?.focus(); return; }
@@ -736,7 +772,7 @@ const schema = {
           submit.disabled = true; submit.textContent = L.sending;
           const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: formKey, subject: `${L.subject} ${nazwa}: ${dane.usluga} — ${dane.auto} (${dane.data} ${dane.godzina})`, from_name: dane.imie, ...dane }),
+            body: JSON.stringify({ access_key: formKey, subject: `${L.subject} ${nazwa}: ${dane.usluga}, ${dane.auto} (${dane.data} ${dane.godzina})`, from_name: dane.imie, ...dane }),
           });
           const r = await res.json();
           if (r.success) { stat.textContent = L.ok; stat.classList.add('ok'); form.reset(); }

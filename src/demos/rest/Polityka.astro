@@ -32,8 +32,7 @@ const root = `${base}/restauracja${en ? '/en' : ''}`;
 
       <h2>1. Data controller</h2>
       <p>
-        The data controller is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland,
-        tax ID (NIP) {biz.nip}. Contact: {biz.email}, {biz.phone}.
+        The data controller is {biz.legalName}, {biz.street}, {biz.zip} {biz.city}, Poland{biz.nip && `, tax ID (NIP) ${biz.nip}`}. Contact: {biz.email}, {biz.phone}.
       </p>
 
       <h2>2. What data is collected</h2>
@@ -92,8 +91,7 @@ const root = `${base}/restauracja${en ? '/en' : ''}`;
 
       <h2>1. Administrator danych</h2>
       <p>
-        Administratorem danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city},
-        NIP {biz.nip}. Kontakt: {biz.email}, {biz.phone}.
+        Administratorem danych jest {biz.legalName}, {biz.street}, {biz.zip} {biz.city}{biz.nip && `, NIP ${biz.nip}`}. Kontakt: {biz.email}, {biz.phone}.
       </p>
 
       <h2>2. Jakie dane są zbierane</h2>

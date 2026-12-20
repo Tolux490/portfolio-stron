@@ -4,14 +4,14 @@ import Polityka from '../../../components/Polityka.astro';
 import { kawiarnia as biz } from '../../../data/firmy.js';
 const fonts = 'https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap';
 ---
-<Site title={`Polityka prywatności — ${biz.name}`} description="Zasady przetwarzania danych osobowych." fonts={fonts} biz={biz} path="polityka-prywatnosci/">
+<Site title={`Polityka prywatności, ${biz.name}`} description="Zasady przetwarzania danych osobowych." fonts={fonts} biz={biz} path="polityka-prywatnosci/">
   <Polityka biz={biz} />
   <section class="band" style="padding-top:0">
     <div class="wrap prose">
       <h2>9. Mapa Google i karta stałego gościa</h2>
       <p>
         Mapa dojazdu ładowana jest z serwisu Google Maps dopiero po kliknięciu przycisku
-        „Pokaż mapę" — do tego momentu strona nie łączy się z serwerami Google. Po kliknięciu
+        „Pokaż mapę": do tego momentu strona nie łączy się z serwerami Google. Po kliknięciu
         Google może zapisać własne pliki cookies zgodnie ze swoją polityką prywatności.
       </p>
       <p>

@@ -151,7 +151,7 @@ export function initHub() {
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } }).to('.hdr', { opacity: 1, duration: 1 }, 0);
   if (hasHero) intro
     .to('.hero .hl__in', { yPercent: 0, y: 0, duration: 1.4, stagger: 0.12 }, 0.05)
-    .to('.hero .avail, .hero__row, .hero__cta, .badge', { opacity: 1, duration: 1.2, stagger: 0.1 }, 0.5)
+    .to('.hero .avail, .hero__row, .hero__cta, .hproof, .badge', { opacity: 1, duration: 1.2, stagger: 0.1 }, 0.5)
     .from('.hero__row, .hero__cta', { y: 24, duration: 1.2, stagger: 0.1 }, 0.5);
   if (hasHead) intro
     .fromTo('.phead .hl__in', { yPercent: 110 }, { yPercent: 0, duration: 1.4 }, 0.05)
@@ -164,29 +164,9 @@ export function initHub() {
     if (hasHero) gsap.set('.hero .hl__in', { yPercent: 110 });
     intro.play();
   }
+  // no percentage preloader: the page is ready in under a second, so the intro starts at once
   if (reduced) startIntro();
-  else if (seen) { gsap.delayedCall(0.1, startIntro); }
-  else runPreloader(startIntro);
-
-  function runPreloader(done) {
-    const num = $('#preNum'), bar = $('#preBar'), stage = $('#preStage');
-    const counter = { v: 0 };
-    const stages = cfg.loading || [];
-    lenis?.stop();
-    gsap.timeline()
-      .to(counter, {
-        v: 100, duration: 2.1, ease: 'power3.inOut',
-        onUpdate() {
-          const v = Math.round(counter.v);
-          num.textContent = v;
-          bar.style.transform = `scaleX(${counter.v / 100})`;
-          const s = Math.min(stages.length - 1, Math.floor(v / (100 / stages.length)));
-          if (stages[s]) stage.textContent = `0${s + 1} / ${stages[s]}`;
-        },
-      })
-      .to('#pre', { clipPath: 'inset(0 0 100% 0)', duration: 1.05, ease: 'expo.inOut', onStart: done }, '+=0.15')
-      .add(() => { $('#pre').style.display = 'none'; lenis?.start(); ScrollTrigger.refresh(); });
-  }
+  else gsap.delayedCall(seen ? 0.05 : 0.1, startIntro);
 
   // ---------- terminal w hero: pisze kroki budowy strony demo (Scheermes) ----------
   const term = $('#term');
@@ -248,7 +228,9 @@ export function initHub() {
   // ---------- sceny świata 3D ----------
   const stagesInView = new Set();
   let activeStage = null, activeEl = null;
-  $$('[data-stage]').forEach((el) => {
+  // phones: the 3D scene only plays in the home hero; page headers stay plain so nothing covers their text
+  const smallScreen = window.matchMedia('(max-width: 899px)').matches;
+  $$('[data-stage]').filter((el) => !(smallScreen && el.classList.contains('phead'))).forEach((el) => {
     const name = el.dataset.stage;
     ScrollTrigger.create({
       trigger: el, start: 'top bottom', end: 'bottom top', refreshPriority: -1,
@@ -354,7 +336,7 @@ export function initHub() {
       el.classList.add('rv');
       gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', ...opts, scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
-    reveal('.shead__lede, .case, .svc__row, .cert, .why__i, .faq details, .proof li, .contact__p, .soc li, .form, .cta-bar, .about__p, .labc, .pjson, .chap__list li, .nextp__a');
+    reveal('.shead__lede, .case, .svc__row, .cert, .why__i, .faq details, .proof li, .contact__p, .soc li, .form, .cta-bar, .about__p, .labc, .sfacts, .chap__list li, .nextp__a');
     if ($('.kit')) gsap.from('.kit__i', { opacity: 0, y: 30, duration: 1, stagger: 0.06, ease: 'expo.out', scrollTrigger: { trigger: '.kit', start: 'top 85%' } });
 
     // 2D #1: etykiety sekcji i kart wsuwają się spokojnie, kropka „zapala się” chwilę później
@@ -399,12 +381,12 @@ export function initHub() {
   // ---------- liczniki ----------
   $$('[data-count]').forEach((el) => {
     const end = parseInt(el.dataset.count, 10);
-    if (reduced || !end) return;
-    const o = { v: 0 };
-    el.textContent = '0';
+    // the real number is already in the HTML; the count only runs over the last stretch
+    if (reduced || !end || end < 10) return;
+    const o = { v: Math.round(end * 0.7) };
     ScrollTrigger.create({
       trigger: el, start: 'top 90%', once: true,
-      onEnter: () => gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); } }),
+      onEnter: () => gsap.to(o, { v: end, duration: 1.1, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); } }),
     });
   });
 
@@ -437,8 +419,10 @@ export function initHub() {
     const setCat = (cat) => {
       catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
       const shown = cards.filter((c) => { const on = cat === 'all' || c.dataset.cat === cat; c.hidden = !on; return on; });
-      const tot = String(shown.length).padStart(2, '0');
-      shown.forEach((c, i) => { const n = $('.site__n', c); if (n) n.textContent = `${String(i + 1).padStart(2, '0')} / ${tot}`; });
+      // numbering counts the concept websites only; the Fiches app card keeps its own label
+      const demos = shown.filter((c) => !c.classList.contains('site--app'));
+      const tot = String(demos.length).padStart(2, '0');
+      demos.forEach((c, i) => { const n = $('.site__n', c); if (n) n.textContent = `${String(i + 1).padStart(2, '0')} / ${tot}`; });
       if (view) view.scrollLeft = 0;
       ScrollTrigger.refresh();
     };
@@ -639,7 +623,7 @@ export function initHub() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: cfg.msgs.subject, _template: 'table', _captcha: 'false',
-          'Imię': d.imie, 'E-mail': d.email, 'Potrzeba': d.potrzeba, 'Wiadomość': d.wiadomosc, 'Język strony': cfg.lang,
+          'Imię': d.imie, 'E-mail': d.email, 'Wiadomość': d.wiadomosc, 'Język strony': cfg.lang,
         }),
       });
       const r = await res.json();

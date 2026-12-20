@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 import '../styles/base.css';
 import DemoLang from '../components/DemoLang.astro';
 import { inLang } from '../data/firmy.js';
@@ -60,7 +59,7 @@ const root = en ? `${plRoot}en/` : plRoot;
   </head>
 
   <body>
-    <Curtain />
+    <DemoLang lang={lang} pl={`${plRoot}${path}`} en={`${plRoot}en/${path}`} />
     <header class="wrap">
       <nav class="nav">
         <a class="nav__brand" href={root}>{biz.name}</a>
@@ -102,7 +101,7 @@ const root = en ? `${plRoot}en/` : plRoot;
         <!-- Wymóg ustawy o świadczeniu usług drogą elektroniczną:
              pełna nazwa, adres i NIP muszą być dostępne na stronie -->
         <div class="foot__legal">
-          <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city}</span>
+          <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city}</span>
           <a href={`${root}polityka-prywatnosci/`}>{en ? 'Privacy policy' : 'Polityka prywatności'}</a>
         </div>
       </div>
@@ -112,6 +111,5 @@ const root = en ? `${plRoot}en/` : plRoot;
       <a href={`tel:${tel}`}>{en ? 'Call' : 'Zadzwoń'}</a>
       <a href={biz.mapUrl} target="_blank" rel="noopener">{en ? 'Directions' : 'Dojazd'}</a>
     </div>
-    <DemoLang lang={lang} pl={`${plRoot}${path}`} en={`${plRoot}en/${path}`} />
   </body>
 </html>

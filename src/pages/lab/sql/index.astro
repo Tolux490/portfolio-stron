@@ -6,6 +6,7 @@ import LabLayout from '../../../components/LabLayout.astro';
   description="Query a bike-share database in your browser. Eight analysis questions with the SQL that answers them, plus an editor to run your own queries. Concept project with generated sample data."
   crumb="SQL playground"
   path="/lab/sql/"
+  proves="Writing and explaining real SQL against a small dataset, right in the browser. The kind of query work behind reports, exports and dashboards."
 >
   <section class="lab-head">
     <p class="lab mono"><span class="lab__n">02</span>SQL · SQLite in the browser</p>
@@ -44,7 +45,7 @@ import LabLayout from '../../../components/LabLayout.astro';
 
       <div class="panel">
         <div class="panel__h"><h2>Result</h2><span class="mono" id="resInfo"></span></div>
-        <div class="chart" id="resChart"></div>
+        <div class="chart" id="resChart" role="img" aria-label="Chart of the current query result"></div>
         <div class="tbl-wrap sqlm__res"><table class="tbl" id="resTable"></table></div>
       </div>
     </section>

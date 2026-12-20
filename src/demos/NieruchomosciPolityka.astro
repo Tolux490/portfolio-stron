@@ -1,5 +1,4 @@
 ---
-import Curtain from '../components/Curtain.astro';
 // Kontur — polityka prywatności w dwóch językach (PL: /nieruchomosci/polityka-prywatnosci/, EN: /nieruchomosci/en/polityka-prywatnosci/).
 import DemoLang from '../components/DemoLang.astro';
 import { nieruchomosci as biz } from '../data/firmy.js';
@@ -16,7 +15,7 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{en ? 'Privacy policy' : 'Polityka prywatności'} — {biz.name}</title>
+    <title>{en ? 'Privacy policy' : 'Polityka prywatności'}, {biz.name}</title>
     <meta name="description" content={en ? 'How Kontur Nieruchomości processes personal data.' : 'Zasady przetwarzania danych osobowych w Kontur Nieruchomości.'} />
     <link rel="alternate" hreflang="pl" href={new URL(`${plRoot}/polityka-prywatnosci/`, Astro.url).href} />
     <link rel="alternate" hreflang="en" href={new URL(`${plRoot}/en/polityka-prywatnosci/`, Astro.url).href} />
@@ -26,8 +25,8 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
   </head>
   <body>
-    <Curtain />
-    <header class="hdr">
+    <DemoLang lang={lang} pl={`${plRoot}/polityka-prywatnosci/`} en={`${plRoot}/en/polityka-prywatnosci/`} />
+    <header class="hdr" data-cb>
       <div class="wrap hdr__in">
         <a class="hdr__mark" href={`${root}/`}>Kontur</a>
         <a class="hdr__tel" href={`tel:${tel}`}>{biz.phone}</a>
@@ -47,7 +46,7 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
           <h2>1. Data controller</h2>
           <p>
             The controller of personal data is {biz.legalName}, {biz.street},
-            {biz.zip} {biz.city}, Poland, tax ID (NIP) {biz.nip}. Contact for data protection matters:
+            {biz.zip} {biz.city}, Poland{biz.nip && `, tax ID (NIP) ${biz.nip}`}. Contact for data protection matters:
             <a href={`mailto:${biz.email}`}>{biz.email}</a>, tel. {biz.phone}.
           </p>
           <p>
@@ -58,8 +57,8 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
           <h2>2. What data we collect</h2>
           <p><strong>Viewing booking form.</strong> We collect:</p>
           <ul>
-            <li>full name and phone number — required fields, without them we cannot book a time;</li>
-            <li>email address — optional, used only to confirm the appointment;</li>
+            <li>full name and phone number: required fields, without them we cannot book a time;</li>
+            <li>email address: optional, used only to confirm the appointment;</li>
             <li>the selected property, preferred day and time, and any notes you add.</li>
           </ul>
           <p><strong>Technical data.</strong> The hosting server records the IP address, date and time of the request, browser type and referring page in its logs.</p>
@@ -72,23 +71,23 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
             <tbody>
               <tr>
                 <td>Booking and confirming a property viewing</td>
-                <td>Article 6(1)(b) GDPR — steps taken at the request of the data subject before entering into a contract</td>
+                <td>Article 6(1)(b) GDPR: steps taken at the request of the data subject before entering into a contract</td>
               </tr>
               <tr>
                 <td>Ongoing correspondence and phone contact</td>
-                <td>Article 6(1)(f) GDPR — the controller's legitimate interest</td>
+                <td>Article 6(1)(f) GDPR, the controller's legitimate interest</td>
               </tr>
               <tr>
                 <td>Sending alerts about new listings</td>
-                <td>Article 6(1)(a) GDPR — voluntary consent, given with a separate tick box in the form</td>
+                <td>Article 6(1)(a) GDPR: voluntary consent, given with a separate tick box in the form</td>
               </tr>
               <tr>
                 <td>Website security and visit statistics</td>
-                <td>Article 6(1)(f) GDPR — the controller's legitimate interest</td>
+                <td>Article 6(1)(f) GDPR, the controller's legitimate interest</td>
               </tr>
               <tr>
                 <td>Tax and accounting records, if a sale goes ahead</td>
-                <td>Article 6(1)(c) GDPR — legal obligation</td>
+                <td>Article 6(1)(c) GDPR, legal obligation</td>
               </tr>
             </tbody>
           </table>
@@ -102,10 +101,10 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
 
           <h2>5. Retention</h2>
           <ul>
-            <li>request data — 12 months from the last contact, unless you ask us to delete it sooner;</li>
-            <li>data related to a signed agreement — for the period required by tax law, generally 5 years from the end of the tax year;</li>
-            <li>data processed on the basis of consent — until consent is withdrawn;</li>
-            <li>server logs — no longer than 12 months.</li>
+            <li>request data: 12 months from the last contact, unless you ask us to delete it sooner;</li>
+            <li>data related to a signed agreement: for the period required by tax law, generally 5 years from the end of the tax year;</li>
+            <li>data processed on the basis of consent: until consent is withdrawn;</li>
+            <li>server logs, no longer than 12 months.</li>
           </ul>
 
           <h2>6. Recipients</h2>
@@ -171,19 +170,19 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
           <h2>1. Administrator danych</h2>
           <p>
             Administratorem danych osobowych jest {biz.legalName} z siedzibą przy {biz.street},
-            {biz.zip} {biz.city}, NIP {biz.nip}. Kontakt w sprawach danych osobowych:
+            {biz.zip} {biz.city}{biz.nip && `, NIP ${biz.nip}`}. Kontakt w sprawach danych osobowych:
             <a href={`mailto:${biz.email}`}>{biz.email}</a>, tel. {biz.phone}.
           </p>
           <p>
-            Nie powołaliśmy inspektora ochrony danych — we wszystkich sprawach dotyczących
+            Nie powołaliśmy inspektora ochrony danych: we wszystkich sprawach dotyczących
             przetwarzania piszcie na powyższy adres.
           </p>
 
           <h2>2. Jakie dane zbieramy</h2>
           <p><strong>Formularz umówienia oglądania.</strong> Zbieramy:</p>
           <ul>
-            <li>imię i nazwisko oraz numer telefonu — pola obowiązkowe, bez nich nie umówimy terminu;</li>
-            <li>adres e-mail — pole opcjonalne, wykorzystywane wyłącznie do potwierdzenia terminu;</li>
+            <li>imię i nazwisko oraz numer telefonu: pola obowiązkowe, bez nich nie umówimy terminu;</li>
+            <li>adres e-mail: pole opcjonalne, wykorzystywane wyłącznie do potwierdzenia terminu;</li>
             <li>wskazaną nieruchomość, preferowany dzień i godzinę oraz treść uwag, jeśli zostały wpisane.</li>
           </ul>
           <p><strong>Dane techniczne.</strong> Serwer hostingowy zapisuje w logach adres IP, datę i godzinę zapytania, typ przeglądarki oraz adres strony odsyłającej.</p>
@@ -196,23 +195,23 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
             <tbody>
               <tr>
                 <td>Umówienie i potwierdzenie oglądania nieruchomości</td>
-                <td>art. 6 ust. 1 lit. b RODO — działania podejmowane na żądanie osoby, której dane dotyczą, przed zawarciem umowy</td>
+                <td>art. 6 ust. 1 lit. b RODO: działania podejmowane na żądanie osoby, której dane dotyczą, przed zawarciem umowy</td>
               </tr>
               <tr>
                 <td>Prowadzenie bieżącej korespondencji i kontaktu telefonicznego</td>
-                <td>art. 6 ust. 1 lit. f RODO — prawnie uzasadniony interes administratora</td>
+                <td>art. 6 ust. 1 lit. f RODO: prawnie uzasadniony interes administratora</td>
               </tr>
               <tr>
                 <td>Przesyłanie powiadomień o nowych ofertach</td>
-                <td>art. 6 ust. 1 lit. a RODO — dobrowolna zgoda, wyrażana osobnym zaznaczeniem w formularzu</td>
+                <td>art. 6 ust. 1 lit. a RODO: dobrowolna zgoda, wyrażana osobnym zaznaczeniem w formularzu</td>
               </tr>
               <tr>
                 <td>Bezpieczeństwo strony i statystyka odwiedzin</td>
-                <td>art. 6 ust. 1 lit. f RODO — prawnie uzasadniony interes administratora</td>
+                <td>art. 6 ust. 1 lit. f RODO: prawnie uzasadniony interes administratora</td>
               </tr>
               <tr>
                 <td>Rozliczenia podatkowe i księgowe, jeśli dojdzie do transakcji</td>
-                <td>art. 6 ust. 1 lit. c RODO — obowiązek prawny</td>
+                <td>art. 6 ust. 1 lit. c RODO, obowiązek prawny</td>
               </tr>
             </tbody>
           </table>
@@ -226,17 +225,17 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
 
           <h2>5. Okres przechowywania</h2>
           <ul>
-            <li>dane ze zgłoszenia — 12 miesięcy od ostatniego kontaktu, chyba że wcześniej poprosisz o ich usunięcie;</li>
-            <li>dane związane z zawartą umową — przez okres wymagany przepisami podatkowymi, co do zasady 5 lat od końca roku rozliczeniowego;</li>
-            <li>dane przetwarzane na podstawie zgody — do momentu jej wycofania;</li>
-            <li>logi serwera — nie dłużej niż 12 miesięcy.</li>
+            <li>dane ze zgłoszenia: 12 miesięcy od ostatniego kontaktu, chyba że wcześniej poprosisz o ich usunięcie;</li>
+            <li>dane związane z zawartą umową: przez okres wymagany przepisami podatkowymi, co do zasady 5 lat od końca roku rozliczeniowego;</li>
+            <li>dane przetwarzane na podstawie zgody, do momentu jej wycofania;</li>
+            <li>logi serwera: nie dłużej niż 12 miesięcy.</li>
           </ul>
 
           <h2>6. Odbiorcy danych</h2>
           <p>
             Dane mogą być powierzone podmiotom, które przetwarzają je w naszym imieniu na podstawie
             umowy powierzenia: dostawcy hostingu strony, dostawcy usługi obsługi formularza
-            kontaktowego oraz — w razie zawarcia umowy — biuru rachunkowemu i kancelarii notarialnej.
+            kontaktowego oraz: w razie zawarcia umowy: biuru rachunkowemu i kancelarii notarialnej.
             Nie sprzedajemy danych i nie udostępniamy ich w celach marketingowych podmiotom trzecim.
           </p>
           <p>
@@ -253,7 +252,7 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
             <li>ograniczenia przetwarzania;</li>
             <li>przenoszenia danych przetwarzanych na podstawie umowy lub zgody;</li>
             <li>wniesienia sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie;</li>
-            <li>wycofania zgody w dowolnym momencie — bez wpływu na zgodność z prawem przetwarzania sprzed jej wycofania;</li>
+            <li>wycofania zgody w dowolnym momencie: bez wpływu na zgodność z prawem przetwarzania sprzed jej wycofania;</li>
             <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa.</li>
           </ul>
           <p>Żądanie realizujemy niezwłocznie, nie później niż w ciągu miesiąca od jego otrzymania.</p>
@@ -268,7 +267,7 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
           <p>
             Strona nie używa plików cookies do celów marketingowych ani do śledzenia odwiedzających
             między witrynami. Mapa dojazdu ładowana jest z serwisu Google Maps dopiero po kliknięciu
-            przycisku „Pokaż mapę" — do tego momentu strona nie nawiązuje połączenia z serwerami Google.
+            przycisku „Pokaż mapę": do tego momentu strona nie nawiązuje połączenia z serwerami Google.
             Po jej wczytaniu Google może zapisać własne pliki cookies zgodnie ze swoją polityką prywatności.
           </p>
 
@@ -290,12 +289,11 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
 
     <footer class="stopka">
       <div class="wrap stopka__dol">
-        <span>{biz.legalName} · NIP {biz.nip} · {biz.street}, {biz.zip} {biz.city}</span>
+        <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city}</span>
         <a href={`${root}/`}>Kontur Nieruchomości</a>
       </div>
     </footer>
 
-    <DemoLang lang={lang} pl={`${plRoot}/polityka-prywatnosci/`} en={`${plRoot}/en/polityka-prywatnosci/`} />
   </body>
 </html>
 

@@ -1,21 +1,21 @@
 /* =============================================================
-   PREMIUM — motyw dla strony warsztatu.
+   PREMIUM: motyw dla strony warsztatu (jasny, ciepła szarość; ciemne są tylko pasy --light).
    Monochromatyczna baza (grafit / kość) + jeden mosiężny detal.
    Brak koloru jest tu celowy: elegancję niesie typografia,
    światło i zdjęcia, nie paleta.
    ============================================================= */
 
 :root {
-  --graphite: #0e1012;
-  --graphite-2: #16191c;
-  --graphite-3: #1e2226;
-  --bone: #efede8;
-  --bone-2: #e4e1da;
-  --dim: rgba(239, 237, 232, 0.6);
-  --dim-dark: rgba(14, 16, 18, 0.58);
-  --brass: #b08d57;
-  --line: rgba(239, 237, 232, 0.13);
-  --line-dark: rgba(14, 16, 18, 0.13);
+  --graphite: #e9e6e0;
+  --graphite-2: #dfdbd3;
+  --graphite-3: #d3cec4;
+  --bone: #17191b;
+  --bone-2: #23272b;
+  --dim: rgba(23, 25, 27, 0.68);
+  --dim-dark: rgba(239, 237, 232, 0.7);
+  --brass: #8a6630;
+  --line: rgba(23, 25, 27, 0.15);
+  --line-dark: rgba(239, 237, 232, 0.16);
   --serif: 'Familjen Grotesk', system-ui, sans-serif;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;

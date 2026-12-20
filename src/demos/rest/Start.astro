@@ -2,7 +2,6 @@
 // Ogrodowa 3 — strona główna (PL: /restauracja/, EN: /restauracja/en/).
 import Restauracja from '../../layouts/Restauracja.astro';
 import Foto from '../../components/Foto.astro';
-import Bottle3D from '../../components/rest/Bottle3D.astro';
 import GoogleReviews from '../../components/rest/GoogleReviews.astro';
 import MapaRest from '../../components/rest/MapaRest.astro';
 import { restauracja as bizPl, inLang } from '../../data/firmy.js';
@@ -19,7 +18,6 @@ const root = `${base}/restauracja${en ? '/en' : ''}`;
 
 const wybor = [menu[0], menu[2]]; // Na początek + Dania główne
 const paskoweFoto = galeria.slice(0, 8);
-const ocena = en ? String(biz.googleRating) : biz.googleRating.toString().replace('.', ',');
 
 const t = en ? {
   title: 'Ogrodowa 3 · Seasonal cooking and natural wines, Wołomin',
@@ -44,7 +42,7 @@ const t = en ? {
   wineList: 'Wine list →', wineAlt: 'Glasses of natural wine in the dining room',
   evKicker: 'Evenings', evH2: 'Reasons to stay longer', allEv: 'All evenings →',
   stripKicker: 'Dining room and plates', stripH2: 'Take a look inside', prev: 'Previous', next: 'Next', allGallery: 'Full gallery →',
-  revKicker: 'Guest reviews', revH2: `Rated ${ocena} on Google`, moreRev: 'More reviews →',
+  revKicker: 'Guest reviews', revH2: 'What guests say', moreRev: 'More reviews →',
   rezKicker: 'Reservations', rezH2: ['Book a table', 'for the evening'],
   rezLede: 'With just over a dozen tables, calling is quickest. We answer from 15:00. Groups of more than eight and private evenings are arranged by email.',
   hours: 'Opening hours', address: 'Address', formLink: 'Booking form →',
@@ -72,7 +70,7 @@ const t = en ? {
   wineList: 'Karta win →', wineAlt: 'Kieliszki wina naturalnego na sali',
   evKicker: 'Wieczory', evH2: 'Powody, żeby zostać dłużej', allEv: 'Wszystkie wieczory →',
   stripKicker: 'Sala i talerze', stripH2: 'Zajrzyj do środka', prev: 'Poprzednie', next: 'Następne', allGallery: 'Cała galeria →',
-  revKicker: 'Opinie gości', revH2: `Ocena ${ocena} na Google`, moreRev: 'Więcej opinii →',
+  revKicker: 'Opinie gości', revH2: 'Co mówią goście', moreRev: 'Więcej opinii →',
   rezKicker: 'Rezerwacja', rezH2: ['Zarezerwuj stolik', 'na wieczór'],
   rezLede: 'Przy kilkunastu stolikach najszybszy jest telefon. Odbieramy od 15:00. Grupy powyżej ośmiu osób i wieczory na wyłączność ustalamy mailowo.',
   hours: 'Godziny', address: 'Adres', formLink: 'Formularz rezerwacji →',
@@ -87,7 +85,6 @@ const t = en ? {
       <Foto src="restauracja/hero-sala.webp" alt={t.heroAlt} ratio="16/9" label="Sala wieczorem" eager={true} />
     </div>
     <div class="hero__veil"></div>
-    <Bottle3D />
     <div class="wrap hero__in">
       <p class="hero__kicker">{t.kicker}</p>
       <h1>{t.h1[0]}<br /><em>{t.h1[1]}</em></h1>
@@ -134,7 +131,7 @@ const t = en ? {
                   <span class="dish__o">{d.o}</span>
                 </div>
                 <span class="dish__leader" aria-hidden="true"></span>
-                <span class="dish__c">{d.c}</span>
+                <span class="dish__c">{d.c} zł</span>
               </li>
             ))}
           </ul>

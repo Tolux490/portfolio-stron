@@ -1,6 +1,6 @@
 ---
-import Curtain from '../components/Curtain.astro';
 import DemoLang from '../components/DemoLang.astro';
+import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Studio Adem (demo): studio jogi w Maastricht. NL + EN + PL.
 // Fikcyjne studio: adres, ceny, nauczyciele i opinie są przykładowe. Strony: src/pages/yoga/ (+ en/, pl/).
 
@@ -13,24 +13,32 @@ const telShow = '043 000 00 01';
 // rozkład: [godzina, typ, nauczyciel, minuty, wolne miejsca]; poziom wynika z typu
 const LEVEL = { vinyasa: 'all', lunch: 'all', hathaBeg: 'beg', yin: 'all', pilates: 'all', yinAdem: 'all', power: 'adv', rug: 'beg', hatha: 'all', herstel: 'all' };
 const WEEK = [
-  [['07:00', 'vinyasa', 'Iris', 60, 4], ['12:15', 'lunch', 'Bram', 45, 6], ['19:00', 'hathaBeg', 'Iris', 75, 2]],
+  [['07:00', 'vinyasa', 'Iris', 60, 4], ['12:15', 'lunch', 'Joris', 45, 6], ['19:00', 'hathaBeg', 'Iris', 75, 2]],
   [['09:30', 'yin', 'Noor', 75, 8], ['18:00', 'pilates', 'Sanne', 60, 0], ['20:00', 'yinAdem', 'Noor', 75, 5]],
-  [['07:00', 'power', 'Bram', 60, 3], ['12:15', 'lunch', 'Iris', 45, 7], ['19:00', 'rug', 'Sanne', 60, 1]],
-  [['09:30', 'hatha', 'Iris', 75, 7], ['18:00', 'vinyasa', 'Bram', 60, 5], ['20:00', 'yin', 'Noor', 75, 0]],
+  [['07:00', 'power', 'Joris', 60, 3], ['12:15', 'lunch', 'Iris', 45, 7], ['19:00', 'rug', 'Sanne', 60, 1]],
+  [['09:30', 'hatha', 'Iris', 75, 7], ['18:00', 'vinyasa', 'Joris', 60, 5], ['20:00', 'yin', 'Noor', 75, 0]],
   [['07:00', 'vinyasa', 'Iris', 60, 6], ['17:30', 'pilates', 'Sanne', 60, 4]],
-  [['09:00', 'hathaBeg', 'Iris', 75, 3], ['10:45', 'power', 'Bram', 75, 2]],
+  [['09:00', 'hathaBeg', 'Iris', 75, 3], ['10:45', 'power', 'Joris', 75, 2]],
   [['10:00', 'yin', 'Noor', 90, 6], ['17:00', 'herstel', 'Sanne', 75, 9]],
 ];
 
+
+// Signature: een ademhalingsgids (4 in, 4 vast, 6 uit). Alleen transform/opacity, stil zonder motion.
+const B = {
+  nl: { lab: 'Even tussendoor', h: 'Adem een minuut mee.', p: 'Zo begint elke les bij ons: vier tellen in, vier vasthouden, zes uit. Probeer het hier, met je schouders laag.', start: 'Begin', pause: 'Pauze', fase: ['Adem in', 'Houd vast', 'Adem uit'], ronde: (n) => `Ronde ${n} van 6`, klaar: 'Mooi. Zo voelt het begin van een les.', opnieuw: 'Nog een keer' },
+  en: { lab: 'A short pause', h: 'Breathe along for a minute.', p: 'Every class here starts like this: four counts in, hold for four, six out. Try it here, with your shoulders low.', start: 'Start', pause: 'Pause', fase: ['Breathe in', 'Hold', 'Breathe out'], ronde: (n) => `Round ${n} of 6`, klaar: 'Nice. That is how a class begins.', opnieuw: 'Once more' },
+  pl: { lab: 'Chwila przerwy', h: 'Pooddychaj z nami minutę.', p: 'Tak zaczyna się u nas każda lekcja: cztery na wdech, cztery zatrzymania, sześć na wydech. Spróbuj tutaj, z opuszczonymi ramionami.', start: 'Zacznij', pause: 'Pauza', fase: ['Wdech', 'Zatrzymaj', 'Wydech'], ronde: (n) => `Runda ${n} z 6`, klaar: 'Dobrze. Tak czuje się początek lekcji.', opnieuw: 'Jeszcze raz' },
+}[lang];
+
 const T = {
   nl: {
-    title: 'Studio Adem — yoga en pilates in Maastricht',
+    title: 'Studio Adem: yoga en pilates in Maastricht',
     desc: 'Yogastudio aan het Bassin in Maastricht. Kleine groepen, lessen voor beginners en gevorderden, yin, vinyasa en pilates. Proefweek voor €19.',
     nav: ['Rooster', 'Prijzen', 'Eerste les', 'Studio'], cta: 'Proefweek €19',
     h1: 'Yoga voor stijve ruggen en drukke hoofden.',
     lede: 'Kleine groepen van hooguit twaalf mensen in een lichte studio aan het Bassin. Nog nooit yoga gedaan? Dan ben je hier precies goed.',
     seeTable: 'Bekijk het rooster',
-    facts: [['12', 'mensen per les, niet meer'], ['22', 'lessen per week'], ['Matten', 'en blokken liggen klaar']],
+    facts: [['12', 'mensen per les, niet meer'], [String(WEEK.flat().length), 'lessen per week'], ['Matten', 'en blokken liggen klaar']],
     sLab: 'Rooster', sH: 'Deze week in de studio',
     sLede: 'Kies een dag en een niveau. Reserveren kan tot een uur van tevoren, afmelden tot twee uur van tevoren.',
     days: ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'], short: ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'],
@@ -42,24 +50,24 @@ const T = {
     pLab: 'Prijzen', pH: 'Kies wat bij je week past',
     prices: [['Proefweek', '€19', 'Zeven dagen onbeperkt meedoen, voor nieuwe leden', true], ['Losse les', '€18', 'Handig als je af en toe komt'], ['10-rittenkaart', '€140', 'Vijf maanden geldig, ook voor een vriend'], ['Onbeperkt', '€89', 'per maand, maandelijks opzegbaar']],
     fLab: 'Eerste les', fH: 'Wat je kunt verwachten',
-    first: [['Kom tien minuten eerder', 'Dan laten we je de studio zien en kies je rustig een plek.'], ['Neem niks mee', 'Matten, blokken, bolsters en dekens liggen klaar. Water kun je bij ons tappen.'], ['Vertel het als er iets is', 'Last van je rug, knie of zwanger? Zeg het voor de les, dan geven we je alternatieven.']],
+    first: [['Kom tien minuten eerder', 'Dan laten we je de studio zien en kies je rustig een plek.'], ['Neem niks mee', 'Matten, blokken, bolsters en dekens liggen klaar. Water kun je bij ons tappen.'], ['Vertel het als er iets is', 'Last van je rug, knie of zwanger? Zeg het voor de les, dan geven we je alternatieven. Yoga is geen behandeling: overleg bij klachten of een zwangerschap eerst met je huisarts, verloskundige of fysio.']],
     tLab: 'Docenten', tH: 'Wie je les geeft',
-    teachers: [['Iris', 'Hatha en vinyasa', 'Geeft al vijftien jaar les en legt elke houding uit alsof je hem voor het eerst doet.'], ['Noor', 'Yin en ademwerk', 'Was fysiotherapeut. Haar avondlessen zijn de beste manier om je week af te sluiten.'], ['Bram', 'Power vinyasa', 'Voor wie wil zweten. Streng op techniek, nooit op flexibiliteit.'], ['Sanne', 'Pilates en rugyoga', 'Specialist in lessen voor mensen die veel zitten.']],
-    rLab: 'Ervaringen', rH: 'Wat leden zeggen',
-    reviews: [['Na drie maanden twee keer per week heb ik voor het eerst in jaren geen rugpijn meer na een werkdag.', 'Thomas, Wyck'], ['De groepen zijn echt klein. Iris kent na twee lessen je naam en weet waar je op moet letten.', 'Anna, Céramique'], ['Ik kwam voor de yin op zondagochtend en ben gebleven voor de hele sfeer.', 'Yara, Sint Pieter']],
+    teachers: [['Iris', 'Hatha en vinyasa · RYT 500', 'Geeft al vijftien jaar les en legt elke houding uit alsof je hem voor het eerst doet.'], ['Noor', 'Yin en ademwerk · oud-fysiotherapeut', 'Was fysiotherapeut. Haar avondlessen zijn de beste manier om je week af te sluiten.'], ['Joris', 'Power vinyasa · RYT 200', 'Voor wie wil zweten. Streng op techniek, nooit op flexibiliteit.'], ['Sanne', 'Pilates en rugyoga · matpilates-docent', 'Specialist in lessen voor mensen die veel zitten.']],
+    rLab: 'Ervaringen', rH: 'Wat leden zeggen', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
+    reviews: [['Na drie maanden twee keer per week voelt mijn rug na een werkdag een stuk soepeler.', 'Thomas, Wyck'], ['De groepen zijn echt klein. Iris kent na twee lessen je naam en weet waar je op moet letten.', 'Anna, Céramique'], ['Ik kwam voor de yin op zondagochtend en ben gebleven voor de hele sfeer.', 'Yara, Sint Pieter']],
     vLab: 'De studio', vH: 'Aan het water, vijf minuten van het station',
     addr: 'Bassin 000, 6211 AL Maastricht', bike: 'Fietsenstalling voor de deur, parkeergarage Bassin om de hoek.',
     route: 'Route in Google Maps',
     demo: 'Conceptwebsite voor een fictieve yogastudio, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗',
   },
   en: {
-    title: 'Studio Adem — yoga and pilates in Maastricht',
+    title: 'Studio Adem: yoga and pilates in Maastricht',
     desc: 'A yoga studio by the Bassin in Maastricht. Small groups, classes for beginners and experienced yogis, yin, vinyasa and pilates. Trial week for €19.',
     nav: ['Timetable', 'Prices', 'First class', 'Studio'], cta: 'Trial week €19',
     h1: 'Yoga for stiff backs and busy heads.',
     lede: 'Small groups of twelve people at most, in a bright studio by the Bassin. Never done yoga before? Then you’re in exactly the right place.',
     seeTable: 'See the timetable',
-    facts: [['12', 'people per class, no more'], ['22', 'classes a week'], ['Mats', 'and blocks ready for you']],
+    facts: [['12', 'people per class, no more'], [String(WEEK.flat().length), 'classes a week'], ['Mats', 'and blocks ready for you']],
     sLab: 'Timetable', sH: 'This week at the studio',
     sLede: 'Pick a day and a level. You can book up to an hour before class and cancel up to two hours before.',
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], short: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
@@ -71,24 +79,24 @@ const T = {
     pLab: 'Prices', pH: 'Pick what fits your week',
     prices: [['Trial week', '€19', 'Seven days of unlimited classes, for new members', true], ['Single class', '€18', 'Handy if you come now and then'], ['10-class card', '€140', 'Valid for five months, can be shared with a friend'], ['Unlimited', '€89', 'a month, cancel any month']],
     fLab: 'First class', fH: 'What to expect',
-    first: [['Come ten minutes early', 'We’ll show you around and you can choose your spot without rushing.'], ['Bring nothing', 'Mats, blocks, bolsters and blankets are ready. You can refill your water here.'], ['Tell us if anything’s up', 'Back or knee trouble, or pregnant? Mention it before class and we’ll give you alternatives.']],
+    first: [['Come ten minutes early', 'We’ll show you around and you can choose your spot without rushing.'], ['Bring nothing', 'Mats, blocks, bolsters and blankets are ready. You can refill your water here.'], ['Tell us if anything’s up', 'Back or knee trouble, or pregnant? Mention it before class and we’ll give you alternatives. Yoga is not treatment: with complaints or a pregnancy, check with your GP, midwife or physio first.']],
     tLab: 'Teachers', tH: 'Who teaches you',
-    teachers: [['Iris', 'Hatha and vinyasa', 'Has taught for fifteen years and explains every pose as if you’re doing it for the first time.'], ['Noor', 'Yin and breathwork', 'A former physiotherapist. Her evening classes are the best way to end your week.'], ['Bram', 'Power vinyasa', 'For those who want to sweat. Strict on technique, never on flexibility.'], ['Sanne', 'Pilates and back yoga', 'Specialises in classes for people who sit a lot.']],
-    rLab: 'Reviews', rH: 'What members say',
-    reviews: [['After three months of going twice a week, I finish a workday without back pain for the first time in years.', 'Thomas, Wyck'], ['The groups really are small. After two classes Iris knows your name and what to watch out for.', 'Anna, Céramique'], ['I came for the Sunday morning yin and stayed for the whole atmosphere.', 'Yara, Sint Pieter']],
+    teachers: [['Iris', 'Hatha and vinyasa · RYT 500', 'Has taught for fifteen years and explains every pose as if you’re doing it for the first time.'], ['Noor', 'Yin and breathwork · former physiotherapist', 'A former physiotherapist. Her evening classes are the best way to end your week.'], ['Joris', 'Power vinyasa · RYT 200', 'For those who want to sweat. Strict on technique, never on flexibility.'], ['Sanne', 'Pilates and back yoga · mat pilates instructor', 'Specialises in classes for people who sit a lot.']],
+    rLab: 'Reviews', rH: 'What members say', rNote: 'Sample comments for this concept site, not real clients.',
+    reviews: [['After three months of going twice a week, my back feels a lot looser after a workday.', 'Thomas, Wyck'], ['The groups really are small. After two classes Iris knows your name and what to watch out for.', 'Anna, Céramique'], ['I came for the Sunday morning yin and stayed for the whole atmosphere.', 'Yara, Sint Pieter']],
     vLab: 'The studio', vH: 'By the water, five minutes from the station',
     addr: 'Bassin 000, 6211 AL Maastricht', bike: 'Bike racks outside, Bassin car park around the corner.',
     route: 'Directions in Google Maps',
     demo: 'Concept website for a fictional yoga studio, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗',
   },
   pl: {
-    title: 'Studio Adem — joga i pilates w Maastricht',
+    title: 'Studio Adem: joga i pilates w Maastricht',
     desc: 'Studio jogi nad Bassin w Maastricht. Małe grupy, zajęcia dla początkujących i zaawansowanych, yin, vinyasa i pilates. Tydzień próbny za 19 €.',
     nav: ['Grafik', 'Cennik', 'Pierwsze zajęcia', 'Studio'], cta: 'Tydzień próbny 19 €',
     h1: 'Joga dla sztywnych pleców i zabieganych głów.',
     lede: 'Małe grupy, najwyżej dwanaście osób, w jasnym studio nad Bassin. Joga to dla Ciebie nowość? Właśnie z myślą o takich osobach prowadzimy zajęcia.',
     seeTable: 'Zobacz grafik',
-    facts: [['12', 'osób na zajęciach, nie więcej'], ['22', 'zajęcia w tygodniu'], ['Maty', 'i klocki czekają na miejscu']],
+    facts: [['12', 'osób na zajęciach, nie więcej'], [String(WEEK.flat().length), 'zajęcia w tygodniu'], ['Maty', 'i klocki czekają na miejscu']],
     sLab: 'Grafik', sH: 'W tym tygodniu w studio',
     sLede: 'Wybierz dzień i poziom. Zapisać się można najpóźniej godzinę przed zajęciami, a odwołać rezerwację do dwóch godzin przed.',
     days: ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'], short: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'],
@@ -100,11 +108,11 @@ const T = {
     pLab: 'Cennik', pH: 'Wybierz to, co pasuje do Twojego tygodnia',
     prices: [['Tydzień próbny', '19 €', 'Siedem dni bez limitu zajęć, dla nowych osób', true], ['Pojedyncze zajęcia', '18 €', 'Wygodne, jeśli przychodzisz od czasu do czasu'], ['Karnet na 10 wejść', '140 €', 'Ważny pięć miesięcy, można dzielić z kimś bliskim'], ['Bez limitu', '89 €', 'miesięcznie, z miesięcznym okresem wypowiedzenia']],
     fLab: 'Pierwsze zajęcia', fH: 'Jak to wygląda',
-    first: [['Przyjdź dziesięć minut wcześniej', 'Pokażemy Ci studio i spokojnie wybierzesz miejsce.'], ['Nic nie musisz zabierać', 'Maty, klocki, wałki i koce czekają na miejscu. Wodę można nalać u nas.'], ['Powiedz nam, jeśli coś dolega', 'Bolą plecy albo kolano, jesteś w ciąży? Powiedz przed zajęciami, a zaproponujemy inne warianty ćwiczeń.']],
+    first: [['Przyjdź dziesięć minut wcześniej', 'Pokażemy Ci studio i spokojnie wybierzesz miejsce.'], ['Nic nie musisz zabierać', 'Maty, klocki, wałki i koce czekają na miejscu. Wodę można nalać u nas.'], ['Powiedz nam, jeśli coś dolega', 'Bolą plecy albo kolano, jesteś w ciąży? Powiedz przed zajęciami, a zaproponujemy inne warianty ćwiczeń. Joga nie jest leczeniem: przy dolegliwościach lub w ciąży najpierw skonsultuj się z lekarzem, położną lub fizjoterapeutą.']],
     tLab: 'Nauczyciele', tH: 'Kto prowadzi zajęcia',
-    teachers: [['Iris', 'Hatha i vinyasa', 'Uczy od piętnastu lat i tłumaczy każdą pozycję tak, jakby robiło się ją pierwszy raz.'], ['Noor', 'Yin i oddech', 'Wcześniej fizjoterapeutka. Jej wieczorne zajęcia to najlepszy sposób na zakończenie tygodnia.'], ['Bram', 'Power vinyasa', 'Dla tych, którzy chcą się spocić. Wymagający, jeśli chodzi o technikę, nigdy o rozciągnięcie.'], ['Sanne', 'Pilates i joga na kręgosłup', 'Specjalizuje się w zajęciach dla osób, które dużo siedzą.']],
-    rLab: 'Opinie', rH: 'Co mówią nasi bywalcy',
-    reviews: [['Po trzech miesiącach, dwa razy w tygodniu, pierwszy raz od lat kończę dzień pracy bez bólu pleców.', 'Thomas, Wyck'], ['Grupy są naprawdę małe. Po dwóch zajęciach Iris zna Twoje imię i wie, na co masz uważać.', 'Anna, Céramique'], ['Przyszłam na niedzielną yin, a zostałam dla całej atmosfery.', 'Yara, Sint Pieter']],
+    teachers: [['Iris', 'Hatha i vinyasa · RYT 500', 'Uczy od piętnastu lat i tłumaczy każdą pozycję tak, jakby robiło się ją pierwszy raz.'], ['Noor', 'Yin i oddech · była fizjoterapeutka', 'Wcześniej fizjoterapeutka. Jej wieczorne zajęcia to najlepszy sposób na zakończenie tygodnia.'], ['Joris', 'Power vinyasa · RYT 200', 'Dla tych, którzy chcą się spocić. Wymagający, jeśli chodzi o technikę, nigdy o rozciągnięcie.'], ['Sanne', 'Pilates i joga na kręgosłup · instruktorka pilatesu', 'Specjalizuje się w zajęciach dla osób, które dużo siedzą.']],
+    rLab: 'Opinie', rH: 'Co mówią nasi bywalcy', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
+    reviews: [['Po trzech miesiącach, dwa razy w tygodniu, plecy po dniu pracy są dużo mniej sztywne.', 'Thomas, Wyck'], ['Grupy są naprawdę małe. Po dwóch zajęciach Iris zna Twoje imię i wie, na co masz uważać.', 'Anna, Céramique'], ['Przyszłam na niedzielną yin, a zostałam dla całej atmosfery.', 'Yara, Sint Pieter']],
     vLab: 'Studio', vH: 'Nad wodą, pięć minut od dworca',
     addr: 'Bassin 000, 6211 AL Maastricht', bike: 'Stojaki na rowery przed wejściem, parking Bassin tuż obok.',
     route: 'Trasa w Google Maps',
@@ -132,7 +140,8 @@ const cfg = {
     <link rel="alternate" hreflang="pl" href={new URL(root('pl'), Astro.url).href} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
-    <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
+    <meta property="og:image" content={new URL(img('zit.webp'), Astro.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f1ebe2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -141,8 +150,8 @@ const cfg = {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Mulish:wght@400;500;600;700&display=swap" />
   </head>
   <body>
-    <Curtain />
-    <header class="hd" id="hd">
+    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
+    <header class="hd" id="hd" data-cb>
       <a class="hd__logo" href="#top">adem<small>yoga · pilates</small></a>
       <nav class="hd__nav">{['#rooster', '#prijzen', '#eerste-les', '#studio'].map((h, i) => <a href={h}>{t.nav[i]}</a>)}</nav>
       <a class="btn btn--clay hd__cta" href="#prijzen">{t.cta}</a>
@@ -150,7 +159,7 @@ const cfg = {
 
     <main id="top">
       <section class="hero">
-        <img class="hero__img" src={img('hero.webp')} alt="" fetchpriority="high" />
+        <img class="hero__img" src={img('zit.webp')} alt="" fetchpriority="high" />
         <div class="hero__in">
           <h1>{t.h1}</h1>
           <p class="lede">{t.lede}</p>
@@ -162,6 +171,28 @@ const cfg = {
       </section>
 
       <ul class="facts">{t.facts.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
+
+      <section class="adem" aria-labelledby="ademH">
+        <div class="wrap adem__in">
+          <div class="adem__txt">
+            <p class="lab">{B.lab}</p>
+            <h2 class="h2" id="ademH">{B.h}</h2>
+            <p class="adem__p">{B.p}</p>
+            <button type="button" class="btn btn--light adem__btn" data-adem-btn data-start={B.start} data-pause={B.pause} data-again={B.opnieuw}>{B.start}</button>
+          </div>
+          <div class="adem__vis" data-adem data-fase={JSON.stringify(B.fase)} data-klaar={B.klaar} data-ronde={B.ronde('{n}')}>
+            <div class="adem__ring adem__ring--3"></div>
+            <div class="adem__ring adem__ring--2"></div>
+            <div class="adem__bol" data-adem-bol></div>
+            <svg class="adem__klok" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" pathLength="1" /><circle class="adem__voort" data-adem-voort cx="100" cy="100" r="96" pathLength="1" /></svg>
+            <div class="adem__label">
+              <p class="adem__fase" data-adem-fase aria-live="polite">{B.fase[0]}</p>
+              <p class="adem__tel" data-adem-tel>4</p>
+              <p class="adem__ronde" data-adem-ronde>{B.ronde(1)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="sec" id="rooster">
         <div class="wrap">
@@ -208,7 +239,7 @@ const cfg = {
 
       <section class="sec" id="eerste-les">
         <div class="wrap first">
-          <img class="first__img rv" src={img('zit.webp')} alt="" loading="lazy" />
+          <img class="first__img rv" src={img('hero.webp')} alt="" loading="lazy" />
           <div>
             <p class="lab rv">{t.fLab}</p>
             <h2 class="h2 rv">{t.fH}</h2>
@@ -238,6 +269,7 @@ const cfg = {
           <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
           <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
+          <p class="rnote">{t.rNote}</p>
         </div>
       </section>
 
@@ -259,13 +291,13 @@ const cfg = {
     <footer class="ft">
       <div class="wrap ft__in">
         <p class="ft__logo">adem</p>
-        <p>Maastricht · KvK 00000000 · BTW NL000000000B01</p>
+        <p>Maastricht</p>
         <p>{t.demo} <a href={`${base}/`}>{t.credit}</a></p>
       </div>
     </footer>
     <div class="mbar"><a href="#rooster">{t.nav[0]}</a><a class="mbar__go" href="#prijzen">{t.cta}</a></div>
-    <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
     <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+    <DemoPrivacy lang={lang} biz="Studio Adem" map={true} />
   </body>
 </html>
 
@@ -284,9 +316,9 @@ const cfg = {
   .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.5rem; border-radius: 999px; font: 600 0.94rem/1 var(--ff); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background 0.25s, color 0.25s; }
   .btn--clay { background: var(--clay); color: #fff; }
   .btn--clay:hover { background: #95502f; }
-  .btn--light { background: rgba(255, 255, 255, 0.92); color: var(--ink); }
+  .btn--light { background: rgba(255, 255, 255, 0.92); color: var(--ink); border-color: var(--line); }
 
-  .hd { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.2rem, 3vw, 2.4rem); transition: background 0.3s, padding 0.3s; color: #fff; }
+  .hd { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.2rem, 3vw, 2.4rem); transition: background 0.3s, padding 0.3s; color: var(--ink); background: rgba(241, 235, 226, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .hd.is-solid { background: rgba(241, 235, 226, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--ink); padding-block: 0.75rem; border-bottom: 1px solid var(--line); }
   .hd__logo { font: 400 1.7rem/1 var(--ff-d); text-decoration: none; letter-spacing: 0.04em; display: flex; align-items: baseline; gap: 0.6rem; }
   .hd__logo small { font: 500 0.7rem var(--ff); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; display: none; }
@@ -294,16 +326,25 @@ const cfg = {
   .hd__nav a { text-decoration: none; opacity: 0.85; }
   .hd__nav a:hover { opacity: 1; }
   .hd__cta { padding: 0.7rem 1.1rem; font-size: 0.86rem; }
+  /* phones: the bottom bar is the one sticky call/book pair, so the header button goes */
+  @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 560px) { .hd__logo small { display: inline; } }
   @media (min-width: 940px) { .hd__nav { display: flex; } }
 
-  .hero { position: relative; min-height: min(100svh, 56rem); display: grid; place-items: center; text-align: center; padding: 7rem clamp(1.2rem, 4vw, 3rem) 4rem; color: #fff; isolation: isolate; overflow: hidden; }
+  .hero { position: relative; min-height: min(100svh, 56rem); display: grid; place-items: center; text-align: center; padding: 7rem clamp(1.2rem, 4vw, 3rem) 4rem; color: var(--ink); isolation: isolate; overflow: hidden; }
   .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(30, 24, 18, 0.45), rgba(30, 24, 18, 0.25) 40%, rgba(30, 24, 18, 0.6)); }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(246, 241, 233, 0.9), rgba(246, 241, 233, 0.72) 55%, rgba(246, 241, 233, 0.35)); }
   .hero__in { max-width: 52rem; display: grid; justify-items: center; }
   .hero h1 { font: 400 clamp(2.4rem, 6.6vw, 5.2rem)/1.06 var(--ff-d); letter-spacing: -0.01em; text-wrap: balance; }
-  .hero .lede { color: rgba(255, 255, 255, 0.88); margin-top: 1.4rem; font-size: clamp(1rem, 1.6vw, 1.15rem); }
+  .hero .lede { color: var(--mut); margin-top: 1.4rem; font-size: clamp(1rem, 1.6vw, 1.15rem); }
   .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 2rem; }
+  @media (min-width: 900px) {
+    .hero { place-items: center start; text-align: left; padding-left: clamp(3rem, 7vw, 8rem); }
+    .hero__in { justify-items: start; max-width: 40rem; }
+    .hero__cta { justify-content: flex-start; }
+    .hero::after { background: linear-gradient(90deg, rgba(246, 241, 233, 0.96) 0%, rgba(246, 241, 233, 0.82) 42%, rgba(246, 241, 233, 0) 72%); }
+    .hero__img { object-position: 80% 40%; }
+  }
 
   .facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 72rem; margin: 0 auto; border-bottom: 1px solid var(--line); }
   .facts li { padding: 1.4rem clamp(0.8rem, 3vw, 2rem); display: grid; gap: 0.2rem; text-align: center; }
@@ -409,18 +450,35 @@ const cfg = {
   .ft__in { display: grid; gap: 0.4rem; }
   .ft__logo { font: 400 2.2rem/1 var(--ff-d); color: var(--ink); letter-spacing: 0.04em; }
   .ft a { color: var(--clay); font-weight: 700; }
-  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 8.6rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; }
+  .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 0.8rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; }
   .mbar a { display: grid; place-items: center; padding: 0.95rem 1rem; border-radius: 999px; text-decoration: none; font: 600 0.92rem var(--ff); background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.4); white-space: nowrap; }
   .mbar__go { background: var(--clay) !important; color: #fff !important; border-color: var(--clay) !important; }
   @media (min-width: 1000px) { .mbar { display: none; } .ft { padding-bottom: 3rem; } }
-  .dlang { bottom: calc(0.9rem + env(safe-area-inset-bottom, 0)) !important; }
-  @media (max-width: 999px) { .dlang { right: 0.8rem !important; } }
-  @media (max-width: 599px) { .mbar { right: 0.8rem; } .dlang { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0)) !important; } }
-  @media (min-width: 1000px) { .dlang { bottom: 1.2rem !important; } }
+  @media (max-width: 599px) { .mbar { right: 0.8rem; } }
 
   .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.9s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .rv.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
+  /* ademhalingsgids */
+  .adem { background: var(--olive); color: #f3efe6; padding: clamp(4.5rem, 10vw, 8rem) 0; overflow: hidden; }
+  .adem .lab { color: #e3b394; }
+  .adem__in { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .adem__in { grid-template-columns: 1fr 1fr; } }
+  .adem__p { color: rgba(243, 239, 230, 0.8); max-width: 40ch; margin: 1rem 0 2rem; line-height: 1.65; }
+  .adem__btn { min-width: 8rem; }
+  .adem__vis { position: relative; width: min(100%, 26rem); aspect-ratio: 1; margin-inline: auto; display: grid; place-items: center; }
+  .adem__ring, .adem__bol { position: absolute; border-radius: 50%; }
+  .adem__ring--3 { inset: 0; border: 1px solid rgba(243, 239, 230, 0.12); }
+  .adem__ring--2 { inset: 14%; border: 1px solid rgba(243, 239, 230, 0.18); }
+  .adem__bol { inset: 22%; background: radial-gradient(circle at 38% 32%, #f6e3d3 0%, #d99a74 45%, #b0603a 100%); box-shadow: 0 30px 80px -20px rgba(40, 30, 20, 0.55), inset 0 -12px 40px rgba(120, 50, 20, 0.25); transform: scale(0.62); will-change: transform; }
+  .adem__klok { position: absolute; inset: 4%; width: 92%; height: 92%; transform: rotate(-90deg); fill: none; }
+  .adem__klok circle { stroke: rgba(243, 239, 230, 0.12); stroke-width: 1.2; }
+  .adem__klok .adem__voort { stroke: #f3efe6; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
+  .adem__label { position: relative; text-align: center; color: #2b2925; }
+  .adem__fase { font-family: var(--ff-d); font-size: clamp(1.15rem, 2.4vw, 1.5rem); transition: opacity 0.4s; }
+  .adem__tel { font-family: var(--ff-d); font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 1; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
+  .adem__ronde { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
 </style>
 
 <script>
@@ -490,4 +548,42 @@ const cfg = {
     $('[data-done]').hidden = false;
   });
   render();
+
+  // ---- ademhalingsgids ----
+  (() => {
+    const vis = document.querySelector<HTMLElement>('[data-adem]'); const btn = document.querySelector<HTMLButtonElement>('[data-adem-btn]');
+    if (!vis || !btn) return;
+    const bol = vis.querySelector<HTMLElement>('[data-adem-bol]')!, voort = vis.querySelector<SVGCircleElement>('[data-adem-voort]')!;
+    const faseEl = vis.querySelector<HTMLElement>('[data-adem-fase]')!, telEl = vis.querySelector<HTMLElement>('[data-adem-tel]')!, rondeEl = vis.querySelector<HTMLElement>('[data-adem-ronde]')!;
+    const FASE: string[] = JSON.parse(vis.dataset.fase || '[]');
+    const DUUR = [4, 4, 6], CYCLUS = 14, RONDES = 6;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t = 0, last = 0, raf = 0, loopt = false;
+    const ease = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2;
+    const teken = () => {
+      const ronde = Math.min(RONDES, Math.floor(t / CYCLUS) + 1), c = t % CYCLUS;
+      const f = c < 4 ? 0 : c < 8 ? 1 : 2, start = f === 0 ? 0 : f === 1 ? 4 : 8, p = (c - start) / DUUR[f];
+      const sc = f === 0 ? 0.62 + 0.38 * ease(p) : f === 1 ? 1 : 1 - 0.38 * ease(p);
+      if (!still) bol.style.transform = `scale(${sc})`;
+      voort.style.strokeDashoffset = String(1 - c / CYCLUS);
+      if (faseEl.textContent !== FASE[f]) faseEl.textContent = FASE[f];
+      telEl.textContent = String(Math.max(1, Math.ceil(DUUR[f] - (c - start))));
+      rondeEl.textContent = (vis.dataset.ronde || '').replace('{n}', String(ronde));
+    };
+    const stap = (now: number) => {
+      t += (now - last) / 1000; last = now;
+      if (t >= CYCLUS * RONDES) { stop(true); return; }
+      teken(); raf = requestAnimationFrame(stap);
+    };
+    const stop = (klaar = false) => {
+      loopt = false; cancelAnimationFrame(raf);
+      if (klaar) { t = 0; faseEl.textContent = vis.dataset.klaar || ''; telEl.textContent = '✓'; bol.style.transform = 'scale(0.62)'; voort.style.strokeDashoffset = '0'; btn.textContent = btn.dataset.again || ''; }
+      else btn.textContent = btn.dataset.start || '';
+    };
+    btn.addEventListener('click', () => {
+      if (loopt) { stop(); return; }
+      loopt = true; btn.textContent = btn.dataset.pause || ''; last = performance.now(); raf = requestAnimationFrame(stap);
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && loopt) stop(); });
+  })();
 </script>
