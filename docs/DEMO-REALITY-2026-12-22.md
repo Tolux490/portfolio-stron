@@ -29,4 +29,4 @@
 
 **What still needs a real client.** Photos of the actual team and shop, the real Google score, the real address and licence numbers. The demos use licensed stock photos; the bar at the top says the business and its details are made up.
 
-**Offer.** The site has one offer: free preview, nothing upfront, then the founding price. The version online before this branch still says "half upfront". The page `/calc/` is not linked or indexed, but it can be opened and holds older złoty prices.
+**Offer.** The site has one offer: free preview, nothing upfront, then the founding price. The version online before this branch still says "half upfront". The old `/calc/` price calculator, which held different złoty prices, has been removed.
