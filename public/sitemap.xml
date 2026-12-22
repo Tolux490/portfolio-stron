@@ -109,33 +109,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vervostudio.com/about/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vervostudio.com/about/" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://vervostudio.com/pl/about/" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://vervostudio.com/nl/about/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vervostudio.com/about/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vervostudio.com/pl/about/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vervostudio.com/about/" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://vervostudio.com/pl/about/" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://vervostudio.com/nl/about/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vervostudio.com/about/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vervostudio.com/nl/about/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vervostudio.com/about/" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://vervostudio.com/pl/about/" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://vervostudio.com/nl/about/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vervostudio.com/about/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://vervostudio.com/lab/sales-dashboard/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

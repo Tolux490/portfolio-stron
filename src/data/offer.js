@@ -1,28 +1,25 @@
 // One offer, one place. Everything about the founding offer, the preview form and the
 // buyer outcomes lives here, in three languages. Change a price here and every page follows.
 
-// The public first name behind the studio (footer schema, About page, facts card, Lab pages).
-export const OWNER = { first: 'Anthony', full: 'Anthony A.' };
-
 // Founding offer: the first 3 clients per market. Do not change without Antoni's OK.
 export const MARKETS = {
   nl: { cur: 'EUR', setup: 500, month: 50 },
   uk: { cur: 'GBP', setup: 500, month: 50 },
   pl: { cur: 'PLN', setup: 1000, month: 99 },
 };
-export const MARKET_ORDER = ['nl', 'uk', 'pl'];
-// market shown first on each language version (the visitor can switch)
-export const MARKET_FOR = { nl: 'nl', en: 'nl', pl: 'pl' };
+// Markets on each language version, the default first. Never two currencies on screen at once:
+// Polish pages show only zloty, Dutch pages only euro, English pages £ with a switch to €.
+export const MARKETS_ON = { en: ['uk', 'nl'], nl: ['nl'], pl: ['pl'] };
 export const money = (m, n) => (MARKETS[m].cur === 'EUR' ? `€${n}` : MARKETS[m].cur === 'GBP' ? `£${n}` : `${n} zł`);
 
 export const OFFER = {
   en: {
     heroLine: 'Free preview first. You pay only if you want it live.',
     strip: {
-      k: 'Founding offer', h: 'First 3 clients in each country',
+      k: 'Founding offer', h: 'For our first 3 clients in each country',
       p: 'We design a preview of your site for free. Like it and want it live? Then you pay the founding price. If not, you owe nothing.',
       markets: { nl: 'Netherlands', uk: 'United Kingdom', pl: 'Poland' }, once: 'one-time', month: 'a month', plus: '+',
-      terms: ['No payment upfront', 'Monthly fee starts on the 1st of the next month, for at least 6 months', 'Your domain stays in your name'],
+      terms: ['No payment upfront', 'The monthly fee starts on the 1st of the month after your free trial weeks, for at least 6 months', 'It covers hosting, updates, security and small changes', 'You pay for your domain yourself and it stays in your name'],
       cta: 'Get my free preview', more: 'How it works',
     },
     outcomes: { label: 'What you get out of it', h: 'Four things your customers will notice', items: [
@@ -41,21 +38,20 @@ export const OFFER = {
     ] },
     pricing: {
       h: 'See it first, then decide', lede: 'Every project starts with a free preview. You see your own site first and pay only if you want it live.',
-      switchLabel: 'Show prices for', foundH: 'Founding price', foundP: 'For our first 3 clients in each country. A custom website like the ones in our work, with a booking or quote form, plus everything below.',
-      foundF: ['Free preview, no payment upfront', 'Custom design, no template', 'Booking, quote or contact form', 'Google Business profile set up', 'Hosting, SSL, backups and small changes in the monthly fee', 'Domain in your own name'],
+      switchLabel: 'Show prices for', foundH: 'Founding price', foundP: 'For our first 3 clients in each country. One offer, no packages: a custom website like the ones in our work, with a booking or quote form, plus everything below.',
+      foundF: ['Free preview, no payment upfront', 'Custom design, no template', 'Booking, quote or contact form', 'Google Business profile set up', 'Hosting, updates, security and small changes in the monthly fee', 'Domain in your own name'],
       foundAsk: 'In return we ask for an honest review and permission to show your site in our work.',
       domain: { nl: 'Domain: about €10 to €15 a year, paid by you and in your name.', uk: 'Domain: paid by you to the registrar and in your name.', pl: 'Domain: paid separately, by you and in your name.' },
-      regular: 'Regular packages', quote: { uk: 'Quoted in pounds', pl: 'Quoted in złoty' }, regularP: 'What a site costs once the founding places are gone. The scope and price are fixed before we start.',
-      careP: 'The same monthly service founding clients get. Founding clients: minimum 6 months. Regular packages: optional, cancel any month.',
+      other: 'Prices for businesses in the UK and the Netherlands. In Poland? The Polish version has your price.',
       note: 'Prices exclude VAT. If VAT applies to you, you see it on the quote before you say yes.',
     },
     faq: [
       { q: 'What happens after the preview?', a: 'You look at it on your own phone and tell us what to change. If you want it live, we agree the price in writing, finish the pages and connect your domain. If you don’t, that’s fine and you pay nothing.' },
-      { q: 'How does payment work?', a: 'Founding clients pay nothing upfront: the one-time price is due when you approve the preview and want the site live. The monthly fee starts on the 1st of the next month and runs for at least 6 months. For regular packages you pay half when you approve the preview and half when the site is live.' },
-      { q: 'What does the monthly fee cover?', a: 'Hosting, SSL, backups, a monthly check of speed and forms, and small changes up to 30 minutes a month. It is the same service as the care plan.' },
+      { q: 'How does payment work?', a: 'You pay nothing upfront. The one-time price is due when you approve the preview and want the site live. The monthly fee starts on the 1st of the month after your free trial weeks and runs for at least 6 months. You get the exact start date in writing before you say yes.' },
+      { q: 'What does the monthly fee cover?', a: 'Hosting, updates, security and small changes: a new price, other opening hours, a different photo. Send us a message and we do it. The domain is separate: you pay the registrar and it is in your name.' },
       { q: 'Am I locked in?', a: 'After the first 6 months you can stop every month. The domain is in your name and you get the code and texts, so you can move the site elsewhere.' },
       { q: 'How long does it take?', a: 'Usually about two weeks from the moment we have your texts and photos. A one-page site can be faster.' },
-      { q: 'What is included in every site?', a: 'A design made for you, built for phones first, up to three languages depending on the package, domain and hosting set up, and basic Google setup. No plugins to update.' },
+      { q: 'What is included in every site?', a: 'A design made for you, built for phones first, in Dutch, English or Polish, with domain and hosting set up, and basic Google setup. No plugins to update.' },
       { q: 'Do I have to write the texts myself?', a: 'No. We write them with you from a short questionnaire. Dutch texts are checked by a native speaker.' },
       { q: 'Can I change things myself later?', a: 'Yes. Prices, menus or schedules can live in a Google Sheet that you edit yourself. Other changes we do for you.' },
       { q: 'Why not WordPress or Wix?', a: 'There is nothing to update and no builder subscription, and the design is made for your business instead of picked from a list.' },
@@ -66,11 +62,10 @@ export const OFFER = {
       link: 'Your Instagram, website or booking link', linkPh: '@yourbusiness', opt: 'optional',
       reach: 'Email or WhatsApp number', reachPh: 'you@example.com or +31 6…',
       submit: 'Get my free preview', privacy: 'We only use this to make and send your preview. The form is sent via FormSubmit. No newsletter.',
-      about: 'About', bad: 'Add an email address or a phone number we can reply to.',
+      bad: 'Add an email address or a phone number we can reply to.',
       ok: 'Got it. You’ll hear from us within 24 hours.', subject: 'Free preview request',
     },
     cta: 'Get my free preview', contactBig: ['Get your', 'preview.'],
-    ended: { title: 'The free website campaign has ended | Vervo Studio', desc: 'Applications closed on 15 December. The founding offer is open: free preview first, pay only if you want it live.', h: 'This campaign has ended', p: 'Applications for the one free website closed on 15 December 2026. You can still get a free preview of your own site and pay only if you want it live.', a: 'See the founding offer' },
     grid: 'Grid', row: 'Side by side', viewLabel: 'View', proves: 'What it shows',
     play: { h: 'Between two projects', p: 'A cube you can spin and a round of Pong. Nothing to learn here, just fun we built.' },
     footPlay: 'Bored? Play Pong',
@@ -78,10 +73,10 @@ export const OFFER = {
   pl: {
     heroLine: 'Najpierw bezpłatny podgląd. Płacisz tylko, jeśli chcesz go opublikować.',
     strip: {
-      k: 'Oferta na start', h: 'Pierwszych 3 klientów w każdym kraju',
+      k: 'Oferta na start', h: 'Dla pierwszych 3 klientów w Polsce',
       p: 'Projektujemy podgląd Twojej strony za darmo. Podoba się i chcesz ją opublikować? Wtedy płacisz cenę na start. Jeśli nie, nic nie płacisz.',
       markets: { nl: 'Holandia', uk: 'Wielka Brytania', pl: 'Polska' }, once: 'jednorazowo', month: 'miesięcznie', plus: '+',
-      terms: ['Bez płatności z góry', 'Opłata miesięczna od 1. dnia kolejnego miesiąca, minimum 6 miesięcy', 'Domena jest Twoja i na Twoje nazwisko'],
+      terms: ['Bez płatności z góry', 'Opłata miesięczna rusza od 1. dnia miesiąca po darmowych tygodniach testowych, minimum 6 miesięcy', 'Obejmuje hosting, aktualizacje, bezpieczeństwo i drobne zmiany', 'Domenę opłacasz osobno i jest zarejestrowana na Ciebie'],
       cta: 'Chcę bezpłatny podgląd', more: 'Jak to działa',
     },
     outcomes: { label: 'Co z tego masz', h: 'Cztery rzeczy, które zauważą Twoi klienci', items: [
@@ -100,21 +95,20 @@ export const OFFER = {
     ] },
     pricing: {
       h: 'Najpierw widzisz, potem płacisz', lede: 'Każdy projekt zaczyna się od bezpłatnego podglądu. Najpierw widzisz swoją stronę, a płacisz tylko, jeśli chcesz ją opublikować.',
-      switchLabel: 'Pokaż ceny dla', foundH: 'Cena na start', foundP: 'Dla pierwszych 3 klientów w każdym kraju. Strona na miarę, taka jak w naszych realizacjach, z formularzem rezerwacji lub wyceny i wszystkim, co poniżej.',
-      foundF: ['Bezpłatny podgląd, bez płatności z góry', 'Projekt na miarę, bez szablonu', 'Formularz rezerwacji, wyceny lub kontaktu', 'Konfiguracja wizytówki Google', 'Hosting, SSL, kopie i drobne zmiany w opłacie miesięcznej', 'Domena zarejestrowana na Ciebie'],
+      switchLabel: 'Pokaż ceny dla', foundH: 'Cena na start', foundP: 'Dla pierwszych 3 klientów w Polsce. Jedna oferta, bez pakietów: strona na miarę, taka jak w naszych realizacjach, z formularzem rezerwacji lub wyceny i wszystkim, co poniżej.',
+      foundF: ['Bezpłatny podgląd, bez płatności z góry', 'Projekt na miarę, bez szablonu', 'Formularz rezerwacji, wyceny lub kontaktu', 'Konfiguracja wizytówki Google', 'Hosting, aktualizacje, bezpieczeństwo i drobne zmiany w opłacie miesięcznej', 'Domena zarejestrowana na Ciebie'],
       foundAsk: 'W zamian prosimy o szczerą opinię i zgodę na pokazanie strony w naszych realizacjach.',
       domain: { nl: 'Domena: ok. 10–15 € rocznie, opłacasz ją samodzielnie i jest na Ciebie.', uk: 'Domena: opłacasz ją samodzielnie u rejestratora i jest na Ciebie.', pl: 'Domena: płatna osobno, po Twojej stronie i zarejestrowana na Ciebie.' },
-      regular: 'Pakiety standardowe', quote: { uk: 'Wycena w funtach', pl: 'Wycena w złotych' }, regularP: 'Dla kolejnych klientów, gdy miejsca na start się skończą. Zakres i cenę ustalamy, zanim zaczniemy.',
-      careP: 'Ta sama usługa, którą mają klienci na start. Klienci na start: minimum 6 miesięcy. Pakiety standardowe: nieobowiązkowo, rezygnujesz w dowolnym miesiącu.',
+      other: 'Cena dla firm w Polsce. Firma w Holandii albo Wielkiej Brytanii? Zobacz wersję niderlandzką lub angielską.',
       note: 'Ceny netto. Jeśli dolicza się VAT, zobaczysz go w ofercie, zanim się zgodzisz.',
     },
     faq: [
       { q: 'Co dzieje się po podglądzie?', a: 'Oglądasz go na swoim telefonie i mówisz, co zmienić. Jeśli chcesz ją opublikować, potwierdzamy cenę na piśmie, kończymy podstrony i podpinamy domenę. Jeśli nie, nic się nie dzieje i nic nie płacisz.' },
-      { q: 'Jak wygląda płatność?', a: 'Klienci na start nie płacą nic z góry: jednorazową kwotę płacisz, gdy zatwierdzisz podgląd i chcesz opublikować stronę. Opłata miesięczna zaczyna się 1. dnia kolejnego miesiąca i trwa co najmniej 6 miesięcy. W pakietach standardowych płacisz połowę po zatwierdzeniu podglądu, a połowę po publikacji.' },
-      { q: 'Co obejmuje opłata miesięczna?', a: 'Hosting, SSL, kopie zapasowe, comiesięczną kontrolę szybkości i formularzy oraz drobne zmiany do 30 minut w miesiącu. To ta sama usługa co opieka nad stroną.' },
+      { q: 'Jak wygląda płatność?', a: 'Przed podglądem nie płacisz nic. Jednorazową kwotę płacisz, gdy zatwierdzisz podgląd i chcesz opublikować stronę. Opłata miesięczna rusza od 1. dnia miesiąca po darmowych tygodniach testowych i trwa co najmniej 6 miesięcy. Dokładną datę dostajesz na piśmie, zanim się zgodzisz.' },
+      { q: 'Co obejmuje opłata miesięczna?', a: 'Hosting, aktualizacje, bezpieczeństwo i drobne zmiany: nowa cena, inne godziny, inne zdjęcie. Piszesz do nas, a my to robimy. Domena jest osobno: płacisz ją u rejestratora i jest na Ciebie.' },
       { q: 'Czy mogę później zrezygnować?', a: 'Po pierwszych 6 miesiącach możesz zrezygnować z miesiąca na miesiąc. Domena jest na Ciebie, a kod i teksty dostajesz, więc możesz przenieść stronę gdzie indziej.' },
       { q: 'Ile to trwa?', a: 'Zwykle około dwóch tygodni od chwili, gdy mamy Twoje teksty i zdjęcia. Strona typu one-page może być gotowa szybciej.' },
-      { q: 'Co jest w każdej stronie?', a: 'Projekt na miarę, najpierw pod telefon, do trzech języków zależnie od pakietu, konfiguracja domeny i hostingu oraz podstawowe ustawienia Google. Bez wtyczek do aktualizowania.' },
+      { q: 'Co jest w każdej stronie?', a: 'Projekt na miarę, najpierw pod telefon, po polsku, angielsku lub niderlandzku, konfiguracja domeny i hostingu oraz podstawowe ustawienia Google. Bez wtyczek do aktualizowania.' },
       { q: 'Czy muszę samodzielnie napisać teksty?', a: 'Nie. Piszemy je razem z Tobą na podstawie krótkiej ankiety. Teksty po niderlandzku sprawdza native speaker.' },
       { q: 'Czy później mogę samodzielnie coś zmienić?', a: 'Tak. Ceny, menu czy grafik mogą być w Arkuszu Google, który edytujesz samodzielnie. Inne zmiany robimy my.' },
       { q: 'Dlaczego nie WordPress albo Wix?', a: 'Nie ma czego aktualizować i nie płacisz abonamentu za kreator, a projekt powstaje dla Twojej firmy zamiast z gotowej listy.' },
@@ -125,11 +119,10 @@ export const OFFER = {
       link: 'Twój Instagram, strona lub link do rezerwacji', linkPh: '@twojafirma', opt: 'opcjonalnie',
       reach: 'E-mail lub numer WhatsApp', reachPh: 'ty@example.com lub +48…',
       submit: 'Chcę bezpłatny podgląd', privacy: 'Używamy tego tylko, żeby przygotować i wysłać Twój podgląd. Formularz wysyłamy przez FormSubmit. Bez newslettera.',
-      about: 'Dotyczy', bad: 'Podaj adres e-mail lub numer telefonu, na który możemy odpisać.',
+      bad: 'Podaj adres e-mail lub numer telefonu, na który możemy odpisać.',
       ok: 'Mamy to. Odezwiemy się w ciągu 24 godzin.', subject: 'Prośba o bezpłatny podgląd',
     },
     cta: 'Chcę bezpłatny podgląd', contactBig: ['Zamów', 'podgląd.'],
-    ended: { title: 'Akcja „darmowa strona” dobiegła końca | Vervo Studio', desc: 'Zgłoszenia zamknęliśmy 15 grudnia. Trwa oferta na start: najpierw bezpłatny podgląd, płacisz tylko, jeśli chcesz opublikować stronę.', h: 'Ta akcja już się skończyła', p: 'Zgłoszenia po jedną darmową stronę przyjmowaliśmy do 15 grudnia 2026. Nadal możesz dostać bezpłatny podgląd swojej strony i zapłacić tylko, jeśli zechcesz ją opublikować.', a: 'Zobacz ofertę na start' },
     grid: 'Siatka', row: 'Obok siebie', viewLabel: 'Widok', proves: 'Co pokazuje',
     play: { h: 'Między projektami', p: 'Kostka, którą można obracać, i partyjka Ponga. Niczego tu nie sprzedajemy, zrobiliśmy to dla zabawy.' },
     footPlay: 'Nudzisz się? Zagraj w Ponga',
@@ -137,10 +130,10 @@ export const OFFER = {
   nl: {
     heroLine: 'Eerst een gratis voorbeeld. Je betaalt alleen als je het live wilt.',
     strip: {
-      k: 'Startersaanbod', h: 'De eerste 3 klanten per land',
+      k: 'Startersaanbod', h: 'Voor de eerste 3 klanten in Nederland',
       p: 'We ontwerpen gratis een voorbeeld van jouw site. Bevalt het en wil je het live? Dan betaal je de startersprijs. Zo niet, dan betaal je niets.',
       markets: { nl: 'Nederland', uk: 'Verenigd Koninkrijk', pl: 'Polen' }, once: 'eenmalig', month: 'per maand', plus: '+',
-      terms: ['Geen betaling vooraf', 'Maandbedrag vanaf de 1e van de volgende maand, minimaal 6 maanden', 'Je domein staat op jouw naam'],
+      terms: ['Geen betaling vooraf', 'Het maandbedrag start op de 1e van de maand na je gratis testweken, minimaal 6 maanden', 'Daarin zitten hosting, updates, beveiliging en kleine wijzigingen', 'Je domein betaal je zelf en staat op jouw naam'],
       cta: 'Vraag mijn gratis voorbeeld aan', more: 'Zo werkt het',
     },
     outcomes: { label: 'Wat het je oplevert', h: 'Vier dingen die je klanten merken', items: [
@@ -159,21 +152,20 @@ export const OFFER = {
     ] },
     pricing: {
       h: 'Eerst zien, dan betalen', lede: 'Elk project begint met een gratis voorbeeld. Je ziet eerst je eigen site en betaalt alleen als je die live wilt.',
-      switchLabel: 'Toon prijzen voor', foundH: 'Startersprijs', foundP: 'Voor onze eerste 3 klanten per land. Een website op maat zoals in ons werk, met een boekings- of offerteformulier en alles hieronder.',
-      foundF: ['Gratis voorbeeld, geen betaling vooraf', 'Ontwerp op maat, geen template', 'Boekings-, offerte- of contactformulier', 'Google Bedrijfsprofiel ingericht', 'Hosting, SSL, back-ups en kleine wijzigingen in het maandbedrag', 'Domein op je eigen naam'],
+      switchLabel: 'Toon prijzen voor', foundH: 'Startersprijs', foundP: 'Voor onze eerste 3 klanten in Nederland. Eén aanbod, geen pakketten: een website op maat zoals in ons werk, met een boekings- of offerteformulier en alles hieronder.',
+      foundF: ['Gratis voorbeeld, geen betaling vooraf', 'Ontwerp op maat, geen template', 'Boekings-, offerte- of contactformulier', 'Google Bedrijfsprofiel ingericht', 'Hosting, updates, beveiliging en kleine wijzigingen in het maandbedrag', 'Domein op je eigen naam'],
       foundAsk: 'In ruil vragen we een eerlijke review en of we je site bij ons werk mogen laten zien.',
       domain: { nl: 'Domein: ongeveer €10 tot €15 per jaar, betaal je zelf en staat op jouw naam.', uk: 'Domein: betaal je zelf bij de registrar en staat op jouw naam.', pl: 'Domein: apart, betaal je zelf en staat op jouw naam.' },
-      regular: 'Gewone pakketten', quote: { uk: 'Offerte in ponden', pl: 'Offerte in złoty' }, regularP: 'Wat een site kost als de startersplekken weg zijn. Omvang en prijs liggen vast voordat we beginnen.',
-      careP: 'Dezelfde maandelijkse service als starters krijgen. Starters: minimaal 6 maanden. Gewone pakketten: niet verplicht, maandelijks opzegbaar.',
+      other: 'Prijs voor bedrijven in Nederland. Zit je in het Verenigd Koninkrijk of Polen? Kijk op de Engelse of Poolse versie.',
       note: 'Prijzen excl. btw. Geldt er btw, dan zie je die in de offerte voordat je ja zegt.',
     },
     faq: [
       { q: 'Wat gebeurt er na het voorbeeld?', a: 'Je bekijkt het op je eigen telefoon en zegt wat er anders moet. Wil je het live, dan leggen we de prijs vast, maken we de pagina’s af en koppelen we je domein. Wil je het niet, dan is dat prima en betaal je niets.' },
-      { q: 'Hoe gaat de betaling?', a: 'Starters betalen niets vooraf: het eenmalige bedrag betaal je als je het voorbeeld goedkeurt en de site live wilt. Het maandbedrag start op de 1e van de volgende maand en loopt minimaal 6 maanden. Bij gewone pakketten betaal je de helft als je het voorbeeld goedkeurt en de helft als de site live staat.' },
-      { q: 'Wat zit er in het maandbedrag?', a: 'Hosting, SSL, back-ups, een maandelijkse check van snelheid en formulieren, en kleine wijzigingen tot 30 minuten per maand. Het is dezelfde service als het onderhoud.' },
+      { q: 'Hoe gaat de betaling?', a: 'Je betaalt niets vooraf. Het eenmalige bedrag betaal je als je het voorbeeld goedkeurt en de site live wilt. Het maandbedrag start op de 1e van de maand na je gratis testweken en loopt minimaal 6 maanden. De precieze datum staat op papier voordat je ja zegt.' },
+      { q: 'Wat zit er in het maandbedrag?', a: 'Hosting, updates, beveiliging en kleine wijzigingen: een nieuwe prijs, andere openingstijden, een andere foto. Stuur een bericht en wij regelen het. Het domein is apart: dat betaal je bij de registrar en staat op jouw naam.' },
       { q: 'Zit ik aan jullie vast?', a: 'Na de eerste 6 maanden kun je per maand stoppen. Het domein staat op jouw naam en je krijgt de code en teksten, dus je kunt de site meenemen.' },
       { q: 'Hoe lang duurt het?', a: 'Meestal ongeveer twee weken vanaf het moment dat we je teksten en foto’s hebben. Een onepager kan sneller.' },
-      { q: 'Wat zit er in elke site?', a: 'Een ontwerp op maat, eerst voor de telefoon, tot drie talen afhankelijk van het pakket, domein en hosting ingesteld en de basis voor Google. Geen plug-ins om bij te werken.' },
+      { q: 'Wat zit er in elke site?', a: 'Een ontwerp op maat, eerst voor de telefoon, in het Nederlands, Engels of Pools, met domein en hosting ingesteld en de basis voor Google. Geen plug-ins om bij te werken.' },
       { q: 'Moet ik de teksten zelf schrijven?', a: 'Nee. We schrijven ze samen met jou aan de hand van een korte vragenlijst. Nederlandse teksten worden nagekeken door een native speaker.' },
       { q: 'Kan ik later zelf dingen aanpassen?', a: 'Ja. Prijzen, menukaart of rooster kunnen in een Google Sheet die je zelf bijwerkt. Andere wijzigingen doen wij.' },
       { q: 'Waarom geen WordPress of Wix?', a: 'Er valt niets bij te werken en je betaalt geen abonnement voor een sitebouwer. Het ontwerp is voor jouw zaak gemaakt en komt niet uit een lijst.' },
@@ -184,11 +176,10 @@ export const OFFER = {
       link: 'Je Instagram, website of boekingslink', linkPh: '@jouwzaak', opt: 'optioneel',
       reach: 'E-mail of WhatsApp-nummer', reachPh: 'jij@example.com of +31 6…',
       submit: 'Vraag mijn gratis voorbeeld aan', privacy: 'We gebruiken dit alleen om je voorbeeld te maken en te sturen. Het formulier gaat via FormSubmit. Geen nieuwsbrief.',
-      about: 'Over', bad: 'Vul een e-mailadres of telefoonnummer in waarop we kunnen antwoorden.',
+      bad: 'Vul een e-mailadres of telefoonnummer in waarop we kunnen antwoorden.',
       ok: 'Ontvangen. Je hoort binnen 24 uur van ons.', subject: 'Aanvraag gratis voorbeeld',
     },
     cta: 'Vraag mijn gratis voorbeeld aan', contactBig: ['Vraag je', 'voorbeeld aan.'],
-    ended: { title: 'De actie ‘gratis website’ is afgelopen | Vervo Studio', desc: 'Aanmelden kon tot 15 december. Het startersaanbod loopt nog: eerst een gratis voorbeeld, je betaalt alleen als je het live wilt.', h: 'Deze actie is afgelopen', p: 'Aanmelden voor de ene gratis website kon tot 15 december 2026. Je kunt nog steeds een gratis voorbeeld van je eigen site krijgen en betaalt alleen als je het live wilt.', a: 'Bekijk het startersaanbod' },
     grid: 'Raster', row: 'Naast elkaar', viewLabel: 'Weergave', proves: 'Wat het laat zien',
     play: { h: 'Tussen twee projecten door', p: 'Een kubus om te draaien en een potje Pong. Niets te leren, gewoon voor de lol gemaakt.' },
     footPlay: 'Verveeld? Speel Pong',

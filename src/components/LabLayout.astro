@@ -1,5 +1,4 @@
 ---
-import { OWNER } from '../data/offer.js';
 import Curtain from './Curtain.astro';
 // Wspólny szkielet podstron Lab: nagłówek z powrotem na stronę główną, oznaczenie „koncept”, stopka.
 import '@fontsource-variable/bricolage-grotesque/standard.css';
@@ -57,7 +56,7 @@ const og = new URL(`${b}/og/vervo.jpg`, Astro.site || 'https://vervostudio.com/'
         </aside>
       )}
       <footer class="lab-foot mono">
-        <span>Concept project by {OWNER.full} · Vervo Studio. All data is generated and fictional.</span>
+        <span>Concept project by Vervo Studio. All data is generated and fictional.</span>
         <a href={`${b}/#contact`}>Need something like this? Get in touch →</a>
       </footer>
     </main>

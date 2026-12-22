@@ -5,25 +5,21 @@ import '@fontsource-variable/geist-mono';
 import '../styles/hub.css';
 import Curtain from './Curtain.astro';
 import {
-  T, LANGS, DEFAULT_LANG, SKILLS, CASE_MEDIA, SITES, SHOWCASE_SLUGS, SITE_CATS, siteHref, siteThumb, sitePhone, PRICES,
+  T, LANGS, DEFAULT_LANG, SKILLS, CASE_MEDIA, SITES, SHOWCASE_SLUGS, SITE_CATS, siteHref, siteThumb, sitePhone,
   WHATSAPP, KVK, GITHUB_URL, FICHES_URL, FORM_ID, EMAIL_PARTS, LAB,
 } from '../data/hub-i18n.js';
-import { OFFER, OWNER, MARKETS, MARKET_ORDER, MARKET_FOR, money, PROVES } from '../data/offer.js';
+import { OFFER, MARKETS, MARKETS_ON, money, PROVES } from '../data/offer.js';
 
-// page: 'home' | 'websites' | 'pricing' | 'about' | 'work' | 'lab' — strona studia w 3 językach.
+// page: 'home' | 'websites' | 'pricing' | 'work' | 'lab' — strona studia w 3 językach.
 // work i lab to starsze strony z projektami danych: działają dalej, ale nie ma ich w głównej nawigacji.
 const { lang = DEFAULT_LANG, page = 'home' } = Astro.props;
 const home = page === 'home';
 
-// ceny w walucie i formacie danego języka; {PRICE0} itd. w tekstach podmieniamy raz, tutaj
-const LOCALE = { en: 'en-IE', nl: 'nl-NL', pl: 'pl-PL' }[lang];
-const eur = (n) => new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
-const PLACE = { PRICE0: eur(PRICES.packages[0]), OWNER: OWNER.first };
-const fill = (v) => (typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, k) => PLACE[k] ?? m) : Array.isArray(v) ? v.map(fill) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)])) : v);
-const t = fill(T[lang] || T[DEFAULT_LANG]);
+const t = T[lang] || T[DEFAULT_LANG];
 const ui = t.ui;
 const O = OFFER[lang] || OFFER[DEFAULT_LANG];
-const M0 = MARKET_FOR[lang] || 'nl';
+const MKTS = MARKETS_ON[lang] || ['nl'];
+const M0 = MKTS[0];
 
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const site = Astro.site ? Astro.site.origin : 'https://vervostudio.com';
@@ -31,18 +27,14 @@ const abs = (p) => new URL(`${b}/${p}`, Astro.site || 'https://vervostudio.com/'
 const asset = (p) => `${b}/${p}`;
 
 const langPath = (l) => (l === DEFAULT_LANG ? '/' : `/${l}/`);
-// adres podstrony; strona ze zgłoszeniem ma własny adres w każdym języku (pod QR-kody i posty)
-const SLUGS = { free: { en: 'free-website', nl: 'gratis-website', pl: 'darmowa-strona' } };
-const slug = (p, l = lang) => (p === 'home' ? '' : `${SLUGS[p]?.[l] ?? p}/`);
-const pageUrl = (p, l = lang) => `${b}${langPath(l)}${slug(p, l)}`;
-const urls = Object.fromEntries(LANGS.map((l) => [l, `${site}${langPath(l)}${slug(page, l)}`]));
+const slug = (p) => (p === 'home' ? '' : `${p}/`);
+const pageUrl = (p, l = lang) => `${b}${langPath(l)}${slug(p)}`;
+const urls = Object.fromEntries(LANGS.map((l) => [l, `${site}${langPath(l)}${slug(page)}`]));
 const canonical = urls[lang];
 const hasForm = home || page === 'pricing';
 const contactUrl = hasForm ? '#contact' : `${pageUrl('home')}#contact`;
 
-const meta = page === 'free'
-  ? { title: O.ended.title, description: O.ended.desc, ogTitle: O.ended.title, ogDescription: O.ended.desc }
-  : home
+const meta = home
   ? { title: t.meta.title, description: t.meta.description, ogTitle: t.meta.ogTitle, ogDescription: t.meta.ogDescription }
   : { title: ui.pageMeta[page].title, description: ui.pageMeta[page].description, ogTitle: ui.pageMeta[page].title, ogDescription: ui.pageMeta[page].description };
 
@@ -50,11 +42,11 @@ const extLink = { target: '_blank', rel: 'noopener' };
 const wa = WHATSAPP ? `https://wa.me/${WHATSAPP}` : '';
 const pad = (n) => String(n).padStart(2, '0');
 
-// Nawigacja: trzy podstrony studia + kontakt; projekty z danymi tylko w menu („więcej”) i w stopce
-const ORDER = ['websites', 'pricing', 'about'];
+// Nawigacja: dwie podstrony studia + kontakt; projekty z danymi tylko w menu („więcej”) i w stopce
+const ORDER = ['websites', 'pricing'];
 const NAV = [['home', pageUrl('home')], ...ORDER.map((k) => [k, pageUrl(k)]), ['contact', contactUrl]];
 const MORE = ['work', 'lab'];
-const nextOf = { websites: 'pricing', pricing: 'about', work: 'lab', lab: 'websites', };
+const nextOf = { websites: 'pricing', pricing: 'websites', work: 'lab', lab: 'websites' };
 const socials = [{ k: 'github', label: 'GitHub', href: GITHUB_URL }].filter((s) => s.href);
 
 const THEMES = ['paper', 'mono'];
@@ -71,10 +63,10 @@ const schema = {
   url: `${site}${langPath(lang)}`,
   image: abs('og/vervo.jpg'),
   inLanguage: lang,
-  priceRange: `${money(M0, MARKETS[M0].setup)}+`,
+  priceRange: money(M0, MARKETS[M0].setup),
   address: { '@type': 'PostalAddress', addressLocality: 'Maastricht', addressCountry: 'NL' },
   areaServed: ['NL', 'GB', 'PL'],
-  founder: { '@type': 'Person', name: OWNER.full, knowsAbout: SKILLS },
+  knowsAbout: SKILLS,
   sameAs: socials.map((s) => s.href),
 };
 const faqSchema = {
@@ -87,38 +79,24 @@ const isNum = (v) => /^\d+$/.test(v);
 // hero: cztery dema jako prawdziwe zrzuty (komputer + telefon z ceną i rezerwacją), przełączane zakładkami
 const STAGE = ['kapsalon', 'barbier', 'installateur', 'restauracja'].map((slug) => SITES.find((s) => s.slug === slug));
 const stageImg = (s, kind) => asset(`img/sites/stage/${s.slug}-${s.langs.includes(lang) ? lang : 'en'}-${kind}.webp`);
-// karta z faktami o studiu w sekcji „O nas” (bez żartów w kodzie, same konkrety)
-const SF = {
-  en: { owner: 'Run by', reply: 'Replies', replyV: 'within 24 hours', kvk: 'KvK' },
-  pl: { owner: 'Prowadzi', reply: 'Odpowiedź', replyV: 'w ciągu 24 godzin', kvk: 'KvK' },
-  nl: { owner: 'Eigenaar', reply: 'Reactie', replyV: 'binnen 24 uur', kvk: 'KvK' },
-}[lang];
-const sfacts = [
-  ...t.about.facts.map((f) => [f.k, f.v]),
-  [SF.owner, OWNER.full],
-  [SF.reply, SF.replyV],
-  ...(KVK ? [[SF.kvk, KVK]] : []),
-];
 const wordmark = 'Vervo.'.split('');
 
 // nagłówki podstron: etykieta, tytuł, opis i scena 3D obok
 const HEADS = {
   websites: { n: '01', label: t.sites.label, h: t.sites.h2, lede: t.sites.note, stage: 'wave' },
   pricing: { n: '02', label: t.pricing.label, h: O.pricing.h, lede: O.pricing.lede, stage: 'donut' },
-  about: { n: '03', label: t.about.label, h: t.about.h2, lede: t.about.p[0], stage: 'helix' },
-  work: { n: '04', label: ui.pages.work, h: t.work.h2, lede: t.work.lede, stage: 'sheet' },
-  lab: { n: '05', label: t.lab.label, h: t.lab.h2, lede: t.lab.lede, stage: 'globe' },
-  free: { n: '', label: O.strip.k, h: O.ended.h, lede: O.ended.p, stage: 'donut' },
+  work: { n: '03', label: ui.pages.work, h: t.work.h2, lede: t.work.lede, stage: 'sheet' },
+  lab: { n: '04', label: t.lab.label, h: t.lab.h2, lede: t.lab.lede, stage: 'globe' },
 };
 const head = HEADS[page];
 // ściany kostki-nawigacji w kolejności materiałów BoxGeometry: +x, -x, +y, -y, +z, -z
 const CUBE = [
   { k: 'pricing', n: '02', t: ui.pages.pricing, s: ui.pages.pricing, href: pageUrl('pricing') },
   { k: 'contact', n: '05', t: ui.pages.contact, s: ui.cube.contactSub, href: contactUrl },
-  { k: 'about', n: '03', t: ui.pages.about, s: ui.pages.about, href: pageUrl('about') },
+  { k: 'lab', n: '04', t: ui.pages.lab, s: ui.pages.lab, href: '#top' },
   { k: 'pong', n: '06', t: ui.cube.pongTop, s: ui.cube.pongSub, href: '#bored' },
   { k: 'websites', n: '01', t: ui.pages.websites, s: '14', href: pageUrl('websites') },
-  { k: 'work', n: '04', t: ui.pages.work, s: ui.pages.work, href: pageUrl('work') },
+  { k: 'work', n: '03', t: ui.pages.work, s: ui.pages.work, href: pageUrl('work') },
 ];
 const nextKey = nextOf[page];
 const SHOWCASE = SHOWCASE_SLUGS.map((slug) => SITES.find((s) => s.slug === slug));
@@ -131,11 +109,9 @@ const P = t.pricing;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
-    <link rel="canonical" href={page === 'free' ? `${site}${langPath(lang)}pricing/` : canonical} />
-    {page === 'free' && <meta name="robots" content="noindex, follow" />}
-    {page === 'free' && <meta http-equiv="refresh" content={`12; url=${pageUrl('pricing')}`} />}
-    {page !== 'free' && LANGS.map((l) => <link rel="alternate" hreflang={l} href={urls[l]} />)}
-    {page !== 'free' && <link rel="alternate" hreflang="x-default" href={urls[DEFAULT_LANG]} />}
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={urls[l]} />)}
+    <link rel="alternate" hreflang="x-default" href={urls[DEFAULT_LANG]} />
     <meta name="theme-color" content="#f4f2ee" />
     <link rel="icon" href={`${b}/favicon.svg`} type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -283,11 +259,16 @@ const P = t.pricing;
               <h2 class="deal__h">{O.strip.h}</h2>
               <p class="deal__p">{O.strip.p}</p>
             </div>
-            <dl class="deal__m">
-              {[M0, ...MARKET_ORDER.filter((m) => m !== M0)].map((m) => (
-                <div><dt>{O.strip.markets[m]}</dt><dd><b>{money(m, MARKETS[m].setup)}</b> <span>{O.strip.once}</span></dd><dd><b>{O.strip.plus} {money(m, MARKETS[m].month)}</b> <span>{O.strip.month}</span></dd></div>
+            <div class="deal__m">
+              {MKTS.length > 1 && (
+                <div class="mkt mkt--deal" role="group" aria-label={O.pricing.switchLabel}>
+                  {MKTS.map((m) => <button type="button" class="mkt__b" data-market={m} aria-pressed={m === M0 ? 'true' : 'false'}>{O.strip.markets[m]}</button>)}
+                </div>
+              )}
+              {MKTS.map((m) => (
+                <p class="deal__pr" data-m={m} hidden={m !== M0}><span class="pr"><b>{money(m, MARKETS[m].setup)}</b> {O.strip.once}</span> <span class="pr"><b class="deal__mo">{O.strip.plus} {money(m, MARKETS[m].month)}</b> {O.strip.month}</span></p>
               ))}
-            </dl>
+            </div>
             <ul class="deal__t">{O.strip.terms.map((x) => <li>{x}</li>)}</ul>
             <div class="deal__cta">
               <a class="btn btn--acc" href="#contact" data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
@@ -304,7 +285,6 @@ const P = t.pricing;
               <p class="lab mono">{head.label}</p>
               <h1 class="phead__h"><span class="hl"><span class="hl__in">{head.h}</span></span></h1>
               <p class="phead__lede">{head.lede}</p>
-              {page === 'free' && <p class="phead__cta"><a class="btn btn--acc" href={pageUrl('pricing')}><span>{O.ended.a}</span><span aria-hidden="true">→</span></a></p>}
             </div>
             <div class="phead__space" data-space aria-hidden="true"></div>
           </div>
@@ -357,63 +337,31 @@ const P = t.pricing;
         </section>
       )}
 
-      {(home || page === 'pricing') && (
-        <section class:list={['band', 'prc', { 'band--first': !home }]} id="pricing">
+      {page === 'pricing' && (
+        <section class="band prc band--first" id="pricing">
           <div class="wrap">
-            {home && (
-              <header class="shead">
-                <h2 class="h2 split">{P.h2}</h2>
-                <p class="shead__lede">{O.pricing.regularP}</p>
-              </header>
+            {MKTS.length > 1 && (
+              <div class="mkt" role="group" aria-label={O.pricing.switchLabel}>
+                <span class="mkt__l">{O.pricing.switchLabel}</span>
+                {MKTS.map((m) => <button type="button" class="mkt__b" data-market={m} aria-pressed={m === M0 ? 'true' : 'false'}>{O.strip.markets[m]}</button>)}
+              </div>
             )}
-            <div class="mkt" role="group" aria-label={O.pricing.switchLabel}>
-              <span class="mkt__l">{O.pricing.switchLabel}</span>
-              {MARKET_ORDER.map((m) => <button type="button" class="mkt__b" data-market={m} aria-pressed={m === M0 ? 'true' : 'false'}>{O.strip.markets[m]}</button>)}
-            </div>
-            {!home && <article class="fnd">
+            <article class="fnd">
               <div class="fnd__a">
-                <h3 class="fnd__h">{O.pricing.foundH}</h3>
-                {MARKET_ORDER.map((m) => (
-                  <p class="fnd__p" data-m={m} hidden={m !== M0}><b>{money(m, MARKETS[m].setup)}</b> <span>{O.strip.once}</span> <b class="fnd__mo">{O.strip.plus} {money(m, MARKETS[m].month)}</b> <span>{O.strip.month}</span></p>
+                <h2 class="fnd__h">{O.pricing.foundH}</h2>
+                {MKTS.map((m) => (
+                  <p class="fnd__p" data-m={m} hidden={m !== M0}><span class="pr"><b>{money(m, MARKETS[m].setup)}</b> {O.strip.once}</span> <span class="pr"><b class="fnd__mo">{O.strip.plus} {money(m, MARKETS[m].month)}</b> {O.strip.month}</span></p>
                 ))}
                 <p class="fnd__d">{O.pricing.foundP}</p>
-                <a class="btn" href={contactUrl} data-about={O.pricing.foundH} data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
+                <a class="btn" href={contactUrl} data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
               </div>
               <div class="fnd__b">
                 <ul class="pkg__f">{O.pricing.foundF.map((x) => <li>{x}</li>)}</ul>
                 <p class="fnd__s">{O.strip.terms[1]}. {O.pricing.foundAsk}</p>
-                {MARKET_ORDER.map((m) => <p class="fnd__s" data-m={m} hidden={m !== M0}>{O.pricing.domain[m]}</p>)}
+                {MKTS.map((m) => <p class="fnd__s" data-m={m} hidden={m !== M0}>{O.pricing.domain[m]}</p>)}
               </div>
-            </article>}
-            {!home && <div class="reg">
-              <h3 class="reg__h">{O.pricing.regular}</h3>
-              <p class="reg__p">{O.pricing.regularP}</p>
-            </div>}
-            <div class="pkgs">
-              {P.packages.map((p, i) => (
-                <article class="pkg">
-                  <h4 class="pkg__n">{p.n}</h4>
-                  <p class="pkg__p" data-m="nl" hidden={M0 !== 'nl'}>{i === 2 && <small>{P.from} </small>}<b>{eur(PRICES.packages[i])}</b> <small>{P.ex}</small></p>
-                  <p class="pkg__p pkg__p--q" data-m="uk" hidden={M0 !== 'uk'}>{O.pricing.quote.uk}</p>
-                  <p class="pkg__p pkg__p--q" data-m="pl" hidden={M0 !== 'pl'}>{O.pricing.quote.pl}</p>
-                  <p class="pkg__d">{p.d}</p>
-                  <ul class="pkg__f">{p.f.map((x) => <li>{x}</li>)}</ul>
-                  <a class="btn btn--line btn--full" href={contactUrl} data-about={p.n} data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
-                </article>
-              ))}
-            </div>
-            {page === 'pricing' && (
-              <div class="care">
-                <div>
-                  <h3 class="care__h">{P.care.h}</h3>
-                  <p class="care__p">{O.pricing.careP}</p>
-                </div>
-                {MARKET_ORDER.map((m) => <p class="care__price" data-m={m} hidden={m !== M0}><b>{money(m, MARKETS[m].month)}</b><span class="mono">{P.care.per}</span></p>)}
-                <ul class="care__f">{P.care.f.map((x) => <li>{x}</li>)}</ul>
-              </div>
-            )}
-            <p class="prc__note mono">{O.pricing.note}</p>
-            {home && <a class="btn btn--line" href={pageUrl('pricing')} data-cursor="hover"><span>{P.more}</span><span aria-hidden="true">→</span></a>}
+            </article>
+            <p class="prc__note">{O.pricing.note} {O.pricing.other}</p>
           </div>
         </section>
       )}
@@ -572,27 +520,6 @@ const P = t.pricing;
         </section>
       )}
 
-      {page === 'about' && (
-        <section class="band band--first" id="about">
-          <div class="wrap about">
-            <div class="about__pic">
-              <figure class="sfacts" aria-label={t.about.h2}>
-                <figcaption class="sfacts__h"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M6 10 L34 48 L62 10" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Vervo Studio</figcaption>
-                <dl class="sfacts__dl">
-                  {sfacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-                </dl>
-              </figure>
-            </div>
-            <div class="about__txt">
-              {t.about.p.slice(1).map((p) => <p class="about__p">{p}</p>)}
-              <div class="why">
-                {t.about.why.map((w, i) => <div class="why__i"><span class="mono">{pad(i + 1)}</span><b>{w.b}</b><span>{w.s}</span></div>)}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {page === 'pricing' && (
         <section class="band" id="faq">
           <div class="wrap faqw">
@@ -625,7 +552,6 @@ const P = t.pricing;
               </ul>
             </div>
             <form id="kForm" class="form" novalidate>
-              <p class="form__about" id="kAbout" hidden><span>{O.form.about}:</span> <b></b><button type="button" aria-label={ui.close}>✕</button></p>
               <label class="fld"><span>{O.form.biz}</span><input type="text" name="biz" autocomplete="organization" placeholder={O.form.bizPh} required /></label>
               <label class="fld"><span>{O.form.link} <i>({O.form.opt})</i></span><input type="text" name="link" inputmode="url" autocapitalize="none" placeholder={O.form.linkPh} /></label>
               <label class="fld"><span>{O.form.reach}</span><input type="text" name="reach" autocomplete="email" autocapitalize="none" placeholder={O.form.reachPh} required aria-describedby="kStat" /></label>
@@ -661,6 +587,8 @@ const P = t.pricing;
       </div>
       <p class="word" aria-hidden="true">{wordmark.map((c) => <span>{c}</span>)}</p>
     </footer>
+
+    <a class="stick" id="stick" href={contactUrl}><span>{O.cta}</span><span aria-hidden="true">→</span></a>
 
     <dialog class="lb" id="lb" aria-label={t.work.zoom}>
       <button class="lb__x mono" type="button" id="lbX" aria-label={ui.close}>{ui.close} ✕</button>

@@ -58,7 +58,7 @@ const T = {
     title: 'OKTAN: serwis samochodowy w Warszawie | wszystkie marki, uczciwa wycena',
     desc: 'OKTAN: serwis samochodowy na warszawskiej Pradze. Mechanika, diagnostyka, hamulce, klimatyzacja, rozrząd. Wycena z góry, gwarancja 24 miesiące. Umów wizytę online.',
     ogTitle: 'OKTAN: serwis samochodowy w Warszawie', ogDesc: 'Wszystkie marki, wycena z góry, gwarancja 24 miesiące. Umów wizytę online.',
-    nav: ['Usługi', 'Cennik', 'O nas', 'Warsztat', 'Zanim przyjedziesz', 'Kontakt'],
+    nav: ['Usługi', 'Cennik', 'Warsztat', 'Zanim przyjedziesz', 'Kontakt'],
     logoSub: 'Serwis · Warszawa', logoTop: 'OKTAN, góra strony', navLabel: 'Nawigacja', book: 'Umów wizytę',
     hoursShort: 'pon.–pt. 8:00–18:00 · sob. 8:00–14:00',
     heroAlt: 'Mechanik sprawdza podwozie auta na podnośniku', plateH: 'Zacznij od numeru rejestracyjnego', plateL: 'Numer rejestracyjny', heroTag: 'Serwis samochodowy · Warszawa-Praga',
@@ -118,7 +118,7 @@ const T = {
     title: 'OKTAN: car service in Warsaw | all makes, honest quotes',
     desc: 'OKTAN: car service in Praga, Warsaw. Mechanical repairs, diagnostics, brakes, air-con and timing belts. A quote up front, 24-month warranty, most cars back in 24–48 hours. Book online.',
     ogTitle: 'OKTAN, car service in Warsaw', ogDesc: 'All makes, a quote up front, 24-month warranty. Book online.',
-    nav: ['Services', 'Prices', 'About us', 'Workshop', 'Before you come', 'Contact'],
+    nav: ['Services', 'Prices', 'Workshop', 'Before you come', 'Contact'],
     logoSub: 'Car service · Warsaw', logoTop: 'OKTAN, back to top', navLabel: 'Navigation', book: 'Book a visit',
     hoursShort: 'Mon–Fri 8:00–18:00 · Sat 8:00–14:00',
     heroAlt: 'A mechanic checks the underside of a car on a lift', plateH: 'Start with your number plate', plateL: 'Number plate', heroTag: 'Car service · Warsaw-Praga',
@@ -176,7 +176,7 @@ const T = {
   },
 };
 const t = T[lang];
-const nav = ['#uslugi', '#cennik', `${root}/o-nas/`, '#galeria', '#faq', '#kontakt'].map((href, i) => ({ href, label: t.nav[i] }));
+const nav = ['#uslugi', '#cennik', '#galeria', '#faq', '#kontakt'].map((href, i) => ({ href, label: t.nav[i] }));
 const uslugi = t.uslugi.map(([tt, o], i) => ({ i: ICONS[i], t: tt, o }));
 const cennikA = t.cennikA.map(([n, d], i) => ({ n, d, v: PRICES_A[i] }));
 const cennikB = t.cennikB.map(([n, d], i) => ({ n, d, v: PRICES_B[i], flat: i === 5 }));

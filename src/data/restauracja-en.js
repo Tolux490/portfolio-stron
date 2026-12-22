@@ -113,19 +113,6 @@ export const wina = [
 // ————————————————————————————————————————————————
 //  REVIEWS (Google listing — fictional)
 // ————————————————————————————————————————————————
-export const opinie = [
-  { a: 'Magdalena P.', g: 5, kiedy: '2 weeks ago', lokalny: true, t: 'A menu of just a few dishes sounds risky until you taste the beef cheeks. Everything tastes like someone is cooking for ten people, not a hundred. The staff recommended the perfect wine.' },
-  { a: 'Tomasz W.', g: 5, kiedy: 'a month ago', lokalny: true, t: 'We came on a Wednesday when the new menu launched. The head chef came out and talked us through every dish. In Warsaw I would pay twice as much for this. Coming back for the tasting menu.' },
-  { a: 'Anna K.', g: 5, kiedy: 'a month ago', lokalny: false, t: 'The best dinner in the area in years. Candles and wood, quiet, elegant and not stuffy. The chocolate dessert is poetry.' },
-  { a: 'Piotr Zawadzki', g: 5, kiedy: '2 months ago', lokalny: true, t: 'Booked by phone, they picked up after two rings, and we got the table by the fireplace exactly as I asked. Natural wines you will not find anywhere else in town.' },
-  { a: 'Julia N.', g: 5, kiedy: '2 months ago', lokalny: true, t: 'We were celebrating our anniversary. We got a welcome from the kitchen and a card with best wishes. Small details that make a difference. The trout melted in the mouth.' },
-  { a: 'Marek Dąbrowski', g: 4, kiedy: '3 months ago', lokalny: false, t: 'Very good food and a beautiful interior. One star off only because you have to book well ahead, but I understand, there are not many tables.' },
-  { a: 'Ewa Lorenc', g: 5, kiedy: '4 months ago', lokalny: true, t: 'I order the duck with cherries in port every time, and every time it is just as good. The staff remember regulars. You can tell this place has heart.' },
-  { a: 'Krzysztof B.', g: 5, kiedy: '5 months ago', lokalny: true, t: 'The tasting dinner with wine pairing was an experience for the whole evening. Seven courses, each one a surprise. The sommelier knows what she is talking about. Highly recommended.' },
-  { a: 'Natalia S.', g: 5, kiedy: '6 months ago', lokalny: false, t: 'Vegetarian versions of dishes on request, and genuinely thought through, not an afterthought. I will remember the porcini risotto for a long time. Thank you for the evening.' },
-];
-
-// ————————————————————————————————————————————————
 //  EVENINGS / EVENTS
 // ————————————————————————————————————————————————
 export const wydarzenia = [
@@ -201,7 +188,7 @@ export const zespol = [
 //  FAQ
 // ————————————————————————————————————————————————
 export const faq = [
-  { q: 'How do I book a table?', a: 'Calling is easiest; with just over a dozen tables it is the quickest way. We answer from 15:00. You can also send a request through the form and we will confirm it the same working day.' },
+  { q: 'How do I book a table?', a: 'Calling is easiest; with twelve tables it is the quickest way. We answer from 15:00. You can also send a request through the form and we will confirm it the same working day.' },
   { q: 'Do you have vegetarian dishes?', a: 'Yes. Several dishes on the menu are meat-free, and we can prepare most others in a vegetarian version if you mention it when booking.' },
   { q: 'Can you adapt the menu for allergies?', a: 'Yes. Tell us about allergies and intolerances when you book or let the staff know on the day. The kitchen will suggest dishes and substitutes.' },
   { q: 'Can I come with children?', a: 'Of course. We have high chairs and smaller portions of selected dishes. The tasting evenings, however, are designed for adults.' },

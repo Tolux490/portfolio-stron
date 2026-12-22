@@ -29,7 +29,9 @@
 
 **What still needs a real client.** Photos of the actual team and shop, the real Google score, the real address and licence numbers. The demos use licensed stock photos; the bar at the top says the business and its details are made up.
 
-**Offer.** The site has one offer: free preview, nothing upfront, then the founding price. The version online before this branch still says "half upfront". The old `/calc/` price calculator, which held different złoty prices, has been removed.
+**Offer.** One founding offer everywhere: free preview, nothing upfront, first 3 clients per country. Netherlands €500 + €50 a month, UK £500 + £50, Poland 1000 zł + 99 zł. The monthly fee covers hosting, updates, security and small changes, runs for at least 6 months and starts on the 1st of the month after the free trial weeks. The client pays the domain. Polish pages show only zł, Dutch pages only euro, English pages £ with a switch to €. The regular packages, the care plan and the half-and-half payment are gone. Prices live in `src/data/offer.js`.
+
+**Removed pages.** `/free-website/`, `/pl/darmowa-strona/`, `/nl/gratis-website/` and `/calc/` redirect to the pricing page. The About pages redirect home until there is a real portrait. The restaurant's sample reviews and OKTAN's invented team page redirect to their home pages.
 
 ## Portfolio cards, seen as a client
 

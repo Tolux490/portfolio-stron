@@ -17,7 +17,7 @@ const isDesktop = () => window.matchMedia('(min-width: 900px)').matches;
 export function initHub() {
   const cfg = JSON.parse($('#hubConfig')?.textContent || '{}');
   // stare linki do sekcji jednej długiej strony (np. /#work) prowadzą teraz na podstrony
-  const MOVED = { '#work': 'work/', '#lab': 'lab/', '#websites': 'websites/', '#about': 'about/', '#certificates': 'about/', '#process': 'pricing/#how', '#faq': 'pricing/#faq', '#services': 'pricing/' };
+  const MOVED = { '#work': 'work/', '#lab': 'lab/', '#websites': 'websites/', '#pricing': 'pricing/', '#process': 'pricing/#how', '#faq': 'pricing/#faq', '#services': 'pricing/' };
   if (cfg.page === 'home' && MOVED[location.hash]) { location.replace(location.pathname.replace(/\/?$/, '/') + MOVED[location.hash]); return; }
   let lenis = null;
   let world = null;
@@ -176,7 +176,7 @@ export function initHub() {
     }
   }
 
-  // ---------- ceny dla kraju: NL / UK / PL (także z linku: ?market=uk) ----------
+  // ---------- ceny dla kraju na stronie angielskiej: UK / NL (także z linku: ?market=nl) ----------
   const mBtns = $$('[data-market]');
   if (mBtns.length) {
     const setMarket = (m) => {
@@ -186,8 +186,20 @@ export function initHub() {
     mBtns.forEach((x) => x.addEventListener('click', () => setMarket(x.dataset.market)));
     const q = new URLSearchParams(location.search).get('market');
     let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
-    const m = ['nl', 'uk', 'pl'].includes(q) ? q : cfg.lang === 'en' && tz === 'Europe/London' ? 'uk' : '';
+    const m = mBtns.some((x) => x.dataset.market === q) ? q : tz === 'Europe/Amsterdam' ? 'nl' : '';
     if (m) setMarket(m);
+  }
+
+  // ---------- telefon: stały przycisk „bezpłatny podgląd”, chowa się na pierwszym ekranie i przy formularzu ----------
+  const stick = $('#stick');
+  if (stick) {
+    // nie dublujemy przycisku tam, gdzie oferta albo formularz ma już swój
+    const own = $$('#contact, .deal__cta, .fnd .btn'), seen = new Set();
+    const upd = () => stick.classList.toggle('on', window.scrollY > window.innerHeight * 0.6 && !seen.size);
+    const io = new IntersectionObserver((es) => { es.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target))); upd(); });
+    own.forEach((el) => io.observe(el));
+    window.addEventListener('scroll', upd, { passive: true });
+    upd();
   }
 
   // ---------- sceny świata 3D ----------
@@ -263,7 +275,7 @@ export function initHub() {
       el.classList.add('rv');
       gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', ...opts, scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
-    reveal('.shead__lede, .case, .svc__row, .cert, .why__i, .faq details, .about__p, .labc, .sfacts, .nextp__a');
+    reveal('.shead__lede, .case, .svc__row, .cert, .faq details, .labc, .nextp__a');
 
     // 2D #1: etykiety sekcji i kart wsuwają się spokojnie, kropka „zapala się” chwilę później
     $$('.lab, .labc__k, .case__bar span:first-child').filter((el) => !el.closest('.phead')).forEach((el) => {
@@ -489,12 +501,9 @@ export function initHub() {
   lb?.addEventListener('close', () => lenis?.start());
 
   // ---------- formularz bezpłatnego podglądu: 3 pola (FormSubmit) ----------
-  const form = $('#kForm'), stat = $('#kStat'), btn = $('#kBtn'), about = $('#kAbout');
+  const form = $('#kForm'), stat = $('#kStat'), btn = $('#kBtn');
   const btnLabel = btn?.querySelector('span');
   // przycisk przy pakiecie mówi formularzowi, o co chodzi
-  const setAbout = (v) => { if (!about) return; about.hidden = !v; about.querySelector('b').textContent = v || ''; };
-  $$('[data-about]').forEach((a) => a.addEventListener('click', () => setAbout(a.dataset.about)));
-  about?.querySelector('button').addEventListener('click', () => setAbout(''));
   // e-mail albo numer telefonu (co najmniej 8 cyfr)
   const reachable = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.replace(/\D/g, '').length >= 8;
   form?.addEventListener('submit', async (e) => {
@@ -514,12 +523,12 @@ export function initHub() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `${cfg.msgs.subject}: ${biz}`, _template: 'table', _captcha: 'false', ...(reach.includes('@') ? { _replyto: reach } : {}),
-          'Firma i miejsce': biz, 'Link': link || 'brak', 'Kontakt': reach, 'Dotyczy': about?.querySelector('b').textContent || 'podgląd',
+          'Firma i miejsce': biz, 'Link': link || 'brak', 'Kontakt': reach,
           'Kraj (ceny)': $('[data-market][aria-pressed="true"]')?.dataset.market || cfg.market, 'Język strony': cfg.lang,
         }),
       });
       const r = await res.json();
-      if (r.success === true || r.success === 'true') { stat.textContent = cfg.msgs.ok; stat.classList.add('ok'); form.reset(); setAbout(''); }
+      if (r.success === true || r.success === 'true') { stat.textContent = cfg.msgs.ok; stat.classList.add('ok'); form.reset(); }
       else throw 0;
     } catch { stat.textContent = cfg.msgs.fail; stat.classList.add('err'); }
     finally { btn.disabled = false; btnLabel.textContent = cfg.submitLabel; }

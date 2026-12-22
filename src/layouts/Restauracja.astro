@@ -6,7 +6,7 @@ import { restauracja as bizPl, inLang } from '../data/firmy.js';
 const {
   title,
   description,
-  current = '',          // slug aktywnej podstrony: menu, wina, o-nas, wydarzenia, galeria, opinie, rezerwacja
+  current = '',          // slug aktywnej podstrony: menu, wina, o-nas, wydarzenia, galeria, rezerwacja
   ogImage = 'restauracja/wnetrze-kominek.webp',
   lang = 'pl',           // 'pl' albo 'en'
   path = '',             // ścieżka podstrony względem /restauracja/, np. 'menu/' (do przełącznika języka)
@@ -21,17 +21,17 @@ const root = en ? `${plRoot}/en` : plRoot;
 const img = (p) => `${base}/img/${p}`;
 
 const t = en ? {
-  nav: ['Home', 'Menu', 'Wine', 'Kitchen', 'Evenings', 'Gallery', 'Reviews'],
+  nav: ['Home', 'Menu', 'Wine', 'Kitchen', 'Evenings', 'Gallery'],
   home: 'homepage', sub: 'Seasonal kitchen · Wołomin', navLabel: 'Main navigation',
   book: 'Book a table', reservation: 'Reservations', visit: 'Visit us', hours: 'Opening hours', navFoot: 'Navigation',
   credit: 'Website · Vervo Studio ↗', privacy: 'Privacy policy', bookShort: 'Book', call: 'Call',
 } : {
-  nav: ['Start', 'Karta', 'Wina', 'Kuchnia', 'Wieczory', 'Galeria', 'Opinie'],
+  nav: ['Start', 'Karta', 'Wina', 'Kuchnia', 'Wieczory', 'Galeria'],
   home: 'strona główna', sub: 'Kuchnia sezonowa · Wołomin', navLabel: 'Główna nawigacja',
   book: 'Rezerwuj stolik', reservation: 'Rezerwacja', visit: 'Odwiedź nas', hours: 'Godziny', navFoot: 'Nawigacja',
   credit: 'Realizacja · Vervo Studio ↗', privacy: 'Polityka prywatności', bookShort: 'Rezerwuj', call: 'Zadzwoń',
 };
-const nav = ['home', 'menu', 'wina', 'o-nas', 'wydarzenia', 'galeria', 'opinie'].map((id, i) => ({
+const nav = ['home', 'menu', 'wina', 'o-nas', 'wydarzenia', 'galeria'].map((id, i) => ({
   id, href: id === 'home' ? `${root}/` : `${root}/${id}/`, label: t.nav[i],
 }));
 

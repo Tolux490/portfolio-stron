@@ -1,5 +1,5 @@
 // Treść restauracji Ogrodowa 3 — wszystko fikcyjne (demo do portfolio).
-// Jedno miejsce na kartę, wina, opinie, wydarzenia i galerię.
+// Jedno miejsce na kartę, wina, wydarzenia i galerię.
 // Zdjęcia: public/img/restauracja/*.webp
 
 // ————————————————————————————————————————————————
@@ -114,19 +114,6 @@ export const wina = [
 // ————————————————————————————————————————————————
 //  OPINIE (wizytówka Google — fikcyjne)
 // ————————————————————————————————————————————————
-export const opinie = [
-  { a: 'Magdalena P.', g: 5, kiedy: '2 tygodnie temu', lokalny: true, t: 'Karta na kilka pozycji brzmi ryzykownie, dopóki nie zjesz policzków wołowych. Wszystko smakuje, jakby ktoś gotował dla dziesięciu osób, nie dla stu. Obsługa doradziła wino idealnie.' },
-  { a: 'Tomasz W.', g: 5, kiedy: 'miesiąc temu', lokalny: true, t: 'Byliśmy w środę na wejściu nowej karty. Szef kuchni wyszedł na salę i opowiadał o każdym daniu. W Warszawie płaciłbym za to dwa razy tyle. Wracamy na menu degustacyjne.' },
-  { a: 'Anna K.', g: 5, kiedy: 'miesiąc temu', lokalny: false, t: 'Najlepsza kolacja w tej okolicy od lat. Klimat świec i drewna, cicho, elegancko, bez zadęcia. Deser czekoladowy to poezja.' },
-  { a: 'Piotr Zawadzki', g: 5, kiedy: '2 miesiące temu', lokalny: true, t: 'Rezerwacja telefoniczna, odebrali po dwóch sygnałach, stolik przy kominku dokładnie jak prosiłem. Wina naturalne, których nie znajdziesz nigdzie indziej w mieście.' },
-  { a: 'Julia N.', g: 5, kiedy: '2 miesiące temu', lokalny: true, t: 'Świętowaliśmy rocznicę. Dostaliśmy powitanie od kuchni i kartkę z życzeniami. Detale, które robią różnicę. Pstrąg rozpływał się w ustach.' },
-  { a: 'Marek Dąbrowski', g: 4, kiedy: '3 miesiące temu', lokalny: false, t: 'Bardzo dobre jedzenie i piękne wnętrze. Jedna gwiazdka mniej tylko za to, że trzeba rezerwować z wyprzedzeniem, ale rozumiem, miejsc jest niewiele.' },
-  { a: 'Ewa Lorenc', g: 5, kiedy: '4 miesiące temu', lokalny: true, t: 'Kaczkę z wiśnią w porto zamawiam za każdym razem i za każdym razem jest równie dobra. Personel pamięta stałych gości. Czuć, że to miejsce z sercem.' },
-  { a: 'Krzysztof B.', g: 5, kiedy: '5 miesięcy temu', lokalny: true, t: 'Kolacja degustacyjna z winami to było przeżycie na cały wieczór. Siedem dań, każde zaskakiwało. Sommelier wie, o czym mówi. Polecam każdemu.' },
-  { a: 'Natalia S.', g: 5, kiedy: '6 miesięcy temu', lokalny: false, t: 'Wege wersje dań na życzenie i naprawdę przemyślane, nie na odczep. Risotto z borowikami zapamiętam na długo. Dziękuję za wieczór.' },
-];
-
-// ————————————————————————————————————————————————
 //  WIECZORY / WYDARZENIA
 // ————————————————————————————————————————————————
 export const wydarzenia = [
@@ -202,7 +189,7 @@ export const zespol = [
 //  FAQ
 // ————————————————————————————————————————————————
 export const faq = [
-  { q: 'Jak zarezerwować stolik?', a: 'Najprościej telefonicznie, bo przy kilkunastu stolikach to najszybsza droga. Odbieramy od 15:00. Możesz też wysłać prośbę przez formularz, potwierdzimy ją tego samego dnia roboczego.' },
+  { q: 'Jak zarezerwować stolik?', a: 'Najprościej telefonicznie, bo przy dwunastu stolikach to najszybsza droga. Odbieramy od 15:00. Możesz też wysłać prośbę przez formularz, potwierdzimy ją tego samego dnia roboczego.' },
   { q: 'Czy macie dania wegetariańskie?', a: 'Tak. Kilka pozycji w karcie jest bezmięsnych, a większość dań przygotujemy w wersji wege, jeśli wspomnisz o tym przy rezerwacji.' },
   { q: 'Czy dostosowujecie menu do alergii?', a: 'Tak, o alergiach i nietolerancjach powiedz przy rezerwacji albo obsłudze na miejscu. Kuchnia dobierze dania i zamienniki.' },
   { q: 'Czy można przyjść z dziećmi?', a: 'Oczywiście. Mamy krzesełka i mniejsze porcje wybranych dań. Wieczory degustacyjne są jednak pomyślane dla dorosłych.' },

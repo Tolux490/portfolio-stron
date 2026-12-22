@@ -4,9 +4,7 @@
 export const LANGS = ['en', 'pl', 'nl'];
 export const DEFAULT_LANG = 'en';
 
-// Ceny w euro (netto). Zmieniasz tutaj, a strona wszędzie przelicza się sama.
-// Oferta na start (pierwszych 3 klientów w każdym kraju) i formularz podglądu: src/data/offer.js.
-export const PRICES = { packages: [900, 1800, 3000] };
+// Ceny, waluty i formularz podglądu: src/data/offer.js (jedna oferta founding).
 
 // Kontakt. Puste = przycisk się nie pokazuje.
 // WHATSAPP: numer w formacie międzynarodowym bez plusa i spacji, np. '31612345678'.
@@ -16,9 +14,6 @@ export const KVK = '';
 export const FORM_ID = '';
 export const EMAIL_PARTS = ['anthony', 'vervostudio', 'com'];
 export const GITHUB_URL = 'https://github.com/Tolux490';
-// Profile na platformach: celowo nie pokazujemy ich na stronie studia (niższe ceny niż w pakietach).
-export const FIVERR_URL = 'https://www.fiverr.com/anthony_antc';
-export const UPWORK_URL = 'https://www.upwork.com/freelancers/~01eb955b99956e8023';
 
 export const SKILLS = ['HTML · CSS · JS', 'Astro', 'Web design', 'SEO', 'Excel', 'Google Sheets', 'SQL', 'Python'];
 
@@ -95,12 +90,10 @@ export const T = {
       copyEmail: 'Copy email', copied: 'Copied!', emailMe: 'Email us', whatsapp: 'WhatsApp',
       backTop: 'Back to top',
       theme: 'Theme', themes: { paper: 'Light', mono: 'Dark' },
-      sections: ['Intro', 'Work', 'Pricing', 'About', 'Contact'],
-      pages: { home: 'Home', websites: 'Work', pricing: 'Pricing', about: 'About', work: 'Data projects', lab: 'Lab', free: 'Free website', contact: 'Contact' },
+      pages: { home: 'Home', websites: 'Work', pricing: 'Pricing', work: 'Data projects', lab: 'Lab', contact: 'Contact' },
       pageMeta: {
         websites: { title: 'Work: concept websites for local businesses | Vervo Studio', description: 'Working demo websites for a barbershop, a hair salon, a nail studio, a dog groomer, a florist, a yoga studio, a personal trainer, painters, a plumber, restaurants, a café, car services and a real estate agency. Try them on your phone.' },
-        pricing: { title: 'Website prices: founding offer from €500 | Vervo Studio', description: 'Free preview first, pay only if you want it live. Founding price for the first 3 clients per country: €500, £500 or 1000 zł, plus a small monthly fee. Regular packages from {PRICE0}.' },
-        about: { title: 'About Vervo Studio, a web design studio in Maastricht', description: 'A small studio that designs and codes every website by hand. Websites in Dutch, English and Polish for local businesses.' },
+        pricing: { title: 'Website price: one founding offer, free preview first | Vervo Studio', description: 'See a free preview of your own site first and pay only if you want it live. One fixed founding price for the first 3 clients in each country, plus a small monthly fee.' },
         work: { title: 'Data projects: from messy file to clean report | Vervo Studio', description: 'Two data projects from start to finish: an Excel clean-up of 300 webshop orders and a Google Sheets order system for a bakery.' },
         lab: { title: 'Lab: interactive data and web concepts | Vervo Studio', description: 'Five self-initiated projects that run live in your browser: a sales dashboard, an SQL playground, a CSV cleaner, a cohort analysis and an invoice generator.' },
       },
@@ -118,7 +111,6 @@ export const T = {
     },
     schemaDesc: 'Web design studio in Maastricht: fast, custom websites for local businesses.',
     jobTitle: 'Web design studio',
-    navLabels: ['Work', 'Pricing', 'About', 'Contact'],
     cta: { seeWork: 'See the work', prices: 'See pricing', allSites: 'All 14 sites', github: 'GitHub' },
     hero: {
       available: 'Taking on new projects',
@@ -129,37 +121,10 @@ export const T = {
       lede: 'Working demo sites we made to show what we can do in your niche. Open one on your phone and try the booking.',
       concept: 'Concept project',
     },
-    pricing: {
-      label: 'Pricing', h2: 'Clear packages, fixed prices',
-      popular: 'Most chosen', from: 'from', ex: 'one-time',
-      packages: [
-        { n: 'Start', d: 'A strong one-page site for a new or simple business.', f: ['Custom design, phone first', 'Up to 5 sections on one page', 'Contact form or WhatsApp button', 'Google Business profile set up', '1 language', '2 rounds of changes'] },
-        { n: 'Business', d: 'The full site most local businesses need.', f: ['Everything in Start', 'Up to 6 pages', 'Online booking or quote form', 'Prices, menu, gallery and reviews', '2 languages', '3 rounds of changes'] },
-        { n: 'Premium', d: 'Custom features that set you apart.', f: ['Everything in Business', 'Custom tools: price calculator, colour picker, quiz', 'Prices or menu editable via Google Sheet', '3 languages', 'Texts written with you', 'Priority support'] },
-      ],
-      care: { per: 'per month', h: 'We look after your site', f: ['Hosting, SSL and backups', 'Small changes up to 30 min a month', 'Monthly check of speed and forms', 'Help by email or WhatsApp'] },
-      note: 'Prices excl. VAT. Domain name about €10–15 a year, paid by you and in your name.',
-      more: 'Full pricing and FAQ',
-    },
+    pricing: { label: 'Pricing', more: 'Price and questions' },
     faq: {
       label: 'FAQ',
       h2: 'Common questions',
-    },
-    about: {
-      label: 'About',
-      h2: 'A small studio that builds by hand',
-      p: [
-        'Vervo Studio is a web design studio from Maastricht. We design and code every website ourselves, for local businesses in the Netherlands and Poland.',
-        'Behind the studio is {OWNER}, a Business Analytics student who cares about the numbers behind a website: how many visitors call, book or ask for a quote. That’s what we design for, not just for looks.',
-        'You talk to the person who builds your site, and you get a reply within 24 hours. Dutch texts are checked by a native speaker before anything goes live.',
-      ],
-      facts: [{ k: 'Studio', v: 'Maastricht, NL' }, { k: 'Websites in', v: 'Dutch, English, Polish' }, { k: 'Works with', v: 'Local businesses' }],
-      why: [
-        { b: 'No templates', s: 'Every site is designed from scratch for your business.' },
-        { b: 'Fixed price', s: 'Scope and price agreed before we start.' },
-        { b: 'See it first', s: 'You get a free preview before you pay anything.' },
-        { b: 'Yours to keep', s: 'Domain, code and content belong to you.' },
-      ],
     },
     certs: {
       label: 'Certificates',
@@ -271,12 +236,10 @@ export const T = {
       copyEmail: 'Kopiuj adres e-mail', copied: 'Skopiowano!', emailMe: 'Napisz do nas', whatsapp: 'WhatsApp',
       backTop: 'Na górę',
       theme: 'Motyw', themes: { paper: 'Jasny', mono: 'Ciemny' },
-      sections: ['Start', 'Realizacje', 'Cennik', 'O nas', 'Kontakt'],
-      pages: { home: 'Start', websites: 'Realizacje', pricing: 'Cennik', about: 'O nas', work: 'Projekty z danymi', lab: 'Lab', free: 'Darmowa strona', contact: 'Kontakt' },
+      pages: { home: 'Start', websites: 'Realizacje', pricing: 'Cennik', work: 'Projekty z danymi', lab: 'Lab', contact: 'Kontakt' },
       pageMeta: {
         websites: { title: 'Realizacje: strony koncepcyjne dla lokalnych firm | Vervo Studio', description: 'Działające strony demonstracyjne dla barbera, salonu fryzjerskiego, studia paznokci, salonu dla psów, kwiaciarni, studia jogi, trenera personalnego, firmy malarskiej, hydraulika, restauracji, kawiarni, warsztatów i biura nieruchomości. Sprawdź je w telefonie.' },
         pricing: { title: 'Cennik: strona dla firmy za 1000 zł na start | Vervo Studio', description: 'Najpierw bezpłatny podgląd, płacisz tylko, jeśli chcesz opublikować stronę. Cena na start dla pierwszych 3 klientów: 1000 zł i 99 zł miesięcznie.' },
-        about: { title: 'O Vervo Studio, studiu stron internetowych z Maastricht', description: 'Małe studio, które samo projektuje i koduje każdą stronę. Strony po niderlandzku, angielsku i polsku dla lokalnych firm.' },
         work: { title: 'Projekty z danymi: od chaotycznego pliku do przejrzystego raportu | Vervo Studio', description: 'Dwa projekty od początku do końca: uporządkowanie 300 zamówień sklepu internetowego w Excelu i system zamówień dla piekarni w Arkuszach Google.' },
         lab: { title: 'Lab: interaktywne projekty z danymi | Vervo Studio', description: 'Pięć własnych projektów, które działają na żywo w przeglądarce: dashboard sprzedaży, edytor SQL, narzędzie do porządkowania plików CSV, analiza kohortowa i generator faktur.' },
       },
@@ -294,7 +257,6 @@ export const T = {
     },
     schemaDesc: 'Studio stron internetowych w Maastricht: szybkie strony na miarę dla lokalnych firm.',
     jobTitle: 'Studio stron internetowych',
-    navLabels: ['Realizacje', 'Cennik', 'O nas', 'Kontakt'],
     cta: { seeWork: 'Zobacz realizacje', prices: 'Zobacz cennik', allSites: 'Wszystkie 14 stron', github: 'GitHub' },
     hero: {
       available: 'Przyjmujemy nowe projekty',
@@ -305,37 +267,10 @@ export const T = {
       lede: 'Działające strony demonstracyjne, które pokazują, co możemy zrobić w Twojej branży. Otwórz którąś w telefonie i wypróbuj rezerwację.',
       concept: 'Projekt koncepcyjny',
     },
-    pricing: {
-      label: 'Cennik', h2: 'Jasne pakiety, stałe ceny',
-      popular: 'Najczęściej wybierany', from: 'od', ex: 'jednorazowo',
-      packages: [
-        { n: 'Start', d: 'Mocna strona typu one-page dla nowej lub prostej działalności.', f: ['Projekt na miarę, najpierw na telefon', 'Do 5 sekcji na jednej stronie', 'Formularz kontaktowy lub przycisk WhatsApp', 'Konfiguracja wizytówki Google', '1 język', '2 rundy poprawek'] },
-        { n: 'Business', d: 'Pełna strona, jakiej potrzebuje większość lokalnych firm.', f: ['Wszystko z pakietu Start', 'Do 6 podstron', 'Rezerwacje online lub formularz wyceny', 'Cennik, menu, galeria i opinie', '2 języki', '3 rundy poprawek'] },
-        { n: 'Premium', d: 'Funkcje na miarę, którymi się wyróżnisz.', f: ['Wszystko z pakietu Business', 'Własne narzędzia: kalkulator ceny, wybór koloru, quiz', 'Ceny lub menu edytowane w Arkuszu Google', '3 języki', 'Teksty pisane razem z Tobą', 'Pierwszeństwo w obsłudze'] },
-      ],
-      care: { per: 'miesięcznie', h: 'Dbamy o Twoją stronę', f: ['Hosting, SSL i kopie zapasowe', 'Drobne zmiany do 30 min w miesiącu', 'Comiesięczna kontrola szybkości i formularzy', 'Pomoc mailowo lub na WhatsAppie'] },
-      note: 'Ceny netto (bez VAT). Domena kosztuje ok. 10–15 € rocznie i jest zarejestrowana na Ciebie.',
-      more: 'Pełny cennik i pytania',
-    },
+    pricing: { label: 'Cennik', more: 'Cena i pytania' },
     faq: {
       label: 'FAQ',
       h2: 'Najczęstsze pytania',
-    },
-    about: {
-      label: 'O nas',
-      h2: 'Małe studio, które wszystko buduje samo',
-      p: [
-        'Vervo Studio to studio stron internetowych z Maastricht. Każdą stronę projektujemy i kodujemy sami, dla lokalnych firm w Holandii i w Polsce.',
-        'Za studiem stoi {OWNER}, student Business Analytics, który patrzy na liczby stojące za stroną: ilu odwiedzających dzwoni, rezerwuje albo prosi o wycenę. To pod to projektujemy, a nie tylko pod ładny wygląd.',
-        'Rozmawiasz z osobą, która buduje Twoją stronę, i dostajesz odpowiedź w ciągu 24 godzin. Teksty po niderlandzku przed publikacją sprawdza native speaker.',
-      ],
-      facts: [{ k: 'Studio', v: 'Maastricht, NL' }, { k: 'Strony po', v: 'niderlandzku, angielsku, polsku' }, { k: 'Dla', v: 'lokalnych firm' }],
-      why: [
-        { b: 'Bez szablonów', s: 'Każda strona powstaje od zera dla Twojej firmy.' },
-        { b: 'Stała cena', s: 'Zakres i cenę ustalamy, zanim zaczniemy.' },
-        { b: 'Najpierw podgląd', s: 'Bezpłatny podgląd, zanim cokolwiek zapłacisz.' },
-        { b: 'Na własność', s: 'Domena, kod i treści należą do Ciebie.' },
-      ],
     },
     certs: {
       label: 'Certyfikaty',
@@ -447,12 +382,10 @@ export const T = {
       copyEmail: 'Kopieer e-mailadres', copied: 'Gekopieerd!', emailMe: 'Mail ons', whatsapp: 'WhatsApp',
       backTop: 'Terug naar boven',
       theme: 'Thema', themes: { paper: 'Licht', mono: 'Donker' },
-      sections: ['Intro', 'Werk', 'Prijzen', 'Over ons', 'Contact'],
-      pages: { home: 'Home', websites: 'Werk', pricing: 'Prijzen', about: 'Over ons', work: 'Datawerk', lab: 'Lab', free: 'Gratis website', contact: 'Contact' },
+      pages: { home: 'Home', websites: 'Werk', pricing: 'Prijzen', work: 'Datawerk', lab: 'Lab', contact: 'Contact' },
       pageMeta: {
         websites: { title: 'Werk: conceptwebsites voor lokale ondernemers | Vervo Studio', description: 'Werkende demowebsites voor een barbershop, kapsalon, nagelstudio, trimsalon, bloemist, yogastudio, personal trainer, schilders, installateur, restaurants, een café, autogarages en een makelaar. Probeer ze op je telefoon.' },
-        pricing: { title: 'Prijzen: website voor je zaak vanaf €500 | Vervo Studio', description: 'Eerst een gratis voorbeeld, je betaalt alleen als je het live wilt. Startersprijs voor de eerste 3 klanten: €500 en €50 per maand. Gewone pakketten vanaf {PRICE0}.' },
-        about: { title: 'Over Vervo Studio, webdesign uit Maastricht', description: 'Een kleine studio die elke website zelf ontwerpt en codeert. Websites in het Nederlands, Engels en Pools voor lokale ondernemers.' },
+        pricing: { title: 'Prijzen: website voor je zaak voor €500 | Vervo Studio', description: 'Eerst een gratis voorbeeld, je betaalt alleen als je het live wilt. Startersprijs voor de eerste 3 klanten: €500 en €50 per maand.' },
         work: { title: 'Dataprojecten: van rommelig bestand tot helder rapport | Vervo Studio', description: 'Twee dataprojecten van begin tot eind: een Excel-opschoning van 300 webshopbestellingen en een bestelsysteem in Google Sheets voor een bakkerij.' },
         lab: { title: 'Lab: interactieve data- en webprojecten | Vervo Studio', description: 'Vijf eigen projecten die live in je browser draaien: een verkoopdashboard, een SQL-playground, een CSV-opschoner, een cohortanalyse en een factuurgenerator.' },
       },
@@ -470,7 +403,6 @@ export const T = {
     },
     schemaDesc: 'Webdesignstudio in Maastricht: snelle websites op maat voor lokale ondernemers.',
     jobTitle: 'Webdesignstudio',
-    navLabels: ['Werk', 'Prijzen', 'Over ons', 'Contact'],
     cta: { seeWork: 'Bekijk ons werk', prices: 'Bekijk de prijzen', allSites: 'Alle 14 sites', github: 'GitHub' },
     hero: {
       available: 'Nieuwe projecten welkom',
@@ -481,37 +413,10 @@ export const T = {
       lede: 'Werkende demosites die we maakten om te laten zien wat we in jouw branche kunnen. Open er een op je telefoon en probeer het boeken.',
       concept: 'Conceptproject',
     },
-    pricing: {
-      label: 'Prijzen', h2: 'Duidelijke pakketten, vaste prijzen',
-      popular: 'Meest gekozen', from: 'vanaf', ex: 'eenmalig',
-      packages: [
-        { n: 'Start', d: 'Een sterke onepager voor een nieuwe of eenvoudige zaak.', f: ['Ontwerp op maat, eerst voor mobiel', 'Tot 5 onderdelen op één pagina', 'Contactformulier of WhatsApp-knop', 'Google Bedrijfsprofiel ingericht', '1 taal', '2 correctierondes'] },
-        { n: 'Business', d: 'De complete site die de meeste ondernemers nodig hebben.', f: ['Alles uit Start', 'Tot 6 pagina’s', 'Online boeken of offerteformulier', 'Prijzen, menukaart, foto’s en reviews', '2 talen', '3 correctierondes'] },
-        { n: 'Premium', d: 'Functies op maat waarmee je opvalt.', f: ['Alles uit Business', 'Eigen tools: prijscalculator, kleurkiezer, quiz', 'Prijzen of menu zelf aanpassen via Google Sheet', '3 talen', 'Teksten samen met jou geschreven', 'Voorrang bij vragen'] },
-      ],
-      care: { per: 'per maand', h: 'Wij houden je site bij', f: ['Hosting, SSL en back-ups', 'Kleine wijzigingen tot 30 min per maand', 'Maandelijkse check van snelheid en formulieren', 'Hulp via e-mail of WhatsApp'] },
-      note: 'Prijzen excl. btw. Een domeinnaam kost ongeveer €10–15 per jaar en staat op jouw naam.',
-      more: 'Alle prijzen en vragen',
-    },
+    pricing: { label: 'Prijzen', more: 'Prijs en vragen' },
     faq: {
       label: 'FAQ',
       h2: 'Veelgestelde vragen',
-    },
-    about: {
-      label: 'Over ons',
-      h2: 'Een kleine studio die alles zelf bouwt',
-      p: [
-        'Vervo Studio is een webdesignstudio uit Maastricht. We ontwerpen en coderen elke website zelf, voor lokale ondernemers in Nederland en Polen.',
-        'Achter de studio zit {OWNER}, student Business Analytics, die kijkt naar de cijfers achter een website: hoeveel bezoekers bellen, boeken of een offerte aanvragen. Daar ontwerpen we voor, niet alleen voor het plaatje.',
-        'Je praat met degene die je site bouwt en krijgt binnen 24 uur antwoord. Nederlandse teksten worden nagekeken door een native speaker voordat er iets live gaat.',
-      ],
-      facts: [{ k: 'Studio', v: 'Maastricht, NL' }, { k: 'Websites in', v: 'Nederlands, Engels, Pools' }, { k: 'Voor', v: 'Lokale ondernemers' }],
-      why: [
-        { b: 'Geen templates', s: 'Elke site wordt vanaf nul voor jouw zaak ontworpen.' },
-        { b: 'Vaste prijs', s: 'Afspraken en prijs liggen vast voordat we beginnen.' },
-        { b: 'Eerst zien', s: 'Een gratis voorbeeld voordat je iets betaalt.' },
-        { b: 'Helemaal van jou', s: 'Domein, code en inhoud zijn van jou.' },
-      ],
     },
     certs: {
       label: 'Certificaten',
