@@ -1,6 +1,7 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
+import Film from '../components/Film.astro';
 // Bron Installatietechniek (demo): loodgieter / cv / badkamers in Heerlen en Parkstad. NL + EN + PL.
 // Fikcyjna firma: numery, adres, ceny i opinie są przykładowe. Strony: src/pages/installateur/ (+ en/, pl/).
 
@@ -28,6 +29,7 @@ const T = {
     desc: 'Lekkage, cv-storing of verstopte afvoer? Bron komt vandaag nog. 24/7 storingsdienst in Heerlen en Parkstad, vaste prijs voor we beginnen. Ook complete badkamers en warmtepompen.',
     nav: ['Storing', 'Diensten', 'Badkamers', 'Werkgebied'], call: 'Bel direct', plan: 'Afspraak maken',
     bar: 'Storingsdienst 24/7 bereikbaar', barCall: `Bel ${telShow}`,
+    heroAlt: 'Een monteur sluit leidingen aan in een woning', nowH: 'Het lekt of er is geen warmte', nowP: 'Dag en nacht. Binnen 2 uur bij je, voorrijden €65.', laterH: 'Het kan een paar dagen wachten', laterP: 'Stuur een foto mee, dan bellen we binnen een uur terug.',
     h1: 'Lekkage of geen warm water? We komen vandaag nog.',
     lede: 'Loodgieter- en cv-werk voor huizen in Heerlen en Parkstad. Je hoort vooraf wat het kost, en we ruimen op voordat we weggaan.',
     proof: [['24/7', 'storingsdienst, ook in het weekend'], ['€65', 'voorrijden, je weet het vooraf'], ['12 mnd', 'garantie op ons werk']],
@@ -45,7 +47,7 @@ const T = {
     doNow: 'Wat je nu kunt doen', cost: 'Wat het ongeveer kost', speed: 'Hoe snel',
     callNow: 'Bel de storingsdienst', ask: 'Vraag dit aan',
     sLab: 'Diensten', sH: 'Waar je ons voor belt',
-    services: [['kraan.webp', 'Loodgieterswerk', 'Lekkende kranen, nieuwe leidingen, een wc die blijft doorlopen. Klein werk doen we net zo zorgvuldig.'], ['leidingen.webp', 'Cv en onderhoud', 'Onderhoud, storingen en vervanging van je ketel. We werken met Remeha, Intergas, Nefit en Vaillant.'], ['bad-kraan.webp', 'Badkamers en toiletten', 'Van ontwerp tot de laatste kitrand, met één vast aanspreekpunt en een vaste prijs.'], ['warmtepomp.webp', 'Verduurzamen', 'Hybride warmtepompen, zonneboilers en thermostaten die echt gas besparen.']],
+    services: [['kraan.webp', 'Loodgieterswerk', 'Lekkende kranen, nieuwe leidingen, een wc die blijft doorlopen. Klein werk doen we net zo zorgvuldig.'], ['ketel.webp', 'Cv en onderhoud', 'Onderhoud, storingen en vervanging van je ketel. We werken met Remeha, Intergas, Nefit en Vaillant.'], ['bad-kraan.webp', 'Badkamers en toiletten', 'Van ontwerp tot de laatste kitrand, met één vast aanspreekpunt en een vaste prijs.'], ['warmtepomp.webp', 'Verduurzamen', 'Hybride warmtepompen, zonneboilers en thermostaten die echt gas besparen.']],
     bLab: 'Badkamers', bH: 'Recent opgeleverd in Parkstad',
     baths: [['bad-1.webp', 'Badkamer met hout en natuursteen', 'Heerlen-Noord · 14 werkdagen'], ['bad-2.webp', 'Inloopdouche en dubbele wastafel', 'Kerkrade · 11 werkdagen'], ['bad-3.webp', 'Vrijstaand bad onder het raam', 'Voerendaal · 16 werkdagen'], ['bad-4.webp', 'Donkere tegels, licht plafond', 'Landgraaf · 12 werkdagen'], ['bad-5.webp', 'Kleine badkamer, groot effect', 'Brunssum · 8 werkdagen']],
     rLab: 'Reviews', rH: 'Wat klanten zeggen', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
@@ -67,6 +69,7 @@ const T = {
     desc: 'Leak, boiler breakdown or blocked drain? Bron comes out today. 24/7 emergency service in Heerlen and Parkstad, fixed price before we start. Complete bathrooms and heat pumps too.',
     nav: ['Emergency', 'Services', 'Bathrooms', 'Service area'], call: 'Call now', plan: 'Book a visit',
     bar: '24/7 emergency service', barCall: `Call ${telShow}`,
+    heroAlt: 'An installer connects pipes in a house', nowH: 'It’s leaking or there’s no heat', nowP: 'Day and night. With you within 2 hours, call-out €65.', laterH: 'It can wait a few days', laterP: 'Add a photo and we’ll call you back within an hour.',
     h1: 'Leak or no hot water? We’ll come out today.',
     lede: 'Plumbing and heating work for homes in Heerlen and Parkstad. You hear what it costs before we start, and we tidy up before we leave.',
     proof: [['24/7', 'emergency line, weekends included'], ['€65', 'call-out fee, known upfront'], ['12 months', 'guarantee on our work']],
@@ -84,7 +87,7 @@ const T = {
     doNow: 'What you can do now', cost: 'Roughly what it costs', speed: 'How fast',
     callNow: 'Call the emergency line', ask: 'Request this',
     sLab: 'Services', sH: 'What people call us for',
-    services: [['kraan.webp', 'Plumbing', 'Dripping taps, new pipework, a toilet that won’t stop running. We take small jobs just as seriously.'], ['leidingen.webp', 'Boilers and servicing', 'Servicing, breakdowns and boiler replacement. We work with Remeha, Intergas, Nefit and Vaillant.'], ['bad-kraan.webp', 'Bathrooms and toilets', 'From design to the last bead of sealant, with one contact person and one fixed price.'], ['warmtepomp.webp', 'Greener heating', 'Hybrid heat pumps, solar water heaters and thermostats that genuinely cut your gas use.']],
+    services: [['kraan.webp', 'Plumbing', 'Dripping taps, new pipework, a toilet that won’t stop running. We take small jobs just as seriously.'], ['ketel.webp', 'Boilers and servicing', 'Servicing, breakdowns and boiler replacement. We work with Remeha, Intergas, Nefit and Vaillant.'], ['bad-kraan.webp', 'Bathrooms and toilets', 'From design to the last bead of sealant, with one contact person and one fixed price.'], ['warmtepomp.webp', 'Greener heating', 'Hybrid heat pumps, solar water heaters and thermostats that genuinely cut your gas use.']],
     bLab: 'Bathrooms', bH: 'Recently finished in Parkstad',
     baths: [['bad-1.webp', 'Bathroom in wood and natural stone', 'Heerlen-Noord · 14 working days'], ['bad-2.webp', 'Walk-in shower and double basin', 'Kerkrade · 11 working days'], ['bad-3.webp', 'Freestanding bath under the window', 'Voerendaal · 16 working days'], ['bad-4.webp', 'Dark tiles, light ceiling', 'Landgraaf · 12 working days'], ['bad-5.webp', 'Small bathroom, big difference', 'Brunssum · 8 working days']],
     rLab: 'Reviews', rH: 'What customers say', rNote: 'Sample comments for this concept site, not real clients.',
@@ -106,6 +109,7 @@ const T = {
     desc: 'Przeciek, awaria kotła albo zatkany odpływ? Bron przyjedzie jeszcze dziś. Pogotowie 24/7 w Heerlen i okolicach, stała cena przed rozpoczęciem pracy. Robimy też całe łazienki i pompy ciepła.',
     nav: ['Awaria', 'Usługi', 'Łazienki', 'Obszar'], call: 'Zadzwoń', plan: 'Umów wizytę',
     bar: 'Pogotowie 24/7', barCall: `Zadzwoń: ${telShow}`,
+    heroAlt: 'Instalator podłącza rury w domu', nowH: 'Cieknie albo nie ma ogrzewania', nowP: 'W dzień i w nocy. Jesteśmy w 2 godziny, dojazd 65 €.', laterH: 'Sprawa może poczekać kilka dni', laterP: 'Dołącz zdjęcie, a oddzwonimy w ciągu godziny.',
     h1: 'Przeciek albo brak ciepłej wody? Przyjedziemy jeszcze dziś.',
     lede: 'Hydraulika i ogrzewanie dla domów w Heerlen i okolicach. Cenę znasz, zanim zaczniemy, a przed wyjściem sprzątamy po sobie.',
     proof: [['24/7', 'pogotowie, także w weekendy'], ['65 €', 'dojazd, znany z góry'], ['12 mies.', 'gwarancji na naszą pracę']],
@@ -123,7 +127,7 @@ const T = {
     doNow: 'Co możesz zrobić teraz', cost: 'Ile to mniej więcej kosztuje', speed: 'Jak szybko',
     callNow: 'Zadzwoń na pogotowie', ask: 'Zgłoś to',
     sLab: 'Usługi', sH: 'W czym pomagamy najczęściej',
-    services: [['kraan.webp', 'Hydraulika', 'Cieknące krany, nowe rury, spłuczka, która ciągle leci. Małe zlecenia traktujemy równie poważnie.'], ['leidingen.webp', 'Kotły i przeglądy', 'Przeglądy, awarie i wymiana kotła. Pracujemy z Remeha, Intergas, Nefit i Vaillant.'], ['bad-kraan.webp', 'Łazienki i toalety', 'Od projektu po ostatnią fugę, z jedną osobą do kontaktu i jedną stałą ceną.'], ['warmtepomp.webp', 'Ekologiczne ogrzewanie', 'Hybrydowe pompy ciepła, solarne podgrzewacze wody i termostaty, które naprawdę zmniejszają zużycie gazu.']],
+    services: [['kraan.webp', 'Hydraulika', 'Cieknące krany, nowe rury, spłuczka, która ciągle leci. Małe zlecenia traktujemy równie poważnie.'], ['ketel.webp', 'Kotły i przeglądy', 'Przeglądy, awarie i wymiana kotła. Pracujemy z Remeha, Intergas, Nefit i Vaillant.'], ['bad-kraan.webp', 'Łazienki i toalety', 'Od projektu po ostatnią fugę, z jedną osobą do kontaktu i jedną stałą ceną.'], ['warmtepomp.webp', 'Ekologiczne ogrzewanie', 'Hybrydowe pompy ciepła, solarne podgrzewacze wody i termostaty, które naprawdę zmniejszają zużycie gazu.']],
     bLab: 'Łazienki', bH: 'Ostatnio oddane w okolicy',
     baths: [['bad-1.webp', 'Łazienka z drewnem i kamieniem', 'Heerlen-Noord · 14 dni roboczych'], ['bad-2.webp', 'Prysznic walk-in i podwójna umywalka', 'Kerkrade · 11 dni roboczych'], ['bad-3.webp', 'Wolnostojąca wanna pod oknem', 'Voerendaal · 16 dni roboczych'], ['bad-4.webp', 'Ciemne płytki, jasny sufit', 'Landgraaf · 12 dni roboczych'], ['bad-5.webp', 'Mała łazienka, duża zmiana', 'Brunssum · 8 dni roboczych']],
     rLab: 'Opinie', rH: 'Co mówią klienci', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
@@ -178,24 +182,27 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
 
     <main id="top">
       <section class="hero">
+        <Film name="installateur" lang={lang} alt={t.heroAlt} class="hero__film" />
         <div class="hero__txt">
           <h1>{t.h1}</h1>
           <p class="lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--orange" href={`tel:${tel}`}><Fragment set:html={PHONE} />{t.call}</a>
-            <a class="btn btn--line" href="#storing">{t.pH}</a>
-          </div>
-          <dl class="proof">{t.proof.map(([b, s]) => <div><dt>{b}</dt><dd>{s}</dd></div>)}</dl>
         </div>
-        <figure class="hero__img">
-          <img src={img('leidingen.webp')} alt="" fetchpriority="high" />
-          <figcaption><i></i>{t.heroTag}</figcaption>
-        </figure>
+        <div class="ways">
+          <a class="way way--now" href={`tel:${tel}`}>
+            <span class="way__h">{t.nowH}</span>
+            <span class="way__tel"><Fragment set:html={PHONE} />{telShow}</span>
+            <span class="way__p">{t.nowP}</span>
+          </a>
+          <a class="way" href="#afspraak">
+            <span class="way__h">{t.laterH}</span>
+            <span class="way__tel">{t.plan}</span>
+            <span class="way__p">{t.laterP}</span>
+          </a>
+        </div>
       </section>
 
       <section class="sec sec--tool" id="storing">
         <div class="wrap">
-          <p class="lab">{t.pLab}</p>
           <h2 class="h2">{t.pH}</h2>
           <p class="lede lede--light">{t.pLede}</p>
           <div class="tool" data-tool>
@@ -225,17 +232,15 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
 
       <section class="sec" id="diensten">
         <div class="wrap">
-          <p class="lab rv">{t.sLab}</p>
           <h2 class="h2 rv">{t.sH}</h2>
           <div class="svc">
-            {t.services.map(([f, h, p], i) => <article class="rv"><span class="svc__n">0{i + 1}</span><img src={img(f)} alt="" loading="lazy" /><h3>{h}</h3><p>{p}</p></article>)}
+            {t.services.map(([f, h, p], i) => <article class="rv"><img src={img(f)} alt="" loading="lazy" /><h3>{h}</h3><p>{p}</p></article>)}
           </div>
         </div>
       </section>
 
       <section class="sec sec--baths" id="badkamers">
         <div class="wrap">
-          <p class="lab rv">{t.bLab}</p>
           <h2 class="h2 rv">{t.bH}</h2>
         </div>
         <div class="baths" tabindex="0">
@@ -245,7 +250,6 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
 
       <section class="sec">
         <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
           <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
           <p class="rnote">{t.rNote}</p>
@@ -255,7 +259,6 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
       <section class="sec sec--area" id="werkgebied">
         <div class="wrap area">
           <div>
-            <p class="lab">{t.aLab}</p>
             <h2 class="h2">{t.aH}</h2>
             <p class="lede">{t.aLede}</p>
             <form class="zip" data-zip>
@@ -279,7 +282,6 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
       <section class="sec sec--form" id="afspraak">
         <div class="wrap offer">
           <div>
-            <p class="lab">{t.fLab}</p>
             <h2 class="h2">{t.fH}</h2>
             <p class="lede lede--light">{t.fLede}</p>
             <a class="offer__tel" href={`tel:${tel}`}><Fragment set:html={PHONE} />{telShow}</a>
@@ -355,19 +357,25 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
   @media (min-width: 560px) { .hd__logo small { display: inline; } }
   @media (min-width: 940px) { .hd__nav { display: flex; } }
 
-  .hero { display: grid; gap: 2.4rem; align-items: center; padding: clamp(2.4rem, 6vw, 4.8rem) clamp(1.2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); max-width: 84rem; margin-inline: auto; }
-  @media (min-width: 980px) { .hero { grid-template-columns: 1.08fr 0.92fr; gap: 3.6rem; } }
-  .hero > * { min-width: 0; }
-  .hero h1 { font: 800 clamp(2.4rem, 5.8vw, 4.6rem)/1.02 var(--ff); letter-spacing: -0.045em; text-wrap: balance; }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.9rem; }
-  .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .proof dt { font: 600 clamp(1.3rem, 3vw, 1.75rem)/1 var(--mono); letter-spacing: -0.04em; }
-  .proof dd { color: var(--mut); font-size: 0.82rem; line-height: 1.35; margin-top: 0.4rem; }
-  .hero__img { position: relative; }
-  .hero__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
-  @media (max-width: 979px) { .hero__img img { aspect-ratio: 4 / 3; } }
-  .hero__img figcaption { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.55rem; background: var(--paper); padding: 0.65rem 0.9rem; border-radius: 6px; font: 600 0.82rem var(--mono); box-shadow: 0 16px 30px -18px rgba(15, 31, 46, 0.6); }
-  .hero__img figcaption i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .hero { position: relative; display: grid; }
+  .hero__film { aspect-ratio: 5 / 4; --film-pos: 74% 40%; }
+  .hero__txt { padding: 1.8rem 1.2rem 0; }
+  .ways { display: grid; gap: 0.8rem; padding: 1.6rem 1.2rem 2.6rem; }
+  .way { display: grid; gap: 0.45rem; padding: 1.3rem 1.4rem; background: var(--paper); border: 2px solid var(--navy); border-radius: 8px; text-decoration: none; color: var(--ink); transition: background-color 0.2s; }
+  .way:hover { background: #fff; }
+  .way--now { background: var(--orange); border-color: var(--orange); color: #fff; } .way--now:hover { background: #8f3b0c; }
+  .way__h { font-weight: 600; }
+  .way__tel { display: inline-flex; align-items: center; gap: 0.6rem; font: 800 clamp(1.5rem, 2.4vw, 2rem)/1.1 var(--ff); letter-spacing: -0.03em; }
+  .way__tel svg { width: 1.4rem; height: 1.4rem; }
+  .way__p { font-size: 0.94rem; opacity: 0.92; }
+  @media (min-width: 960px) {
+    .hero { grid-template-rows: 1fr auto; min-height: min(calc(100svh - 8.6rem), 50rem); isolation: isolate; }
+    .hero__film { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; --film-pos: 100% 30%; }
+    .hero__film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(238, 236, 230, 0.95) 0%, rgba(238, 236, 230, 0.86) 36%, rgba(238, 236, 230, 0) 64%); }
+    .hero__txt { width: min(100% - 6rem, 84rem); margin-inline: auto; padding: 3rem 0 2rem; align-self: center; } .hero__txt > * { max-width: 13ch; } .hero__txt .lede { max-width: 30rem; color: #2f3a44; }
+    .ways { width: min(100% - 6rem, 84rem); margin-inline: auto; padding: 0 0 2rem; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 84rem; }
+  }
+  .hero h1 { font: 800 clamp(2.4rem, min(4.7vw, 9vh), 4.4rem)/1.02 var(--ff); letter-spacing: -0.045em; text-wrap: balance; }
 
   .sec { padding: clamp(4.5rem, 9vw, 7rem) 0; }
   .sec--tool { background: var(--navy); color: #fff; }
@@ -415,7 +423,7 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
 
   .revs { display: grid; gap: 1rem; margin-top: 2.4rem; }
   @media (min-width: 880px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .revs blockquote { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 6px; padding: 1.4rem; }
+  .revs blockquote { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem; }
   .revs span { color: var(--orange); letter-spacing: 0.08em; font-size: 0.9rem; }
   .revs p { margin: 0.6rem 0 0.8rem; font-size: 1.02rem; }
   .revs cite { font: 500 0.82rem var(--mono); font-style: normal; color: var(--mut); }

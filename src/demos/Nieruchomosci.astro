@@ -2,6 +2,7 @@
 // Kontur Nieruchomości (demo) w dwóch językach. Strony: src/pages/nieruchomosci/index.astro (PL)
 // i src/pages/nieruchomosci/en/index.astro (EN). Style i skrypt wspólne, różni się tylko tekst.
 import Foto from '../components/Foto.astro';
+import Film from '../components/Film.astro';
 import DemoLang from '../components/DemoLang.astro';
 import { nieruchomosci as bizPl, inLang } from '../data/firmy.js';
 
@@ -25,7 +26,7 @@ const kwota = (n) => (en ? `PLN ${liczba(n)}` : `${liczba(n)} zł`);
 const ofertyPl = [
   {
     id: 'kob-48', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Wołomin, ul. Kobyłkowska', cena: 465000,
-    m: 48, pok: 2, pietro: '3/4', rok: '2018', fotos: ['kontur/m2-salon.webp', 'kontur/m2-kuchnia.webp', 'kontur/m2-pokoj.webp'], rynek: 'wtórny',
+    m: 48, pok: 2, pietro: '3/4', rok: '2018', fotos: ['kontur/m2-salon.webp', 'kontur/m2-kuchnia.webp'], rynek: 'wtórny',
     stan: 'do wprowadzenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
     opis: 'Dwa pokoje w czteropiętrowym budynku z 2018 roku, na trzecim piętrze z windą. Rozkład bez przechodnich pomieszczeń, kuchnia otwarta na salon, sypialnia od strony podwórza. Mieszkanie po jednym właścicielu, bez konieczności remontu.',
     atuty: ['Balkon 6 m²', 'Miejsce postojowe w hali', 'Winda', 'Komórka lokatorska'],
@@ -34,7 +35,7 @@ const ofertyPl = [
   },
   {
     id: 'duc-142', kat: 'Dom', typ: 'Dom', gdzie: 'Duczki', cena: 1190000,
-    m: 142, pok: 5, pietro: '—', rok: '2009', fotos: ['kontur/dom-elewacja.webp', 'kontur/dom-salon.webp', 'kontur/dom-jadalnia.webp'], rynek: 'wtórny',
+    m: 142, pok: 5, pietro: '—', rok: '2009', fotos: ['kontur/dom-las.webp', 'kontur/dom-jadalnia.webp'], rynek: 'wtórny',
     stan: 'dobry', ogrzewanie: 'gazowe', dostepne: 'od stycznia',
     opis: 'Dom wolnostojący na działce 780 m², parter z salonem i kuchnią, na piętrze cztery sypialnie. Garaż w bryle budynku, taras od południa. Dach kryty blachodachówką, wymieniony w 2019 roku.',
     atuty: ['Działka 780 m²', 'Garaż dwustanowiskowy', 'Taras 24 m²', 'Kominek', 'Ogród urządzony'],
@@ -52,7 +53,7 @@ const ofertyPl = [
   },
   {
     id: 'zag-1100', kat: 'Działka', typ: 'Działka', gdzie: 'Zagościniec', cena: 289000,
-    m: 1100, pok: 0, pietro: '—', rok: 'MPZP', fotos: ['kontur/dzialka.webp', 'kontur/dzialka-okolica.webp'], rynek: 'wtórny',
+    m: 1100, pok: 0, pietro: '—', rok: 'MPZP', fotos: ['kontur/dzialka.webp', 'kontur/las.webp'], rynek: 'wtórny',
     stan: 'niezabudowana', ogrzewanie: '—', dostepne: 'od zaraz',
     opis: 'Działka budowlana 1100 m² objęta miejscowym planem zagospodarowania: zabudowa mieszkaniowa jednorodzinna. Kształt prostokątny, wymiary 22 × 50 m, dostęp z drogi asfaltowej.',
     atuty: ['MPZP: zabudowa jednorodzinna', 'Prąd i woda w drodze', 'Gaz w drodze', 'Wymiary 22 × 50 m'],
@@ -70,7 +71,7 @@ const ofertyPl = [
   },
   {
     id: 'mar-118', kat: 'Dom', typ: 'Dom', gdzie: 'Marki', cena: 985000,
-    m: 118, pok: 4, pietro: '—', rok: '2016', fotos: ['kontur/blizniak.webp', 'kontur/blizniak-salon.webp', 'kontur/blizniak-bryla.webp'], rynek: 'wtórny',
+    m: 118, pok: 4, pietro: '—', rok: '2016', fotos: ['kontur/blizniak-2.webp', 'kontur/blizniak-salon.webp'], rynek: 'wtórny',
     stan: 'bardzo dobry', ogrzewanie: 'pompa ciepła', dostepne: 'od marca',
     opis: 'Dom w zabudowie bliźniaczej z 2016 roku, działka 320 m². Pompa ciepła i fotowoltaika 6 kWp: rachunki za ogrzewanie poniżej 200 zł miesięcznie. Salon z wyjściem na taras, cztery sypialnie na piętrze.',
     atuty: ['Fotowoltaika 6 kWp', 'Pompa ciepła', 'Działka 320 m²', 'Dwa miejsca postojowe', 'Rekuperacja'],
@@ -129,11 +130,12 @@ const T = {
     nav: ['Oferty', 'Zasady', 'Zespół', 'Umów oglądanie'],
     navLabel: 'Nawigacja',
     kicker: 'Biuro nieruchomości · Wołomin',
+    buyH: 'Kupuję', buyP: 'Zobacz sześć nieruchomości na sprzedaż', sellH: 'Sprzedaję', sellP: 'Podaj adres. W 48 godzin dostaniesz bezpłatną wycenę z porównaniem do transakcji z okolicy. Prowizja 2% + VAT, płatna dopiero po akcie.', sellBtn: 'Wyceń za darmo',
     h1: ['Sprzedajemy nieruchomości', 'w powiecie wołomińskim.'],
     lede: 'Jedna stawka, umowa na trzy miesiące, bez automatycznego przedłużania. Sześć nieruchomości w aktualnej sprzedaży.',
     seeOffers: 'Kupuję: zobacz oferty', sell: 'Sprzedaję: bezpłatna wycena',
     stats: ['ofert w sprzedaży', 'prowizji + VAT, płatne po akcie', 'umowa, bez automatycznego przedłużania', 'gmin, w których pracujemy'],
-    heroAlt: 'Dom w zabudowie bliźniaczej pod Wołominem',
+    heroAlt: 'Agentka pokazuje mieszkanie parze',
     val: { label: 'Sprzedajesz?', h: ['Bezpłatna wycena', 'w ciągu 48 godzin.'], lede: 'Podaj kilka danych. Oddzwonimy, umówimy oględziny i przygotujemy wycenę z porównaniem do transakcji z okolicy. Bez zobowiązań.', type: 'Rodzaj', types: ['Mieszkanie', 'Dom', 'Działka'], where: 'Miejscowość i ulica', area: 'Powierzchnia (m²)', phone: 'Telefon', send: 'Poproś o wycenę', done: 'Dziękujemy. To prośba o kontakt: oddzwonimy w ciągu dnia roboczego. (Wersja pokazowa, nic nie zostało wysłane.)', bad: 'Uzupełnij miejscowość i poprawny numer telefonu.' },
     offersLabel: 'Oferty', offersH2: 'W sprzedaży',
     filterLabel: 'Filtruj oferty', chips: ['Wszystkie', 'Mieszkania', 'Domy', 'Działki'], saved: 'Zapisane',
@@ -145,7 +147,7 @@ const T = {
     more: 'Szczegóły →', compare: 'Do porównania',
     empty: 'Żadna oferta nie spełnia tych kryteriów. Zmień filtr albo zadzwoń: mamy też oferty przed publikacją.',
     fine: 'Ceny ofertowe. Zdjęcia i opisy publikujemy wyłącznie za pisemną zgodą właściciela.',
-    rulesLabel: 'Zasady', rulesH2: 'Cztery liczby zamiast czterech akapitów.',
+    rulesLabel: 'Zasady', rulesH2: 'Zasady, które wpisujemy do umowy.',
     zasady: [
       { t: '2% + VAT', d: 'Jedna stawka od ceny transakcyjnej, płaci sprzedający, po akcie notarialnym. Kupujący nie płaci nam prowizji. Bez opłat wstępnych i bez opłat za odstąpienie.' },
       { t: '3 miesiące', d: 'Umowa na czas określony, bez klauzuli automatycznego przedłużenia. Po tym terminie decydujesz od nowa.' },
@@ -200,11 +202,12 @@ const T = {
     nav: ['Listings', 'Terms', 'Team', 'Book a viewing'],
     navLabel: 'Navigation',
     kicker: 'Real estate agency · Wołomin',
+    buyH: 'I’m buying', buyP: 'See the six properties for sale', sellH: 'I’m selling', sellP: 'Give us the address. Within 48 hours you get a free valuation compared with recent sales nearby. Commission 2% + VAT, paid only after completion.', sellBtn: 'Free valuation',
     h1: ['We sell property', 'in the Wołomin area.'],
     lede: 'One flat rate, a three-month agreement, no automatic renewal. Six properties currently for sale.',
     seeOffers: 'Buying: see listings', sell: 'Selling: free valuation',
     stats: ['listings for sale', 'commission + VAT, paid after completion', 'agreement, no automatic renewal', 'municipalities we cover'],
-    heroAlt: 'A semi-detached house near Wołomin',
+    heroAlt: 'An agent shows a couple around an apartment',
     val: { label: 'Selling?', h: ['A free valuation', 'within 48 hours.'], lede: 'Give us a few details. We call back, arrange a viewing and prepare a valuation compared with recent sales nearby. No obligation.', type: 'Type', types: ['Apartment', 'House', 'Plot'], where: 'Town and street', area: 'Floor area (m²)', phone: 'Phone', send: 'Request a valuation', done: 'Thank you. This is a request for contact: we will call back within one working day. (Demo version, nothing was sent.)', bad: 'Please add the town and a valid phone number.' },
     offersLabel: 'Listings', offersH2: 'For sale',
     filterLabel: 'Filter listings', chips: ['All', 'Apartments', 'Houses', 'Plots'], saved: 'Saved',
@@ -216,7 +219,7 @@ const T = {
     more: 'Details →', compare: 'Compare',
     empty: 'No listing matches these filters. Change the filter or give us a call: we also have properties that are not published yet.',
     fine: 'Asking prices. We publish photos and descriptions only with the owner\'s written consent.',
-    rulesLabel: 'Terms', rulesH2: 'Four numbers instead of four paragraphs.',
+    rulesLabel: 'Terms', rulesH2: 'The terms, exactly as they go in the contract.',
     zasady: [
       { t: '2% + VAT', d: 'One rate on the final sale price, paid by the seller after the notarial deed is signed. Buyers pay us no commission. No upfront fees and no fees for pulling out.' },
       { t: '3 months', d: 'A fixed-term agreement with no automatic renewal clause. After that, you decide again.' },
@@ -292,8 +295,8 @@ const K = {
 
 const nawigacja = ['#oferty', '#zasady', '#zespol', '#oglad'].map((href, i) => ({ href, label: t.nav[i] }));
 const zespol = [
-  { imie: 'Marta Sienkiewicz', rola: t.roles[0], tel: '+48 123 456 789' },
-  { imie: 'Tomasz Rybak', rola: t.roles[1], tel: '+48 123 456 788' },
+  { imie: 'Marta Sienkiewicz', foto: 'kontur/agentka.webp', rola: t.roles[0], tel: '+48 123 456 789' },
+  { imie: 'Tomasz Rybak', foto: 'kontur/agent.webp', rola: t.roles[1], tel: '+48 123 456 788' },
 ];
 const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 ---
@@ -346,26 +349,20 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
     <!-- ============ HERO — bez zdjęcia, sama typografia i siatka ============ -->
     <section class="hero" id="gora">
-      <div class="wrap">
-        <p class="hero__kicker">{t.kicker}</p>
-        <h1>{t.h1[0]}<br />{t.h1[1]}</h1>
-        <div class="hero__stopa">
-          <p class="hero__lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--pelny" href="#oferty">{t.seeOffers}</a>
-            <a class="btn" href="#wycena">{t.sell}</a>
-          </div>
-        </div>
-        <div class="hero__foto"><Foto src="kontur/blizniak.webp" alt={t.heroAlt} ratio="21/9" label={t.heroAlt} eager={true} /></div>
+      <div class="wrap"><h1>{t.h1[0]} {t.h1[1]}</h1></div>
+      <div class="wrap drzwi">
+        <a class="drzwi__k" href="#oferty">
+          <Film name="kontur-wizyta" lang={lang} alt={t.heroAlt} class="drzwi__film" />
+          <span class="drzwi__t"><b>{t.buyH}</b><span>{t.buyP}</span></span>
+        </a>
+        <form class="drzwi__s" data-sprzedaz>
+          <h2>{t.sellH}</h2>
+          <p>{t.sellP}</p>
+          <label><span>{t.val.where}</span><input name="adres" autocomplete="street-address" placeholder="Lipińska 12, Wołomin" /></label>
+          <button class="btn btn--jasny" type="submit">{t.sellBtn}</button>
+        </form>
       </div>
-      <div class="hero__pasek">
-        <div class="wrap hero__liczby">
-          <div><span class="hero__l-wart" id="liczbaOfert">6</span><span class="hero__l-opis">{t.stats[0]}</span></div>
-          <div><span class="hero__l-wart">2%</span><span class="hero__l-opis">{t.stats[1]}</span></div>
-          <div><span class="hero__l-wart">{en ? '3 mo.' : '3 mies.'}</span><span class="hero__l-opis">{t.stats[2]}</span></div>
-          <div><span class="hero__l-wart">5</span><span class="hero__l-opis">{t.stats[3]}</span></div>
-        </div>
-      </div>
+      <p class="wrap hero__lede">{t.lede}</p>
     </section>
 
     <!-- ============ OFERTY z filtrami i sortowaniem ============ -->
@@ -373,7 +370,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       <div class="wrap">
         <div class="sekcja__glowa reveal">
           <div>
-            <p class="label">{t.offersLabel}</p>
             <h2 class="h2">{t.offersH2}</h2>
           </div>
           <p class="sekcja__licznik" id="licznikOfert"></p>
@@ -455,7 +451,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     <!-- ============ ZASADY ============ -->
     <section id="zasady" class="band band--kreska">
       <div class="wrap">
-        <p class="label reveal">{t.rulesLabel}</p>
         <h2 class="h2 reveal">{t.rulesH2}</h2>
         <dl class="zasady">
           {t.zasady.map((z) => (
@@ -473,7 +468,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     <section id="koszty" class="band koszt">
       <div class="wrap koszt__in">
         <div class="reveal">
-          <p class="label">{K.label}</p>
           <h2 class="h2">{K.h}</h2>
           <p class="lede">{K.lede}</p>
           <form class="koszt__form" id="kosztForm" onsubmit="return false">
@@ -507,7 +501,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     <section id="wycena" class="band band--ciemny">
       <div class="wrap oglad">
         <div class="reveal">
-          <p class="label">{t.val.label}</p>
           <h2 class="h2">{t.val.h[0]}<br />{t.val.h[1]}</h2>
           <p class="lede">{t.val.lede}</p>
         </div>
@@ -534,14 +527,13 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     <section id="zespol" class="band">
       <div class="wrap zespol">
         <div class="reveal">
-          <p class="label">{t.teamLabel}</p>
           <h2 class="h2">{t.teamH2[0]}<br />{t.teamH2[1]}</h2>
           <p class="lede">{t.teamLede}</p>
         </div>
         <div class="zespol__osoby">
           {zespol.map((o) => (
             <div class="osoba reveal">
-              <span class="osoba__mono" aria-hidden="true">{o.imie.split(' ').map((x) => x[0]).join('')}</span>
+              <img class="osoba__f" src={`${base}/img/${o.foto}`} alt={o.imie} width="600" height="720" loading="lazy" />
               <h3>{o.imie}</h3>
               <p>{o.rola}</p>
               <a href={`tel:${o.tel.replace(/[^+\d]/g, '')}`}>{o.tel}</a>
@@ -555,7 +547,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     <section id="oglad" class="band band--ciemny">
       <div class="wrap oglad">
         <div class="reveal">
-          <p class="label">{t.viewLabel2}</p>
           <h2 class="h2">{t.viewH2[0]}<br />{t.viewH2[1]}</h2>
           <p class="lede">{t.viewLede}</p>
           <p class="oglad__alt">
@@ -674,7 +665,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     <section class="band">
       <div class="wrap miejsce">
         <div class="reveal">
-          <p class="label">{t.officeLabel}</p>
           <address class="miejsce__adres">{biz.street}<br />{biz.zip} {biz.city}</address>
           <div class="miejsce__godziny">{biz.hours.map((h) => <p>{h}</p>)}</div>
           <div class="miejsce__linki">
@@ -702,6 +692,16 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       </div>
     </section>
 
+    <script is:inline>
+      // seller panel in the hero: the address goes into the valuation form below
+      document.querySelector('[data-sprzedaz]').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = document.getElementById('formWycena');
+        f.elements.adres.value = this.elements.adres.value.trim();
+        document.getElementById('wycena').scrollIntoView();
+        (f.elements.adres.value ? f.elements.metraz : f.elements.adres).focus({ preventScroll: true });
+      });
+    </script>
     <footer class="stopka">
       <div class="wrap stopka__dol">
         <span>{biz.legalName}{biz.nip && <> · NIP {biz.nip}</>} · {biz.street}, {biz.zip} {biz.city} · {biz.phone}</span>
@@ -888,27 +888,24 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   @media (min-width: 980px) { .hdr__nav, .hdr__tel { display: flex; } }
 
   /* ---------- hero ---------- */
-  .hero { padding-top: clamp(8rem, 20vh, 13rem); }
-  .hero__kicker { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--szary); margin-bottom: 2rem; }
-  .hero h1 { font-size: clamp(2.2rem, 6vw, 4.6rem); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .hero__foto { margin-bottom: clamp(2rem, 5vw, 3.5rem); overflow: hidden; }
-  .hero__foto :global(img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
-  @media (max-width: 719px) { .hero__foto :global(img) { aspect-ratio: 4 / 3; } }
-  .wyc__stat { margin-top: 1rem; font-size: 0.86rem; min-height: 1.3em; }
-  .hero__stopa { display: grid; gap: 2rem; margin-top: clamp(3rem, 8vw, 5rem); padding-bottom: clamp(3rem, 8vw, 5rem); }
-  @media (min-width: 880px) { .hero__stopa { grid-template-columns: 1fr auto; align-items: end; } }
-  .hero__lede { color: var(--szary); max-width: 44ch; }
-  .hero__pasek { border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); }
-  .hero__liczby { display: grid; grid-template-columns: repeat(2, 1fr); }
-  @media (min-width: 720px) { .hero__liczby { grid-template-columns: repeat(4, 1fr); } }
-  .hero__liczby > div { padding: 1.5rem 1.5rem 1.5rem 0; border-right: 1px solid var(--linia); display: flex; flex-direction: column; gap: 0.4rem; }
-  .hero__liczby > div:nth-child(2n) { padding-right: 0; }
-  @media (min-width: 720px) { .hero__liczby > div { padding-right: 1.5rem; } .hero__liczby > div:nth-child(2n) { padding-right: 1.5rem; } .hero__liczby > div:last-child { border-right: 0; padding-right: 0; } }
-  .hero__liczby > div:nth-child(2n) { border-right: 0; }
-  @media (min-width: 720px) { .hero__liczby > div:nth-child(2n) { border-right: 1px solid var(--linia); } .hero__liczby > div:last-child { border-right: 0; } }
-  .hero__l-wart { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .hero__l-opis { font-family: var(--mono); font-size: 0.66rem; line-height: 1.45; letter-spacing: 0.04em; color: var(--szary); max-width: 20ch; }
+  .hero { padding-top: clamp(6.2rem, 13vh, 7.4rem); padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .hero h1 { font-size: clamp(2.2rem, 4.5vw, 4rem); line-height: 1.02; max-width: 20ch; text-wrap: balance; }
+  .hero__lede { color: var(--szary); margin-top: 1.4rem; }
+  .drzwi { display: grid; gap: 0.6rem; margin-top: clamp(1.4rem, 3vw, 2.2rem); }
+  .drzwi__k { position: relative; display: block; color: #fff; text-decoration: none; }
+  .drzwi__film { position: absolute; aspect-ratio: 4 / 3; --film-pos: 60% 50%; }
+  .drzwi__k .film { position: relative; }
+  .drzwi__k .film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 12, 14, 0.82), rgba(10, 12, 14, 0) 55%); }
+  .drzwi__k .film__b { top: 0.8rem; bottom: auto; }
+  .drzwi__t { position: absolute; left: 1.4rem; bottom: 1.2rem; right: 1.4rem; display: grid; gap: 0.2rem; z-index: 2; }
+  .drzwi__t b, .drzwi__s h2 { font-weight: 500; font-size: clamp(1.8rem, 2.8vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  .drzwi__t span { font-size: 1.02rem; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .drzwi__s { background: var(--atrament); color: var(--papier); padding: 1.6rem; display: grid; gap: 1rem; align-content: end; }
+  .drzwi__s p { color: rgba(251, 251, 250, 0.78); margin: 0; }
+  .drzwi__s label { display: grid; gap: 0.35rem; font-size: 0.9rem; }
+  .drzwi__s input { min-height: 50px; padding: 0 0.9rem; border: 0; border-radius: 0; font: inherit; font-size: 1.05rem; background: var(--papier); color: var(--atrament); width: 100%; }
+  .drzwi__s .btn { justify-self: start; min-height: 48px; }
+  @media (min-width: 900px) { .drzwi { grid-template-columns: 1.65fr 1fr; } .drzwi__film { aspect-ratio: auto; height: max(24rem, min(calc(100svh - 21rem), 36rem)); } .drzwi__s { padding: 2rem; } }
 
   /* ---------- narzędzia listy ---------- */
   .sekcja__glowa { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
@@ -948,9 +945,8 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   /* ---------- zespół ---------- */
   .zespol { display: grid; gap: 3rem; }
   @media (min-width: 980px) { .zespol { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } }
-  .zespol__osoby { display: grid; gap: 0; }
-  .osoba { padding: 1.75rem 0; border-top: 1px solid var(--linia); }
-  .osoba:last-child { border-bottom: 1px solid var(--linia); }
+  .zespol__osoby { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .osoba__f { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 20%; margin-bottom: 1rem; }
   .osoba h3 { font-size: 1.2rem; }
   .osoba p { color: var(--szary); font-size: 0.9rem; margin: 0.3rem 0 0.7rem; }
   .osoba a { font-family: var(--mono); font-size: 0.88rem; border-bottom: 1px solid var(--linia); padding-bottom: 2px; }
@@ -1191,7 +1187,6 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .mapa__puls { transform-origin: 232px 150px; animation: mpuls 2.4s ease-out infinite; }
   @keyframes mpuls { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(2.2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .mapa__puls { animation: none; } .kbar i { transition: none; } }
-  .osoba__mono { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--atrament); color: var(--papier); font: 500 0.85rem var(--mono); letter-spacing: 0.04em; margin-bottom: 0.9rem; }
 </style>
 
 <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, dane: oferty, base, L: t.js }}>

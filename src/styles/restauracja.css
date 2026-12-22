@@ -529,3 +529,13 @@ body { padding-bottom: 3.4rem; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq p { color: var(--cichy); padding-bottom: 1.4rem; max-width: 66ch; }
 /* przełącznik języka nad paskiem „Zadzwoń", gdy pasek jeszcze widać (1000–1079 px) */
+
+/* hero: the chef at work, text on the calm side of the picture */
+.hero { min-height: min(calc(100svh - 2.6rem), 62rem); }
+.hero .hero__bg { --film-pos: 60% 30%; position: absolute; }
+.hero__veil { background: linear-gradient(90deg, rgba(14,12,10,0.86) 0%, rgba(14,12,10,0.6) 36%, rgba(14,12,10,0) 66%), linear-gradient(180deg, rgba(14,12,10,0.7) 0%, rgba(14,12,10,0) 9rem); pointer-events: none; }
+.hero__in { width: min(100% - 2.6rem, var(--maxw)); }
+.hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.9rem); line-height: 1.04; max-width: 13ch; }
+.hero h1 br { display: none; }
+.wydawka { aspect-ratio: 3 / 2; }
+@media (max-width: 760px) { .hero { padding-top: 21rem; min-height: 0; } .hero .hero__bg { bottom: auto; height: 27rem; --film-pos: 68% 20%; } .hero__veil { background: linear-gradient(180deg, rgba(14,12,10,0.6) 0%, rgba(14,12,10,0) 7rem, rgba(14,12,10,0.1) 16rem, var(--noc) 27rem); } }

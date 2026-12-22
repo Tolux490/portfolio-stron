@@ -1,6 +1,7 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
+import Film from '../components/Film.astro';
 // Trimsalon Pluis (demo): salon dla psów w Sittard. NL + EN + PL.
 // Fikcyjna firma: adres, ceny i opinie są przykładowe. Strony: src/pages/trimsalon/ (+ en/, pl/).
 
@@ -27,6 +28,7 @@ const T = {
     title: 'Trimsalon Pluis: rustige trimsalon voor honden in Sittard',
     desc: 'Trimmen, wassen en plukken in Sittard. Eén hond tegelijk, geen kooien en geen haast. Bereken direct wat een trimbeurt voor jouw hond kost.',
     nav: ['Prijzen', 'Eerste keer', 'Vaste klanten', 'Afspraak'], book: 'Afspraak maken',
+    alts: ['Hond met een handdoek om zijn oren na het wassen', 'Een kleine hond wordt gewassen in de salon', 'De trimster borstelt een yorkshire terriër'],
     h1: 'Trimmen voor honden die eigenlijk liever thuis blijven.',
     lede: 'Een rustige trimsalon in Sittard. Eén hond tegelijk, geen kooien en geen haast. Je hond gaat fris, zacht en ontspannen weer naar huis.',
     stick1: ['Eén hond', 'tegelijk'], stick2: 'Puppy-kennismaking €15',
@@ -61,6 +63,7 @@ const T = {
     title: 'Trimsalon Pluis: a calm dog grooming salon in Sittard',
     desc: 'Grooming, bathing and hand stripping in Sittard. One dog at a time, no cages and no rush. See straight away what a groom costs for your dog.',
     nav: ['Prices', 'First visit', 'Regulars', 'Book'], book: 'Book a groom',
+    alts: ['Dog with a towel around its ears after a bath', 'A small dog being washed in the salon', 'The groomer brushes a Yorkshire terrier'],
     h1: 'Grooming for dogs who’d honestly rather stay home.',
     lede: 'A calm grooming salon in Sittard. One dog at a time, no cages and no rush. Your dog goes home fresh, soft and relaxed.',
     stick1: ['One dog', 'at a time'], stick2: 'Puppy intro €15',
@@ -95,6 +98,7 @@ const T = {
     title: 'Trimsalon Pluis: spokojny salon pielęgnacji psów w Sittard',
     desc: 'Strzyżenie, kąpiel i trymowanie w Sittard. Jeden pies naraz, bez klatek i bez pośpiechu. Sprawdź od razu, ile kosztuje wizyta Twojego psa.',
     nav: ['Cennik', 'Pierwsza wizyta', 'Stali klienci', 'Wizyta'], book: 'Umów wizytę',
+    alts: ['Pies z ręcznikiem na uszach po kąpieli', 'Mały pies podczas kąpieli w salonie', 'Groomerka czesze yorka'],
     h1: 'Strzyżenie dla psów, które najchętniej zostałyby w domu.',
     lede: 'Spokojny salon w Sittard. Jeden pies naraz, bez klatek i bez pośpiechu. Twój pies wraca do domu czysty, puszysty i zrelaksowany.',
     stick1: ['Jeden pies', 'naraz'], stick2: 'Wizyta zapoznawcza szczeniaka 15 €',
@@ -168,25 +172,22 @@ const cfg = {
 
     <main id="top">
       <section class="hero">
-        <div class="hero__txt">
-          <h1>{t.h1}</h1>
-          <p class="lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--orange" href="#afspraak">{t.book}</a>
-            <a class="btn btn--blue" href="#prijzen">{t.cH}</a>
-          </div>
-          <p class="rating">{t.rating}</p>
+        <h1>{t.h1}</h1>
+        <p class="lede">{t.lede}</p>
+        <div class="hero__cta">
+          <a class="btn btn--orange" href="#prijzen">{t.cH}</a>
+          <a class="btn btn--blue" href="#afspraak">{t.book}</a>
         </div>
-        <div class="hero__pic">
-          <div class="blob"><img src={img('hero.webp')} alt="" fetchpriority="high" /></div>
-          <p class="stick stick--a"><b>{t.stick1[0]}</b>{t.stick1[1]}</p>
-          <p class="stick stick--b">{t.stick2}</p>
+        <div class="trio">
+          <figure class="trio__a"><img src={img('handdoek.webp')} alt={t.alts[0]} width="1200" height="800" fetchpriority="high" /></figure>
+          <figure class="trio__b"><Film name="trimsalon-bad" lang={lang} alt={t.alts[1]} /><p class="stick">{t.stick1[0]} {t.stick1[1]}</p></figure>
+          <figure class="trio__c"><Film name="trimsalon-borstel" lang={lang} alt={t.alts[2]} /></figure>
         </div>
+        <p class="rating">{t.rating} {t.stick2}.</p>
       </section>
 
       <section class="sec sec--calc" id="prijzen">
         <div class="wrap">
-          <p class="lab">{t.cLab}</p>
           <h2 class="h2">{t.cH}</h2>
           <p class="lede">{t.cLede}</p>
           <form class="calc" data-calc>
@@ -226,7 +227,6 @@ const cfg = {
 
       <section class="sec" id="eerste-keer">
         <div class="wrap">
-          <p class="lab rv">{t.fLab}</p>
           <h2 class="h2 rv">{t.fH}</h2>
           <ol class="first">{t.first.map(([h, p], i) => <li class="rv"><span>{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
           <h3 class="pol__h rv">{t.polH}</h3>
@@ -236,7 +236,6 @@ const cfg = {
 
       <section class="sec sec--dogs" id="vaste-klanten">
         <div class="wrap">
-          <p class="lab rv">{t.gLab}</p>
           <h2 class="h2 rv">{t.gH}</h2>
           <div class="dogs">{t.dogs.map(([f, n, d], i) => <figure class="rv" style={`--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg`}><img src={img(f)} alt={n} loading="lazy" /><figcaption><b>{n}</b><span>{d}</span></figcaption></figure>)}</div>
         </div>
@@ -244,7 +243,6 @@ const cfg = {
 
       <section class="sec">
         <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
           <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
           <p class="rnote">{t.rNote}</p>
@@ -254,7 +252,6 @@ const cfg = {
       <section class="sec sec--book" id="afspraak">
         <div class="wrap book">
           <div>
-            <p class="lab">{t.bLab}</p>
             <h2 class="h2">{t.bH}</h2>
             <p class="lede">{t.bLede}</p>
             <div class="info">
@@ -335,20 +332,22 @@ const cfg = {
   @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 940px) { .hd__nav { display: flex; } }
 
-  .hero { display: grid; gap: 2.8rem; align-items: center; padding: clamp(2rem, 5vw, 4rem) clamp(1.2rem, 4vw, 3rem) clamp(3.6rem, 7vw, 6rem); max-width: 82rem; margin-inline: auto; }
-  @media (min-width: 960px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
-  .hero > * { min-width: 0; }
-  .hero h1 { font: 700 clamp(2.4rem, 6vw, 4.6rem)/1.02 var(--ff-d); letter-spacing: -0.02em; text-wrap: balance; }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.9rem; }
-  .rating { margin-top: 1.6rem; font-weight: 700; font-size: 0.92rem; }
-  .rating span { color: var(--orange); letter-spacing: 0.06em; }
-  .hero__pic { position: relative; padding: 1rem; }
-  .blob { border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; overflow: hidden; aspect-ratio: 1 / 1; background: var(--sky); box-shadow: 14px 16px 0 var(--butter); }
-  .blob img { width: 100%; height: 100%; object-fit: cover; }
-  .stick { position: absolute; font: 600 0.95rem/1.2 var(--ff-d); background: #fff; padding: 0.8rem 1rem; border-radius: 18px; box-shadow: 0 14px 30px -18px rgba(34, 49, 74, 0.6); }
-  .stick--a { top: 0.4rem; right: 0.4rem; text-align: center; transform: rotate(6deg); background: var(--orange); color: #fff; display: grid; }
-  .stick--a b { font-size: 1.25rem; }
-  .stick--b { left: 0; bottom: 1.4rem; transform: rotate(-4deg); }
+  .hero { padding: clamp(1.8rem, 3.6vw, 3rem) 0 clamp(3rem, 6vw, 5rem); text-align: center; overflow: hidden; }
+  .hero > * { margin-inline: auto; width: min(100% - 2.4rem, 60rem); }
+  .hero .lede { max-width: 40rem; margin-top: 1rem; }
+  .hero__cta { justify-content: center; }
+  .trio { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 2rem; }
+  .hero .trio { width: min(100% - 1.6rem, 92rem); }
+  .trio figure { position: relative; }
+  .trio .film, .trio img { width: 100%; height: 100%; border-radius: 28px; object-fit: cover; }
+  .trio .film img, .trio .film video { border-radius: 0; }
+  .trio__b { grid-column: 1 / -1; order: -1; aspect-ratio: 5 / 4; } .trio__a, .trio__c { aspect-ratio: 1; }
+  .trio__b .film { --film-pos: 26% 40%; } .trio__c .film { --film-pos: 62% 40%; } .trio__a img { object-position: 40% 40%; }
+  @media (min-width: 860px) { .trio { grid-template-columns: 1fr 1.7fr 1fr; gap: 1.4rem; align-items: center; } .trio__b { grid-column: auto; order: 0; aspect-ratio: 16 / 10.4; } .trio__a, .trio__c { aspect-ratio: 4 / 4.6; } .trio__a { transform: rotate(-2deg); } .trio__c { transform: rotate(2deg); } .trio__b .film { --film-pos: 40% 40%; } }
+  .stick { position: absolute; left: 50%; bottom: -1.1rem; transform: translateX(-50%); font: 600 1.1rem/1 var(--ff-d); background: var(--butter); color: var(--ink); padding: 0.75rem 1.3rem; border-radius: 999px; white-space: nowrap; }
+  .hero h1 { font: 700 clamp(2.4rem, 5vw, 4.4rem)/1.02 var(--ff-d); letter-spacing: -0.02em; text-wrap: balance; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+  .rating { margin-top: 2.6rem; font-weight: 700; font-size: 0.92rem; }
 
   .sec { padding: clamp(4.5rem, 9vw, 7rem) 0; }
   .sec--calc { background: var(--ink); color: #fff; border-radius: clamp(28px, 5vw, 56px) clamp(28px, 5vw, 56px) 0 0; }

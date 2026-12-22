@@ -33,7 +33,7 @@ const home = lang === 'pl' ? '/pl/websites/' : lang === 'nl' ? '/nl/websites/' :
     d.classList.add('js');
     if (!bar) return;
     var h = 0, raf = 0;
-    var set = function () { raf = 0; d.style.setProperty('--cb-off', Math.max(0, h - window.scrollY) + 'px'); };
+    var set = function () { raf = 0; d.classList.toggle('at-top', window.scrollY < window.innerHeight * 0.5); d.style.setProperty('--cb-off', Math.max(0, h - window.scrollY) + 'px'); };
     var measure = function () { h = bar.offsetHeight; set(); };
     measure();
     window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
@@ -68,6 +68,9 @@ const home = lang === 'pl' ? '/pl/websites/' : lang === 'nl' ? '/nl/websites/' :
   @media (max-width: 420px) { .cbar__b { display: none; } }
   /* the demo's fixed header sits under the ribbon and slides up with it */
   [data-cb] { top: calc(var(--cb-off, 0px) + var(--cb-gap, 0px)) !important; }
+  /* phone bar: stays out of the way on the first screen, where the main buttons already are */
+  .mbar, .pasek, .callbar { transition: transform 0.25s ease, visibility 0.25s; }
+  html.at-top:has(.hero, .top__h) :is(.mbar, .pasek, .callbar) { transform: translateY(160%); visibility: hidden; }
   /* content is visible without JavaScript; reveal animations only start once JS runs */
   html:not(.js) .rv { opacity: 1 !important; transform: none !important; translate: none !important; }
   @media (prefers-reduced-motion: reduce) {

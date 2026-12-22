@@ -2,6 +2,7 @@
 // OKTAN (demo) w dwóch językach. Strony: src/pages/oktan/index.astro (PL) i src/pages/oktan/en/index.astro (EN).
 import '../styles/oktan.css';
 import Foto from '../components/Foto.astro';
+import Film from '../components/Film.astro';
 import DemoLang from '../components/DemoLang.astro';
 import { oktan as bizPl, inLang } from '../data/firmy.js';
 
@@ -62,7 +63,7 @@ const T = {
     nav: ['Usługi', 'Cennik', 'Proces', 'O nas', 'Realizacje', 'Opinie', 'Kontakt'],
     logoSub: 'Serwis · Warszawa', logoTop: 'OKTAN, góra strony', navLabel: 'Nawigacja', book: 'Umów wizytę',
     hoursShort: 'pon.–pt. 8:00–18:00 · sob. 8:00–14:00',
-    heroAlt: 'Sportowe auto na podnośniku w hali serwisu OKTAN', heroTag: 'Serwis samochodowy · Warszawa-Praga',
+    heroAlt: 'Mechanik sprawdza podwozie auta na podnośniku', plateH: 'Zacznij od numeru rejestracyjnego', plateL: 'Numer rejestracyjny', heroTag: 'Serwis samochodowy · Warszawa-Praga',
     h1: 'Serwis samochodowy', h1mark: 'bez ściemy',
     lede: 'Mechanika, diagnostyka i naprawy wszystkich marek. Wycenę podajemy z góry, dajemy 24 miesiące gwarancji na robociznę, a większość aut wraca do Ciebie w 24–48 godzin.',
     call: 'Zadzwoń', chips: [['24', 'mies. gwarancji na robociznę'], ['Wycena', 'akceptujesz ją przed naprawą'], ['BLIK', 'karta, gotówka, przelew']],
@@ -145,7 +146,7 @@ const T = {
     nav: ['Services', 'Prices', 'Process', 'About us', 'Workshop', 'Reviews', 'Contact'],
     logoSub: 'Car service · Warsaw', logoTop: 'OKTAN, back to top', navLabel: 'Navigation', book: 'Book a visit',
     hoursShort: 'Mon–Fri 8:00–18:00 · Sat 8:00–14:00',
-    heroAlt: 'A sports car on a lift in the OKTAN service hall', heroTag: 'Car service · Warsaw-Praga',
+    heroAlt: 'A mechanic checks the underside of a car on a lift', plateH: 'Start with your number plate', plateL: 'Number plate', heroTag: 'Car service · Warsaw-Praga',
     h1: 'Car servicing', h1mark: 'without the runaround',
     lede: 'Mechanical work, diagnostics and repairs for every make. You get the price up front, a 24-month warranty on labour, and most cars are back with you in 24–48 hours.',
     call: 'Call', chips: [['24', 'months warranty on labour'], ['Estimate', 'you approve it before we repair'], ['BLIK', 'card, cash, transfer']],
@@ -302,36 +303,31 @@ const schema = {
     <main id="gora">
       <!-- ===================== HERO ===================== -->
       <section class="hero">
-        <div class="hero__media">
-          <Foto src="warsztat-hero.webp" alt={t.heroAlt} ratio="16/9" label="Hala serwisu" eager={true} />
-        </div>
+        <Film name="oktan" lang={lang} alt={t.heroAlt} class="hero__media" />
         <div class="wrap hero__in">
-          <p class="hero__tag">{t.heroTag}</p>
           <h1>{t.h1} <span class="mark">{t.h1mark}</span></h1>
-          <p class="hero__lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--red" href="#umow">{t.book}</a>
-            <a class="btn btn--ghost" href={`tel:${tel}`}>{t.call}: {biz.phone}</a>
+          <div class="hero__row">
+            <div>
+              <p class="hero__lede">{t.lede}</p>
+              <p class="hero__status" id="status" aria-live="polite"></p>
+            </div>
+            <form class="plate" data-plate>
+              <p class="plate__h">{t.plateH}</p>
+              <div class="plate__r">
+                <label class="plate__f"><i aria-hidden="true">PL</i><span class="sr-only">{t.plateL}</span><input name="nr" maxlength="9" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="WWL 4K72" /></label>
+                <button class="btn btn--red" type="submit">{t.book}</button>
+              </div>
+              <a class="plate__tel" href={`tel:${tel}`}>{t.call}: {biz.phone}</a>
+            </form>
           </div>
-          <div class="hero__chips">{t.chips.map(([b, l]) => <span class="hero__chip"><b>{b}</b> {l}</span>)}</div>
-          <p class="hero__status" id="status" aria-live="polite"></p>
         </div>
       </section>
-
-      <!-- ===================== PASEK ZAUFANIA ===================== -->
-      <section class="trust">
-        <div class="wrap trust__in">
-          {t.trust.map(([n, l]) => <div class="trust__cell"><span class="trust__num">{n}</span><span class="trust__lab">{l}</span></div>)}
-        </div>
-      </section>
-
 
       <!-- ===================== PIT WALL ===================== -->
       <section class="section pit" id="status-napraw">
         <div class="wrap">
           <div class="head reveal">
             <div style="max-width:40ch">
-              <p class="kicker">{P.kicker}</p>
               <h2 class="h2">{P.h}</h2>
             </div>
             <p class="pit__lede">{P.lede}</p>
@@ -357,7 +353,6 @@ const schema = {
         <div class="wrap">
           <div class="head reveal">
             <div>
-              <p class="kicker">{t.svcKicker}</p>
               <h2 class="h2">{t.svcH}</h2>
             </div>
             <a class="btn btn--ghost" href="#cennik">{t.seePrices}</a>
@@ -365,7 +360,6 @@ const schema = {
           <ol class="idx">
             {uslugi.map((u, i) => (
               <li class="idx__row reveal">
-                <span class="idx__n">{String(i + 1).padStart(2, '0')}</span>
                 <h3 class="idx__t">{u.t}</h3>
                 <p class="idx__o">{u.o}</p>
                 <span class="idx__ar" aria-hidden="true">→</span>
@@ -380,7 +374,6 @@ const schema = {
         <div class="wrap">
           <div class="head reveal">
             <div>
-              <p class="kicker">{t.priceKicker}</p>
               <h2 class="h2">{t.priceH}</h2>
             </div>
             <a class="btn btn--red" href="#umow">{t.priceCta}</a>
@@ -406,7 +399,6 @@ const schema = {
       <section class="section" id="proces">
         <div class="wrap">
           <div class="reveal" style="max-width:52ch">
-            <p class="kicker">{t.procKicker}</p>
             <h2 class="h2">{t.procH}</h2>
           </div>
           <div class="steps mt-l">
@@ -425,7 +417,6 @@ const schema = {
       <section class="section section--alt">
         <div class="wrap split split--rev">
           <div class="reveal">
-            <p class="kicker">{t.whyKicker}</p>
             <h2 class="h2">{t.whyH}</h2>
             <p class="lede">{t.whyLede}</p>
             <ul class="checks">
@@ -439,7 +430,6 @@ const schema = {
           </div>
           <div class="split__media reveal">
             <Foto src="warsztat-galeria-6.webp" alt={t.mechAlt} ratio="4/3" label="Mechanik" />
-            <span class="tagbox">{t.tagbox}</span>
           </div>
         </div>
       </section>
@@ -449,7 +439,6 @@ const schema = {
         <div class="wrap">
           <div class="head reveal">
             <div>
-              <p class="kicker">{t.galKicker}</p>
               <h2 class="h2">{t.galH}</h2>
             </div>
           </div>
@@ -468,7 +457,6 @@ const schema = {
         <div class="wrap">
           <div class="head reveal">
             <div>
-              <p class="kicker">{t.revKicker}</p>
               <h2 class="h2">{t.revH}</h2>
             </div>
           </div>
@@ -488,7 +476,6 @@ const schema = {
       <section class="section" id="umow">
         <div class="wrap">
           <div class="reveal" style="max-width:56ch">
-            <p class="kicker">{t.bookKicker}</p>
             <h2 class="h2">{t.bookH}</h2>
             <p class="lede">{t.bookLede}</p>
           </div>
@@ -571,7 +558,6 @@ const schema = {
       <section class="section section--alt" id="kontakt">
         <div class="wrap contact">
           <div class="reveal">
-            <p class="kicker">{t.contactKicker}</p>
             <h2 class="h2">{biz.street}<br />{biz.zip} {biz.city}</h2>
             <p class="lede">{t.contactLede}</p>
             <div class="contact__links">
@@ -598,7 +584,6 @@ const schema = {
       <section class="section">
         <div class="wrap" style="max-width:820px">
           <div class="reveal">
-            <p class="kicker">FAQ</p>
             <h2 class="h2">{t.faqH}</h2>
           </div>
           <div class="faq reveal mt-m">
@@ -612,7 +597,6 @@ const schema = {
       <!-- ===================== CTA ===================== -->
       <section class="section band">
         <div class="wrap">
-          <p class="kicker kicker--center">{t.ctaKicker}</p>
           <h2>{t.ctaH}</h2>
           <p>{t.ctaP}</p>
           <div class="band__cta">
@@ -622,6 +606,16 @@ const schema = {
         </div>
       </section>
     </main>
+    <script is:inline>
+      // number plate from the hero goes into the booking form
+      document.querySelector('[data-plate]').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = document.querySelector('#umow form');
+        f.elements.rejestracja.value = this.elements.nr.value.trim().toUpperCase();
+        document.getElementById('umow').scrollIntoView();
+        f.elements.usluga.focus({ preventScroll: true });
+      });
+    </script>
 
     <!-- ===================== STOPKA ===================== -->
     <footer class="foot">

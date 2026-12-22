@@ -2,6 +2,7 @@
 // Kawiarnia Prolog (demo) w dwóch językach. Strony: src/pages/kawiarnia/index.astro (PL) i /en/ (EN).
 import { kawiarnia as bizPl, inLang } from '../data/firmy.js';
 import Foto from '../components/Foto.astro';
+import Film from '../components/Film.astro';
 import DemoLang from '../components/DemoLang.astro';
 
 const { lang = 'pl' } = Astro.props;
@@ -18,9 +19,11 @@ const T = {
     desc: 'Kawiarnia speciality w Wołominie, ul. Kościelna 7. Przelewy single origin, matcha ceremonialna, wypieki z własnego pieca. Karta stałego gościa: ósma kawa gratis.',
     ogDesc: 'Przelewy single origin, matcha ceremonialna, wypieki z własnego pieca.',
     nav: ['Menu', 'Karta stałego gościa', 'Miejsce', 'Kontakt'],
+    bunAlt: 'Świeże croissanty na paterze',
+    doughAlt: 'Piekarz wyrabia ciasto na bułki',
     h1: 'Dzień dobry, Wołomin.', greet: { night: 'Dobry wieczór', morning: 'Dzień dobry', afternoon: 'Dzień dobry', evening: 'Dobry wieczór' }, place: 'Wołomin', stamp1: 'Bułki z pieca', stamp2: 'na otwarcie: 7:30, w weekend 9:00',
     lede: 'Przelewy z ziaren palonych dwa tygodnie przed zaparzeniem, matcha ceremonialna z Uji i wypieki, które wyjmujemy z pieca tuż przed otwarciem.',
-    ctaMenu: 'Zobacz menu', ctaWay: 'Jak trafić', heroAlt: 'Cynamonka i latte Café Prolog',
+    ctaMenu: 'Zobacz menu', ctaWay: 'Jak trafić', heroAlt: 'Barista spienia mleko przy ekspresie',
     menuH: 'Krótka karta, wszystko na miejscu', menuTabs: 'Kategorie menu', all: 'Wszystko',
     menu: [
       ['kawa', 'Kawa', [['Espresso', 'ziarno sezonowe, Brazylia lub Etiopia', '12'], ['Flat white', 'podwójne espresso, mleko 3,8%', '18'], ['Przelew V60', 'single origin, parzony na miejscu', '22'], ['Cold brew', 'macerowany 16 godzin, lato', '20']]],
@@ -49,9 +52,11 @@ const T = {
     desc: 'A specialty coffee shop in Wołomin, Poland. Single-origin pour-overs, ceremonial matcha and baking from our own oven. Loyalty card: the eighth coffee is on us.',
     ogDesc: 'Single-origin pour-overs, ceremonial matcha and baking from our own oven.',
     nav: ['Menu', 'Loyalty card', 'Visit', 'Contact'],
+    bunAlt: 'Fresh croissants on a tray',
+    doughAlt: 'A baker kneads dough for the buns',
     h1: 'Hello, Wołomin.', greet: { night: 'Hello', morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' }, place: 'Wołomin', stamp1: 'Buns out of the oven', stamp2: 'at opening: 7:30, weekends 9:00',
     lede: 'Pour-overs from beans roasted two weeks before brewing, ceremonial matcha from Uji, and pastries that come out of the oven just before we open.',
-    ctaMenu: 'See the menu', ctaWay: 'How to find us', heroAlt: 'Cinnamon bun and latte at Café Prolog',
+    ctaMenu: 'See the menu', ctaWay: 'How to find us', heroAlt: 'A barista steams milk at the espresso machine',
     menuH: 'A short menu, all made in house', menuTabs: 'Menu categories', all: 'All',
     menu: [
       ['kawa', 'Coffee', [['Espresso', 'seasonal beans, Brazil or Ethiopia', '12'], ['Flat white', 'double espresso, 3.8% milk', '18'], ['V60 pour-over', 'single origin, brewed to order', '22'], ['Cold brew', 'steeped for 16 hours, summer only', '20']]],
@@ -136,29 +141,29 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 
     <!-- ============ HERO: dzielony, jasny ============ -->
     <section class="hero" id="gora">
-      <div class="hero__tekst">
-        <h1 data-greet={JSON.stringify({ ...t.greet, place: t.place })}>{t.h1}</h1>
-        <p class="hero__lede">{t.lede}</p>
-        <div class="hero__cta">
-          <a class="btn btn--pelny" href="#menu">{t.ctaMenu}</a>
-          <a class="btn btn--ramka" href="#miejsce">{t.ctaWay}</a>
+      <div class="hero__rzad">
+        <Film name="kawiarnia" lang={lang} alt={t.heroAlt} class="hero__film" />
+        <div class="hero__wyp">
+          <img src={`${base}/img/kawiarnia-croissanty.webp`} alt={t.bunAlt} width="1200" height="800" />
+          <p class="stamp" aria-hidden="true"><b>{t.stamp1}</b><span>{t.stamp2}</span></p>
         </div>
-        <p class="hero__status" id="statusOtwarcia" aria-live="polite"></p>
       </div>
-      <div class="hero__foto">
-        <Foto src="kawiarnia-hero.webp" alt={t.heroAlt} ratio="4/5" label="Hero" />
-        <p class="stamp" aria-hidden="true"><b>{t.stamp1}</b><span>{t.stamp2}</span></p>
-      </div>
-      <div class="hero__foto-mobile">
-        <Foto src="kawiarnia-hero.webp" alt={t.heroAlt} ratio="3/4" label="Hero mobile" />
-        <p class="stamp" aria-hidden="true"><b>{t.stamp1}</b><span>{t.stamp2}</span></p>
+      <h1 data-greet={JSON.stringify({ ...t.greet, place: t.place })}>{t.h1}</h1>
+      <div class="hero__dol">
+        <p class="hero__lede">{t.lede}</p>
+        <div>
+          <div class="hero__cta">
+            <a class="btn btn--pelny" href="#menu">{t.ctaMenu}</a>
+            <a class="btn btn--ramka" href="#miejsce">{t.ctaWay}</a>
+          </div>
+          <p class="hero__status" id="statusOtwarcia" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
     <!-- ============ MENU z filtrami ============ -->
     <section id="menu" class="band">
       <div class="wrap--srodek">
-        <p class="label reveal">Menu</p>
         <h2 class="h2 reveal">{t.menuH}</h2>
 
         <div class="menu__filtry reveal" role="tablist" aria-label={t.menuTabs}>
@@ -192,14 +197,13 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 
     <!-- ============ PAS ZE ZDJĘCIEM ============ -->
     <section class="pas" aria-hidden="false">
-      <Foto src="kawiarnia-barista.webp" alt={t.baristaAlt} ratio="21/9" label="Barista" />
+      <Film name="kawiarnia-ciasto" lang={lang} lazy alt={t.doughAlt} class="pas__film" />
     </section>
 
     <!-- ============ KARTA STAŁEGO GOŚCIA (demo bez backendu) ============ -->
     <section id="karta" class="band band--ciemny">
       <div class="wrap karta">
         <div class="reveal">
-          <p class="label">{t.cardLab}</p>
           <h2 class="h2">{t.cardH}</h2>
           <p class="lede">{t.cardLede}</p>
           <p class="karta__nota">{t.cardNote}</p>
@@ -223,15 +227,14 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
     <!-- ============ GALERIA ============ -->
     <section class="band">
       <div class="wrap--srodek reveal" style="margin-bottom:2.5rem">
-        <p class="label">{t.galLab}</p>
         <h2 class="h2">{t.galH}</h2>
       </div>
       <div class="wrap galeria">
         <div class="galeria__kadr reveal">
-          <Foto src="kawiarnia-matcha.webp" alt={t.matchaAlt} ratio="4/5" label="Matcha" />
+          <Foto src="kawiarnia-matcha-2.webp" alt={t.matchaAlt} ratio="4/5" label="Matcha" />
         </div>
         <div class="galeria__kadr reveal">
-          <Foto src="kawiarnia-wnetrze.webp" alt={t.interiorAlt} ratio="4/5" label="Interior" />
+          <Foto src="kawiarnia-bar.webp" alt={t.interiorAlt} ratio="4/5" label="Interior" />
         </div>
       </div>
     </section>
@@ -239,7 +242,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
     <!-- ============ OPINIE ============ -->
     <section class="band">
       <div class="wrap--srodek">
-        <p class="label reveal">{t.revLab}</p>
+        <h2 class="h2 reveal">{t.revLab}</h2>
         <div class="opinie">
           {t.opinie.map(([tx, a]) => (
             <figure class="reveal">
@@ -256,7 +259,6 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
     <section id="miejsce" class="band band--papier">
       <div class="wrap miejsce">
         <div class="reveal">
-          <p class="label">{t.placeLab}</p>
           <h2 class="h2">{t.placeH}</h2>
           <address class="miejsce__adres">
             {biz.street}<br />{biz.zip} {biz.city}
@@ -415,30 +417,23 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   @media (min-width: 1000px) { .hdr__nav { display: flex; } .hdr__pin { display: inline; } }
 
   /* ---------- hero ---------- */
-  .hero { min-height: 100svh; display: grid; align-items: stretch; }
-  @media (min-width: 940px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
-  .hero__tekst { display: flex; flex-direction: column; justify-content: center; padding: clamp(7rem, 14vh, 10rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 6vh, 5rem); }
-  .hero h1 { font-size: clamp(3rem, 8.4vw, 6.4rem); letter-spacing: -0.035em; line-height: 0.98; max-width: 9ch; }
-  .hero__foto, .hero__foto-mobile { position: relative; }
   .stamp { position: absolute; display: grid; place-content: center; gap: 0.15rem; width: 9.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--zielen); color: var(--papier); text-align: center; padding: 1rem; transform: rotate(-9deg); box-shadow: 0 10px 30px rgba(34, 26, 19, 0.25); }
   .stamp b { font-family: var(--serif); font-weight: 400; font-size: 1.12rem; line-height: 1.1; }
   .stamp span { font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.85; }
   .stamp::before { content: ''; position: absolute; inset: 0.4rem; border-radius: 50%; border: 1px dashed rgba(248, 245, 238, 0.45); }
-  .hero__foto .stamp { left: -4.75rem; bottom: 12%; }
-  .hero__foto-mobile .stamp { right: 1rem; top: -2.5rem; width: 7.6rem; }
-  .hero__foto-mobile .stamp b { font-size: 0.95rem; }
-  .hero__lede { margin-top: 1.6rem; max-width: 44ch; color: var(--dym); font-size: clamp(1rem, 1.7vw, 1.15rem); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.4rem; }
-  .hero__status { margin-top: 2.2rem; font-size: 0.8rem; color: var(--dym); }
-  .hero__status strong { color: var(--zielen); font-weight: 600; }
-  .hero__foto { display: none; }
-  @media (min-width: 940px) {
-    .hero__foto { display: block; }
-    .hero__foto .ph, .hero__foto img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto !important; border: 0; border-left: 1px solid var(--linia); }
-    .hero__foto-mobile { display: none; }
-  }
-  .hero__foto-mobile { margin-top: 2.5rem; }
-  .hero__foto-mobile .ph, .hero__foto-mobile img { width: 100%; }
+  .hero { padding: clamp(4.6rem, 9vh, 5.4rem) clamp(0.8rem, 2vw, 1.6rem) clamp(2rem, 4vw, 3.4rem); }
+  .hero__rzad { display: grid; grid-template-columns: 1.9fr 1fr; gap: clamp(0.5rem, 1vw, 0.9rem); height: clamp(15rem, 44svh, 30rem); }
+  .hero__film { border-radius: 10px; --film-pos: 60% 50%; }
+  .hero__wyp { position: relative; } .hero__wyp img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; position: absolute; inset: 0; }
+  .hero__wyp .stamp { position: absolute; left: -3.4rem; bottom: -1.6rem; right: auto; top: auto; }
+  .hero h1 { font-size: clamp(3rem, 7.9vw, 8rem); letter-spacing: -0.045em; line-height: 0.95; margin: clamp(1.6rem, 3.4vh, 2.4rem) 0 0; }
+  .hero__dol { display: grid; gap: 1.4rem; margin-top: 1.4rem; }
+  .hero__lede { max-width: 48ch; color: var(--dym); font-size: 1.1rem; margin: 0; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .hero__status { margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--dym); } .hero__status strong { color: var(--zielen); font-weight: 600; }
+  @media (min-width: 900px) { .hero__dol { grid-template-columns: 1fr auto; align-items: start; gap: 3rem; } }
+  @media (max-width: 640px) { .hero__rzad { grid-template-columns: 1.3fr 1fr; } .hero__wyp .stamp { left: -2.6rem; width: 6.6rem; padding: 0.5rem; } .hero__wyp .stamp b { font-size: 0.86rem; } .hero__wyp .stamp span { font-size: 0.6rem; } }
+  .pas__film { height: clamp(18rem, 62vh, 38rem); }
 
   /* ---------- menu ---------- */
   .menu__filtry { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.4rem 0 2.8rem; }

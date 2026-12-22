@@ -2,6 +2,7 @@
 // Ogrodowa 3 — strona główna (PL: /restauracja/, EN: /restauracja/en/).
 import Restauracja from '../../layouts/Restauracja.astro';
 import Foto from '../../components/Foto.astro';
+import Film from '../../components/Film.astro';
 import GoogleReviews from '../../components/rest/GoogleReviews.astro';
 import MapaRest from '../../components/rest/MapaRest.astro';
 import { restauracja as bizPl, inLang } from '../../data/firmy.js';
@@ -22,7 +23,7 @@ const paskoweFoto = galeria.slice(0, 8);
 const t = en ? {
   title: 'Ogrodowa 3 · Seasonal cooking and natural wines, Wołomin',
   desc: 'An intimate restaurant in Wołomin, near Warsaw. A seasonal menu, natural wines and tasting dinners. Book a candlelit table for the evening.',
-  heroAlt: 'The Ogrodowa 3 dining room in the evening, candles and fireplace',
+  heroAlt: 'The Ogrodowa 3 chef seasons a dish over the pan',
   kicker: 'Seasonal cooking · Natural wines · Wołomin',
   h1: ['An evening, candlelight', 'and wine you remember'],
   lede: 'We cook with produce from within forty kilometres and write the menu with the seasons. Just over a dozen tables and one evening to really slow down.',
@@ -32,7 +33,7 @@ const t = en ? {
   pickKicker: 'From the menu', pickH2: 'What is worth coming for', fullMenu: 'Full menu →',
   signature: 'Signature', veg: 'Veg',
   pickNote: 'Prices in PLN. We can prepare a vegetarian version of most dishes if you mention it when booking.',
-  chefAlt: 'The Ogrodowa 3 head chef at the pass', chefCap: 'The pass, 19:00',
+  chefAlt: 'Plates going out over the pass', chefCap: 'The pass, 19:00',
   kitchenKicker: 'Kitchen', kitchenH2: ['Suppliers from within', 'forty kilometres'],
   kitchenLede: 'Vegetables from a farm in Kobyłka, bread from the bakery on Legionów Street, fish twice a week. If a supplier does not have something, it is not on the menu that day.',
   facts: ['seats in the dining room', 'km · delivery radius', 'menus a year'],
@@ -50,7 +51,7 @@ const t = en ? {
 } : {
   title: 'Ogrodowa 3 · Kuchnia sezonowa i wina naturalne, Wołomin',
   desc: 'Kameralna restauracja w Wołominie. Karta sezonowa, wina naturalne, kolacje degustacyjne. Rezerwuj stolik wieczorem przy świecach.',
-  heroAlt: 'Sala restauracji Ogrodowa 3 wieczorem, świece i kominek',
+  heroAlt: 'Szef kuchni Ogrodowej 3 doprawia danie na patelni',
   kicker: 'Kuchnia sezonowa · Wina naturalne · Wołomin',
   h1: ['Wieczór, świece', 'i wino, które pamiętasz'],
   lede: 'Gotujemy z produktów z promienia czterdziestu kilometrów, a kartę piszemy wraz z sezonem. Kilkanaście stolików i jeden wieczór, żeby naprawdę zwolnić.',
@@ -60,7 +61,7 @@ const t = en ? {
   pickKicker: 'Wybór z karty', pickH2: 'To, po co warto przyjść', fullMenu: 'Pełna karta →',
   signature: 'Sygnatura', veg: 'Wege',
   pickNote: 'Ceny w złotych. Wersję wegetariańską większości dań przygotujemy, jeśli wspomnisz o tym przy rezerwacji.',
-  chefAlt: 'Szef kuchni Ogrodowej 3 przy wydawce', chefCap: 'Wydawka, godzina 19:00',
+  chefAlt: 'Talerze na wydawce', chefCap: 'Wydawka, godzina 19:00',
   kitchenKicker: 'Kuchnia', kitchenH2: ['Dostawcy z promienia', 'czterdziestu kilometrów'],
   kitchenLede: 'Warzywa z gospodarstwa w Kobyłce, pieczywo z piekarni na Legionów, ryby dwa razy w tygodniu. Kiedy czegoś nie ma u dostawcy, tego dnia nie ma tego w karcie.',
   facts: ['miejsca na sali', 'km · promień dostaw', 'karty w roku'],
@@ -81,13 +82,10 @@ const t = en ? {
 
   <!-- ===================== HERO ===================== -->
   <section class="hero">
-    <div class="hero__bg">
-      <Foto src="restauracja/hero-sala.webp" alt={t.heroAlt} ratio="16/9" label="Sala wieczorem" eager={true} />
-    </div>
+    <Film name="restauracja" lang={lang} alt={t.heroAlt} class="hero__bg" />
     <div class="hero__veil"></div>
     <div class="wrap hero__in">
-      <p class="hero__kicker">{t.kicker}</p>
-      <h1>{t.h1[0]}<br /><em>{t.h1[1]}</em></h1>
+      <h1>{t.h1[0]}{" "}<em>{t.h1[1]}</em></h1>
       <p class="hero__lede">{t.lede}</p>
       <div class="hero__cta">
         <a class="btn btn--gold" href={`${root}/rezerwacja/`}>{t.book}</a>
@@ -95,13 +93,11 @@ const t = en ? {
       </div>
       <p class="hero__status" id="status" aria-live="polite" data-s={JSON.stringify(t.s)}></p>
     </div>
-    <span class="hero__scroll">{t.scroll}</span>
   </section>
 
   <!-- ===================== INTRO / FILOZOFIA ===================== -->
   <section class="band band--tight">
     <div class="wrap--w center reveal">
-      <p class="eyebrow eyebrow--center">Ogrodowa 3</p>
       <p class="h3" style="font-family:var(--serif);line-height:1.3;max-width:22ch;margin-inline:auto">{t.introP}</p>
       <p class="lede" style="margin-inline:auto;text-align:center">{t.introLede}</p>
     </div>
@@ -112,7 +108,6 @@ const t = en ? {
     <div class="wrap">
       <div class="menu-head reveal">
         <div>
-          <p class="eyebrow">{t.pickKicker}</p>
           <h2 class="h2">{t.pickH2}</h2>
         </div>
         <a class="btn btn--outline" href={`${root}/menu/`}>{t.fullMenu}</a>
@@ -145,11 +140,10 @@ const t = en ? {
   <section class="band">
     <div class="wrap split split--wide-r">
       <div class="split__media figure reveal">
-        <Foto src="restauracja/szef-kuchni.webp" alt={t.chefAlt} ratio="3/2" label="Szef kuchni" />
+        <Film name="restauracja-talerz" lang={lang} lazy alt={t.chefAlt} class="wydawka" />
         <span class="figure__cap">{t.chefCap}</span>
       </div>
       <div class="reveal">
-        <p class="eyebrow">{t.kitchenKicker}</p>
         <h2 class="h2">{t.kitchenH2[0]}<br />{t.kitchenH2[1]}</h2>
         <p class="lede">{t.kitchenLede}</p>
         <dl class="facts">
@@ -166,7 +160,6 @@ const t = en ? {
   <section class="band band--zielen">
     <div class="wrap split split--wide-l">
       <div class="reveal">
-        <p class="eyebrow">{t.wineKicker}</p>
         <h2 class="h2">{t.wineH2[0]}<br />{t.wineH2[1]}</h2>
         <p class="lede">{t.wineLede}</p>
         <a class="btn btn--outline mt-m" href={`${root}/wina/`}>{t.wineList}</a>
@@ -182,7 +175,6 @@ const t = en ? {
     <div class="wrap">
       <div class="menu-head reveal">
         <div>
-          <p class="eyebrow">{t.evKicker}</p>
           <h2 class="h2">{t.evH2}</h2>
         </div>
         <a class="btn btn--outline" href={`${root}/wydarzenia/`}>{t.allEv}</a>
@@ -204,7 +196,6 @@ const t = en ? {
   <section class="band band--tight">
     <div class="wrap strip-head reveal">
       <div>
-        <p class="eyebrow">{t.stripKicker}</p>
         <h2 class="h2">{t.stripH2}</h2>
       </div>
       <div class="strip-arrows">
@@ -228,7 +219,6 @@ const t = en ? {
   <section class="band band--krem">
     <div class="wrap">
       <div class="center reveal" style="margin-bottom:2.5rem">
-        <p class="eyebrow eyebrow--center">{t.revKicker}</p>
         <h2 class="h2">{t.revH2}</h2>
       </div>
       <GoogleReviews limit={3} cols3={true} lang={lang} />
@@ -242,7 +232,6 @@ const t = en ? {
   <section class="band">
     <div class="wrap rez-grid">
       <div class="reveal">
-        <p class="eyebrow">{t.rezKicker}</p>
         <h2 class="h2">{t.rezH2[0]}<br />{t.rezH2[1]}</h2>
         <p class="lede">{t.rezLede}</p>
         <a class="btn btn--gold mt-m" href={`tel:${tel}`}>{biz.phone}</a>

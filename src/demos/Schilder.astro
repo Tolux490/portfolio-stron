@@ -20,6 +20,7 @@ const T = {
     desc: 'Binnen- en buitenschilderwerk in Maastricht en Heuvelland. Vaste prijs vooraf, 2 jaar garantie. Bereken direct een prijsindicatie.',
     nav: ['Diensten', 'Prijs berekenen', 'Projecten', 'Werkwijze'], quote: 'Gratis offerte', calcBtn: 'Bereken je prijs',
     kicker: 'Schildersbedrijf · Maastricht & Heuvelland',
+    roomAlt: 'Woonkamer met een geschilderde muur, leren bank en ingelijste foto’s', roomH: 'Kies een kleur voor de muur', roomTake: 'Offerte in deze kleur', roomPre: 'Kleur',
     h1: 'Schilders die klaar zijn op de dag die ze beloven.',
     lede: 'Binnen- en buitenschilderwerk met een vaste prijs vooraf. We plakken alles af, werken netjes en laten je huis schoner achter dan we het vonden.',
     rating: 'We werken met Sikkens en Sigma · start meestal binnen 3 tot 6 weken', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
@@ -54,6 +55,7 @@ const T = {
     desc: 'Interior and exterior painting in Maastricht and the Heuvelland. Fixed price upfront, 2-year guarantee. Get an instant price estimate.',
     nav: ['Services', 'Price estimate', 'Projects', 'How we work'], quote: 'Free quote', calcBtn: 'Estimate your price',
     kicker: 'Painters · Maastricht & Heuvelland',
+    roomAlt: 'Living room with a painted wall, a leather sofa and framed photos', roomH: 'Pick a colour for the wall', roomTake: 'Quote in this colour', roomPre: 'Colour',
     h1: 'Painters who finish on the day they promised.',
     lede: 'Interior and exterior painting at a fixed price agreed upfront. We cover everything, work tidily and leave your home cleaner than we found it.',
     rating: 'We use Sikkens and Sigma paints · work usually starts within 3 to 6 weeks', rNote: 'Sample comments for this concept site, not real clients.',
@@ -88,6 +90,7 @@ const T = {
     desc: 'Malowanie wnętrz i elewacji w Maastricht i Heuvelland. Stała cena z góry, 2 lata gwarancji. Sprawdź od razu orientacyjny koszt.',
     nav: ['Usługi', 'Ile to kosztuje?', 'Realizacje', 'Jak pracujemy'], quote: 'Bezpłatna wycena', calcBtn: 'Oblicz koszt',
     kicker: 'Firma malarska · Maastricht i Heuvelland',
+    roomAlt: 'Salon z pomalowaną ścianą, skórzaną sofą i zdjęciami w ramkach', roomH: 'Wybierz kolor ściany', roomTake: 'Wycena w tym kolorze', roomPre: 'Kolor',
     h1: 'Malarze, którzy kończą w dniu, który obiecali.',
     lede: 'Malowanie wnętrz i elewacji za cenę ustaloną z góry. Wszystko zabezpieczamy, pracujemy czysto i zostawiamy dom w lepszym stanie, niż go zastaliśmy.',
     rating: 'Pracujemy na farbach Sikkens i Sigma · start zwykle w ciągu 3–6 tygodni', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
@@ -119,7 +122,7 @@ const T = {
   },
 };
 const t = T[lang];
-const cfg = { lang, rates: RATES, t: { m2: t.m2, pcs: t.pcs, walls: t.walls, ceilings: t.ceilings, doors: t.doors, frames: t.frames, facade: t.facade, dark: t.dark, prefix: t.calcPrefix } };
+const cfg = { lang, rates: RATES, t: { m2: t.m2, pcs: t.pcs, walls: t.walls, ceilings: t.ceilings, doors: t.doors, frames: t.frames, facade: t.facade, dark: t.dark, roomPre: t.roomPre, prefix: t.calcPrefix } };
 const range = (name, label, min, max, val, unit) => ({ name, label, min, max, val, unit });
 const IN = [range('walls', t.walls, 0, 300, 80, t.m2), range('ceilings', t.ceilings, 0, 150, 30, t.m2), range('doors', t.doors, 0, 20, 2, t.pcs)];
 const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facade, 0, 250, 0, t.m2)];
@@ -162,27 +165,35 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     <main id="top">
       <section class="hero">
         <div class="hero__txt">
-          <p class="kicker">{t.kicker}</p>
           <h1>{t.h1}</h1>
-          <p class="lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--green" href="#prijs">{t.calcBtn}</a>
-            <a class="btn btn--line" href="#offerte">{t.quote}</a>
+          <div>
+            <p class="lede">{t.lede}</p>
+            <div class="hero__cta">
+              <a class="btn btn--green" href="#prijs">{t.calcBtn}</a>
+              <a class="btn btn--line" href="#offerte">{t.quote}</a>
+            </div>
           </div>
-          <p class="rating">{t.rating}</p>
         </div>
-        <div class="hero__img">
-          <img src={img('woonkamer.webp')} alt="" fetchpriority="high" />
-          <div class="chips" aria-hidden="true">{CHIPS.slice(2, 6).map(([c, n]) => <div class="chip" style={`--c:${c}`}><span>{n}</span></div>)}</div>
+        <div class="room" data-room style={`--wall:${CHIPS[3][0]}`}>
+          <div class="room__pic">
+            <img src={img('kamer.webp')} alt={t.roomAlt} width="1800" height="1013" fetchpriority="high" />
+            <i class="room__wall" style={`--m:url(${img('kamer-masker.webp')})`} aria-hidden="true"></i>
+            <img src={img('kamer-licht.webp')} alt="" width="1800" height="1013" />
+          </div>
+          <div class="room__bar">
+            <p class="room__h">{t.roomH}</p>
+            <div class="room__sw" role="radiogroup" aria-label={t.roomH}>
+              {CHIPS.map(([c, n], i) => <button type="button" role="radio" aria-checked={i === 3 ? 'true' : 'false'} data-wall={c} data-name={n} style={`--c:${c}`}><i></i><span>{n}</span></button>)}
+            </div>
+            <a class="btn btn--ochre" href="#offerte" data-take-color>{t.roomTake}</a>
+          </div>
         </div>
+        <p class="room__note">{t.kP} {t.rating}</p>
       </section>
-
-      <ul class="usp">{t.usp.map((u) => <li>✓ {u}</li>)}</ul>
 
       <section class="sec sec--calc" id="prijs">
         <div class="wrap calc">
           <div>
-            <p class="lab">{t.cLab}</p>
             <h2 class="h2">{t.cH}</h2>
             <p class="lede">{t.cLede}</p>
             <img class="calc__img" src={img('roller.webp')} alt="" loading="lazy" />
@@ -213,7 +224,6 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
 
       <section class="sec" id="diensten">
         <div class="wrap">
-          <p class="lab rv">{t.sLab}</p>
           <h2 class="h2 rv">{t.sH}</h2>
           <div class="svc">
             {t.services.map(([f, h, p]) => <article class="rv"><img src={img(f)} alt="" loading="lazy" /><h3>{h}</h3><p>{p}</p></article>)}
@@ -221,20 +231,8 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
         </div>
       </section>
 
-      <section class="sec sec--kleur">
-        <div class="wrap kleur">
-          <div>
-            <p class="lab">{t.kLab}</p>
-            <h2 class="h2">{t.kH}</h2>
-            <p class="lede">{t.kP}</p>
-          </div>
-          <div class="fan">{CHIPS.map(([c, n], i) => <div class="fan__c rv" style={`--c:${c};--i:${i}`}><span>{n}</span><small>{c.toUpperCase()}</small></div>)}</div>
-        </div>
-      </section>
-
       <section class="sec" id="projecten">
         <div class="wrap">
-          <p class="lab rv">{t.pLab}</p>
           <h2 class="h2 rv">{t.pH}</h2>
         </div>
         <div class="proj" tabindex="0">
@@ -244,7 +242,6 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
 
       <section class="sec sec--how" id="werkwijze">
         <div class="wrap">
-          <p class="lab rv">{t.wLab}</p>
           <h2 class="h2 rv">{t.wH}</h2>
           <ol class="how">{t.how.map(([h, p], i) => <li class="rv"><span>{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
         </div>
@@ -252,7 +249,6 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
 
       <section class="sec">
         <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
           <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
           <p class="rnote">{t.rNote}</p>
@@ -262,7 +258,6 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
       <section class="sec sec--offer" id="offerte">
         <div class="wrap offer">
           <div>
-            <p class="lab">{t.oLab}</p>
             <h2 class="h2">{t.oH}</h2>
             <p class="lede">{t.oP}</p>
             <p class="offer__tel"><a href={`tel:${tel}`}><Fragment set:html={PHONE} />043 000 00 00</a></p>
@@ -328,23 +323,42 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 900px) { .hd__nav { display: flex; } }
 
-  .hero { display: grid; gap: 2.4rem; align-items: center; padding: clamp(2.4rem, 6vw, 5rem) clamp(1.2rem, 4vw, 3rem); max-width: 84rem; margin-inline: auto; }
-  @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1fr; } }
-  .hero > * { min-width: 0; }
-  .kicker { font: 600 0.78rem/1 var(--ff); letter-spacing: 0.14em; text-transform: uppercase; color: #9a6c12; margin-bottom: 1.2rem; }
-  .hero h1 { font: 700 clamp(2.3rem, 5.6vw, 4.4rem)/1.04 var(--ff-d); letter-spacing: -0.045em; text-wrap: balance; }
+  .hero { display: grid; padding-top: clamp(1.4rem, 2.4vw, 2rem); }
+  .hero__txt { display: contents; }
+  .hero__txt > * { width: min(100% - 2.4rem, 84rem); margin-inline: auto; }
+  .hero h1 { margin-bottom: 1.4rem; }
+  .hero__txt > div { order: 2; margin-block: 1.6rem 0; }
+  .room__note { order: 3; }
+  .hero__cta { margin-top: 1.2rem; }
+  @media (min-width: 960px) {
+    .hero__txt { display: grid; order: 0; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4rem; align-items: end; width: min(100% - 2.4rem, 74rem); margin: 0 auto 1.6rem; }
+    .hero__txt > * { width: auto; margin: 0 !important; }
+    .hero__txt .lede { margin-top: 0; font-size: 1rem; }
+  }
+  .room { position: relative; }
+  .room__pic { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+  .room__pic img, .room__wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 40%; }
+  .room__wall { background: var(--wall); transition: background-color 0.25s ease; -webkit-mask: var(--m) 42% 40% / cover no-repeat; mask: var(--m) 42% 40% / cover no-repeat; }
+  .room__bar { display: grid; gap: 1rem; background: var(--paper); padding: 1.2rem; }
+  .room__h { font: 600 1.15rem/1.2 var(--ff-d); }
+  .room__sw { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem 0.4rem; }
+  .room__sw button { display: grid; justify-items: center; gap: 0.35rem; border: 0; background: none; padding: 0; cursor: pointer; color: var(--mut); font: 500 0.76rem/1.2 var(--ff); }
+  .room__sw i { width: 48px; height: 48px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+  .room__sw button:hover i { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 3px var(--paper), 0 0 0 5px var(--line); }
+  .room__sw [aria-checked='true'] { color: var(--ink); font-weight: 700; }
+  .room__sw [aria-checked='true'] i { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+  .room__note { width: min(100% - 2.4rem, 74rem); margin: 1.2rem auto 0; padding-bottom: clamp(2.4rem, 5vw, 4rem); color: var(--mut); font-size: 0.95rem; }
+  @media (min-width: 960px) {
+    .room__pic { aspect-ratio: auto; height: max(24rem, min(calc(100svh - 21rem), 44rem)); }
+    .room__bar { position: absolute; left: 50%; bottom: 1.6rem; transform: translateX(-50%); width: min(100% - 3rem, 66rem); grid-template-columns: 9rem 1fr auto; align-items: center; gap: 1.6rem; border-radius: 14px; padding: 1rem 1.2rem; }
+    .room__sw { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .room__sw i { width: 44px; height: 44px; }
+  }
+  .hero h1 { font: 700 clamp(2.3rem, 4.1vw, 3.7rem)/1.04 var(--ff-d); letter-spacing: -0.045em; text-wrap: balance; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; }
   .rating { margin-top: 1.4rem; font-size: 0.9rem; color: var(--mut); }
   .rating span { color: var(--ochre); letter-spacing: 0.08em; }
-  .hero__img { position: relative; }
-  .hero__img img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 22px; }
-  .chips { position: absolute; left: -0.8rem; bottom: -1.2rem; display: flex; gap: 0.45rem; }
-  .chip { width: clamp(4.1rem, 9vw, 5rem); aspect-ratio: 2 / 3; background: #fff; border-radius: 8px; padding: 0.3rem 0.3rem 0; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.45); display: grid; grid-template-rows: 1fr auto; transform: rotate(calc(-6deg + var(--n, 0) * 4deg)); }
-  .chip::before { content: ''; background: var(--c); border-radius: 5px; }
-  .chip:nth-child(2) { --n: 1; } .chip:nth-child(3) { --n: 2; } .chip:nth-child(4) { --n: 3; }
-  .chip span { font: 600 0.58rem/1.6 var(--ff); color: var(--mut); text-align: center; white-space: nowrap; overflow: hidden; }
 
-  .usp { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2rem; padding: 1.3rem 1.2rem; border-block: 1px solid var(--line); background: var(--paper); font: 600 0.92rem var(--ff); color: var(--green); }
 
   .sec { padding: clamp(4.5rem, 9vw, 7rem) 0; }
   .sec--calc { background: var(--green); color: #fff; }
@@ -380,7 +394,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .svc h3 { font: 700 1.15rem/1.2 var(--ff-d); margin: 1rem 0 0.35rem; letter-spacing: -0.02em; }
   .svc p { color: var(--mut); font-size: 0.94rem; }
 
-  .sec--kleur { background: var(--paper); border-block: 1px solid var(--line); }
+
   .kleur { display: grid; gap: 2.4rem; align-items: center; }
   @media (min-width: 940px) { .kleur { grid-template-columns: 0.9fr 1.1fr; } }
   .kleur > * { min-width: 0; }
@@ -492,7 +506,20 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
       ? [`${L.walls} ${val('walls')} ${L.m2}`, `${L.ceilings} ${val('ceilings')} ${L.m2}`, `${L.doors} ${val('doors')} ${L.pcs}`]
       : [`${L.frames} ${val('frames')} ${L.pcs}`, `${L.facade} ${val('facade')} ${L.m2}`];
     if (calc.dark.checked) parts.push(L.dark);
-    $('[data-form]').what.value = `${L.prefix}: ${parts.join(', ')} (€ ${nf.format(lo)} – ${nf.format(hi)})`;
+    const keep = $('[data-form]').what.value.split('\n').find((x) => x.startsWith(`${L.roomPre}:`));
+    $('[data-form]').what.value = (keep ? keep + '\n' : '') + `${L.prefix}: ${parts.join(', ')} (€ ${nf.format(lo)} – ${nf.format(hi)})`;
+  });
+
+  // the wall in the hero takes the colour you tap; the button carries it to the quote
+  let wall = $('[data-wall][aria-checked="true"]');
+  $$('[data-wall]').forEach((b) => b.addEventListener('click', () => {
+    wall = b;
+    $('[data-room]').style.setProperty('--wall', b.dataset.wall);
+    $$('[data-wall]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+  }));
+  $('[data-take-color]').addEventListener('click', () => {
+    const f = $('[data-form]').what, line = `${L.roomPre}: ${wall.dataset.name} (${wall.dataset.wall.toUpperCase()})`;
+    f.value = [line, ...f.value.split('\n').filter((x) => x && !x.startsWith(`${L.roomPre}:`))].join('\n');
   });
 
   // formularz oferty (demo)

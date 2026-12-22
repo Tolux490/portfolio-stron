@@ -1,6 +1,7 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
+import Film from '../components/Film.astro';
 // Kapsalon Kruin (demo): salon fryzjerski w Maastricht (Boschstraatkwartier). NL + EN + PL.
 // Fikcyjna firma: adres, ceny, zespół i opinie są przykładowe. Strony: src/pages/kapsalon/ (+ en/, pl/).
 
@@ -38,6 +39,7 @@ const T = {
     desc: 'Knippen, kleuren en balayage in Maastricht. We knippen op je haartype en laten zien hoe je het thuis stylt. Bereken direct wat je afspraak kost.',
     nav: ['Prijzen', 'Werk', 'Team', 'Afspraak'], book: 'Afspraak maken',
     meta: ['Kapsalon', 'Boschstraatkwartier, Maastricht'],
+    heroAlt: 'Een stylist föhnt lang haar, een collega knipt op de achtergrond', lenH: 'Knippen en föhnen, op lengte',
     h1: 'Haar dat ook goed valt als je het zelf föhnt.',
     lede: 'Een kapsalon in het Boschstraatkwartier. We knippen op je haartype en laten je zien hoe je het thuis in een paar minuten stylt, zonder een plank vol producten.',
     calcBtn: 'Bereken je prijs', rating: 'Kleuren? Altijd eerst een gratis allergietest.', cap: 'Noor aan het föhnen',
@@ -73,7 +75,8 @@ const T = {
     desc: 'Cuts, colour and balayage in Maastricht. We cut for your hair type and show you how to style it at home. See straight away what your appointment costs.',
     nav: ['Prices', 'Work', 'Team', 'Book'], book: 'Book an appointment',
     meta: ['Hair salon', 'Boschstraatkwartier, Maastricht'],
-    h1: 'Hair that still sits right when you blow-dry it yourself.',
+    heroAlt: 'A stylist blow-dries long hair while a colleague cuts in the background', lenH: 'Cut and blow-dry, by hair length',
+    h1: 'Hair that still sits right when you do it yourself.',
     lede: 'A hair salon in Maastricht’s Boschstraatkwartier. We cut for your hair type and show you how to style it at home in a few minutes, without a shelf full of products.',
     calcBtn: 'Work out your price', rating: 'Colouring? Always a free patch test first.', cap: 'Noor at the blow-dry',
     trust: [['3', 'stylists, each with a speciality'], ['2014', 'in the Boschstraatkwartier'], ['48 hours', 'free patch test before your first colour'], ['7 days', 'something not right? We fix it for free']],
@@ -108,6 +111,7 @@ const T = {
     desc: 'Strzyżenie, koloryzacja i balayage w Maastricht. Strzyżemy pod rodzaj włosów i pokazujemy, jak ułożyć je w domu. Sprawdź od razu, ile kosztuje wizyta.',
     nav: ['Cennik', 'Realizacje', 'Zespół', 'Wizyta'], book: 'Umów wizytę',
     meta: ['Salon fryzjerski', 'Boschstraatkwartier, Maastricht'],
+    heroAlt: 'Stylista suszy długie włosy, w tle trwa strzyżenie', lenH: 'Strzyżenie z modelowaniem, według długości',
     h1: 'Fryzura, która dobrze się układa także po suszeniu w domu.',
     lede: 'Salon fryzjerski w dzielnicy Boschstraatkwartier w Maastricht. Strzyżemy pod rodzaj włosów i pokazujemy, jak w kilka minut ułożyć je w domu, bez półki pełnej kosmetyków.',
     calcBtn: 'Oblicz cenę', rating: 'Koloryzacja? Zawsze najpierw darmowy test uczuleniowy.', cap: 'Noor przy suszeniu',
@@ -181,29 +185,21 @@ const cfg = {
 
     <main id="top">
       <section class="hero">
-        <p class="hero__meta">{t.meta.map((m) => <span>{m}</span>)}</p>
-        <div class="hero__grid">
-          <div class="hero__txt">
-            <h1>{t.h1}</h1>
-            <p class="lede">{t.lede}</p>
-            <div class="hero__cta">
-              <a class="btn btn--wine" href="#afspraak">{t.book}</a>
-              <a class="btn btn--line" href="#bereken">{t.calcBtn}</a>
-            </div>
-            <p class="hero__st"><span class="st" data-status></span><span class="hero__rate">{t.rating}</span></p>
-          </div>
-          <div class="hero__pics">
-            <figure class="hero__main"><img src={img('hero.webp')} alt="" fetchpriority="high" /><figcaption>{t.cap}</figcaption></figure>
-            <figure class="hero__inset"><img src={img('wassen.webp')} alt="" /></figure>
-          </div>
+        <Film name="kapsalon" lang={lang} alt={t.heroAlt} class="hero__film" />
+        <div class="hero__txt">
+          <h1>{t.h1}</h1>
+          <p class="lede">{t.lede}</p>
+          <p class="len__h">{t.lenH}</p>
+          <ul class="len">
+            {PRICE.len.map((k, i) => <li><a href="#bereken" data-len={k}><span>{t.lens[k][0]}<small>{t.lens[k][1]}</small></span><b>€{PRICE.job.knip.eur[i]}</b></a></li>)}
+          </ul>
+          <a class="btn btn--wine" href="#afspraak">{t.book}</a>
+          <p class="hero__st"><span class="st" data-status></span></p>
         </div>
       </section>
 
-      <ul class="trust wrap">{t.trust.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
-
       <section class="sec sec--calc" id="bereken">
         <div class="wrap">
-          <p class="lab">{t.cLab}</p>
           <h2 class="h2">{t.cH}</h2>
           <p class="lede">{t.cLede}</p>
           <form class="calc" data-calc>
@@ -242,9 +238,18 @@ const cfg = {
         </div>
       </section>
 
+      <section class="sec" id="team">
+        <div class="wrap team">
+          <figure class="team__pic rv"><img src={img('team.webp')} alt="" loading="lazy" /></figure>
+          <div>
+            <h2 class="h2 rv">{t.tH}</h2>
+            <ol class="team__list">{t.team.map(([n, r, p]) => <li class="rv"><h3>{n}</h3><span>{r}</span><p>{p}</p></li>)}</ol>
+          </div>
+        </div>
+      </section>
+
       <section class="sec" id="prijzen">
         <div class="wrap">
-          <p class="lab rv">{t.pLab}</p>
           <h2 class="h2 rv">{t.pH}</h2>
           <div class="menu">{t.prices.map(([g, rows]) => <div class="menu__g rv"><h3>{g}</h3><dl>{rows.map(([n, p]) => <div><dt>{n}</dt><dd>{p}</dd></div>)}</dl></div>)}</div>
           <p class="menu__note rv">{t.pNote}</p>
@@ -253,26 +258,13 @@ const cfg = {
 
       <section class="sec sec--work" id="werk">
         <div class="wrap">
-          <p class="lab rv">{t.wLab}</p>
           <h2 class="h2 rv">{t.wH}</h2>
         </div>
         <div class="strip" tabindex="0">{t.work.map(([f, n, d]) => <figure class="rv"><img src={img(f)} alt={n} loading="lazy" /><figcaption><b>{n}</b><span>{d}</span></figcaption></figure>)}</div>
       </section>
 
-      <section class="sec" id="team">
-        <div class="wrap team">
-          <figure class="team__pic rv"><img src={img('team.webp')} alt="" loading="lazy" /></figure>
-          <div>
-            <p class="lab rv">{t.tLab}</p>
-            <h2 class="h2 rv">{t.tH}</h2>
-            <ol class="team__list">{t.team.map(([n, r, p]) => <li class="rv"><h3>{n}</h3><span>{r}</span><p>{p}</p></li>)}</ol>
-          </div>
-        </div>
-      </section>
-
       <section class="sec sec--revs">
         <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
           <p class="menu__note rv">{t.rNote}</p>
           <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>“{q}”</p><cite>{w}</cite></blockquote>)}</div>
@@ -282,7 +274,6 @@ const cfg = {
       <section class="sec sec--book" id="afspraak">
         <div class="wrap book">
           <div>
-            <p class="lab">{t.bLab}</p>
             <h2 class="h2">{t.bH}</h2>
             <p class="lede">{t.bLede}</p>
             <div class="info">
@@ -363,36 +354,25 @@ const cfg = {
   @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 940px) { .hd__nav { display: flex; } }
 
-  .hero { padding: clamp(1.6rem, 4vw, 3rem) clamp(1.2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); max-width: 84rem; margin-inline: auto; }
-  .hero__meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font: 500 0.74rem/1.4 var(--ff); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut); padding-bottom: 1rem; border-bottom: 1px solid var(--ink); margin-bottom: clamp(1.8rem, 4vw, 3rem); }
-  .hero__meta span:not(:last-child)::after { content: '·'; margin-left: 1.4rem; color: var(--wine); }
-  /* telefon: trzy krótkie wiersze zamiast kropek wiszących na końcu zawiniętej linii */
-  @media (max-width: 599px) { .hero__meta { flex-direction: column; gap: 0.2rem; } .hero__meta span::after { content: none !important; } }
-  .hero__grid { display: grid; gap: 2.6rem; align-items: center; }
-  @media (min-width: 980px) { .hero__grid { grid-template-columns: 0.95fr 1.05fr; gap: 3.6rem; } }
-  .hero__grid > * { min-width: 0; }
-  .hero h1 { font: 500 clamp(2.5rem, 5.4vw, 4.7rem)/1.03 var(--ff-d); letter-spacing: -0.015em; text-wrap: balance; }
+  .hero { display: grid; }
+  .hero__film { aspect-ratio: 5 / 4; --film-pos: 34% 50%; }
+  .hero__txt { padding: 2rem 1.2rem 3rem; }
+  @media (min-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: min(calc(100svh - 7rem), 54rem); }
+    .hero__film { aspect-ratio: auto; }
+    .hero__txt { align-self: center; padding: 2.4rem clamp(2rem, 5vw, 5.5rem); max-width: 46rem; }
+  }
+  .len__h { font: 500 1.35rem/1.2 var(--ff-d); margin-top: 1.7rem; }
+  .len { list-style: none; margin: 0.6rem 0 1.5rem; border-top: 1px solid var(--ink); }
+  .len a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.62rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: color 0.15s, padding 0.2s; }
+  .len a:hover { color: var(--wine); padding-left: 0.4rem; }
+  .len span { font-weight: 600; } .len small { font-weight: 400; color: var(--mut); margin-left: 0.7rem; font-size: 0.88rem; }
+  .len b { font: 500 1.35rem/1 var(--ff-d); }
+  .hero h1 { font: 500 clamp(2.5rem, min(4.3vw, 8vh), 4.2rem)/1.03 var(--ff-d); letter-spacing: -0.015em; text-wrap: balance; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
   .hero__st { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin-top: 1.8rem; font-size: 0.9rem; }
   .form__note { font-size: 0.84rem; color: var(--mut); }
-  .hero__rate b { color: var(--wine); letter-spacing: 0.08em; font-weight: 400; margin-right: 0.2rem; }
-  .st { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
-  .st i { width: 8px; height: 8px; border-radius: 50%; background: #2f8a55; box-shadow: 0 0 0 4px rgba(47, 138, 85, 0.15); }
-  .st.is-closed i { background: var(--wine); box-shadow: 0 0 0 4px rgba(107, 29, 42, 0.14); }
-  .hero__pics { position: relative; padding: 0 0 clamp(3rem, 8vw, 4.5rem) clamp(2.2rem, 7vw, 5rem); }
-  .hero__main { position: relative; }
-  .hero__main img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 40%; }
-  .hero__main figcaption { position: absolute; right: 0.8rem; bottom: 0.8rem; background: var(--paper); font-size: 0.78rem; padding: 0.4rem 0.7rem; letter-spacing: 0.04em; }
-  .hero__inset { position: absolute; left: 0; bottom: 0; width: clamp(7.5rem, 30%, 13rem); border: clamp(5px, 1vw, 10px) solid var(--bg); }
-  .hero__inset img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
-  .trust { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  @media (min-width: 860px) { .trust { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .trust li { padding: 1.4rem 1rem 1.4rem 0; display: grid; gap: 0.2rem; }
-  .trust li + li { padding-left: 1rem; border-left: 1px solid var(--line); }
-  @media (max-width: 859px) { .trust li:nth-child(3) { border-left: 0; padding-left: 0; } .trust li:nth-child(n + 3) { border-top: 1px solid var(--line); } }
-  .trust b { font: 500 clamp(1.6rem, 3.5vw, 2.2rem)/1 var(--ff-d); }
-  .trust span { font-size: 0.86rem; color: var(--mut); }
 
   .sec { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
   .sec--calc { background: var(--blush); margin-top: clamp(3rem, 7vw, 5rem); }
@@ -460,7 +440,7 @@ const cfg = {
   .team__list { list-style: none; margin-top: 2rem; display: grid; }
   .team__list li { padding: 1.1rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.1rem 1.2rem; }
   .team__list h3 { font: 500 1.5rem/1.2 var(--ff-d); grid-row: span 2; }
-  .team__list span { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wine); font-weight: 600; }
+  .team__list span { font-size: 0.78rem; color: var(--wine); font-weight: 600; font-size: 0.95rem; }
   .team__list p { color: var(--mut); font-size: 0.95rem; }
 
   .sec--revs { background: var(--ink); color: var(--bg); }
@@ -540,6 +520,11 @@ const cfg = {
   };
   calc.addEventListener('change', compute);
   compute();
+  // price by length in the hero: opens the calculator with that length picked
+  $$('[data-len]').forEach((a) => a.addEventListener('click', () => {
+    calc.querySelector(`input[name="len"][value="${a.dataset.len}"]`).checked = true;
+    compute();
+  }));
   const form = $('[data-form]');
   $('[data-take]').addEventListener('click', () => {
     const p = $('[data-pick]');

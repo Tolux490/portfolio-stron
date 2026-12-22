@@ -1,6 +1,7 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
+import Film from '../components/Film.astro';
 // Studio Adem (demo): studio jogi w Maastricht. NL + EN + PL.
 // Fikcyjne studio: adres, ceny, nauczyciele i opinie są przykładowe. Strony: src/pages/yoga/ (+ en/, pl/).
 
@@ -12,6 +13,7 @@ const tel = '+31430000001';
 const telShow = '043 000 00 01';
 // rozkład: [godzina, typ, nauczyciel, minuty, wolne miejsca]; poziom wynika z typu
 const LEVEL = { vinyasa: 'all', lunch: 'all', hathaBeg: 'beg', yin: 'all', pilates: 'all', yinAdem: 'all', power: 'adv', rug: 'beg', hatha: 'all', herstel: 'all' };
+const TEACHERS = { Iris: 'iris.webp', Noor: 'noor.webp', Joris: 'joris.webp', Sanne: 'sanne-2.webp' };
 const WEEK = [
   [['07:00', 'vinyasa', 'Iris', 60, 4], ['12:15', 'lunch', 'Joris', 45, 6], ['19:00', 'hathaBeg', 'Iris', 75, 2]],
   [['09:30', 'yin', 'Noor', 75, 8], ['18:00', 'pilates', 'Sanne', 60, 0], ['20:00', 'yinAdem', 'Noor', 75, 5]],
@@ -35,6 +37,7 @@ const T = {
     title: 'Studio Adem: yoga en pilates in Maastricht',
     desc: 'Yogastudio aan het Bassin in Maastricht. Kleine groepen, lessen voor beginners en gevorderden, yin, vinyasa en pilates. Proefweek voor €19.',
     nav: ['Rooster', 'Prijzen', 'Eerste les', 'Studio'], cta: 'Proefweek €19',
+    heroAlt: 'Een kleine yogales in een lichte studio met uitzicht op het groen', nextH: 'Eerstvolgende lessen',
     h1: 'Yoga voor stijve ruggen en drukke hoofden.',
     lede: 'Kleine groepen van hooguit twaalf mensen in een lichte studio aan het Bassin. Nog nooit yoga gedaan? Dan ben je hier precies goed.',
     seeTable: 'Bekijk het rooster',
@@ -64,6 +67,7 @@ const T = {
     title: 'Studio Adem: yoga and pilates in Maastricht',
     desc: 'A yoga studio by the Bassin in Maastricht. Small groups, classes for beginners and experienced yogis, yin, vinyasa and pilates. Trial week for €19.',
     nav: ['Timetable', 'Prices', 'First class', 'Studio'], cta: 'Trial week €19',
+    heroAlt: 'A small yoga class in a bright studio looking out on greenery', nextH: 'Next classes',
     h1: 'Yoga for stiff backs and busy heads.',
     lede: 'Small groups of twelve people at most, in a bright studio by the Bassin. Never done yoga before? Then you’re in exactly the right place.',
     seeTable: 'See the timetable',
@@ -93,6 +97,7 @@ const T = {
     title: 'Studio Adem: joga i pilates w Maastricht',
     desc: 'Studio jogi nad Bassin w Maastricht. Małe grupy, zajęcia dla początkujących i zaawansowanych, yin, vinyasa i pilates. Tydzień próbny za 19 €.',
     nav: ['Grafik', 'Cennik', 'Pierwsze zajęcia', 'Studio'], cta: 'Tydzień próbny 19 €',
+    heroAlt: 'Mała grupa na jodze w jasnej sali z widokiem na zieleń', nextH: 'Najbliższe zajęcia',
     h1: 'Joga dla sztywnych pleców i zabieganych głów.',
     lede: 'Małe grupy, najwyżej dwanaście osób, w jasnym studio nad Bassin. Joga to dla Ciebie nowość? Właśnie z myślą o takich osobach prowadzimy zajęcia.',
     seeTable: 'Zobacz grafik',
@@ -159,37 +164,17 @@ const cfg = {
 
     <main id="top">
       <section class="hero">
-        <img class="hero__img" src={img('zit.webp')} alt="" fetchpriority="high" />
+        <Film name="yoga" lang={lang} alt={t.heroAlt} class="hero__film" />
         <div class="hero__in">
-          <h1>{t.h1}</h1>
-          <p class="lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--light" href="#rooster">{t.seeTable}</a>
+          <div>
+            <h1>{t.h1}</h1>
+            <p class="lede">{t.lede}</p>
             <a class="btn btn--clay" href="#prijzen">{t.cta}</a>
           </div>
-        </div>
-      </section>
-
-      <ul class="facts">{t.facts.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
-
-      <section class="adem" aria-labelledby="ademH">
-        <div class="wrap adem__in">
-          <div class="adem__txt">
-            <p class="lab">{B.lab}</p>
-            <h2 class="h2" id="ademH">{B.h}</h2>
-            <p class="adem__p">{B.p}</p>
-            <button type="button" class="btn btn--light adem__btn" data-adem-btn data-start={B.start} data-pause={B.pause} data-again={B.opnieuw}>{B.start}</button>
-          </div>
-          <div class="adem__vis" data-adem data-fase={JSON.stringify(B.fase)} data-klaar={B.klaar} data-ronde={B.ronde('{n}')}>
-            <div class="adem__ring adem__ring--3"></div>
-            <div class="adem__ring adem__ring--2"></div>
-            <div class="adem__bol" data-adem-bol></div>
-            <svg class="adem__klok" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" pathLength="1" /><circle class="adem__voort" data-adem-voort cx="100" cy="100" r="96" pathLength="1" /></svg>
-            <div class="adem__label">
-              <p class="adem__fase" data-adem-fase aria-live="polite">{B.fase[0]}</p>
-              <p class="adem__tel" data-adem-tel>4</p>
-              <p class="adem__ronde" data-adem-ronde>{B.ronde(1)}</p>
-            </div>
+          <div class="nxt">
+            <p class="nxt__h">{t.nextH}</p>
+            <ul data-next aria-live="polite"></ul>
+            <a class="nxt__all" href="#rooster">{t.seeTable}</a>
           </div>
         </div>
       </section>
@@ -198,7 +183,6 @@ const cfg = {
         <div class="wrap">
           <div class="sched__head">
             <div>
-              <p class="lab">{t.sLab}</p>
               <h2 class="h2">{t.sH}</h2>
               <p class="lede">{t.sLede}</p>
             </div>
@@ -227,21 +211,10 @@ const cfg = {
         </div>
       </section>
 
-      <section class="sec sec--sand" id="prijzen">
-        <div class="wrap">
-          <p class="lab rv">{t.pLab}</p>
-          <h2 class="h2 rv">{t.pH}</h2>
-          <div class="prices">
-            {t.prices.map(([n, p, d, hi]) => <article class={`rv${hi ? ' is-hi' : ''}`}><h3>{n}</h3><b>{p}</b><p>{d}</p></article>)}
-          </div>
-        </div>
-      </section>
-
       <section class="sec" id="eerste-les">
         <div class="wrap first">
-          <img class="first__img rv" src={img('hero.webp')} alt="" loading="lazy" />
+          <img class="first__img rv" src={img('docent.webp')} alt="" loading="lazy" />
           <div>
-            <p class="lab rv">{t.fLab}</p>
             <h2 class="h2 rv">{t.fH}</h2>
             <ol class="first__list">{t.first.map(([h, p]) => <li class="rv"><h3>{h}</h3><p>{p}</p></li>)}</ol>
           </div>
@@ -250,23 +223,46 @@ const cfg = {
 
       <section class="sec sec--dark">
         <div class="wrap">
-          <p class="lab">{t.tLab}</p>
           <h2 class="h2">{t.tH}</h2>
           <div class="teach">
-            {t.teachers.map(([n, s, d]) => <article><p class="teach__n">{n}</p><p class="teach__s">{s}</p><p>{d}</p></article>)}
+            {t.teachers.map(([n, s, d]) => <article><img src={img(TEACHERS[n])} alt={n} width="700" height="860" loading="lazy" /><p class="teach__n">{n}</p><p class="teach__s">{s}</p><p>{d}</p></article>)}
           </div>
         </div>
       </section>
 
-      <section class="pics" aria-hidden="true">
-        <img src={img('les.webp')} alt="" loading="lazy" />
-        <img src={img('hond.webp')} alt="" loading="lazy" />
-        <img src={img('staand.webp')} alt="" loading="lazy" />
+      <section class="adem" aria-labelledby="ademH">
+        <div class="wrap adem__in">
+          <div class="adem__txt">
+            <p class="lab">{B.lab}</p>
+            <h2 class="h2" id="ademH">{B.h}</h2>
+            <p class="adem__p">{B.p}</p>
+            <button type="button" class="btn btn--light adem__btn" data-adem-btn data-start={B.start} data-pause={B.pause} data-again={B.opnieuw}>{B.start}</button>
+          </div>
+          <div class="adem__vis" data-adem data-fase={JSON.stringify(B.fase)} data-klaar={B.klaar} data-ronde={B.ronde('{n}')}>
+            <div class="adem__ring adem__ring--3"></div>
+            <div class="adem__ring adem__ring--2"></div>
+            <div class="adem__bol" data-adem-bol></div>
+            <svg class="adem__klok" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" pathLength="1" /><circle class="adem__voort" data-adem-voort cx="100" cy="100" r="96" pathLength="1" /></svg>
+            <div class="adem__label">
+              <p class="adem__fase" data-adem-fase aria-live="polite">{B.fase[0]}</p>
+              <p class="adem__tel" data-adem-tel>4</p>
+              <p class="adem__ronde" data-adem-ronde>{B.ronde(1)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--sand" id="prijzen">
+        <div class="wrap">
+          <h2 class="h2 rv">{t.pH}</h2>
+          <div class="prices">
+            {t.prices.map(([n, p, d, hi]) => <article class={`rv${hi ? ' is-hi' : ''}`}><h3>{n}</h3><b>{p}</b><p>{d}</p></article>)}
+          </div>
+        </div>
       </section>
 
       <section class="sec">
         <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
           <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
           <p class="rnote">{t.rNote}</p>
@@ -276,7 +272,6 @@ const cfg = {
       <section class="sec sec--sand" id="studio">
         <div class="wrap visit">
           <div>
-            <p class="lab">{t.vLab}</p>
             <h2 class="h2">{t.vH}</h2>
           </div>
           <div class="visit__info">
@@ -331,20 +326,20 @@ const cfg = {
   @media (min-width: 560px) { .hd__logo small { display: inline; } }
   @media (min-width: 940px) { .hd__nav { display: flex; } }
 
-  .hero { position: relative; min-height: min(100svh, 56rem); display: grid; place-items: center; text-align: center; padding: 7rem clamp(1.2rem, 4vw, 3rem) 4rem; color: var(--ink); isolation: isolate; overflow: hidden; }
-  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(246, 241, 233, 0.9), rgba(246, 241, 233, 0.72) 55%, rgba(246, 241, 233, 0.35)); }
-  .hero__in { max-width: 52rem; display: grid; justify-items: center; }
-  .hero h1 { font: 400 clamp(2.4rem, 6.6vw, 5.2rem)/1.06 var(--ff-d); letter-spacing: -0.01em; text-wrap: balance; }
+  .hero__film { height: min(56svh, 34rem); --film-pos: 50% 62%; }
+  .hero__in { width: min(100% - 2.4rem, 78rem); margin-inline: auto; display: grid; gap: 2.2rem; padding: 2rem 0 clamp(3rem, 6vw, 5rem); }
+  .hero .btn { margin-top: 1.6rem; }
+  @media (min-width: 940px) { .hero__in { grid-template-columns: minmax(0, 1fr) 27rem; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; padding-top: 2.6rem; } .nxt { margin-top: -8.5rem; position: relative; z-index: 5; } }
+  .nxt { background: #fffdf9; border-radius: 22px; padding: 1.4rem 1.5rem 1rem; box-shadow: 0 30px 60px -40px rgba(40, 36, 28, 0.55); }
+  .nxt__h { font: 400 1.6rem/1.1 var(--ff-d); margin-bottom: 0.7rem; }
+  .nxt ul { list-style: none; }
+  .nxt button { width: 100%; display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; text-align: left; padding: 0.85rem 0; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; cursor: pointer; }
+  .nxt button:hover i { text-decoration: underline; text-underline-offset: 4px; }
+  .nxt b { font: 400 1.25rem/1 var(--ff-d); } .nxt i { font-style: normal; font-weight: 700; display: block; line-height: 1.3; } .nxt small { color: var(--mut); font-size: 0.86rem; } .nxt em { font-style: normal; font-size: 0.86rem; color: var(--clay); font-weight: 700; }
+  .nxt__all { display: block; padding: 0.9rem 0 0.4rem; border-top: 1px solid var(--line); font-weight: 700; font-size: 0.95rem; }
+  .hero h1 { font: 400 clamp(2.3rem, 4.6vw, 4.1rem)/1.06 var(--ff-d); letter-spacing: -0.01em; text-wrap: balance; }
   .hero .lede { color: var(--mut); margin-top: 1.4rem; font-size: clamp(1rem, 1.6vw, 1.15rem); }
   .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 2rem; }
-  @media (min-width: 900px) {
-    .hero { place-items: center start; text-align: left; padding-left: clamp(3rem, 7vw, 8rem); }
-    .hero__in { justify-items: start; max-width: 40rem; }
-    .hero__cta { justify-content: flex-start; }
-    .hero::after { background: linear-gradient(90deg, rgba(246, 241, 233, 0.96) 0%, rgba(246, 241, 233, 0.82) 42%, rgba(246, 241, 233, 0) 72%); }
-    .hero__img { object-position: 80% 40%; }
-  }
 
   .facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 72rem; margin: 0 auto; border-bottom: 1px solid var(--line); }
   .facts li { padding: 1.4rem clamp(0.8rem, 3vw, 2rem); display: grid; gap: 0.2rem; text-align: center; }
@@ -421,12 +416,12 @@ const cfg = {
 
   .sec--dark { background: var(--olive); color: var(--paper); }
   .sec--dark .lab { color: #e2b89f; }
-  .teach { display: grid; gap: 1px; margin-top: 2.6rem; background: rgba(248, 244, 238, 0.18); border: 1px solid rgba(248, 244, 238, 0.18); border-radius: 22px; overflow: hidden; }
-  @media (min-width: 760px) { .teach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .teach { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .teach article { background: var(--olive); padding: 1.6rem; display: grid; gap: 0.4rem; align-content: start; }
+  .teach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.2rem; margin-top: 2.6rem; }
+  @media (min-width: 1000px) { .teach { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; } .teach article:nth-child(even) { margin-top: 3.5rem; } }
+  .teach article { display: grid; gap: 0.35rem; align-content: start; }
+  .teach img { width: 100%; height: auto; aspect-ratio: 7 / 8.6; object-fit: cover; border-radius: 200px 200px 14px 14px; margin-bottom: 0.9rem; }
   .teach__n { font: 400 1.9rem/1 var(--ff-d); }
-  .teach__s { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #e2b89f; font-weight: 700; margin-bottom: 0.4rem; }
+  .teach__s { font-size: 0.92rem; line-height: 1.35; color: #e2b89f; font-weight: 700; margin-bottom: 0.4rem; }
   .teach article p:last-child { color: #d9dccf; font-size: 0.94rem; }
 
   .pics { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr; gap: 0.6rem; padding: 0.6rem; }
@@ -548,6 +543,27 @@ const cfg = {
     $('[data-done]').hidden = false;
   });
   render();
+
+  // hero: the next three classes with a place left, straight into the booking form
+  const { min: nowMin } = localNow();
+  const soon = [];
+  for (let k = 0; k < 7 && soon.length < 3; k++) {
+    const d = (today + k) % 7;
+    cfg.week[d].forEach((c) => {
+      const [h, m] = c.time.split(':').map(Number);
+      if (soon.length < 3 && c.spots && (k > 0 || h * 60 + m > nowMin + 60)) soon.push([k, d, c]);
+    });
+  }
+  $('[data-next]').replaceChildren(...soon.map(([k, d, c]) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button"><b></b><span><i></i><small></small></span><em></em></button>`;
+    li.querySelector('b').textContent = c.time;
+    li.querySelector('i').textContent = c.name;
+    li.querySelector('small').textContent = `${k === 0 ? L.today : L.days[d]} · ${c.who}`;
+    li.querySelector('em').textContent = spotsTxt(c.spots);
+    li.querySelector('button').addEventListener('click', () => { day = d; lvl = 'any'; render(); open(c); });
+    return li;
+  }));
 
   // ---- ademhalingsgids ----
   (() => {

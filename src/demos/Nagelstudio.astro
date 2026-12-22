@@ -1,6 +1,7 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
+import Film from '../components/Film.astro';
 // Studio Glans (demo): nagelstudio w Amsterdamie, NL + EN. Strony: src/pages/nagelstudio/ (NL) i /en/ (EN).
 // Fikcyjna firma: numery, adres i opinie są przykładowe.
 
@@ -24,6 +25,7 @@ const T = {
     desc: 'Gellak, BIAB en nail art in Amsterdam Oud-West. Kies online je kleur en vraag je afspraak aan.',
     nav: ['Behandelingen', 'Kleuren', 'Cadeaubon', 'Contact'], book: 'Afspraak maken',
     kicker: 'Nagelstudio · Amsterdam Oud-West',
+    handAlt: 'Twee handen met gelakte nagels in de gekozen kleur', filmAlt: 'Een stylist vijlt de nagels van een klant', shapeNote: 'De foto toont de amandelvorm.',
     h1: ['Nagels die', 'drie weken', ' mooi blijven.'],
     lede: 'Gellak, BIAB en nail art in een rustige studio. Kies hieronder alvast je kleur, wij doen de rest.',
     pickColor: 'Kies je kleur',
@@ -63,6 +65,7 @@ const T = {
     desc: 'Gel polish, BIAB and nail art in Amsterdam Oud-West. Choose your colour online and request your appointment.',
     nav: ['Treatments', 'Colours', 'Gift card', 'Contact'], book: 'Book now',
     kicker: 'Nail studio · Amsterdam Oud-West',
+    handAlt: 'Two hands with polished nails in the colour you pick', filmAlt: 'A nail technician files a client’s nails', shapeNote: 'The photo shows almond.',
     h1: ['Nails that still look new after', 'three weeks', '.'],
     lede: 'Gel polish, BIAB and nail art in a calm studio. Pick your colour below, we take care of the rest.',
     pickColor: 'Pick your colour',
@@ -102,6 +105,7 @@ const T = {
     desc: 'Hybryda, BIAB i zdobienia w Amsterdamie, dzielnica Oud-West. Wybierz kolor online i poproś o termin.',
     nav: ['Zabiegi', 'Kolory', 'Bon podarunkowy', 'Kontakt'], book: 'Umów wizytę',
     kicker: 'Stylizacja paznokci · Amsterdam Oud-West',
+    handAlt: 'Dwie dłonie z paznokciami w wybranym kolorze', filmAlt: 'Stylistka piłuje paznokcie klientki', shapeNote: 'Na zdjęciu kształt migdał.',
     h1: ['Manicure, który', 'trzy tygodnie', ' wygląda jak nowy.'],
     lede: 'Hybryda, BIAB i zdobienia w spokojnym studiu. Wybierz kolor już teraz, a resztą zajmiemy się my.',
     pickColor: 'Wybierz kolor',
@@ -142,12 +146,6 @@ const ci = { nl: 2, en: 3, pl: 4 }[lang];
 const tabs = Object.keys(t.tabs);
 const allTreat = tabs.flatMap((k) => t.treatments[k].map((x) => x[0]));
 const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci] })), shapes: t.shapes, finishes: t.finishes, none: t.fColorNone, parts: t.parts, msg: { closedDay: t.closedDay, noEvening: t.noEvening, noMorning: t.noMorning, picked: t.picked } };
-// kształty paznokci (viewBox 0 0 60 100): ścieżki dla migdała, kwadratu i koła
-const NAIL = {
-  amandel: 'M30 2 C44 10 52 30 52 52 L52 92 Q52 98 46 98 L14 98 Q8 98 8 92 L8 52 C8 30 16 10 30 2 Z',
-  vierkant: 'M10 6 Q10 2 14 2 L46 2 Q50 2 50 6 L52 92 Q52 98 46 98 L14 98 Q8 98 8 92 Z',
-  rond: 'M30 2 C46 2 52 14 52 30 L52 92 Q52 98 46 98 L14 98 Q8 98 8 92 L8 30 C8 14 14 2 30 2 Z',
-};
 ---
 
 <!doctype html>
@@ -181,31 +179,36 @@ const NAIL = {
     </header>
 
     <main id="top">
-      <section class="hero">
-        <div class="hero__txt">
-          <p class="kicker">{t.kicker}</p>
-          <h1>{t.h1[0]} <span class="mark">{t.h1[1]}</span>{t.h1[2]}</h1>
-          <p class="lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--ink" href="#afspraak">{t.book}</a>
-            <a class="btn btn--soft" href="#kleur">{t.pickColor}</a>
-          </div>
+      <section class="hero" id="kleur">
+        <div class="hand" data-nails data-finish="glans">
+          <img src={img('hand.webp')} alt={t.handAlt} width="1400" height="814" fetchpriority="high" />
+          <i class="hand__c" style={`--m:url(${img('hand-masker.webp')})`} aria-hidden="true"></i>
+          <img class="hand__l" src={img('hand-licht.webp')} alt="" width="1400" height="814" />
         </div>
-        <div class="hero__img">
-          <img src={img('hero.webp')} alt="" fetchpriority="high" />
-          <div class="hero__badge"><b>{t.badge[0]}</b><span>{t.badge[1]}</span></div>
+        <div class="hero__txt">
+          <h1>{t.h1[0]} {t.h1[1]}{t.h1[2]}</h1>
+          <p class="lede">{t.cLede}</p>
+            <div class="sw" role="radiogroup" aria-label={t.cLab}>
+              {cfg.colors.map((c, i) => <button type="button" class="sw__b" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-color={c.id} style={`--c:${c.hex}`}><i aria-hidden="true"></i><span>{c.name}</span></button>)}
+            </div>
+            <div class="seg"><span>{t.shape}</span>{Object.entries(t.shapes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-shape={k}>{v}</button>)}</div>
+            <div class="seg"><span>{t.finish}</span>{Object.entries(t.finishes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-finish={k}>{v}</button>)}</div>
+          <div class="choice">
+            <p><small>{t.yourChoice}</small><b data-choice aria-live="polite"></b></p>
+            <a class="btn btn--ink" href="#afspraak" data-take>{t.bookColor}</a>
+          </div>
         </div>
       </section>
 
       <section class="why">
-        <div class="wrap why__in">
-          {t.why.map(([h, p], i) => <div class="rv"><span class="why__n">0{i + 1}</span><h3>{h}</h3><p>{p}</p></div>)}
+        <Film name="nagels" lang={lang} lazy alt={t.filmAlt} class="why__film" />
+        <div class="why__in">
+          {t.why.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}
         </div>
       </section>
 
       <section class="sec" id="behandelingen">
         <div class="wrap">
-          <p class="lab rv">{t.tLab}</p>
           <h2 class="h2 rv">{t.tH}</h2>
           <div class="tabs rv" role="tablist">
             {tabs.map((k, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={k}>{t.tabs[k]}</button>)}
@@ -220,44 +223,8 @@ const NAIL = {
         </div>
       </section>
 
-      <section class="sec sec--studio" id="kleur">
-        <div class="wrap studio">
-          <div class="studio__ctl">
-            <p class="lab">{t.cLab}</p>
-            <h2 class="h2">{t.cH}</h2>
-            <p class="lede">{t.cLede}</p>
-            <div class="sw" role="radiogroup" aria-label={t.cLab}>
-              {cfg.colors.map((c, i) => <button type="button" class="sw__b" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-color={c.id} style={`--c:${c.hex}`}><i aria-hidden="true"></i><span>{c.name}</span></button>)}
-            </div>
-            <div class="seg"><span>{t.shape}</span>{Object.entries(t.shapes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-shape={k}>{v}</button>)}</div>
-            <div class="seg"><span>{t.finish}</span>{Object.entries(t.finishes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-finish={k}>{v}</button>)}</div>
-          </div>
-          <div class="studio__view">
-            <div class="nails" data-nails data-finish="glans">
-              {[0.82, 1, 1.06, 0.98, 0.78].map((s, i) => (
-                <svg viewBox="0 0 60 100" style={`--s:${s};--r:${[-8, -3, 0, 3, 8][i]}deg`} aria-hidden="true">
-                  <defs>
-                    <linearGradient id={`g${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55" /><stop offset=".35" stop-color="#fff" stop-opacity="0" /></linearGradient>
-                    <linearGradient id={`c${i}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".0" /><stop offset=".45" stop-color="#fff" stop-opacity=".7" /><stop offset=".55" stop-color="#fff" stop-opacity=".1" /><stop offset="1" stop-color="#000" stop-opacity=".25" /></linearGradient>
-                  </defs>
-                  <path class="nail__base" d={NAIL.amandel} />
-                  <path class="nail__chrome" d={NAIL.amandel} fill={`url(#c${i})`} />
-                  <path class="nail__gloss" d={NAIL.amandel} fill={`url(#g${i})`} />
-                </svg>
-              ))}
-            </div>
-            <div class="choice">
-              <span class="choice__dot" data-choice-dot></span>
-              <div><small>{t.yourChoice}</small><b data-choice></b></div>
-              <a class="btn btn--ink" href="#afspraak" data-take>{t.bookColor}</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="sec">
         <div class="wrap">
-          <p class="lab rv">{t.gLab}</p>
           <h2 class="h2 rv">{t.gH}</h2>
           <div class="gal">
             {t.gallery.map(([f, c]) => <figure class="rv"><img src={img(f)} alt={c} loading="lazy" /><figcaption>{c}</figcaption></figure>)}
@@ -269,7 +236,6 @@ const NAIL = {
         <div class="wrap gift__in">
           <div class="gift__card rv" aria-hidden="true"><span>Studio <em>Glans</em></span><b>€50</b><small>cadeaubon</small></div>
           <div class="rv">
-            <p class="lab">{t.giftLab}</p>
             <h2 class="h2">{t.giftH}</h2>
             <p class="lede">{t.giftP}</p>
             <a class="btn btn--ink" href="#afspraak">{t.giftBtn}</a>
@@ -280,10 +246,9 @@ const NAIL = {
       <section class="sec sec--book" id="afspraak">
         <div class="wrap book">
           <div>
-            <p class="lab">{t.bLab}</p>
             <h2 class="h2">{t.bH}</h2>
             <p class="lede">{t.bLede}</p>
-            <img class="book__img" src={img('studio.webp')} alt="" loading="lazy" />
+            <img class="book__img" src={img('vijlen.webp')} alt="" loading="lazy" />
           </div>
           <form class="form" data-form novalidate>
             <p class="form__pick" data-pick hidden></p>
@@ -311,7 +276,6 @@ const NAIL = {
 
       <section class="sec">
         <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
           <h2 class="h2 rv">{t.rH}</h2>
           <p class="muted rv">{t.rNote}</p>
           <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
@@ -321,7 +285,6 @@ const NAIL = {
       <section class="sec sec--visit" id="contact">
         <div class="wrap visit">
           <div>
-            <p class="lab">{t.vLab}</p>
             <h2 class="h2">{t.vH}</h2>
             <p class="addr">Kinkerstraat · 1053 Amsterdam<br /><a href={`tel:${tel}`}>{phone}</a></p>
           </div>
@@ -341,7 +304,7 @@ const NAIL = {
       </div>
     </footer>
     <a class="mbar" href="#afspraak">{t.book}</a>
-    <script type="application/json" id="cfg" set:html={JSON.stringify({ ...cfg, nail: NAIL })} />
+    <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
     <DemoPrivacy lang={lang} biz="Studio Glans" map={false} />
   </body>
 </html>
@@ -376,23 +339,29 @@ const NAIL = {
   @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 880px) { .hd__nav { display: flex; } }
 
-  .hero { display: grid; gap: 2rem; padding: 7rem clamp(1.2rem, 4vw, 3rem) 3rem; max-width: 80rem; margin-inline: auto; align-items: center; }
-  @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 0.95fr; min-height: 100svh; padding-top: 6rem; } }
-  .kicker { font: 600 0.74rem/1 var(--ff-b); letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 1.2rem; }
-  .hero h1 { font: 400 clamp(2.7rem, 7.4vw, 5.6rem)/1.02 var(--ff-d); letter-spacing: -0.03em; text-wrap: balance; }
-  .hero h1 .mark { white-space: nowrap; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15c40-7 92-11 150-9 52 2 96 5 144 1' fill='none' stroke='%23b4566a' stroke-width='5' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") no-repeat 0 92% / 100% 0.32em; padding-bottom: 0.06em; }
+  .hero { position: relative; display: grid; background: #e9e2d2; }
+  .hand { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+  .hand img, .hand__c { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% 60%; }
+  .hand__c { background: var(--c); transition: background-color 0.25s ease; -webkit-mask: var(--m) 12% 60% / cover no-repeat; mask: var(--m) 12% 60% / cover no-repeat; }
+  .hand__l { transition: opacity 0.25s ease; }
+  .hand[data-finish='mat'] .hand__l { opacity: 0.35; }
+  .hand[data-finish='chroom'] .hand__l { filter: contrast(1.3) brightness(1.2) drop-shadow(0 0 0 #fff); }
+  .hand[data-finish='chroom'] .hand__c { background: linear-gradient(115deg, color-mix(in srgb, var(--c) 45%, #fff) 0%, var(--c) 30%, color-mix(in srgb, var(--c) 55%, #fff) 48%, var(--c) 66%, color-mix(in srgb, var(--c) 70%, #000) 100%); background-size: 9% 9%; }
+  .hero__txt { padding: 2rem 1.2rem 2.6rem; background: var(--bg); }
+  .hero .lede { font-size: 1rem; }
+  @media (min-width: 960px) {
+    .hero { min-height: min(calc(100svh - 2.6rem), 56rem); }
+    .hand { position: absolute; inset: 0; aspect-ratio: auto; }
+    .hero__txt { position: relative; justify-self: end; align-self: center; width: min(43vw, 35rem); margin: 6.4rem clamp(1.5rem, 4vw, 4.5rem) 2rem 0; padding: 2rem 2.2rem; border-radius: 26px; }
+  }
+  .hero h1 { font: 400 clamp(2.4rem, min(3.9vw, 7.4vh), 3.7rem)/1.02 var(--ff-d); letter-spacing: -0.03em; text-wrap: balance; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; }
-  .hero__img { position: relative; }
-  .hero__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 24px 24px; }
-  .hero__badge { position: absolute; left: -0.6rem; bottom: 2rem; background: #fff; border-radius: 18px; padding: 0.8rem 1rem; display: flex; gap: 0.7rem; align-items: center; box-shadow: 0 20px 40px -20px rgba(43, 29, 34, 0.35); font-size: 0.72rem; color: var(--mut); line-height: 1.3; }
-  .hero__badge { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-  .hero__badge b { font: 400 1.35rem/1 var(--ff-d); color: var(--ink); }
-  .hero__badge span { color: var(--mut); }
 
   .why { border-block: 1px solid var(--line); background: #fff; }
-  .why__in { display: grid; gap: 1.6rem; padding: 2.6rem 0; }
-  @media (min-width: 800px) { .why__in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .why__n { font: 400 1.4rem/1 var(--ff-d); color: var(--rose); }
+  .why { display: grid; }
+  .why__film { aspect-ratio: 16 / 10; }
+  .why__in { display: grid; gap: 1.8rem; align-content: center; padding: 2.4rem 1.2rem; }
+  @media (min-width: 860px) { .why { grid-template-columns: 1.15fr 1fr; } .why__film { aspect-ratio: auto; min-height: 28rem; } .why__in { padding: 3rem clamp(2rem, 5vw, 5rem); } }
   .why h3 { font: 600 1.02rem/1.3 var(--ff-b); margin: 0.4rem 0 0.3rem; }
   .why p { color: var(--mut); font-size: 0.92rem; }
 
@@ -400,7 +369,7 @@ const NAIL = {
   .tabs { display: inline-flex; gap: 0.3rem; padding: 0.3rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; margin: 2rem 0 1rem; }
   .tabs button { border: 0; background: none; padding: 0.6rem 1.2rem; border-radius: 999px; font: 500 0.9rem var(--ff-b); color: var(--mut); cursor: pointer; }
   .tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); }
-  .treat { list-style: none; max-width: 46rem; }
+  .treat { list-style: none; max-width: 60rem; }
   .treat li { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
   .treat b { display: block; font: 400 1.6rem/1.15 var(--ff-d); }
   .treat div span { color: var(--mut); font-size: 0.86rem; }
@@ -408,35 +377,20 @@ const NAIL = {
   .treat__p { font: 600 1.15rem var(--ff-b); white-space: nowrap; }
 
   .sec--studio { background: var(--bg2); }
-  .studio { display: grid; gap: 2.4rem; align-items: center; }
-  @media (min-width: 920px) { .studio { grid-template-columns: 1fr 1fr; } }
-  .studio > * { min-width: 0; }
-  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); gap: 0.9rem 0.5rem; margin: 1.8rem 0 1.4rem; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); gap: 0.8rem 0.4rem; margin: 1.3rem 0 1rem; }
   .sw__b { display: grid; justify-items: center; gap: 0.4rem; border: 0; background: none; cursor: pointer; padding: 0; color: var(--ink); font: 500 0.72rem/1.2 var(--ff-b); text-align: center; }
   .sw__b i { width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(43, 29, 34, 0.1); transition: transform 0.2s; }
   .sw__b:hover i { transform: scale(1.08); }
-  .sw__b[aria-checked='true'] { box-shadow: 0 0 0 3px var(--bg2), 0 0 0 5px var(--ink); }
+  .sw__b[aria-checked='true'] { font-weight: 700; }
+  .sw__b[aria-checked='true'] i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
   .seg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.7rem; }
   .seg span { width: 5.6rem; font-size: 0.82rem; color: var(--mut); }
   .seg button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 0.5rem 0.95rem; font: 500 0.84rem var(--ff-b); cursor: pointer; color: var(--ink); }
   .seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .studio__view { background: #fff; border-radius: 28px; padding: clamp(1.4rem, 4vw, 2.6rem); box-shadow: 0 30px 60px -40px rgba(43, 29, 34, 0.5); }
-  .nails { display: flex; justify-content: center; align-items: flex-end; gap: clamp(0.4rem, 2vw, 1rem); height: clamp(11rem, 30vw, 15rem); }
-  .nails svg { width: clamp(3rem, 11vw, 5rem); height: auto; transform: scale(var(--s)) rotate(var(--r)); transform-origin: bottom center; overflow: visible; filter: drop-shadow(0 10px 12px rgba(43, 29, 34, 0.18)); }
-  .nail__base { fill: var(--c); transition: fill 0.35s; }
-  .nails[data-finish='mat'] .nail__gloss, .nails:not([data-finish='chroom']) .nail__chrome { display: none; }
-  .nails[data-finish='chroom'] .nail__gloss { opacity: 0.4; }
-  .choice { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 0.9rem; align-items: center; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .choice__dot { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.12); }
-  .form__pick { display: flex; align-items: center; gap: 0.55rem; font-size: 0.88rem; background: var(--bg); border-radius: 12px; padding: 0.7rem 0.9rem; }
-  .form__pick i { width: 1.1rem; height: 1.1rem; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(43, 29, 34, 0.15); }
-  .form__err { color: #a3152a; font-size: 0.88rem; }
-  .form__note { color: var(--mut); font-size: 0.82rem; }
-  .muted { color: var(--mut); }
-  .choice small { display: block; color: var(--mut); font-size: 0.76rem; }
-  .choice b { font: 600 1.1rem var(--ff-b); }
-  .choice .btn { grid-column: 1 / -1; }
-  @media (min-width: 560px) { .choice { grid-template-columns: auto 1fr auto; } .choice .btn { grid-column: auto; } }
+  .seg button { min-height: 40px; }
+  .choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  .choice small { display: block; color: var(--mut); font-size: 0.8rem; }
+  .choice b { font: 600 1.05rem var(--ff-b); }
 
   .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 2.4rem; }
   @media (min-width: 900px) { .gal { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -521,7 +475,6 @@ const NAIL = {
   const paint = () => {
     document.documentElement.style.setProperty('--c', st.color.hex);
     nails.dataset.finish = st.finish;
-    $$('path', nails).forEach((p) => p.setAttribute('d', cfg.nail[st.shape]));
     $('[data-choice]').textContent = `${st.color.name} · ${cfg.shapes[st.shape]} · ${cfg.finishes[st.finish]}`;
   };
   $$('[data-color]').forEach((b) => b.addEventListener('click', () => {
