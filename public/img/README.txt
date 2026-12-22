@@ -32,3 +32,4 @@ Mixkit (Mixkit Stock Video Free License). Pliki w public/film/, numer to identyf
 
 Osoby na zdjęciach to modele, nie pracownicy ani klienci. Na stronie prawdziwego klienta
 wszystkie zdjęcia ludzi trzeba zamienić na jego własne.
+schilder/werk-binnen.webp: kadr z filmu Mixkit 2307 (Mixkit Stock Video Free License)

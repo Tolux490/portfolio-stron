@@ -35,7 +35,7 @@ const T = {
     btwNote: 'Op arbeidsloon voor woningen ouder dan 2 jaar geldt 9% btw. Het exacte bedrag staat in je offerte.',
     takeCalc: 'Vraag offerte aan met deze berekening',
     sLab: 'Diensten', sH: 'Waar we je mee helpen',
-    services: [['groen.webp', 'Binnenschilderwerk', 'Muren, plafonds, trappen en deuren. Latex of krijtverf, strak tot in de hoeken.'], ['gevel.webp', 'Buitenschilderwerk', 'Kozijnen, deuren en gevels. Eerst goed schuren en gronden, dan pas lakken.'], ['woonkamer.webp', 'Kleuradvies', 'Twijfel je tussen twee tinten? We zetten proefvlakken op de muur, gratis bij elke klus.'], ['wit.webp', 'Onderhoudsplan', 'Elke 6 jaar je buitenwerk laten checken, zodat je nooit voor houtrot betaalt.']],
+    services: [['werk-binnen.webp', 'Binnenschilderwerk', 'Muren, plafonds, trappen en deuren. Latex of krijtverf, strak tot in de hoeken.'], ['hero.webp', 'Buitenschilderwerk', 'Kozijnen, deuren en gevels. Eerst goed schuren en gronden, dan pas lakken.'], ['woonkamer.webp', 'Kleuradvies', 'Twijfel je tussen twee tinten? We zetten proefvlakken op de muur, gratis bij elke klus.'], ['wit.webp', 'Onderhoudsplan', 'Elke 6 jaar je buitenwerk laten checken, zodat je nooit voor houtrot betaalt.']],
     kLab: 'Kleuradvies', kH: 'Kleuren die passen bij Limburg',
     kP: 'Onze favorieten voor huizen in Maastricht en het Heuvelland: warm, rustig en mooi bij mergel en baksteen.',
     pLab: 'Projecten', pH: 'Recent opgeleverd',
@@ -70,7 +70,7 @@ const T = {
     btwNote: 'Labour on homes older than 2 years is taxed at 9% VAT in the Netherlands. The exact amount is in your quote.',
     takeCalc: 'Request a quote with this estimate',
     sLab: 'Services', sH: 'What we can do for you',
-    services: [['groen.webp', 'Interior painting', 'Walls, ceilings, stairs and doors. Latex or chalk paint, crisp right into the corners.'], ['gevel.webp', 'Exterior painting', 'Window frames, doors and facades. Sanded and primed properly before the top coat.'], ['woonkamer.webp', 'Colour advice', 'Torn between two shades? We paint sample patches on your wall, free with every job.'], ['wit.webp', 'Maintenance plan', 'A check of your exterior every 6 years, so you never pay for wood rot.']],
+    services: [['werk-binnen.webp', 'Interior painting', 'Walls, ceilings, stairs and doors. Latex or chalk paint, crisp right into the corners.'], ['hero.webp', 'Exterior painting', 'Window frames, doors and facades. Sanded and primed properly before the top coat.'], ['woonkamer.webp', 'Colour advice', 'Torn between two shades? We paint sample patches on your wall, free with every job.'], ['wit.webp', 'Maintenance plan', 'A check of your exterior every 6 years, so you never pay for wood rot.']],
     kLab: 'Colour advice', kH: 'Colours that suit Limburg',
     kP: 'Our favourites for homes in Maastricht and the Heuvelland: warm, calm and lovely next to marl stone and brick.',
     pLab: 'Projects', pH: 'Recently finished',
@@ -105,7 +105,7 @@ const T = {
     btwNote: 'W Holandii robocizna przy domach starszych niż 2 lata ma obniżony VAT 9%. Dokładną kwotę podamy w wycenie.',
     takeCalc: 'Poproś o wycenę z tym szacunkiem',
     sLab: 'Usługi', sH: 'W czym możemy pomóc',
-    services: [['groen.webp', 'Malowanie wnętrz', 'Ściany, sufity, schody i drzwi. Farba lateksowa lub kredowa, równo aż po same narożniki.'], ['gevel.webp', 'Malowanie na zewnątrz', 'Ramy okienne, drzwi i elewacje. Najpierw porządne szlifowanie i podkład, dopiero potem lakier.'], ['woonkamer.webp', 'Doradztwo kolorystyczne', 'Wahasz się między dwoma odcieniami? Malujemy próbki na ścianie, gratis przy każdym zleceniu.'], ['wit.webp', 'Plan konserwacji', 'Przegląd stolarki zewnętrznej co 6 lat, żeby nigdy nie trzeba było płacić za zgniłe drewno.']],
+    services: [['werk-binnen.webp', 'Malowanie wnętrz', 'Ściany, sufity, schody i drzwi. Farba lateksowa lub kredowa, równo aż po same narożniki.'], ['hero.webp', 'Malowanie na zewnątrz', 'Ramy okienne, drzwi i elewacje. Najpierw porządne szlifowanie i podkład, dopiero potem lakier.'], ['woonkamer.webp', 'Doradztwo kolorystyczne', 'Wahasz się między dwoma odcieniami? Malujemy próbki na ścianie, gratis przy każdym zleceniu.'], ['wit.webp', 'Plan konserwacji', 'Przegląd stolarki zewnętrznej co 6 lat, żeby nigdy nie trzeba było płacić za zgniłe drewno.']],
     kLab: 'Doradztwo kolorystyczne', kH: 'Kolory, które pasują do Limburgii',
     kP: 'Nasze ulubione odcienie do domów w Maastricht i Heuvelland: ciepłe, spokojne i ładnie grające z marglem i cegłą.',
     pLab: 'Realizacje', pH: 'Ostatnio oddane',
@@ -146,7 +146,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     <meta property="og:image" content={new URL(img('woonkamer.webp'), Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#1e3d33" />
+    <meta name="theme-color" content="#0f4c52" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -294,28 +294,28 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
 </html>
 
 <style is:global>
-  :root { --bg: #f4f1ea; --paper: #fbfaf6; --ink: #1d2420; --mut: #66706a; --green: #1e3d33; --ochre: #d39b2a; --line: rgba(29, 36, 32, 0.12); --ff-d: 'Sora', system-ui, sans-serif; --ff: 'Figtree', system-ui, sans-serif; }
+  :root { --bg: #ffffff; --paper: #f4f8f8; --ink: #13282b; --mut: #536668; --green: #0f4c52; --ochre: #f0935a; --line: rgba(29, 36, 32, 0.12); --ff-d: 'Sora', system-ui, sans-serif; --ff: 'Figtree', system-ui, sans-serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--ink); font: 400 16.5px/1.6 var(--ff); overflow-x: hidden; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
   .wrap { width: min(100% - 2.4rem, 74rem); margin-inline: auto; }
-  .lab { font: 600 0.74rem/1 var(--ff); letter-spacing: 0.16em; text-transform: uppercase; color: #9a6c12; margin-bottom: 0.9rem; }
+  .lab { font: 600 0.74rem/1 var(--ff); letter-spacing: 0.16em; text-transform: uppercase; color: #a04a16; margin-bottom: 0.9rem; }
   .h2 { font: 700 clamp(2rem, 5vw, 3.4rem)/1.05 var(--ff-d); letter-spacing: -0.03em; max-width: 20ch; }
   .lede { color: var(--mut); max-width: 34rem; margin-top: 1rem; font-size: 1.05rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.35rem; border-radius: 10px; font: 600 0.95rem/1 var(--ff); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background 0.2s, transform 0.2s; }
   .btn:hover { transform: translateY(-1px); }
   .btn--green { background: var(--green); color: #fff; }
-  .btn--ochre { background: var(--ochre); color: #1d1a12; }
+  .btn--ochre { background: var(--ochre); color: #13282b; }
   .btn--line { border-color: var(--green); color: var(--green); }
   .btn--full { width: 100%; }
 
-  .topbar { background: var(--green); color: #dfe8e2; font-size: 0.82rem; display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem clamp(1.2rem, 3vw, 2.4rem); }
+  .topbar { background: var(--green); color: #d6e7e8; font-size: 0.82rem; display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem clamp(1.2rem, 3vw, 2.4rem); }
   .topbar a { color: #fff; text-decoration: none; font-weight: 600; }
-  .hd { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem clamp(1.2rem, 3vw, 2.4rem); background: rgba(244, 241, 234, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .hd { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem clamp(1.2rem, 3vw, 2.4rem); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .hd__logo { display: flex; align-items: center; gap: 0.6rem; font: 700 1.2rem/1 var(--ff-d); text-decoration: none; letter-spacing: -0.02em; }
-  .hd__logo i { width: 1.6rem; height: 1.6rem; border-radius: 6px 6px 6px 1px; background: conic-gradient(from 200deg, var(--ochre), #a9573a, var(--green), var(--ochre)); }
+  .hd__logo i { width: 1.6rem; height: 1.6rem; border-radius: 6px 6px 6px 1px; background: var(--ochre); }
   .hd__logo b, .ft__logo b { color: var(--ochre); }
   .hd__nav { display: none; gap: 1.8rem; font: 500 0.92rem var(--ff); color: var(--mut); }
   .hd__nav a { text-decoration: none; }
@@ -365,7 +365,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .sec { padding: clamp(4.5rem, 9vw, 7rem) 0; }
   .sec--calc { background: var(--green); color: #fff; }
   .sec--calc .lab { color: var(--ochre); }
-  .sec--calc .lede { color: #c7d6cd; }
+  .sec--calc .lede { color: #c4dbdc; }
   .calc { display: grid; gap: 2.4rem; }
   @media (min-width: 940px) { .calc { grid-template-columns: 1fr 1fr; align-items: start; } }
   .calc > * { min-width: 0; }
@@ -406,7 +406,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .fan__c span { display: block; font: 600 0.84rem var(--ff); margin-top: 0.5rem; }
   .fan__c small { color: var(--mut); font-size: 0.72rem; }
 
-  .proj { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2.4rem max(1.2rem, calc((100vw - 74rem) / 2)) 0.6rem; scrollbar-width: thin; }
+  .proj { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(1.2rem, calc((100vw - 74rem) / 2)); padding: 2.4rem max(1.2rem, calc((100vw - 74rem) / 2)) 0.6rem; scrollbar-width: thin; }
   .proj figure { flex: 0 0 auto; width: min(80vw, 24rem); scroll-snap-align: start; }
   .proj img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
   .proj figcaption { margin-top: 0.7rem; }
@@ -431,7 +431,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
 
   .sec--offer { background: var(--green); color: #fff; }
   .sec--offer .lab { color: var(--ochre); }
-  .sec--offer .lede { color: #c7d6cd; }
+  .sec--offer .lede { color: #c4dbdc; }
   .offer { display: grid; gap: 2.4rem; }
   @media (min-width: 940px) { .offer { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
   .offer > * { min-width: 0; }
@@ -445,7 +445,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .f .is-bad { border-color: #c0392b; }
   .f2 { display: grid; gap: 1rem; }
   @media (min-width: 520px) { .f2 { grid-template-columns: 1fr 1fr; } }
-  .done { background: #e7efe9; border-radius: 12px; padding: 1rem 1.1rem; }
+  .done { background: #e3f0f0; border-radius: 12px; padding: 1rem 1.1rem; }
   .done h3 { font: 700 1.05rem var(--ff-d); color: var(--green); }
   .done p { color: var(--mut); font-size: 0.86rem; margin-top: 0.3rem; }
 
@@ -455,7 +455,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .ft a { color: var(--green); font-weight: 600; }
   .mbar { position: fixed; z-index: 70; left: 0.8rem; right: 0.8rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0)); display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.4rem; }
   .mbar a { display: grid; place-items: center; padding: 0.95rem; border-radius: 12px; text-decoration: none; font: 600 0.95rem var(--ff); background: var(--green); color: #fff; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.5); }
-  .mbar__go { background: var(--ochre) !important; color: #1d1a12 !important; }
+  .mbar__go { background: var(--ochre) !important; color: #13282b !important; }
   @media (min-width: 1000px) { .mbar { display: none; } .ft { padding-bottom: 3rem; } }
   @media (max-width: 599px) { .mbar { right: 0.8rem; } }
 
@@ -468,6 +468,19 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .mbar a .ic { margin-right: 0; }
 
   .tabs button { min-height: 44px; }
+
+  .calc__box { background: #fff; }
+  .hd { background: rgba(255, 255, 255, 0.95); }
+  .how li { background: none; border: 0; border-top: 3px solid var(--green); border-radius: 0; padding: 1.2rem 0 0; }
+
+  @media (max-width: 639px) {
+    .svc { gap: 0; margin-top: 1.4rem; }
+    .svc article { display: grid; grid-template-columns: 6.6rem 1fr; column-gap: 1rem; align-content: center; padding: 1rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+    .svc img { grid-row: span 2; aspect-ratio: 1; border-radius: 8px; }
+    .svc h3 { margin: 0.1rem 0 0.2rem; align-self: end; } .svc p { margin: 0; line-height: 1.45; }
+  }
+
+  .res__l small { font-size: 0.8rem; }
 </style>
 
 <script>

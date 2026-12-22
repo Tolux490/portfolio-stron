@@ -6,19 +6,19 @@
    ============================================================= */
 
 :root {
-  --graphite: #e9e6e0;
-  --graphite-2: #dfdbd3;
-  --graphite-3: #d3cec4;
-  --bone: #17191b;
-  --bone-2: #23272b;
-  --dim: rgba(23, 25, 27, 0.68);
-  --dim-dark: rgba(239, 237, 232, 0.7);
-  --brass: #8a6630;
-  --line: rgba(23, 25, 27, 0.15);
-  --line-dark: rgba(239, 237, 232, 0.16);
+  --graphite: #f4f7f5;
+  --graphite-2: #e6ede9;
+  --graphite-3: #d2dcd6;
+  --bone: #11211a;
+  --bone-2: #1a3026;
+  --dim: rgba(17, 33, 26, 0.72);
+  --dim-dark: rgba(240, 246, 243, 0.76);
+  --brass: #0c7a45;
+  --line: rgba(17, 33, 26, 0.16);
+  --line-dark: rgba(240, 246, 243, 0.18);
   --serif: 'Familjen Grotesk', system-ui, sans-serif;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --mono: var(--sans);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -32,7 +32,7 @@ body {
   color: var(--bone);
   font-family: var(--sans);
   font-size: 1rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
@@ -144,7 +144,7 @@ p { margin: 0; text-wrap: pretty; }
   text-align: center;
   padding: 1.5rem;
   background:
-    linear-gradient(135deg, rgba(176,141,87,0.07), transparent 60%),
+    linear-gradient(135deg, rgba(12, 122, 69,0.07), transparent 60%),
     var(--graphite-3);
   border: 1px solid var(--line);
   color: var(--dim);
@@ -153,7 +153,10 @@ p { margin: 0; text-wrap: pretty; }
   text-transform: uppercase;
 }
 .band--light .ph {
-  background: linear-gradient(135deg, rgba(176,141,87,0.1), transparent 60%), var(--bone-2);
+  background: linear-gradient(135deg, rgba(12, 122, 69,0.1), transparent 60%), var(--bone-2);
   border-color: var(--line-dark);
   color: var(--dim-dark);
 }
+
+.btn--light { background: var(--brass); color: #fff; }
+.btn--light:hover { background: #095c34; color: #fff; }

@@ -156,7 +156,7 @@ const cfg = {
     <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#fff4e8" />
+    <meta name="theme-color" content="#fff3d6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -301,7 +301,7 @@ const cfg = {
 </html>
 
 <style is:global>
-  :root { --bg: #fff4e8; --paper: #fffaf4; --ink: #22314a; --mut: #6a6f7c; --orange: #ff7a3d; --blue: #22314a; --sky: #cfe4f7; --butter: #ffd977; --line: rgba(34, 49, 74, 0.13); --ff-d: 'Fredoka', system-ui, sans-serif; --ff: 'Nunito Sans', system-ui, sans-serif; }
+  :root { --bg: #ffffff; --paper: #fff9ec; --ink: #22314a; --mut: #565d6d; --orange: #ff7a3d; --blue: #22314a; --sky: #cfe4f7; --butter: #ffd977; --line: rgba(34, 49, 74, 0.13); --ff-d: 'Fredoka', system-ui, sans-serif; --ff: 'Nunito Sans', system-ui, sans-serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
@@ -315,7 +315,7 @@ const cfg = {
   .lede { color: var(--mut); max-width: 36rem; margin-top: 1rem; font-size: 1.06rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.4rem; border-radius: 999px; font: 600 1rem/1 var(--ff-d); text-decoration: none; border: 0; cursor: pointer; transition: transform 0.15s, box-shadow 0.2s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn--orange { background: var(--orange); color: #fff; box-shadow: 0 6px 0 #d85a22; }
+  .btn--orange { background: var(--orange); color: #1b2942; box-shadow: 0 6px 0 #d85a22; }
   .btn--orange:active { transform: translateY(3px); box-shadow: 0 3px 0 #d85a22; }
   .btn--blue { background: var(--sky); color: var(--ink); }
   .btn--full { width: 100%; }
@@ -351,7 +351,7 @@ const cfg = {
 
   .sec { padding: clamp(4.5rem, 9vw, 7rem) 0; }
   .sec--calc { background: var(--ink); color: #fff; border-radius: clamp(28px, 5vw, 56px) clamp(28px, 5vw, 56px) 0 0; }
-  .sec--calc .lede { color: #c6cfdc; }
+  .sec--calc .lede { color: #3e4a62; }
   .calc { display: grid; gap: 1.6rem; margin-top: 2.6rem; }
   @media (min-width: 1000px) { .calc { grid-template-columns: 1.4fr 0.8fr; gap: 2.4rem; align-items: start; } }
   .calc > * { min-width: 0; }
@@ -465,6 +465,18 @@ const cfg = {
   .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
   .mbar a { grid-auto-flow: column; gap: 0.35rem; }
   .mbar a .ic { margin-right: 0; }
+
+  .calc__nums p:first-child b, .hours tr.is-today th, .hours tr.is-today td { color: #b8430f; }
+
+  .hero { background: linear-gradient(#fff3d6, #fff3d6); }
+  .hd { background: #fff3d6; }
+  .sec--calc { background: var(--sky); color: var(--ink); border-radius: 0; }
+  .opt span, .ex span { background: #fff; color: var(--ink); border-color: transparent; }
+  .ex span { border-color: rgba(34, 49, 74, 0.12); }
+  .opt input:checked + span { border-color: var(--orange); }
+  .ex:has(input:checked) span { background: var(--ink); color: #fff; }
+  .pol div { border-left: 0; padding: 0.3rem 0; }
+  .sec--dogs { background: var(--butter); }
 </style>
 
 <script>

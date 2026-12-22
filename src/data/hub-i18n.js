@@ -225,7 +225,7 @@ export const T = {
       goLive: 'Open the site ↗',
       cats: { all: 'All', beauty: 'Beauty and grooming', food: 'Food and shops', fitness: 'Fitness and wellbeing', trades: 'Trades and cars', property: 'Property' }, catsLabel: 'Filter by industry',
       items: {
-        barbier: { bran: 'Barbershop', opis: 'Editorial ink-and-paper design. A live chair board, a menu that shows each cut, and booking that ends on a stamped appointment card.', tagi: ['Live chair board', 'Online booking', 'Menu with photos'] },
+        barbier: { bran: 'Barbershop', opis: 'Black, white and barber red, with large type. A live chair board, a menu that shows each cut, and booking that ends on a stamped appointment card.', tagi: ['Live chair board', 'Online booking', 'Menu with photos'] },
         kapsalon: { bran: 'Hair salon', opis: 'Calm, editorial design with a price calculator by hair length, treatment and stylist, and a booking form that takes the result along.', tagi: ['Price calculator', 'Team', 'Booking request'] },
         nagelstudio: { bran: 'Nail studio', opis: 'Soft, calm design with a colour studio: try colour, shape and finish before you book.', tagi: ['Colour picker', 'Booking request', 'Gift card'] },
         trainer: { bran: 'Personal trainer', opis: 'Calm graphite studio look. An interactive 12-week progress chart, a price toggle and a quiz that fills in the intake form.', tagi: ['12-week chart', 'Programme quiz', 'Free intake'] },
@@ -401,7 +401,7 @@ export const T = {
       goLive: 'Otwórz stronę ↗',
       cats: { all: 'Wszystkie', beauty: 'Uroda i pielęgnacja', food: 'Gastronomia i sklepy', fitness: 'Sport i zdrowie', trades: 'Usługi i motoryzacja', property: 'Nieruchomości' }, catsLabel: 'Filtruj według branży',
       items: {
-        barbier: { bran: 'Barbershop', opis: 'Edytorski projekt w czerni i kolorze papieru. Tablica wolnych foteli na żywo, menu ze zdjęciem każdego cięcia i rezerwacja zakończona pieczątką na karcie wizyty.', tagi: ['Tablica foteli', 'Rezerwacja online', 'Menu ze zdjęciami'] },
+        barbier: { bran: 'Barbershop', opis: 'Czerń, biel i barberska czerwień, duża typografia. Tablica wolnych foteli na żywo, menu ze zdjęciem każdego cięcia i rezerwacja zakończona pieczątką na karcie wizyty.', tagi: ['Tablica foteli', 'Rezerwacja online', 'Menu ze zdjęciami'] },
         kapsalon: { bran: 'Salon fryzjerski', opis: 'Spokojny projekt w stylu magazynu, z kalkulatorem ceny według długości włosów, zabiegu i stylistki oraz formularzem, który przenosi wynik.', tagi: ['Kalkulator ceny', 'Zespół', 'Prośba o termin'] },
         nagelstudio: { bran: 'Studio paznokci', opis: 'Delikatny, spokojny projekt ze studiem kolorów: przymierz kolor, kształt i wykończenie przed wizytą.', tagi: ['Wybór koloru', 'Prośba o termin', 'Bon podarunkowy'] },
         trainer: { bran: 'Trener personalny', opis: 'Spokojny, grafitowy styl studia. Interaktywny wykres 12 tygodni postępów, przełącznik cen i quiz, który wypełnia formularz konsultacji.', tagi: ['Wykres 12 tygodni', 'Quiz', 'Bezpłatna konsultacja'] },
@@ -577,7 +577,7 @@ export const T = {
       goLive: 'Open de site ↗',
       cats: { all: 'Alles', beauty: 'Beauty en verzorging', food: 'Eten en winkels', fitness: 'Sport en welzijn', trades: 'Vakmensen en auto', property: 'Vastgoed' }, catsLabel: 'Filter op branche',
       items: {
-        barbier: { bran: 'Barbershop', opis: 'Redactioneel ontwerp in inkt en papier. Een live stoelenbord, een menu dat elke snit laat zien en boeken dat eindigt met een gestempelde afsprakenkaart.', tagi: ['Live stoelenbord', 'Online boeken', 'Menu met foto’s'] },
+        barbier: { bran: 'Barbershop', opis: 'Zwart, wit en barbersrood, met grote letters. Een live stoelenbord, een menu dat elke snit laat zien en boeken dat eindigt met een gestempelde afsprakenkaart.', tagi: ['Live stoelenbord', 'Online boeken', 'Menu met foto’s'] },
         kapsalon: { bran: 'Kapsalon', opis: 'Rustig ontwerp in tijdschriftstijl, met een prijscalculator op haarlengte, behandeling en stylist, en een afspraakformulier dat de uitkomst meeneemt.', tagi: ['Prijscalculator', 'Team', 'Afspraakaanvraag'] },
         nagelstudio: { bran: 'Nagelstudio', opis: 'Zacht, rustig ontwerp met een kleurstudio: probeer kleur, vorm en afwerking voordat je boekt.', tagi: ['Kleurkiezer', 'Afspraakaanvraag', 'Cadeaubon'] },
         trainer: { bran: 'Personal trainer', opis: 'Rustige grafietlook van een privéstudio. Een interactieve grafiek van 12 weken, een prijsschakelaar en een quiz die het intakeformulier invult.', tagi: ['Grafiek van 12 weken', 'Trajectquiz', 'Gratis intake'] },

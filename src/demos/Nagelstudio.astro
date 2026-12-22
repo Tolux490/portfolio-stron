@@ -164,7 +164,7 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
     <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f6efe9" />
+    <meta name="theme-color" content="#fff5f6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -310,7 +310,7 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
 </html>
 
 <style is:global>
-  :root { --bg: #f6efe9; --bg2: #efe3da; --ink: #2b1d22; --mut: #7c6a6f; --rose: #b4566a; --line: rgba(43, 29, 34, 0.12); --ff-d: 'Gloock', Georgia, serif; --ff-b: 'DM Sans', system-ui, sans-serif; --c: #f2d4cf; }
+  :root { --bg: #fff5f6; --bg2: #fde3e8; --ink: #2b1520; --mut: #6c5560; --rose: #b3204f; --line: rgba(43, 29, 34, 0.12); --ff-d: 'Gloock', Georgia, serif; --ff-b: 'DM Sans', system-ui, sans-serif; --c: #f2d4cf; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--ff-b); overflow-x: hidden; }
@@ -328,7 +328,7 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
   .btn--soft { background: #fff; color: var(--ink); border-color: var(--line); }
   .btn--full { width: 100%; margin-top: 0.4rem; }
 
-  .hd { position: fixed; z-index: 60; inset: 0.8rem 0.8rem auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.55rem 0.55rem 1.2rem; border-radius: 999px; background: rgba(246, 239, 233, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); }
+  .hd { position: fixed; z-index: 60; inset: 0.8rem 0.8rem auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.55rem 0.55rem 1.2rem; border-radius: 999px; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); }
   .hd__logo { font: 400 1.45rem/1 var(--ff-d); text-decoration: none; }
   .hd__logo em, .ft__logo em { color: var(--rose); font-style: normal; }
   .hd__nav { display: none; gap: 1.8rem; font-size: 0.9rem; color: var(--mut); }
@@ -339,7 +339,7 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
   @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 880px) { .hd__nav { display: flex; } }
 
-  .hero { position: relative; display: grid; background: #e9e2d2; }
+  .hero { position: relative; display: grid; background: #fde3e8; }
   .hand { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
   .hand img, .hand__c { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% 60%; }
   .hand__c { background: var(--c); transition: background-color 0.25s ease; -webkit-mask: var(--m) 12% 60% / cover no-repeat; mask: var(--m) 12% 60% / cover no-repeat; }
@@ -456,6 +456,18 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
 
   .tabs button { min-height: 44px; }
   @media (max-width: 760px) { .seg button { min-height: 44px; } }
+
+  .btn--ink, .mbar { background: var(--rose); color: #fff; }
+  .gift { background: #fbd3dc; color: var(--ink); }
+  .gift .lede { color: #5b3a48; }
+  .gift .btn--ink { background: var(--rose); color: #fff; }
+  .gift__card { background: var(--rose); color: #fff; box-shadow: 0 30px 50px -34px rgba(120, 15, 50, 0.7); }
+  .gift__card em { color: #ffd0dc; }
+  h2, h3, .revs p, .revs blockquote p { letter-spacing: -0.01em !important; }
+  .f input, .f select { background: var(--bg); }
+
+  @media (max-width: 899px) { .gal figure:last-child:nth-child(odd) { grid-column: 1 / -1; } .gal figure:last-child:nth-child(odd) img { aspect-ratio: 16 / 10; } }
+  .gal figure, .gal figure.rv:nth-child(odd).is-in { transform: none; }
 </style>
 
 <script>

@@ -22,7 +22,7 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
     <meta name="robots" content="noindex" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
   </head>
   <body>
     <DemoLang lang={lang} pl={`${plRoot}/polityka-prywatnosci/`} en={`${plRoot}/en/polityka-prywatnosci/`} />
@@ -299,8 +299,8 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
 
 <style is:global>
   :root {
-    --papier: #fbfbfa; --papier-2: #f2f2f0; --atrament: #101112; --szary: #6e7276; --linia: #e2e2df;
-    --font: 'Schibsted Grotesk', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --papier: #ffffff; --papier-2: #f6f2ef; --atrament: #1d1a1a; --szary: #5d6165; --linia: #e2e2df;
+    --font: 'Schibsted Grotesk', system-ui, sans-serif; --mono: var(--font);
   }
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; background: var(--papier); color: var(--atrament); font-family: var(--font); font-size: 0.97rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
@@ -314,7 +314,7 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
   .hdr__tel { font-family: var(--mono); font-size: 0.8rem; text-decoration: none; }
 
   .tresc { max-width: 68ch; }
-  .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--szary); margin: 0 0 1rem; }
+  .label { font-family: var(--mono); font-size: 0.86rem; color: var(--szary); margin: 0 0 1rem; }
   h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; letter-spacing: -0.03em; margin: 0 0 1.5rem; }
   h2 { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; margin: 2.75rem 0 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--linia); }
   p { margin: 0 0 1rem; }
@@ -325,7 +325,7 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
   strong { color: var(--atrament); font-weight: 500; }
 
   .tabela { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.86rem; }
-  .tabela th { text-align: left; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); font-weight: 400; padding: 0 1rem 0.6rem 0; border-bottom: 1px solid var(--linia); }
+  .tabela th { text-align: left; font-family: var(--mono); font-size: 0.86rem; color: var(--szary); font-weight: 400; padding: 0 1rem 0.6rem 0; border-bottom: 1px solid var(--linia); }
   .tabela td { padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--linia); color: var(--szary); vertical-align: top; }
   .tabela td:first-child { color: var(--atrament); width: 42%; }
   @media (max-width: 620px) {
@@ -341,6 +341,6 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
   .zastrzezenie { margin-top: 2.5rem; padding: 1rem 1.25rem; background: var(--papier-2); font-size: 0.8rem; }
 
   .stopka { border-top: 1px solid var(--linia); padding-block: 2rem; }
-  .stopka__dol { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; font-family: var(--mono); font-size: 0.7rem; color: var(--szary); }
+  .stopka__dol { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; font-family: var(--mono); font-size: 0.82rem; color: var(--szary); }
   .stopka__dol a { text-decoration: none; }
 </style>

@@ -323,15 +323,15 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
      Young Serif w nagłówkach + Hanken Grotesk.
      ========================================================= */
   :root {
-    --papier: #f8f5ee;
-    --papier-2: #efeadf;
+    --papier: #fffdf8;
+    --papier-2: #f3f0e4;
     --espresso: #221a13;
     --espresso-2: #2c2318;
-    --zielen: #46543a;
+    --zielen: #3f6135;
     --dym: rgba(34, 26, 19, 0.62);
-    --dym-jasny: rgba(248, 245, 238, 0.62);
+    --dym-jasny: rgba(255, 253, 248, 0.62);
     --linia: rgba(34, 26, 19, 0.14);
-    --linia-jasna: rgba(248, 245, 238, 0.16);
+    --linia-jasna: rgba(255, 253, 248, 0.16);
     --serif: 'Young Serif', Georgia, serif;
     --sans: 'Hanken Grotesk', system-ui, sans-serif;
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -358,7 +358,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .band--papier { background: var(--papier-2); }
 
   .label {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--zielen); margin-bottom: 1.6rem; display: inline-block;
   }
   .band--ciemny .label { color: var(--papier); opacity: 0.85; }
@@ -390,9 +390,9 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 
   .ph {
     display: grid; place-items: center; text-align: center; padding: 1.5rem;
-    background: linear-gradient(140deg, rgba(70,84,58,0.08), transparent 55%), var(--papier-2);
+    background: linear-gradient(140deg, rgba(63, 97, 53,0.08), transparent 55%), var(--papier-2);
     border: 1px solid var(--linia); color: var(--dym);
-    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
   }
   .band--ciemny .ph { background: var(--espresso-2); border-color: var(--linia-jasna); color: var(--dym-jasny); }
 
@@ -400,11 +400,11 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .hdr { position: fixed; inset: 0 0 auto 0; z-index: 60; padding-block: 1.4rem; transition: all 0.4s var(--ease); border-bottom: 1px solid transparent; }
   .hdr::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: rgba(248, 245, 238, 0.9); backdrop-filter: blur(12px);
+    background: rgba(255, 253, 248, 0.9); backdrop-filter: blur(12px);
     transition: background 0.4s var(--ease);
   }
   .hdr.is-stuck { padding-block: 0.85rem; border-bottom-color: var(--linia); }
-  .hdr.is-stuck::before { background: rgba(248, 245, 238, 0.96); }
+  .hdr.is-stuck::before { background: rgba(255, 253, 248, 0.96); }
   .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
   .hdr__mark { font-family: var(--serif); font-size: 1.5rem; line-height: 1; }
   .hdr__mark span, .karta__logo span, .stopka__mark span { color: var(--zielen); }
@@ -420,7 +420,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .stamp { position: absolute; display: grid; place-content: center; gap: 0.15rem; width: 9.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--zielen); color: var(--papier); text-align: center; padding: 1rem; transform: rotate(-9deg); box-shadow: 0 10px 30px rgba(34, 26, 19, 0.25); }
   .stamp b { font-family: var(--serif); font-weight: 400; font-size: 1.12rem; line-height: 1.1; }
   .stamp span { font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.85; }
-  .stamp::before { content: ''; position: absolute; inset: 0.4rem; border-radius: 50%; border: 1px dashed rgba(248, 245, 238, 0.45); }
+  .stamp::before { content: ''; position: absolute; inset: 0.4rem; border-radius: 50%; border: 1px dashed rgba(255, 253, 248, 0.45); }
   .hero { padding: clamp(4.6rem, 9vh, 5.4rem) clamp(0.8rem, 2vw, 1.6rem) clamp(2rem, 4vw, 3.4rem); }
   .hero__rzad { display: grid; grid-template-columns: 1.9fr 1fr; gap: clamp(0.5rem, 1vw, 0.9rem); height: clamp(15rem, 44svh, 30rem); }
   .hero__film { border-radius: 10px; --film-pos: 60% 50%; }
@@ -432,7 +432,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; }
   .hero__status { margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--dym); } .hero__status strong { color: var(--zielen); font-weight: 600; }
   @media (min-width: 900px) { .hero__dol { grid-template-columns: 1fr auto; align-items: start; gap: 3rem; } }
-  @media (max-width: 640px) { .hero__rzad { grid-template-columns: 1.3fr 1fr; } .hero__wyp .stamp { left: -2.6rem; width: 6.6rem; padding: 0.5rem; } .hero__wyp .stamp b { font-size: 0.86rem; } .hero__wyp .stamp span { font-size: 0.6rem; } }
+  @media (max-width: 640px) { .hero__rzad { grid-template-columns: 1.3fr 1fr; } .hero__wyp .stamp { left: -2.6rem; width: 6.6rem; padding: 0.5rem; } .hero__wyp .stamp b { font-size: 0.86rem; } .hero__wyp .stamp span { font-size: 0.74rem; } }
   .pas__film { height: clamp(18rem, 62vh, 38rem); }
 
   /* ---------- menu ---------- */
@@ -464,14 +464,14 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
     aspect-ratio: 1; border-radius: 50%; border: 1px dashed var(--linia-jasna);
     display: grid; place-items: center; transition: all 0.4s var(--ease);
   }
-  .karta__pole.is-full { border-style: solid; border-color: var(--papier); background: rgba(248,245,238,0.08); }
+  .karta__pole.is-full { border-style: solid; border-color: var(--papier); background: rgba(255, 253, 248,0.08); }
   .karta__pole svg { opacity: 0; transform: scale(0.5) rotate(-12deg); transition: all 0.45s var(--ease); }
   .karta__pole.is-full svg { opacity: 1; transform: none; }
   .karta__pole--nagroda { border-color: var(--zielen); border-style: solid; }
   .karta__stan { margin-top: 1.5rem; font-size: 0.85rem; color: var(--dym-jasny); min-height: 2.6em; }
   .karta__akcje { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; flex-wrap: wrap; }
   .karta__reset { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dym-jasny); border-bottom: 1px solid var(--linia-jasna); padding: 0 0 2px; }
-  .karta__panel.is-gotowe { border-color: var(--zielen); box-shadow: 0 0 0 4px rgba(70,84,58,0.35); }
+  .karta__panel.is-gotowe { border-color: var(--zielen); box-shadow: 0 0 0 4px rgba(63, 97, 53,0.35); }
 
   /* ---------- opinie ---------- */
   .onote { margin-top: 2rem; font-size: 0.8rem; opacity: 0.7; }
@@ -503,12 +503,12 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   @media (min-width: 820px) { .stopka__gora { grid-template-columns: 1.4fr 1fr 1fr; } }
   .stopka__mark { font-family: var(--serif); font-size: 1.7rem; }
   .stopka__tag { color: var(--dym-jasny); font-size: 0.9rem; margin-top: 0.5rem; max-width: 32ch; }
-  .stopka__kol h3 { font-family: var(--sans); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dym-jasny); margin-bottom: 1rem; }
+  .stopka__kol h3 { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dym-jasny); margin-bottom: 1rem; }
   .stopka__kol a { display: block; padding: 0.25rem 0; font-size: 0.92rem; }
   .stopka__kol a:hover { text-decoration: underline; }
   .stopka__dol { border-top: 1px solid var(--linia-jasna); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; font-size: 0.74rem; color: var(--dym-jasny); }
 
-  .pasek { position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linia); background: rgba(248,245,238,0.95); backdrop-filter: blur(10px); }
+  .pasek { position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linia); background: rgba(255, 253, 248,0.95); backdrop-filter: blur(10px); }
   .pasek a { padding: 1rem 0.5rem; text-align: center; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; }
   .pasek a:first-child { background: var(--espresso); color: var(--papier); }
   body { padding-bottom: 3.4rem; }
@@ -528,6 +528,21 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 
   .karta__reset { min-height: 44px; }
   .hero__film .film__b { top: 0.8rem; bottom: auto; }
+
+  .btn--pelny { background: var(--zielen); color: #fff; }
+  .btn--pelny:hover { background: #2f4a27; }
+  .menu__filtr.is-active { background: var(--zielen); border-color: var(--zielen); }
+  #karta { background: #3f6135; }
+  #karta .karta__panel { background: rgba(0, 0, 0, 0.16); }
+  #karta p, #karta .karta__reset { color: rgba(255, 253, 248, 0.86); }
+  .btn, .hdr__nav a { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+  @media (max-width: 640px) { .hero__wyp .stamp { width: 7.6rem; left: -3.4rem; } .hero__wyp .stamp span { font-size: 0.66rem; line-height: 1.25; } .hero__wyp .stamp b { font-size: 0.92rem; } }
+  @media (min-width: 900px) { #menu .menu__lista { columns: 2; column-gap: 4rem; } .menu__grupa { break-inside: avoid; } }
+
+  #karta .karta__pole { border-color: rgba(255, 253, 248, 0.6); }
+  #karta .karta__pole.is-full { background: rgba(255, 253, 248, 0.18); border-color: #fffdf8; }
+  #karta .karta__pole--nagroda { background: rgba(255, 253, 248, 0.12); border-color: #fffdf8; }
+  #karta .karta__nota { padding-left: 0; border-left: 0; }
 </style>
 
 <script>

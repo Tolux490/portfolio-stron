@@ -321,7 +321,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': biz.schemaType,
@@ -814,16 +814,16 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
      Rytm buduje siatka, światło i włoskowe linie.
      ========================================================= */
   :root {
-    --papier: #fbfbfa;
-    --papier-2: #f2f2f0;
-    --atrament: #101112;
-    --atrament-2: #16181a;
-    --szary: #6e7276;
+    --papier: #ffffff;
+    --papier-2: #f6f2ef;
+    --atrament: #1d1a1a;
+    --atrament-2: #272323;
+    --szary: #5d6165;
     --szary-jasny: rgba(251, 251, 250, 0.58);
     --linia: #e2e2df;
     --linia-jasna: rgba(251, 251, 250, 0.16);
     --font: 'Schibsted Grotesk', system-ui, sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --mono: var(--font);
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
@@ -847,7 +847,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .band--ciemny { background: var(--atrament); color: var(--papier); }
 
   .label {
-    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--szary); margin-bottom: 1.1rem;
   }
   .band--ciemny .label { color: var(--szary-jasny); }
@@ -874,7 +874,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     .reveal { opacity: 1; transform: none; }
   }
 
-  .ph { display: grid; place-items: center; text-align: center; padding: 1rem; background: var(--papier-2); color: var(--szary); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; }
+  .ph { display: grid; place-items: center; text-align: center; padding: 1rem; background: var(--papier-2); color: var(--szary); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; }
 
   /* ---------- nagłówek ---------- */
   .hdr { position: fixed; inset: 0 0 auto 0; z-index: 60; padding-block: 1.4rem; transition: all 0.35s var(--ease); border-bottom: 1px solid transparent; }
@@ -924,7 +924,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   @media (min-width: 1020px) { .oferty { grid-template-columns: repeat(3, 1fr); } }
   .oferta.is-hidden { display: none; }
   .oferta__ciało { padding-top: 1.1rem; }
-  .oferta__typ { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); }
+  .oferta__typ { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); }
   .oferta h3 { font-size: 1.12rem; margin-top: 0.35rem; }
   .metryka { margin: 1.1rem 0 1.2rem; }
   .metryka > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--linia); font-family: var(--mono); font-size: 0.72rem; }
@@ -960,7 +960,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .form__rzad { margin-bottom: 1.25rem; }
   .form__rzad--dwa { display: grid; gap: 1.25rem; }
   @media (min-width: 620px) { .form__rzad--dwa { grid-template-columns: 1fr 1fr; } }
-  .pole span { display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary-jasny); margin-bottom: 0.5rem; }
+  .pole span { display: block; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary-jasny); margin-bottom: 0.5rem; }
   .pole span em { font-style: normal; text-transform: none; letter-spacing: 0; }
   .pole input, .pole select, .pole textarea {
     width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--linia-jasna);
@@ -1037,7 +1037,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .serce[aria-pressed="true"] svg { fill: var(--atrament); }
   .oferta__zdjec {
     position: absolute; bottom: 0.7rem; left: 0.7rem; background: rgba(16,17,18,0.82); color: var(--papier);
-    font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; padding: 0.25rem 0.5rem;
+    font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; padding: 0.25rem 0.5rem;
   }
   .porownaj { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; cursor: pointer; font-size: 0.76rem; color: var(--szary); }
   .porownaj input { width: 0.9rem; height: 0.9rem; accent-color: var(--atrament); }
@@ -1075,7 +1075,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   @media (prefers-reduced-motion: reduce) { .panel__karta, .panel__tlo { animation: none; } }
   .panel__zamknij { position: sticky; top: 0; float: right; font-size: 1.1rem; padding: 0.4rem 0.6rem; z-index: 2; background: var(--papier); }
 
-  .pnl__typ { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); }
+  .pnl__typ { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); }
   .pnl__h { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; margin: 0.4rem 0 0.75rem; }
   .pnl__cena { font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
   .pnl__mkw { font-family: var(--mono); font-size: 0.76rem; color: var(--szary); margin-top: 0.2rem; }
@@ -1085,7 +1085,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .pnl__galeria img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
   .pnl__opis { color: var(--szary); margin: 1.5rem 0; }
   .pnl__sekcja { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--linia); }
-  .pnl__sekcja h4 { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); font-weight: 400; margin: 0 0 0.9rem; }
+  .pnl__sekcja h4 { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); font-weight: 400; margin: 0 0 0.9rem; }
   .pnl__dane { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
   .pnl__dane > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--linia); font-family: var(--mono); font-size: 0.74rem; }
   .pnl__dane dt { color: var(--szary); margin: 0; }
@@ -1114,7 +1114,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
   /* tabela porównania */
   .por__tab { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 0.82rem; }
-  .por__tab th { text-align: left; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--szary); font-weight: 400; padding: 0 0.75rem 0.7rem 0; vertical-align: bottom; }
+  .por__tab th { text-align: left; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--szary); font-weight: 400; padding: 0 0.75rem 0.7rem 0; vertical-align: bottom; }
   .por__tab td { padding: 0.7rem 0.75rem 0.7rem 0; border-top: 1px solid var(--linia); font-variant-numeric: tabular-nums; }
   .por__tab td:first-child { color: var(--szary); font-family: var(--mono); font-size: 0.72rem; }
   .por__tab .jest-najlepsza { font-weight: 500; }
@@ -1122,7 +1122,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
   /* ---------- stopka ---------- */
   .stopka { border-top: 1px solid var(--linia); padding-block: 2rem; }
-  .stopka__dol { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; font-family: var(--mono); font-size: 0.7rem; color: var(--szary); }
+  .stopka__dol { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; font-family: var(--mono); font-size: 0.74rem; color: var(--szary); }
   .pasek { position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linia); background: rgba(251,251,250,0.96); backdrop-filter: blur(10px); }
   .pasek a { padding: 1rem 0.5rem; text-align: center; font-size: 0.78rem; }
   .pasek a:first-child { background: var(--atrament); color: var(--papier); }
@@ -1131,26 +1131,26 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
   /* przełącznik języka nad paskiem porównania, gdy ten jest widoczny */
   /* koszty zakupu */
-  .koszt { background: #f4f4f1; border-top: 1px solid var(--linia); }
+  .koszt { background: #f6f2ef; border-top: 1px solid var(--linia); }
   .koszt__in { display: grid; gap: 2.5rem; }
   .koszt__in > * { min-width: 0; }
   .ksum b { white-space: nowrap; }
   @media (min-width: 960px) { .koszt__in { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } }
   .koszt__form { display: grid; gap: 1.1rem; margin-top: 2rem; max-width: 30rem; }
   .kpole { display: flex; align-items: baseline; gap: 0.6rem; border-bottom: 1px solid var(--atrament); padding-bottom: 0.4rem; position: relative; }
-  .kpole span { position: absolute; top: -1.2rem; left: 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); }
+  .kpole span { position: absolute; top: -1.2rem; left: 0; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); }
   .kpole input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; font: 500 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--font); letter-spacing: -0.03em; color: var(--atrament); padding: 0.6rem 0 0; font-variant-numeric: tabular-nums; }
   .kpole input:focus { outline: none; }
   .kpole:focus-within { border-color: var(--atrament); box-shadow: 0 1px 0 var(--atrament); }
   .kpole em { font-style: normal; font-family: var(--mono); color: var(--szary); }
   .krange { -webkit-appearance: none; appearance: none; width: 100%; height: 1.6rem; background: transparent; cursor: pointer; }
   .krange::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--atrament) var(--p, 20%), var(--linia) var(--p, 20%)); }
-  .krange::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: -0.5rem; background: var(--atrament); border-radius: 50%; border: 3px solid #f4f4f1; box-shadow: 0 0 0 1px var(--atrament); }
+  .krange::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: -0.5rem; background: var(--atrament); border-radius: 50%; border: 3px solid #f6f2ef; box-shadow: 0 0 0 1px var(--atrament); }
   .krange::-moz-range-track { height: 2px; background: var(--linia); }
   .krange::-moz-range-progress { height: 2px; background: var(--atrament); }
-  .krange::-moz-range-thumb { width: 0.9rem; height: 0.9rem; background: var(--atrament); border-radius: 50%; border: 3px solid #f4f4f1; }
+  .krange::-moz-range-thumb { width: 0.9rem; height: 0.9rem; background: var(--atrament); border-radius: 50%; border: 3px solid #f6f2ef; }
   .kseg { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.4rem; }
-  .kseg legend { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); margin-bottom: 0.5rem; }
+  .kseg legend { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--szary); margin-bottom: 0.5rem; }
   .kseg label { cursor: pointer; position: relative; }
   .kseg input { position: absolute; opacity: 0; pointer-events: none; }
   .kseg span { display: inline-block; padding: 0.55rem 1rem; border: 1px solid var(--linia); font-size: 0.88rem; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
@@ -1165,10 +1165,10 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .koszt__wynik { background: var(--papier); border: 1px solid var(--linia); padding: clamp(1.25rem, 3vw, 2rem); }
   .kbar { display: flex; height: 0.7rem; gap: 2px; margin-bottom: 1.6rem; background: var(--linia); }
   .kbar i { height: 100%; flex: 0 0 auto; width: 0; transition: width 0.6s var(--ease); }
-  .kbar i[data-k='pcc'], .kdot--1 { background: #101112; }
-  .kbar i[data-k='notariusz'], .kdot--2 { background: #55595e; }
-  .kbar i[data-k='sad'], .kdot--3 { background: #9a9ea2; }
-  .kbar i[data-k='wypisy'], .kdot--4 { background: #c8cacc; }
+  .kbar i[data-k='pcc'], .kdot--1 { background: #a5371f; }
+  .kbar i[data-k='notariusz'], .kdot--2 { background: #c8745f; }
+  .kbar i[data-k='sad'], .kdot--3 { background: #dfab9c; }
+  .kbar i[data-k='wypisy'], .kdot--4 { background: #eed3ca; }
   .krows { margin: 0; }
   .krows > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--linia); font-size: 0.94rem; transition: opacity 0.3s; }
   .krows > div.is-zero { opacity: 0.4; }
@@ -1199,6 +1199,19 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
     .oferta__btn { min-height: 44px; border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; }
     .oferta__stopa { align-items: center; }
   }
+
+  .btn--pelny { background: #a5371f; color: #fff; border-color: #a5371f; }
+  .btn--pelny:hover { background: #852a16; border-color: #852a16; color: #fff; }
+  .drzwi__s, #wycena { background: #a5371f; }
+  .drzwi__s p, #wycena p { color: #fff; }
+  #wycena .pole span, #wycena .pole em { color: rgba(255, 255, 255, 0.86); }
+  #wycena .pole input, #wycena .pole select { border-bottom-color: rgba(255, 255, 255, 0.55); }
+  .pole span, .oferta__typ, .kpole span, .kseg legend, .pnl__typ, .pnl__sekcja h4, .por__tab th { text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
+  .oferta__typ { color: #a5371f; }
+  .nieruchomosci-ceny, .oferta *, .krows *, .koszt__wynik *, .suwak * { font-variant-numeric: normal !important; }
+
+  @media (max-width: 640px) { .metryka { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; } .metryka > div { font-size: 0.86rem; } }
+  .metryka > div { font-size: 0.86rem; }
 </style>
 
 <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, dane: oferty, base, L: t.js }}>
