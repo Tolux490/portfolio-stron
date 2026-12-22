@@ -21,11 +21,12 @@ const PRICES = { vase: 15, delivery: 6.95, deliveryOut: 9.95, freeFrom: 45 };
 
 const T = {
   nl: {
+    seH: 'Wat er nu is, en wat niet', seP: 'Pioenen in december kan, uit een kas ver weg, voor €6 per steel. Dat doen we niet.', seNow: 'nu', seYes: 'Wel', seNo: 'Niet', months: ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'], fl: { tulp: 'Tulp', ranonkel: 'Ranonkel', anemoon: 'Anemoon', pioen: 'Pioen', lathyrus: 'Lathyrus', tuinroos: 'Tuinroos', zonnebloem: 'Zonnebloem', dahlia: 'Dahlia', chrysant: 'Chrysant', ilex: 'Ilex', amaryllis: 'Amaryllis' }, visitN: ['Laden en lossen mag tien minuten voor de deur.', 'Pin en contant, online iDEAL.', 'Op zaterdag na drieën is de keus klein. Dan is het op.'],
     title: 'Mos bloemenatelier: verse bloemen en boeketten in Maastricht',
     desc: 'Boeketten, bloemenabonnementen, bruidswerk en rouwbloemen uit het Jekerkwartier. Voor 14:00 besteld, vandaag nog bezorgd in Maastricht.',
     nav: ['Boeket', 'Abonnement', 'Bruiloft en rouw', 'Winkel'], order: 'Bestel een boeket',
     h1: 'Verse bloemen, vandaag nog bezorgd in Maastricht.',
-    lede: 'Een klein atelier in het Jekerkwartier. Drie keer per week halen we zelf bloemen op de veiling in Venlo, dus een boeket van ons staat ruim een week mooi.',
+    lede: 'Sint Pieterstraat, Jekerkwartier. Maandag, woensdag en vrijdag staan we om half zes op de veiling in Venlo. Daarom gaat de winkel op maandag pas om twaalf uur open.',
     cdBefore: 'Bestel binnen {t}, dan bezorgen we vandaag nog.', cdAfter: 'Voor vandaag zijn we vol. Bestel nu, dan bezorgen we {day}.', tomorrow: 'morgen', monday: 'maandag', hr: 'u', mn: 'min',
     heroAlt: 'De bloemist bindt een boeket in de winkel', shopAlt: 'De bloemist geeft een boeket aan een klant', tulipAlt: 'Roze tulpen in een glazen vaas',
     bLab: 'Boeket samenstellen', bH: 'Stel je boeket samen',
@@ -42,24 +43,23 @@ const T = {
     aP: 'Wij kiezen wat er die week het mooist is en brengen het langs op een vaste dag. Overslaan of stoppen kan altijd.',
     plans: [['Thuis', '€25', 'per week', 'Een seizoensboeket voor op tafel'], ['Om de week', '€27', 'per keer', 'Iets groter, net zo lang mooi'], ['Kantoor', 'vanaf €45', 'per week', 'Receptie, vergaderruimte, lunchtafel']],
     aCta: 'Neem een abonnement',
-    wLab: 'Bruiloft en rouw', wH: 'Voor de dagen die je onthoudt',
+    wLab: 'Bruiloft en rouw', wH: 'Bruiloften en uitvaarten',
     wed: ['Bruidswerk', 'Bruidsboeket, corsages en tafelstukken in jullie kleuren. Plan een gratis gesprek, het liefst een half jaar voor de grote dag.', 'Plan een gesprek'],
     fun: ['Rouwbloemen', 'Rouwstukken en linten met tekst. We bezorgen met zorg bij uitvaartcentra in Maastricht en omgeving, ook op zaterdag.', 'Bel ons gerust'],
-    gLab: 'Deze week', gH: 'Nu in de winkel',
+    gLab: 'Deze week', gH: 'Eerder gemaakt',
     gallery: [['tafel.webp', 'Wit en groen voor op tafel'], ['calla.webp', 'Roze calla’s'], ['tulp.webp', 'Eén tulp, ook mooi'], ['hart.webp', 'Voor iemand die je lief is'], ['rozen.webp', 'Tuinrozen en pioenen']],
-    rLab: 'Reviews', rH: 'Wat klanten zeggen', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
-    reviews: [['Vanuit Rotterdam een boeket voor mijn moeder besteld. Ze stuurde een foto en het was nog mooier dan ik had gehoopt.', 'Femke'], ['Al een jaar een abonnement voor ons kantoor. Elke maandag staat er iets anders op de receptie en klanten vragen er steeds naar.', 'Studio Vier, Maastricht'], ['Voor de uitvaart van mijn vader hebben ze alles met zoveel zorg geregeld. Dat vergeet ik niet.', 'Jos']],
-    vLab: 'De winkel', vH: 'Kom gerust binnen',
+    vLab: 'De winkel', vH: 'De winkel',
     hoursH: 'Openingstijden', days: ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'], closed: 'Gesloten',
     openNow: 'Nu open', closedNow: 'Nu gesloten', until: 'tot', opensAt: 'opent', route: 'Route in Google Maps',
     demo: 'Conceptwebsite voor een fictieve bloemist, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗', call: 'Bel',
   },
   en: {
+    seH: 'What we have now, and what we don’t', seP: 'You can get peonies in December, from a greenhouse far away, at €6 a stem. We don’t.', seNow: 'now', seYes: 'Yes', seNo: 'No', months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], fl: { tulp: 'Tulip', ranonkel: 'Ranunculus', anemoon: 'Anemone', pioen: 'Peony', lathyrus: 'Sweet pea', tuinroos: 'Garden rose', zonnebloem: 'Sunflower', dahlia: 'Dahlia', chrysant: 'Chrysanthemum', ilex: 'Winterberry', amaryllis: 'Amaryllis' }, visitN: ['You can stop outside for ten minutes to load.', 'Card or cash, iDEAL online.', 'After three on Saturday there’s little left. When it’s gone, it’s gone.'],
     title: 'Mos flower studio: fresh flowers and bouquets in Maastricht',
     desc: 'Bouquets, flower subscriptions, wedding and funeral flowers from the Jekerkwartier. Order before 14:00 for same-day delivery in Maastricht.',
     nav: ['Bouquets', 'Subscription', 'Weddings and funerals', 'Shop'], order: 'Order a bouquet',
     h1: 'Fresh flowers, delivered in Maastricht today.',
-    lede: 'A small flower studio in the Jekerkwartier. Three times a week we pick our flowers ourselves at the auction in Venlo, so a bouquet from us stays lovely for well over a week.',
+    lede: 'Sint Pieterstraat, Jekerkwartier. On Monday, Wednesday and Friday we’re at the auction in Venlo at half past five. That’s why the shop only opens at noon on Monday.',
     cdBefore: 'Order within {t} and we’ll deliver today.', cdAfter: 'We’re fully booked for today. Order now and we’ll deliver {day}.', tomorrow: 'tomorrow', monday: 'on Monday', hr: 'h', mn: 'min',
     heroAlt: 'The florist ties a bouquet in the shop', shopAlt: 'The florist hands a bouquet to a customer', tulipAlt: 'Pink tulips in a glass vase',
     bLab: 'Build a bouquet', bH: 'Put your bouquet together',
@@ -76,24 +76,23 @@ const T = {
     aP: 'We choose whatever is best that week and drop it off on a set day. You can skip a week or stop whenever you like.',
     plans: [['Home', '€25', 'a week', 'A seasonal bouquet for the table'], ['Every other week', '€27', 'each time', 'A little bigger, lasts just as long'], ['Office', 'from €45', 'a week', 'Reception, meeting room, lunch table']],
     aCta: 'Start a subscription',
-    wLab: 'Weddings and funerals', wH: 'For the days you remember',
+    wLab: 'Weddings and funerals', wH: 'Weddings and funerals',
     wed: ['Wedding flowers', 'Bridal bouquet, buttonholes and table arrangements in your colours. Book a free chat, ideally six months before the big day.', 'Book a chat'],
     fun: ['Funeral flowers', 'Wreaths, sprays and ribbons with a message. We deliver with care to funeral homes in and around Maastricht, Saturdays included.', 'Give us a call'],
-    gLab: 'This week', gH: 'In the shop now',
+    gLab: 'This week', gH: 'Made earlier',
     gallery: [['tafel.webp', 'White and green for the table'], ['calla.webp', 'Pink calla lilies'], ['tulp.webp', 'One tulip is enough too'], ['hart.webp', 'For someone you love'], ['rozen.webp', 'Garden roses and peonies']],
-    rLab: 'Reviews', rH: 'What customers say', rNote: 'Sample comments for this concept site, not real clients.',
-    reviews: [['I ordered a bouquet for my mum from Rotterdam. She sent me a photo and it was even nicer than I’d hoped.', 'Femke'], ['We’ve had an office subscription for a year. There’s something different at reception every Monday and clients keep asking about it.', 'Studio Vier, Maastricht'], ['They arranged everything for my father’s funeral with so much care. I won’t forget that.', 'Jos']],
-    vLab: 'The shop', vH: 'Come on in',
+    vLab: 'The shop', vH: 'The shop',
     hoursH: 'Opening hours', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], closed: 'Closed',
     openNow: 'Open now', closedNow: 'Closed now', until: 'until', opensAt: 'opens', route: 'Directions in Google Maps',
     demo: 'Concept website for a fictional florist, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗', call: 'Call',
   },
   pl: {
+    seH: 'Co teraz mamy, a czego nie', seP: 'Piwonie w grudniu da się kupić, z dalekiej szklarni, po 6 € za sztukę. My tego nie robimy.', seNow: 'teraz', seYes: 'Są', seNo: 'Nie ma', months: ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'], fl: { tulp: 'Tulipan', ranonkel: 'Jaskier', anemoon: 'Anemon', pioen: 'Piwonia', lathyrus: 'Groszek pachnący', tuinroos: 'Róża ogrodowa', zonnebloem: 'Słonecznik', dahlia: 'Dalia', chrysant: 'Chryzantema', ilex: 'Ostrokrzew', amaryllis: 'Amarylis' }, visitN: ['Na dziesięć minut możesz stanąć pod drzwiami.', 'Karta i gotówka, online iDEAL.', 'W sobotę po piętnastej wybór jest mały. Jak się skończy, to się skończy.'],
     title: 'Mos: kwiaciarnia i bukiety w Maastricht',
     desc: 'Bukiety, abonament na kwiaty, florystyka ślubna i pogrzebowa z Jekerkwartier. Zamówienia do 14:00 dostarczamy w Maastricht jeszcze tego samego dnia.',
     nav: ['Bukiety', 'Abonament', 'Śluby i pogrzeby', 'Kwiaciarnia'], order: 'Zamów bukiet',
     h1: 'Świeże kwiaty z dostawą w Maastricht jeszcze dziś.',
-    lede: 'Mała pracownia florystyczna w Jekerkwartier. Trzy razy w tygodniu sami wybieramy kwiaty na giełdzie w Venlo, dlatego nasze bukiety długo, często ponad tydzień, wyglądają pięknie.',
+    lede: 'Sint Pieterstraat, Jekerkwartier. W poniedziałek, środę i piątek o wpół do szóstej jesteśmy na giełdzie w Venlo. Dlatego w poniedziałek otwieramy dopiero w południe.',
     cdBefore: 'Zamów w ciągu {t}, a dostarczymy jeszcze dziś.', cdAfter: 'Na dziś nie mamy już miejsc. Zamów teraz, a dostarczymy {day}.', tomorrow: 'jutro', monday: 'w poniedziałek', hr: 'godz.', mn: 'min',
     heroAlt: 'Florystka wiąże bukiet w kwiaciarni', shopAlt: 'Florystka podaje bukiet klientowi', tulipAlt: 'Różowe tulipany w szklanym wazonie',
     bLab: 'Skomponuj bukiet', bH: 'Skomponuj swój bukiet',
@@ -110,20 +109,21 @@ const T = {
     aP: 'Wybieramy to, co w danym tygodniu jest najładniejsze, i przywozimy w stały dzień. Tydzień można pominąć, a abonament zakończyć w każdej chwili.',
     plans: [['Do domu', '25 €', 'tygodniowo', 'Sezonowy bukiet na stół'], ['Co dwa tygodnie', '27 €', 'za dostawę', 'Trochę większy, równie trwały'], ['Do biura', 'od 45 €', 'tygodniowo', 'Recepcja, sala spotkań, stół w kuchni']],
     aCta: 'Zamów abonament',
-    wLab: 'Śluby i pogrzeby', wH: 'Na dni, które się pamięta',
+    wLab: 'Śluby i pogrzeby', wH: 'Śluby i pogrzeby',
     wed: ['Florystyka ślubna', 'Bukiet ślubny, butonierki i dekoracje stołów w Waszych kolorach. Umówcie się na bezpłatną rozmowę, najlepiej pół roku przed ślubem.', 'Umów rozmowę'],
     fun: ['Kwiaty na pogrzeb', 'Wieńce, wiązanki i szarfy z napisem. Dostarczamy z należytą troską do domów pogrzebowych w Maastricht i okolicy, także w soboty.', 'Zadzwoń do nas'],
-    gLab: 'W tym tygodniu', gH: 'Teraz w kwiaciarni',
+    gLab: 'W tym tygodniu', gH: 'Z ostatnich miesięcy',
     gallery: [['tafel.webp', 'Biel i zieleń na stół'], ['calla.webp', 'Różowe kalie'], ['tulp.webp', 'Czasem wystarczy jeden tulipan'], ['hart.webp', 'Dla kogoś bliskiego'], ['rozen.webp', 'Róże ogrodowe i piwonie']],
-    rLab: 'Opinie', rH: 'Co mówią klienci', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
-    reviews: [['Zamówiłam bukiet dla mamy z Rotterdamu. Przysłała mi zdjęcie i był jeszcze ładniejszy, niż się spodziewałam.', 'Femke'], ['Od roku mamy abonament do biura. W każdy poniedziałek na recepcji stoi coś innego, a klienci ciągle o to pytają.', 'Studio Vier, Maastricht'], ['Kwiaty na pogrzeb taty przygotowali z ogromną troską. Nie zapomnę tego.', 'Jos']],
-    vLab: 'Kwiaciarnia', vH: 'Zapraszamy do środka',
+    vLab: 'Kwiaciarnia', vH: 'Kwiaciarnia',
     hoursH: 'Godziny otwarcia', days: ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'], closed: 'Zamknięte',
     openNow: 'Teraz otwarte', closedNow: 'Teraz zamknięte', until: 'do', opensAt: 'otwieramy', route: 'Trasa w Google Maps',
     demo: 'Strona koncepcyjna fikcyjnej kwiaciarni, wykonana przez Vervo Studio.', credit: 'Strona: Vervo Studio ↗', call: 'Zadzwoń',
   },
 };
 const t = T[lang];
+// season of each flower: [id, first month, last month]
+const SEASON = [['tulp', 12, 4], ['ranonkel', 1, 5], ['anemoon', 11, 4], ['pioen', 5, 6], ['lathyrus', 4, 7], ['tuinroos', 6, 10], ['zonnebloem', 7, 10], ['dahlia', 7, 10], ['chrysant', 9, 12], ['ilex', 10, 12], ['amaryllis', 11, 1]];
+const inSeason = ([, a, b], m) => (a <= b ? m >= a && m <= b : m >= a || m <= b);
 const DEF_TOTAL = new Intl.NumberFormat({ en: 'en-IE', nl: 'nl-NL', pl: 'pl-PL' }[lang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(SIZES[1][1]);
 const fmtH = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 const cfg = {
@@ -237,6 +237,17 @@ const cfg = {
         </div>
       </section>
 
+      <section class="sec sec--season" id="seizoen">
+        <div class="wrap">
+          <h2 class="h2">{t.seH}</h2>
+          <div class="mon" role="group" aria-label={t.seH}>{t.months.map((m, i) => <button type="button" data-mon={i + 1} aria-pressed="false" aria-label={m}>{m.slice(0, 3)}</button>)}</div>
+          <div class="sea" data-sea data-yes={t.seYes} data-no={t.seNo}>
+            {SEASON.map((f) => <p class="sea__f" data-from={f[1]} data-to={f[2]}><b>{t.fl[f[0]]}</b><span>{Array.from({ length: 12 }, (_, i) => <i class={inSeason(f, i + 1) ? 'on' : ''} data-c={i + 1}></i>)}</span><em></em></p>)}
+          </div>
+          <p class="sea__p">{t.seP}</p>
+        </div>
+      </section>
+
       <section class="sec" id="abonnement">
         <div class="wrap subs">
           <div>
@@ -267,14 +278,6 @@ const cfg = {
         </div>
       </section>
 
-      <section class="sec sec--revs">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.rH}</h2>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>“{q}”</p><cite>{w}</cite></blockquote>)}</div>
-          <p class="rnote">{t.rNote}</p>
-        </div>
-      </section>
-
       <section class="sec" id="winkel">
         <Film name="bloemist-klant" lang={lang} lazy alt={t.shopAlt} class="visit__film" />
         <div class="wrap visit">
@@ -283,6 +286,7 @@ const cfg = {
             <p class="visit__addr">Sint Pieterstraat<br />Jekerkwartier, Maastricht</p>
             <p class="visit__st" data-status></p>
             <p class="visit__links"><a href={`tel:${tel}`}>{telShow}</a> · <a href="https://maps.google.com/?q=Sint+Pieterstraat+Maastricht" target="_blank" rel="noopener">{t.route} ↗</a></p>
+            <ul class="vn">{t.visitN.map((x) => <li>{x}</li>)}</ul>
           </div>
           <table class="hours" data-hours>
             <caption>{t.hoursH}</caption>
@@ -435,11 +439,6 @@ const cfg = {
   .strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
   .strip figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--mut); }
 
-  .sec--revs { background: var(--paper); border-block: 1px solid var(--line); }
-  .revs { display: grid; gap: 2rem; margin-top: 2.4rem; }
-  @media (min-width: 880px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .revs p { font: 500 1.3rem/1.4 var(--ff-d); }
-  .revs cite { display: block; margin-top: 0.9rem; font-style: normal; color: var(--mut); font-size: 0.9rem; }
 
   .visit { display: grid; gap: 2.4rem; }
   @media (min-width: 900px) { .visit { grid-template-columns: 1fr 1fr; align-items: start; } }
@@ -472,7 +471,6 @@ const cfg = {
   .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .rv.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
-  .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
   .ic { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; vertical-align: -0.15em; margin-right: 0.35rem; }
   .mbar a { grid-auto-flow: column; gap: 0.35rem; }
   .mbar a .ic { margin-right: 0; }
@@ -484,9 +482,45 @@ const cfg = {
   .hero { background: #fdeaef; }
 
   .days a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* what is in season */
+  .sec--season { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .mon { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 2rem; border: 1px solid var(--moss); }
+  .mon button { border: 0; background: none; min-height: 44px; font: 600 0.95rem var(--ff); color: var(--ink); cursor: pointer; text-transform: lowercase; }
+  .mon button:hover { background: var(--paper); }
+  .mon button[aria-pressed='true'] { background: var(--moss); color: #fff; }
+  .sea { margin-top: 1.6rem; display: grid; gap: 0 4rem; }
+  .sea__f { display: grid; grid-template-columns: minmax(0, 1fr) 6.6rem 3.6rem; gap: 1rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+  .sea__f b { font: 600 1.35rem/1.2 var(--ff-d); }
+  .sea__f span { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+  .sea__f i { height: 16px; background: #e6ebe4; } .sea__f i.on { background: #8fbf9b; } .sea__f i.now { outline: 2px solid var(--ink); outline-offset: 0; }
+  .sea__f em { font-style: normal; font-weight: 700; color: var(--moss); text-align: right; font-size: 0.95rem; }
+  .sea__f.is-off b { color: #626d65; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .sea__f.is-off em { color: var(--rust); }
+  .sea__p { margin-top: 1.4rem; max-width: 36rem; color: var(--mut); }
+  .vn { list-style: none; margin-top: 1.2rem; display: grid; gap: 0.3rem; max-width: 28rem; }
+  @media (min-width: 860px) { .mon { grid-template-columns: repeat(12, 1fr); } .sea { grid-template-columns: 1fr 1fr; } .sea__f { grid-template-columns: minmax(0, 1fr) 11rem 3.6rem; } }
 </style>
 
 <script>
+  // season chart: opens on this month, every month can be picked
+  {
+    const box = document.querySelector('[data-sea]');
+    const btns = [...document.querySelectorAll('[data-mon]')];
+    const rows = [...box.querySelectorAll('.sea__f')];
+    const show = (m) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.mon === m)));
+      rows.forEach((r) => {
+        const a = +r.dataset.from, z = +r.dataset.to, on = a <= z ? m >= a && m <= z : m >= a || m <= z;
+        r.classList.toggle('is-off', !on);
+        r.querySelector('em').textContent = on ? box.dataset.yes : box.dataset.no;
+        r.querySelectorAll('i').forEach((c) => c.classList.toggle('now', +c.dataset.c === m));
+      });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => show(+b.dataset.mon)));
+    show(new Date().getMonth() + 1);
+  }
+
   import { $, $$, readCfg, reveal, openStatus, markToday, localNow, euro } from '../scripts/demo-kit.js';
   const cfg = readCfg();
   const L = cfg.t;

@@ -34,12 +34,13 @@ const B = {
 
 const T = {
   nl: {
+    payN: 'Betalen met iDEAL of pin, contant niet. Afmelden kan tot twee uur vooraf, daarna telt de les. In augustus zijn we twee weken dicht en verlengen we je kaart.',
     title: 'Studio Adem: yoga en pilates in Maastricht',
     desc: 'Yogastudio aan het Bassin in Maastricht. Kleine groepen, lessen voor beginners en gevorderden, yin, vinyasa en pilates. Proefweek voor €19.',
     nav: ['Rooster', 'Prijzen', 'Eerste les', 'Studio'], cta: 'Proefweek €19',
     heroAlt: 'Een kleine yogales in een lichte studio met uitzicht op het groen', nextH: 'Eerstvolgende lessen',
     h1: 'Yoga voor stijve ruggen en drukke hoofden.',
-    lede: 'Kleine groepen van hooguit twaalf mensen in een lichte studio aan het Bassin. Nog nooit yoga gedaan? Dan ben je hier precies goed.',
+    lede: 'Aan het Bassin, hooguit twaalf matten. Losse les €18. De deur gaat op slot als de les begint, want er is geen balie.',
     seeTable: 'Bekijk het rooster',
     facts: [['12', 'mensen per les, niet meer'], [String(WEEK.flat().length), 'lessen per week'], ['Matten', 'en blokken liggen klaar']],
     sLab: 'Rooster', sH: 'Deze week in de studio',
@@ -50,26 +51,25 @@ const T = {
     spots: '{n} plekken vrij', spot1: 'Nog 1 plek', full: 'Vol', reserve: 'Reserveer', wait: 'Wachtlijst', none: 'Geen lessen met dit niveau op deze dag.', today: 'vandaag',
     bH: 'Je reservering', bName: 'Naam', bEmail: 'E-mail', bFirst: 'Dit is mijn eerste les bij Adem', bSend: 'Bevestig', bWait: 'Zet me op de wachtlijst', bClose: 'Sluiten',
     doneH: 'Je plek is gereserveerd.', doneWait: 'Je staat op de wachtlijst. Komt er een plek vrij, dan krijg je meteen een mail.', doneP: 'Demoversie: er is niets verstuurd.',
-    pLab: 'Prijzen', pH: 'Kies wat bij je week past',
+    pLab: 'Prijzen', pH: 'Prijzen',
     prices: [['Proefweek', '€19', 'Zeven dagen onbeperkt meedoen, voor nieuwe leden', true], ['Losse les', '€18', 'Handig als je af en toe komt'], ['10-rittenkaart', '€140', 'Vijf maanden geldig, ook voor een vriend'], ['Onbeperkt', '€89', 'per maand, maandelijks opzegbaar']],
-    fLab: 'Eerste les', fH: 'Wat je kunt verwachten',
-    first: [['Kom tien minuten eerder', 'Dan laten we je de studio zien en kies je rustig een plek.'], ['Neem niks mee', 'Matten, blokken, bolsters en dekens liggen klaar. Water kun je bij ons tappen.'], ['Vertel het als er iets is', 'Last van je rug, knie of zwanger? Zeg het voor de les, dan geven we je alternatieven. Yoga is geen behandeling: overleg bij klachten of een zwangerschap eerst met je huisarts, verloskundige of fysio.']],
+    fLab: 'Eerste les', fH: 'Eerste les: dit moet je weten',
+    first: [['Tien minuten eerder', 'Dan laten we je de zaal zien en kies je rustig een plek. Achterin is het warmst, bij het raam het koudst.'], ['Op tijd is op tijd', 'De deur gaat op slot zodra we beginnen. Te laat? Dan zien we je bij de volgende les, deze telt wel mee.'], ['Neem sokken mee', 'Matten, blokken en dekens liggen klaar. De betonvloer is de eerste tien minuten koud. Er is geen douche, wel een wastafel.'], ['Vertel het als er iets is', 'Last van je rug, knie of zwanger? Zeg het voor de les, dan geven we je alternatieven. Yoga is geen behandeling: overleg bij klachten of een zwangerschap eerst met je huisarts, verloskundige of fysio.']],
     tLab: 'Docenten', tH: 'Wie je les geeft',
     teachers: [['Iris', 'Hatha en vinyasa · RYT 500', 'Geeft al vijftien jaar les en legt elke houding uit alsof je hem voor het eerst doet.'], ['Noor', 'Yin en ademwerk · oud-fysiotherapeut', 'Was fysiotherapeut. Haar avondlessen zijn de beste manier om je week af te sluiten.'], ['Joris', 'Power vinyasa · RYT 200', 'Voor wie wil zweten. Streng op techniek, nooit op flexibiliteit.'], ['Sanne', 'Pilates en rugyoga · matpilates-docent', 'Specialist in lessen voor mensen die veel zitten.']],
-    rLab: 'Ervaringen', rH: 'Wat leden zeggen', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
-    reviews: [['Na drie maanden twee keer per week voelt mijn rug na een werkdag een stuk soepeler.', 'Thomas, Wyck'], ['De groepen zijn echt klein. Iris kent na twee lessen je naam en weet waar je op moet letten.', 'Anna, Céramique'], ['Ik kwam voor de yin op zondagochtend en ben gebleven voor de hele sfeer.', 'Yara, Sint Pieter']],
     vLab: 'De studio', vH: 'Aan het water, vijf minuten van het station',
     addr: 'Bassin 000, 6211 AL Maastricht', bike: 'Fietsenstalling voor de deur, parkeergarage Bassin om de hoek.',
     route: 'Route in Google Maps',
     demo: 'Conceptwebsite voor een fictieve yogastudio, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗',
   },
   en: {
+    payN: 'Pay with iDEAL or card, no cash. You can cancel up to two hours before, after that the class counts. In August we close for two weeks and extend your card.',
     title: 'Studio Adem: yoga and pilates in Maastricht',
     desc: 'A yoga studio by the Bassin in Maastricht. Small groups, classes for beginners and experienced yogis, yin, vinyasa and pilates. Trial week for €19.',
     nav: ['Timetable', 'Prices', 'First class', 'Studio'], cta: 'Trial week €19',
     heroAlt: 'A small yoga class in a bright studio looking out on greenery', nextH: 'Next classes',
     h1: 'Yoga for stiff backs and busy heads.',
-    lede: 'Small groups of twelve people at most, in a bright studio by the Bassin. Never done yoga before? Then you’re in exactly the right place.',
+    lede: 'By the Bassin, twelve mats at most. Single class €18. The door locks when class starts, because there’s no front desk.',
     seeTable: 'See the timetable',
     facts: [['12', 'people per class, no more'], [String(WEEK.flat().length), 'classes a week'], ['Mats', 'and blocks ready for you']],
     sLab: 'Timetable', sH: 'This week at the studio',
@@ -80,26 +80,25 @@ const T = {
     spots: '{n} places left', spot1: '1 place left', full: 'Full', reserve: 'Book', wait: 'Waiting list', none: 'No classes at this level on this day.', today: 'today',
     bH: 'Your booking', bName: 'Name', bEmail: 'Email', bFirst: 'This is my first class at Adem', bSend: 'Confirm', bWait: 'Put me on the waiting list', bClose: 'Close',
     doneH: 'Your place is booked.', doneWait: 'You’re on the waiting list. If a place opens up, you’ll get an email straight away.', doneP: 'Demo version: nothing was sent.',
-    pLab: 'Prices', pH: 'Pick what fits your week',
+    pLab: 'Prices', pH: 'Prices',
     prices: [['Trial week', '€19', 'Seven days of unlimited classes, for new members', true], ['Single class', '€18', 'Handy if you come now and then'], ['10-class card', '€140', 'Valid for five months, can be shared with a friend'], ['Unlimited', '€89', 'a month, cancel any month']],
-    fLab: 'First class', fH: 'What to expect',
-    first: [['Come ten minutes early', 'We’ll show you around and you can choose your spot without rushing.'], ['Bring nothing', 'Mats, blocks, bolsters and blankets are ready. You can refill your water here.'], ['Tell us if anything’s up', 'Back or knee trouble, or pregnant? Mention it before class and we’ll give you alternatives. Yoga is not treatment: with complaints or a pregnancy, check with your GP, midwife or physio first.']],
+    fLab: 'First class', fH: 'First class: what to know',
+    first: [['Ten minutes early', 'We’ll show you the room and you can pick a spot. The back is warmest, by the window is coldest.'], ['On time means on time', 'The door locks as we start. Late? Then we’ll see you at the next class, and this one still counts.'], ['Bring socks', 'Mats, blocks and blankets are ready. The concrete floor is cold for the first ten minutes. There’s no shower, just a sink.'], ['Tell us if anything’s up', 'Back or knee trouble, or pregnant? Mention it before class and we’ll give you alternatives. Yoga is not treatment: with complaints or a pregnancy, check with your GP, midwife or physio first.']],
     tLab: 'Teachers', tH: 'Who teaches you',
     teachers: [['Iris', 'Hatha and vinyasa · RYT 500', 'Has taught for fifteen years and explains every pose as if you’re doing it for the first time.'], ['Noor', 'Yin and breathwork · former physiotherapist', 'A former physiotherapist. Her evening classes are the best way to end your week.'], ['Joris', 'Power vinyasa · RYT 200', 'For those who want to sweat. Strict on technique, never on flexibility.'], ['Sanne', 'Pilates and back yoga · mat pilates instructor', 'Specialises in classes for people who sit a lot.']],
-    rLab: 'Reviews', rH: 'What members say', rNote: 'Sample comments for this concept site, not real clients.',
-    reviews: [['After three months of going twice a week, my back feels a lot looser after a workday.', 'Thomas, Wyck'], ['The groups really are small. After two classes Iris knows your name and what to watch out for.', 'Anna, Céramique'], ['I came for the Sunday morning yin and stayed for the whole atmosphere.', 'Yara, Sint Pieter']],
     vLab: 'The studio', vH: 'By the water, five minutes from the station',
     addr: 'Bassin 000, 6211 AL Maastricht', bike: 'Bike racks outside, Bassin car park around the corner.',
     route: 'Directions in Google Maps',
     demo: 'Concept website for a fictional yoga studio, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗',
   },
   pl: {
+    payN: 'Płatność przez iDEAL lub kartą, bez gotówki. Wypisać się można do dwóch godzin przed, później zajęcia przepadają. W sierpniu mamy dwa tygodnie przerwy i przedłużamy karnety.',
     title: 'Studio Adem: joga i pilates w Maastricht',
     desc: 'Studio jogi nad Bassin w Maastricht. Małe grupy, zajęcia dla początkujących i zaawansowanych, yin, vinyasa i pilates. Tydzień próbny za 19 €.',
     nav: ['Grafik', 'Cennik', 'Pierwsze zajęcia', 'Studio'], cta: 'Tydzień próbny 19 €',
     heroAlt: 'Mała grupa na jodze w jasnej sali z widokiem na zieleń', nextH: 'Najbliższe zajęcia',
     h1: 'Joga dla sztywnych pleców i zabieganych głów.',
-    lede: 'Małe grupy, najwyżej dwanaście osób, w jasnym studio nad Bassin. Joga to dla Ciebie nowość? Właśnie z myślą o takich osobach prowadzimy zajęcia.',
+    lede: 'Nad Bassin, najwyżej dwanaście mat. Pojedyncze zajęcia 18 €. Gdy zajęcia się zaczynają, zamykamy drzwi na klucz, bo nie mamy recepcji.',
     seeTable: 'Zobacz grafik',
     facts: [['12', 'osób na zajęciach, nie więcej'], [String(WEEK.flat().length), 'zajęcia w tygodniu'], ['Maty', 'i klocki czekają na miejscu']],
     sLab: 'Grafik', sH: 'W tym tygodniu w studio',
@@ -110,14 +109,12 @@ const T = {
     spots: 'Wolne miejsca: {n}', spot1: 'Zostało 1 miejsce', full: 'Brak miejsc', reserve: 'Zapisz się', wait: 'Lista rezerwowa', none: 'Tego dnia nie ma zajęć na tym poziomie.', today: 'dziś',
     bH: 'Twoja rezerwacja', bName: 'Imię i nazwisko', bEmail: 'E-mail', bFirst: 'To moje pierwsze zajęcia w Adem', bSend: 'Potwierdź', bWait: 'Zapisz mnie na listę rezerwową', bClose: 'Zamknij',
     doneH: 'Miejsce jest zarezerwowane.', doneWait: 'Jesteś na liście rezerwowej. Gdy zwolni się miejsce, od razu dostaniesz maila.', doneP: 'Wersja pokazowa: nic nie zostało wysłane.',
-    pLab: 'Cennik', pH: 'Wybierz to, co pasuje do Twojego tygodnia',
+    pLab: 'Cennik', pH: 'Cennik',
     prices: [['Tydzień próbny', '19 €', 'Siedem dni bez limitu zajęć, dla nowych osób', true], ['Pojedyncze zajęcia', '18 €', 'Wygodne, jeśli przychodzisz od czasu do czasu'], ['Karnet na 10 wejść', '140 €', 'Ważny pięć miesięcy, można dzielić z kimś bliskim'], ['Bez limitu', '89 €', 'miesięcznie, z miesięcznym okresem wypowiedzenia']],
-    fLab: 'Pierwsze zajęcia', fH: 'Jak to wygląda',
-    first: [['Przyjdź dziesięć minut wcześniej', 'Pokażemy Ci studio i spokojnie wybierzesz miejsce.'], ['Nic nie musisz zabierać', 'Maty, klocki, wałki i koce czekają na miejscu. Wodę można nalać u nas.'], ['Powiedz nam, jeśli coś dolega', 'Bolą plecy albo kolano, jesteś w ciąży? Powiedz przed zajęciami, a zaproponujemy inne warianty ćwiczeń. Joga nie jest leczeniem: przy dolegliwościach lub w ciąży najpierw skonsultuj się z lekarzem, położną lub fizjoterapeutą.']],
+    fLab: 'Pierwsze zajęcia', fH: 'Pierwsze zajęcia: co trzeba wiedzieć',
+    first: [['Dziesięć minut wcześniej', 'Pokażemy Ci salę i spokojnie wybierzesz miejsce. Najcieplej jest z tyłu, najzimniej przy oknie.'], ['Punktualnie znaczy punktualnie', 'Drzwi zamykamy w chwili startu. Spóźnienie? Widzimy się na następnych zajęciach, te i tak przepadają.'], ['Weź skarpetki', 'Maty, klocki i koce czekają. Betonowa podłoga przez pierwsze dziesięć minut jest zimna. Prysznica nie ma, jest umywalka.'], ['Powiedz, jeśli coś dolega', 'Bolą plecy lub kolano, jesteś w ciąży? Powiedz przed zajęciami, pokażemy łatwiejsze wersje. Joga to nie leczenie: przy dolegliwościach lub w ciąży najpierw porozmawiaj z lekarzem, położną albo fizjoterapeutą.']],
     tLab: 'Nauczyciele', tH: 'Kto prowadzi zajęcia',
     teachers: [['Iris', 'Hatha i vinyasa · RYT 500', 'Uczy od piętnastu lat i tłumaczy każdą pozycję tak, jakby robiło się ją pierwszy raz.'], ['Noor', 'Yin i oddech · była fizjoterapeutka', 'Wcześniej fizjoterapeutka. Jej wieczorne zajęcia to najlepszy sposób na zakończenie tygodnia.'], ['Joris', 'Power vinyasa · RYT 200', 'Dla tych, którzy chcą się spocić. Wymagający, jeśli chodzi o technikę, nigdy o rozciągnięcie.'], ['Sanne', 'Pilates i joga na kręgosłup · instruktorka pilatesu', 'Specjalizuje się w zajęciach dla osób, które dużo siedzą.']],
-    rLab: 'Opinie', rH: 'Co mówią nasi bywalcy', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
-    reviews: [['Po trzech miesiącach, dwa razy w tygodniu, plecy po dniu pracy są dużo mniej sztywne.', 'Thomas, Wyck'], ['Grupy są naprawdę małe. Po dwóch zajęciach Iris zna Twoje imię i wie, na co masz uważać.', 'Anna, Céramique'], ['Przyszłam na niedzielną yin, a zostałam dla całej atmosfery.', 'Yara, Sint Pieter']],
     vLab: 'Studio', vH: 'Nad wodą, pięć minut od dworca',
     addr: 'Bassin 000, 6211 AL Maastricht', bike: 'Stojaki na rowery przed wejściem, parking Bassin tuż obok.',
     route: 'Trasa w Google Maps',
@@ -211,6 +208,16 @@ const cfg = {
         </div>
       </section>
 
+      <section class="sec sec--sand" id="prijzen">
+        <div class="wrap">
+          <h2 class="h2 rv">{t.pH}</h2>
+          <div class="prices">
+            {t.prices.map(([n, p, d, hi]) => <article class={`rv${hi ? ' is-hi' : ''}`}><h3>{n}</h3><b>{p}</b><p>{d}</p></article>)}
+          </div>
+          <p class="payn">{t.payN}</p>
+        </div>
+      </section>
+
       <section class="sec" id="eerste-les">
         <div class="wrap first">
           <img class="first__img rv" src={img('docent.webp')} alt="" loading="lazy" />
@@ -251,24 +258,7 @@ const cfg = {
         </div>
       </section>
 
-      <section class="sec sec--sand" id="prijzen">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.pH}</h2>
-          <div class="prices">
-            {t.prices.map(([n, p, d, hi]) => <article class={`rv${hi ? ' is-hi' : ''}`}><h3>{n}</h3><b>{p}</b><p>{d}</p></article>)}
-          </div>
-        </div>
-      </section>
-
-      <section class="sec">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.rH}</h2>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
-          <p class="rnote">{t.rNote}</p>
-        </div>
-      </section>
-
-      <section class="sec sec--sand" id="studio">
+      <section class="sec" id="studio">
         <div class="wrap visit">
           <div>
             <h2 class="h2">{t.vH}</h2>
@@ -427,11 +417,6 @@ const cfg = {
   .pics img { width: 100%; height: clamp(12rem, 30vw, 24rem); object-fit: cover; border-radius: 14px; }
   @media (max-width: 640px) { .pics { grid-template-columns: 1fr 1fr; } .pics img:first-child { grid-column: span 2; } }
 
-  .revs { display: grid; gap: 2rem; margin-top: 2.4rem; }
-  @media (min-width: 880px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .revs blockquote { border-top: 1px solid var(--ink); padding-top: 1.2rem; }
-  .revs p { font: 500 1.2rem/1.5 var(--ff-d); }
-  .revs cite { display: block; margin-top: 0.9rem; font-style: normal; color: var(--mut); font-size: 0.9rem; }
 
   .visit { display: grid; gap: 2rem; }
   @media (min-width: 900px) { .visit { grid-template-columns: 1fr 1fr; align-items: end; } }
@@ -453,7 +438,6 @@ const cfg = {
   .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.9s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .rv.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
-  .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
   /* ademhalingsgids */
   .adem { background: var(--olive); color: #eef7f5; padding: clamp(4.5rem, 10vw, 8rem) 0; overflow: hidden; }
   .adem .lab { color: #a6dcd3; }
@@ -480,6 +464,7 @@ const cfg = {
   .hero h1 { font-size: clamp(2.6rem, 4.9vw, 4.4rem); line-height: 1.02; letter-spacing: -0.015em; }
 
   .teach article:nth-child(even) { margin-top: 0 !important; }
+  .payn { margin-top: 1.8rem; max-width: 44rem; color: var(--mut); }
 </style>
 
 <script>

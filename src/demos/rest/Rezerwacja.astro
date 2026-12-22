@@ -37,7 +37,7 @@ const t = en ? {
     demo: 'Thank you! (demo mode, the request was not sent anywhere). Add a web3forms key to the business data to enable real sending.',
     sending: 'Sending…', ok: 'Thank you! Your request has arrived; we will confirm by phone the same working day.',
     fail: 'Sending failed. Call {tel} or write to {mail}.', submit: 'Send booking request',
-    subject: 'Booking',
+    subject: 'Booking', table: 'Table',
   },
 } : {
   title: 'Rezerwacja stolika · Ogrodowa 3, Wołomin',
@@ -63,7 +63,7 @@ const t = en ? {
     demo: 'Dziękujemy! (tryb demo, prośba nie została nigdzie wysłana). Wpisz klucz web3forms w danych firmy, aby uruchomić realną wysyłkę.',
     sending: 'Wysyłanie…', ok: 'Dziękujemy! Prośba dotarła, potwierdzimy telefonicznie tego samego dnia roboczego.',
     fail: 'Nie udało się wysłać. Zadzwoń: {tel} albo napisz na {mail}.', submit: 'Wyślij prośbę o rezerwację',
-    subject: 'Rezerwacja',
+    subject: 'Rezerwacja', table: 'Stolik',
   },
 };
 ---
@@ -213,6 +213,9 @@ const t = en ? {
 
   <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, nazwa: biz.name, L: t.js }}>
     const form = document.getElementById('rezForm');
+    // table picked on the floor plan of the home page
+    const stolik = parseInt(new URLSearchParams(location.search).get('stolik') || '', 10);
+    if (stolik >= 1 && stolik <= 12) form.elements.uwagi.value = `${L.table} ${stolik}`;
     const dMin = new Date(); document.getElementById('rezDate').min = `${dMin.getFullYear()}-${String(dMin.getMonth() + 1).padStart(2, '0')}-${String(dMin.getDate()).padStart(2, '0')}`;
     const status = document.getElementById('rezStatus');
     const submit = document.getElementById('rezSubmit');

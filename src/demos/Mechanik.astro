@@ -46,6 +46,15 @@ const S = {
 
 const T = {
   pl: {
+    nieH: 'O co ludzie pytają, zanim przyjadą', nie: [
+      ['Blacharka i lakier?', 'Nie.', 'Damy numer do warsztatu w Kobyłce, do którego sami jeździmy.'],
+      ['Wycięcie filtra DPF?', 'Nie.', 'I proszę nie pytać drugi raz.'],
+      ['Automatyczna skrzynia?', 'Tylko olej.', 'Wymienimy olej i filtr. Skrzyni nie otwieramy.'],
+      ['Własne części?', 'Można.', 'Na robociznę 12 miesięcy gwarancji, na przywiezioną część żadnej.'],
+      ['Auto zastępcze?', 'Są dwa.', 'Fabia i Corsa, obie po przejściach. Trzeba zarezerwować przy umawianiu terminu.'],
+      ['Na jutro, bo wyjazd?', 'Czasem.', 'W lipcu i przed Wielkanocą na pewno nie.'],
+      ['Zapłata?', 'Gotówka, karta, BLIK.', 'Auto nieodebrane po trzech dniach: 30 zł za dobę na placu.'],
+    ],
     title: 'Serwis Kołodziej: mechanika precyzyjna, Wołomin',
     desc: 'Serwis samochodowy w Wołominie. Diagnostyka z protokołem, mechanika silnika, zawieszenie, serwis okresowy. Wycena przed naprawą, 12 miesięcy gwarancji na robociznę.',
     ogDesc: 'Diagnostyka z protokołem, wycena przed naprawą, 12 miesięcy gwarancji na robociznę.',
@@ -54,11 +63,11 @@ const T = {
     heroAlt: 'Mechanik dokręca śrubę w komorze silnika',
     kicker: 'Diagnostyka bez zgadywania · Wołomin',
     h1: 'Diagnoza, zanim wymienimy choćby jedną część.',
-    lede: 'Nie wymieniamy części na chybił trafił. Najpierw protokół z pomiarów, potem wycena, dopiero na końcu klucz.',
+    lede: 'Nie wymieniamy części na chybił trafił. Diagnoza kosztuje 150 zł i odliczamy ją od naprawy. Na termin czeka się zwykle około tygodnia.',
     ctaCall: 'Zadzwoń i umów termin', ctaCalc: 'Policz koszt',
     facts: [['150 zł', 'diagnostyka, odliczana od naprawy'], ['12', 'miesięcy gwarancji na robociznę'], ['2 h', 'typowy czas do wyceny'], ['HV', 'hybrydy i auta elektryczne']],
     brands: 'Obsługiwane marki',
-    zLab: 'Zakres', zH: ['Cztery obszary,', 'w których jesteśmy dokładni.'],
+    zLab: 'Zakres', zH: ['Cztery rzeczy,', 'które robimy dobrze.'],
     zLede: 'Nie robimy blacharstwa ani lakiernictwa. Wolimy być bardzo dobrzy w wąskim zakresie niż przeciętni we wszystkim.',
     zakres: [
       ['Diagnostyka', 'Pełny odczyt sterowników, pomiar parametrów na żywo, weryfikacja pod obciążeniem. Protokół w formie pisemnej.'],
@@ -76,24 +85,11 @@ const T = {
     est: 'Szacowana robocizna', time: 'Czas na stanowisku', items: 'Pozycji w zleceniu',
     note: 'Wynik orientacyjny, oparty na stawce 190 zł za roboczogodzinę. Ostateczną kwotę podajemy po oględzinach i zawsze przed rozpoczęciem pracy.',
     confirm: 'Potwierdź telefonicznie',
-    cLab: 'Cennik', cH: 'Stawki, których nie trzeba wyciągać przez telefon.',
+    cLab: 'Cennik', cH: 'Stawki za robociznę.',
     cLede: 'Podane kwoty dotyczą wyłącznie robocizny. Koszt części przedstawiamy osobno, zawsze z numerem katalogowym i alternatywą tańszą oraz oryginalną.',
     cennik: [['Serwis olejowy z filtrami', 'od 180 zł', '40 min'], ['Klocki hamulcowe, oś przednia', 'od 260 zł', '1 godz.'], ['Diagnostyka komputerowa z protokołem', '150 zł', '30 min'], ['Wymiana rozrządu z pompą', 'od 1 200 zł', '1 dzień'], ['Geometria 3D', '190 zł', '45 min'], ['Serwis klimatyzacji z odgrzybianiem', 'od 240 zł', '40 min']],
     gLab: 'Realizacje', gH: 'Warsztat od środka.', gLede: 'Kliknij zdjęcie, żeby zobaczyć je w powiększeniu.',
     galeria: [['kolodziej/komora.webp', 'Praca w komorze silnika'], ['kolodziej/hala.webp', 'Hala serwisu, auto na stanowisku'], ['kolodziej/elektryka.webp', 'Diagnostyka akumulatora i elektryki'], ['kolodziej/klucz.webp', 'Klucz przy silniku'], ['kolodziej/olej.webp', 'Wymiana oleju'], ['kolodziej/podwozie.webp', 'Praca przy podwoziu']],
-    oLab: 'Przykładowe opinie klientów', oNote: 'Opinie napisane na potrzeby strony koncepcyjnej, nie prawdziwi klienci. Na prawdziwej stronie podpinamy opinie z wizytówki Google.',
-    opinie: [
-      ['Przyjechałem z hałasem w zawieszeniu bez zapowiedzi. Zdiagnozowali przy mnie, pokazali luz na łączniku, wymienili i wyjechałem po godzinie z wydrukiem z geometrii.', 'Paweł M.'],
-      ['Jedyny warsztat, w którym dostałem wycenę telefonicznie i po odbiorze kwota zgadzała się co do złotówki. Dostałem też stare części w kartonie, bez proszenia.', 'Anna K.'],
-      ['Robili rozrząd w moim A6. Protokół, zdjęcia z każdego etapu na WhatsAppie, auto zastępcze na dwa dni. Poziom, jakiego oczekiwałem po ASO, a nie po warsztacie w Wołominie.', 'Marcin R.'],
-    ],
-    fLab: 'Pytania, które słyszymy najczęściej',
-    faq: [
-      ['Czy mogę przywieźć własne części?', 'Tak. Na robociznę dajemy wtedy standardowe 12 miesięcy gwarancji, ale nie odpowiadamy za samą część. Przed montażem sprawdzamy zgodność numeru katalogowego i informujemy, jeśli coś budzi wątpliwości.'],
-      ['Ile trwa wycena?', 'Diagnostykę wykonujemy w dniu przyjęcia auta. Wycenę podajemy telefonicznie, zwykle w ciągu dwóch godzin od oględzin. Do naprawy przystępujemy dopiero po Twoim potwierdzeniu.'],
-      ['Czy mam gwarancję na naprawę?', 'Na robociznę 12 miesięcy bez limitu przebiegu. Na części: gwarancja producenta, przeważnie 24 miesiące. Wszystko wpisujemy na zleceniu.'],
-      ['Co z autem na czas naprawy?', 'Przy naprawach powyżej jednego dnia udostępniamy auto zastępcze: dwa miejsca, warto zarezerwować przy umawianiu terminu.'],
-    ],
     kontaktLab: 'Kontakt', kontaktH: ['Bez formularza.', 'Po prostu zadzwoń.'],
     kontaktLede: 'Jeśli nie odbieramy, jesteśmy pod autem: oddzwaniamy tego samego dnia.',
     adres: 'Adres', wjazd: 'wjazd od podwórza', trasa: 'Wyznacz trasę →', godziny: 'Godziny',
@@ -102,6 +98,15 @@ const T = {
     call: 'Zadzwoń', directions: 'Dojazd', close: 'Zamknij',
   },
   en: {
+    nieH: 'What people ask before they come', nie: [
+      ['Bodywork and paint?', 'No.', 'We’ll give you the number of a workshop in Kobyłka that we use ourselves.'],
+      ['Cutting out a DPF filter?', 'No.', 'And please don’t ask twice.'],
+      ['Automatic gearbox?', 'Oil only.', 'We change the oil and filter. We don’t open the gearbox.'],
+      ['Your own parts?', 'Fine.', 'Labour has a 12-month warranty, the part you brought has none.'],
+      ['Courtesy car?', 'We have two.', 'A Fabia and a Corsa, both with some history. Reserve one when you book.'],
+      ['By tomorrow, before a trip?', 'Sometimes.', 'In July and before Easter, definitely not.'],
+      ['Payment?', 'Cash, card, BLIK.', 'A car left longer than three days costs 30 zł a day on our yard.'],
+    ],
     title: 'Serwis Kołodziej: precision car repair, Wołomin',
     desc: 'Car service in Wołomin, Poland. Diagnostics with a written report, engine work, suspension and scheduled servicing. A quote before any repair and a 12-month warranty on labour.',
     ogDesc: 'Diagnostics with a written report, a quote before any repair, 12-month warranty on labour.',
@@ -110,11 +115,11 @@ const T = {
     heroAlt: 'A mechanic tightening a bolt in an engine bay',
     kicker: 'Diagnostics, not guesswork · Wołomin',
     h1: 'We diagnose before we change a single part.',
-    lede: 'We don’t replace parts on a hunch. First a measured report, then a quote, and only then the spanner.',
+    lede: 'We don’t replace parts on a hunch. A diagnosis costs 150 zł and comes off the repair bill. The wait for a slot is usually about a week.',
     ctaCall: 'Call to book a slot', ctaCalc: 'Estimate the cost',
     facts: [['150 PLN', 'diagnostics, deducted from the repair'], ['12', 'months warranty on labour'], ['2 h', 'typical time to a quote'], ['HV', 'hybrids and electric cars']],
     brands: 'Makes we service',
-    zLab: 'Services', zH: ['Four areas', 'where we are precise.'],
+    zLab: 'Services', zH: ['Four things', 'we do well.'],
     zLede: 'We don’t do bodywork or paint. We would rather be very good at a narrow range than average at everything.',
     zakres: [
       ['Diagnostics', 'Full ECU readout, live parameter measurements and testing under load. You get a written report.'],
@@ -132,24 +137,11 @@ const T = {
     est: 'Estimated labour', time: 'Time in the bay', items: 'Items in the order',
     note: 'An indicative figure based on 190 PLN per labour hour. We confirm the final price after inspection and always before any work begins.',
     confirm: 'Confirm by phone',
-    cLab: 'Prices', cH: 'Prices you don’t have to ask for on the phone.',
+    cLab: 'Prices', cH: 'Labour rates.',
     cLede: 'All prices are for labour only. Parts are quoted separately, always with the part number and both a budget and an original option.',
     cennik: [['Oil service with filters', 'from 180 PLN', '40 min'], ['Brake pads, front axle', 'from 260 PLN', '1 hr'], ['Computer diagnostics with report', '150 PLN', '30 min'], ['Timing belt and water pump', 'from 1,200 PLN', '1 day'], ['3D wheel alignment', '190 PLN', '45 min'], ['Air-con service with disinfection', 'from 240 PLN', '40 min']],
     gLab: 'Workshop', gH: 'Inside the workshop.', gLede: 'Click a photo to see it larger.',
     galeria: [['kolodziej/komora.webp', 'Working in the engine bay'], ['kolodziej/hala.webp', 'Service hall, car in the bay'], ['kolodziej/elektryka.webp', 'Battery and electrics diagnostics'], ['kolodziej/klucz.webp', 'Spanner at the engine'], ['kolodziej/olej.webp', 'Oil change'], ['kolodziej/podwozie.webp', 'Underbody work']],
-    oLab: 'Sample customer reviews', oNote: 'Reviews written for this concept site, not real customers. On a live site we pull them from the garage’s Google listing.',
-    opinie: [
-      ['I turned up unannounced with a noisy suspension. They diagnosed it in front of me, showed me the worn link, replaced it, and I drove off an hour later with an alignment printout.', 'Paweł M.'],
-      ['The only garage where the quote I got on the phone matched the bill to the last złoty. They even handed me the old parts in a box without being asked.', 'Anna K.'],
-      ['They did the timing belt on my A6. A written report, photos of every step on WhatsApp and a courtesy car for two days. Dealer-level service from a local garage.', 'Marcin R.'],
-    ],
-    fLab: 'Questions we hear most often',
-    faq: [
-      ['Can I bring my own parts?', 'Yes. Our usual 12-month warranty still covers the labour, but not the part itself. Before fitting, we check the part number and tell you if anything looks wrong.'],
-      ['How long does a quote take?', 'We run diagnostics on the day the car arrives and phone you with a quote, usually within two hours of the inspection. We only start the repair once you confirm.'],
-      ['Is the repair under warranty?', 'Labour is covered for 12 months with no mileage limit. Parts carry the manufacturer’s warranty, usually 24 months. Everything is written on the work order.'],
-      ['What do I drive while my car is in?', 'For repairs longer than a day we offer a courtesy car. We have two, so it’s worth booking one when you book the slot.'],
-    ],
     kontaktLab: 'Contact', kontaktH: ['No contact form.', 'Just a phone we answer.'],
     kontaktLede: 'If we don’t pick up, we’re under a car. We call back the same day.',
     adres: 'Address', wjazd: 'entrance from the courtyard', trasa: 'Get directions →', godziny: 'Opening hours',
@@ -386,6 +378,14 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
       </div>
     </section>
 
+    <!-- ============ PYTANIA PRZEZ TELEFON ============ -->
+    <section class="band">
+      <div class="wrap">
+        <h2 class="h2 reveal">{t.nieH}</h2>
+        <table class="nie"><tbody>{t.nie.map(([q, k, o]) => <tr><th scope="row">{q}</th><td class="nie__k">{k}</td><td>{o}</td></tr>)}</tbody></table>
+      </div>
+    </section>
+
     <!-- ============ CENNIK ============ -->
     <section id="cennik" class="band band--light">
       <div class="wrap cennik-blok">
@@ -409,7 +409,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
 
     <!-- ============ REALIZACJE / GALERIA ============ -->
     <section id="realizacje" class="band">
-      <div class="wrap reveal" style="max-width:60ch">
+      <div class="wrap reveal">
         <h2 class="h2">{t.gH}</h2>
         <p class="lede">{t.gLede}</p>
       </div>
@@ -419,37 +419,6 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
             <Foto src={plik} alt={opis} ratio="4/3" label={opis} />
           </button>
         ))}
-      </div>
-    </section>
-
-    <!-- ============ OPINIE ============ -->
-    <section class="band band--mid">
-      <div class="wrap">
-        <h2 class="h2 reveal">{t.oLab}</h2>
-        <div class="opinie">
-          {t.opinie.map(([tx, a]) => (
-            <figure class="reveal">
-              <blockquote><p>{tx}</p></blockquote>
-              <figcaption>{a}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="onote">{t.oNote}</p>
-      </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="band">
-      <div class="wrap--narrow">
-        <h2 class="h2 reveal">{t.fLab}</h2>
-        <div class="faq reveal">
-          {t.faq.map(([p, o], i) => (
-            <details open={i === 0}>
-              <summary>{p}<span class="faq__znak" aria-hidden="true"></span></summary>
-              <p>{o}</p>
-            </details>
-          ))}
-        </div>
       </div>
     </section>
 
@@ -804,6 +773,15 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
 
   .objaw__lab { text-transform: none; letter-spacing: 0; }
   .rys figcaption { letter-spacing: 0; }
+
+  /* ---------- pytania przez telefon ---------- */
+  .nie { width: 100%; border-collapse: collapse; margin-top: 2.5rem; text-align: left; }
+  .nie tr { border-top: 1px solid var(--line); }
+  .nie th, .nie td { padding: 1.05rem 1.5rem 1.05rem 0; vertical-align: baseline; }
+  .nie th { font-weight: 500; font-size: 1.1rem; width: 32%; }
+  .nie__k { font-family: var(--serif); font-size: 1.35rem; width: 24%; }
+  .nie td:last-child { color: var(--dim); padding-right: 0; }
+  @media (max-width: 760px) { .nie tr { display: block; padding: 1rem 0; } .nie th, .nie td { display: block; width: auto; padding: 0; } .nie__k { margin: 0.1rem 0 0.25rem; } }
 </style>
 
 <script>

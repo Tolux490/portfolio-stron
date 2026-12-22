@@ -13,10 +13,10 @@
 const { lang = 'pl', pl, nl, en, links } = Astro.props;
 const list = links ?? [nl ? ['nl', nl] : ['pl', pl], ['en', en]];
 const T = {
-  en: { label: 'Language', a: 'Concept website by', b: 'The business, prices and reviews are made up.', more: 'Vervo Studio' },
-  nl: { label: 'Taal', a: 'Conceptwebsite van', b: 'Bedrijf, prijzen en reviews zijn verzonnen.', more: 'Vervo Studio' },
-  pl: { label: 'Język', a: 'Strona koncepcyjna', b: 'Firma, ceny i opinie są fikcyjne.', more: 'Vervo Studio' },
-}[lang] ?? { label: 'Language', a: 'Concept website by', b: 'The business, prices and reviews are made up.', more: 'Vervo Studio' };
+  en: { label: 'Language', a: 'Concept website by', b: 'The business and its details are made up.', more: 'Vervo Studio' },
+  nl: { label: 'Taal', a: 'Conceptwebsite van', b: 'Het bedrijf en alle gegevens zijn verzonnen.', more: 'Vervo Studio' },
+  pl: { label: 'Język', a: 'Strona koncepcyjna', b: 'Firma i wszystkie dane są zmyślone.', more: 'Vervo Studio' },
+}[lang] ?? { label: 'Language', a: 'Concept website by', b: 'The business and its details are made up.', more: 'Vervo Studio' };
 const home = lang === 'pl' ? '/pl/websites/' : lang === 'nl' ? '/nl/websites/' : '/websites/';
 ---
 <div class="cbar" id="cbar" lang={lang}>

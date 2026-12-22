@@ -32,18 +32,19 @@ const BARBERS = [
 
 const T = {
   nl: {
+    walk: 'Binnenlopen vandaag tot', walkNo: 'Vandaag niet meer binnenlopen', facts: ['Alleen pin', 'Garage bij het station, 5 min', 'Op zondag dicht'], noRev: 'Hier staan geen reviews, want deze zaak bestaat niet. Op jouw site komt hier je Google-score, met een link ernaartoe.',
     title: 'Scheermes: barbier in Wyck, Maastricht',
     desc: 'Knippen, fades, baard en hot towel shaves aan de Rechtstraat in Wyck. Vaste prijzen, online een stoel aanvragen in een halve minuut.',
     nav: ['Menu', 'Barbers', 'Boeken', 'Langskomen'], book: 'Boek je stoel', call: 'Bel',
     kicker: 'Barbier aan de Rechtstraat, Wyck',
-    h1: 'Een goede knipbeurt heeft geen haast.',
-    lede: 'Drie stoelen, drie barbers en vaste prijzen op het menu. Vraag online een stoel aan, of loop binnen als er een vrij is.',
+    h1: 'Knippen €32. Loop gerust binnen.',
+    lede: 'Drie stoelen aan de Rechtstraat in Wyck. Is er een vrij, dan ga je zitten. Wil je zeker zijn van een tijd, boek dan.',
     seeMenu: 'Bekijk het menu',
     heroAlt: 'Barbier trimt de baard van een klant in de stoel', boardTap: 'Tik op een tijd, dan staat hij klaar in je aanvraag.',
     boardH: 'De stoelen', boardCols: ['Stoel', 'Barber', 'Eerst vrij'],
     openNow: 'Nu open', closedNow: 'Nu dicht', until: 'tot', opensAt: 'opent',
     today: 'vandaag', tomorrow: 'morgen',
-    menuH: 'Het menu', menuP: 'Vaste prijzen, wassen en stylen zitten erbij. Pinnen of contant.',
+    menuH: 'Het menu', menuP: 'Wassen en stylen zit erbij. Alleen pin.',
     services: {
       knip: ['Knippen', 'Wassen, knippen en stylen'],
       fade: ['Skin fade', 'Strak naar nul, schaar bovenop'],
@@ -55,8 +56,8 @@ const T = {
     },
     minutes: 'min', bookThis: 'Kies',
     picked: 'gekozen. Kies nu je barber.',
-    bandQ: 'Eerst even praten over wat je wilt. Dan pas de tondeuse.',
-    bandFacts: ['Wassen en stylen bij elke knipbeurt', 'Hot towel met echte warme doeken', 'Donderdag open tot 21:00'],
+    bandQ: 'Op de deur',
+    bandFacts: [['Te laat', 'Meer dan 10 minuten? Dan zit de volgende al. Geen boete, wel een nieuwe tijd.'], ['Pin', 'Geen contant geld in de zaak. Sinds de tweede inbraak niet meer.'], ['Zaterdag', 'Zonder afspraak reken je op drie kwartier wachten. Dinsdagochtend is het leeg.'], ['Kleuren', 'Doen we niet. Kapsalon verderop wel.'], ['Kinderen', 'Graag, als ze 25 minuten stil kunnen zitten.'], ['Koffie', 'Oploskoffie. Daarom is hij gratis.'], ['Hond', 'Mag mee. Boef ligt er ook, onder stoel 2.']],
     teamH: 'De barbers', teamP: 'Kies iemand, of laat het aan ons over.',
     barbers: {
       yusuf: ['Yusuf', 'Fades en lijnen', 'Werkt het liefst kort en strak, met een scherpe lijn in de nek.'],
@@ -78,30 +79,25 @@ const T = {
     again: 'Nieuwe aanvraag',
     workH: 'Uit de stoel', workP: 'Recent werk van het team.',
     work: [['fade.webp', 'Mid fade met textuur'], ['tattoo.webp', 'Skin fade met lijn'], ['scheren.webp', 'Hot towel shave'], ['knip.webp', 'Klassieke schaarsnede'], ['baard.webp', 'Baard in model met de kwast']],
-    revH: 'Wat klanten zeggen', revNote: 'Voorbeeldreviews, geschreven voor dit concept.',
-    reviews: [
-      ['Geboekt in de trein, om half zes in de stoel. Yusuf vroeg eerst wat ik wilde en deed dan precies dat.', 'Thomas, Wyck'],
-      ['Milan heeft mijn haar langer gelaten dan elke andere kapper durfde. Ziet er eindelijk netjes uit.', 'Rachid'],
-      ['Hot towel shave voor mijn verjaardag gekregen. Voelt als een uur vakantie.', 'Jeroen M.'],
-    ],
-    visitH: 'Langskomen', visitP: 'Vijf minuten lopen van station Maastricht, aan de Wyckse kant van de Maas.',
+    visitH: 'Langskomen', visitP: 'Vijf minuten lopen van het station. Met de auto: parkeren kan niet voor de deur, wel in de garage bij het station.',
     hoursH: 'Openingstijden', days: ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'],
     addrH: 'Adres', mapNote: 'De kaart van Google laadt pas na je klik.', showMap: 'Open de kaart', station: 'Station', river: 'Maas',
     demo: 'Conceptwebsite voor een verzonnen barbershop.', credit: 'Gemaakt door Vervo Studio', privacy: 'Privacy',
   },
   en: {
+    walk: 'Walk-ins today until', walkNo: 'No more walk-ins today', facts: ['Card only', 'Car park at the station, 5 min', 'Closed on Sunday'], noRev: 'There are no reviews here because this shop doesn’t exist. On your site, your Google rating goes here, with a link to it.',
     title: 'Scheermes: barber in Wyck, Maastricht',
     desc: 'Haircuts, fades, beards and hot towel shaves on Rechtstraat in Wyck. Fixed prices, request a chair online in half a minute.',
     nav: ['Menu', 'Barbers', 'Book', 'Visit'], book: 'Book your chair', call: 'Call',
     kicker: 'Barber on Rechtstraat, Wyck',
-    h1: 'A good haircut is never in a hurry.',
-    lede: 'Three chairs, three barbers and fixed prices on the menu. Request a chair online, or walk in when one is free.',
+    h1: 'Haircuts €32. Just walk in.',
+    lede: 'Three chairs on Rechtstraat in Wyck. If one is free, sit down. If you want a set time, book it.',
     seeMenu: 'See the menu',
     heroAlt: 'A barber trims a client’s beard in the chair', boardTap: 'Tap a time and it is filled in on your request.',
     boardH: 'The chairs', boardCols: ['Chair', 'Barber', 'Next free'],
     openNow: 'Open now', closedNow: 'Closed now', until: 'until', opensAt: 'opens',
     today: 'today', tomorrow: 'tomorrow',
-    menuH: 'The menu', menuP: 'Fixed prices, wash and style included. Card or cash.',
+    menuH: 'The menu', menuP: 'Wash and style included. Card only.',
     services: {
       knip: ['Haircut', 'Wash, cut and style'],
       fade: ['Skin fade', 'Down to zero, scissors on top'],
@@ -113,8 +109,8 @@ const T = {
     },
     minutes: 'min', bookThis: 'Pick',
     picked: 'picked. Now choose your barber.',
-    bandQ: 'First we talk about what you want. Then the clippers come out.',
-    bandFacts: ['Wash and style with every cut', 'Hot towels that are actually hot', 'Open until 21:00 on Thursday'],
+    bandQ: 'On the door',
+    bandFacts: [['Late', 'More than 10 minutes? Then the next one is in your chair. No fee, just a new time.'], ['Card', 'No cash in the shop. Not since the second break-in.'], ['Saturday', 'Without a booking, count on a 45-minute wait. Tuesday morning is empty.'], ['Colour', 'We don’t do it. The salon down the road does.'], ['Kids', 'Yes please, if they can sit still for 25 minutes.'], ['Coffee', 'It’s instant. That’s why it’s free.'], ['Dogs', 'Welcome. Boef is here too, under chair 2.']],
     teamH: 'The barbers', teamP: 'Pick someone, or leave it to us.',
     barbers: {
       yusuf: ['Yusuf', 'Fades and lines', 'Likes it short and clean, with a sharp line at the neck.'],
@@ -136,30 +132,25 @@ const T = {
     again: 'New request',
     workH: 'Out of the chair', workP: 'Recent work by the team.',
     work: [['fade.webp', 'Textured mid fade'], ['tattoo.webp', 'Skin fade with a line'], ['scheren.webp', 'Hot towel shave'], ['knip.webp', 'Classic scissor cut'], ['baard.webp', 'Beard shaped with the brush']],
-    revH: 'What clients say', revNote: 'Sample reviews written for this concept.',
-    reviews: [
-      ['Booked on the train, in the chair at half five. Yusuf asked what I wanted first, then did exactly that.', 'Thomas, Wyck'],
-      ['Milan left my hair longer than any other barber dared to. It finally looks tidy.', 'Rachid'],
-      ['Got a hot towel shave for my birthday. Feels like an hour of holiday.', 'Jeroen M.'],
-    ],
-    visitH: 'Visit', visitP: 'Five minutes on foot from Maastricht station, on the Wyck side of the river.',
+    visitH: 'Visit', visitP: 'Five minutes on foot from the station. By car: you can’t park outside, use the car park at the station.',
     hoursH: 'Opening hours', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     addrH: 'Address', mapNote: 'The Google map only loads after you click.', showMap: 'Open the map', station: 'Station', river: 'Maas',
     demo: 'Concept website for a made-up barbershop.', credit: 'Made by Vervo Studio', privacy: 'Privacy',
   },
   pl: {
+    walk: 'Bez umówienia dziś do', walkNo: 'Dziś już tylko z terminem', facts: ['Płatność tylko kartą', 'Parking przy dworcu, 5 min', 'W niedzielę zamknięte'], noRev: 'Nie ma tu opinii, bo ten zakład nie istnieje. Na Twojej stronie w tym miejscu jest ocena z Google z linkiem.',
     title: 'Scheermes: barber w Wyck, Maastricht',
     desc: 'Strzyżenie, fade, broda i golenie na gorąco przy Rechtstraat w Wyck. Stałe ceny, prośba o termin online w pół minuty.',
     nav: ['Menu', 'Barberzy', 'Rezerwacja', 'Dojazd'], book: 'Zarezerwuj fotel', call: 'Zadzwoń',
     kicker: 'Barber przy Rechtstraat, Wyck',
-    h1: 'Dobre strzyżenie nie lubi pośpiechu.',
-    lede: 'Trzy fotele, trzech barberów i stałe ceny w menu. Poproś o termin online albo wejdź, gdy fotel jest wolny.',
+    h1: 'Strzyżenie 32 €. Wejdź z ulicy.',
+    lede: 'Trzy fotele przy Rechtstraat w Wyck. Jak któryś jest wolny, siadasz. Chcesz mieć pewną godzinę, to się umów.',
     seeMenu: 'Zobacz menu',
     heroAlt: 'Barber przycina brodę klienta na fotelu', boardTap: 'Dotknij godziny, a wpiszemy ją do prośby o wizytę.',
     boardH: 'Fotele', boardCols: ['Fotel', 'Barber', 'Wolny od'],
     openNow: 'Teraz otwarte', closedNow: 'Teraz zamknięte', until: 'do', opensAt: 'otwieramy',
     today: 'dziś', tomorrow: 'jutro',
-    menuH: 'Menu', menuP: 'Stałe ceny, mycie i stylizacja w cenie. Kartą lub gotówką.',
+    menuH: 'Menu', menuP: 'Mycie i stylizacja w cenie. Płatność tylko kartą.',
     services: {
       knip: ['Strzyżenie', 'Mycie, strzyżenie i stylizacja'],
       fade: ['Skin fade', 'Cieniowanie do zera, góra nożyczkami'],
@@ -171,8 +162,8 @@ const T = {
     },
     minutes: 'min', bookThis: 'Wybierz',
     picked: 'wybrane. Teraz wybierz barbera.',
-    bandQ: 'Najpierw rozmowa o tym, czego chcesz. Dopiero potem maszynka.',
-    bandFacts: ['Mycie i stylizacja przy każdym strzyżeniu', 'Ręczniki, które są naprawdę gorące', 'W czwartki otwarte do 21:00'],
+    bandQ: 'Kartka na drzwiach',
+    bandFacts: [['Spóźnienie', 'Ponad 10 minut? W fotelu siedzi już następny. Bez kary, ale umawiasz się od nowa.'], ['Karta', 'Nie trzymamy gotówki. Od drugiego włamania.'], ['Sobota', 'Bez umówienia czekasz około 45 minut. We wtorek rano jest pusto.'], ['Farbowanie', 'Nie robimy. Robi salon kawałek dalej.'], ['Dzieci', 'Chętnie, jeśli wysiedzą 25 minut.'], ['Kawa', 'Rozpuszczalna. Dlatego za darmo.'], ['Pies', 'Może wejść. Boef też tu leży, pod fotelem nr 2.']],
     teamH: 'Barberzy', teamP: 'Wybierz kogoś albo zostaw to nam.',
     barbers: {
       yusuf: ['Yusuf', 'Fade i linie', 'Najchętniej krótko i czysto, z ostrą linią na karku.'],
@@ -194,13 +185,7 @@ const T = {
     again: 'Nowa prośba',
     workH: 'Prosto z fotela', workP: 'Ostatnie prace zespołu.',
     work: [['fade.webp', 'Mid fade z teksturą'], ['tattoo.webp', 'Skin fade z linią'], ['scheren.webp', 'Golenie na gorąco'], ['knip.webp', 'Klasyczne cięcie nożyczkami'], ['baard.webp', 'Broda modelowana pędzlem']],
-    revH: 'Co mówią klienci', revNote: 'Przykładowe opinie napisane do tego konceptu.',
-    reviews: [
-      ['Zarezerwowałem w pociągu, o wpół do szóstej siedziałem w fotelu. Yusuf najpierw zapytał, czego chcę, i zrobił dokładnie to.', 'Thomas, Wyck'],
-      ['Milan zostawił mi dłuższe włosy, niż ktokolwiek wcześniej się odważył. Wreszcie wygląda porządnie.', 'Rachid'],
-      ['Dostałem golenie na gorąco na urodziny. Jak godzina urlopu.', 'Jeroen M.'],
-    ],
-    visitH: 'Dojazd', visitP: 'Pięć minut pieszo od dworca w Maastricht, po stronie Wyck.',
+    visitH: 'Dojazd', visitP: 'Pięć minut pieszo od dworca. Autem: pod drzwiami nie zaparkujesz, jest parking przy dworcu.',
     hoursH: 'Godziny otwarcia', days: ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'],
     addrH: 'Adres', mapNote: 'Mapa Google ładuje się dopiero po kliknięciu.', showMap: 'Otwórz mapę', station: 'Dworzec', river: 'Moza',
     demo: 'Strona koncepcyjna wymyślonego barbershopu.', credit: 'Wykonanie: Vervo Studio', privacy: 'Prywatność',
@@ -216,7 +201,7 @@ const cfg = {
   services: SERVICES.map((s) => ({ id: s.id, min: s.min, price: s.price, name: t.services[s.id][0] })),
   barbers: BARBERS.map((b) => ({ id: b.id, name: t.barbers[b.id][0] })),
   hours: HOURS,
-  t: { closed: t.closed, noSlots: t.noSlots, anyBarber: t.anyBarber, minutes: t.minutes, openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days, today: t.today, tomorrow: t.tomorrow, fullToday: t.fullToday, picked: t.picked, steps: t.steps, step: t.step, of: t.of, errName: t.errName, errTel: t.errTel },
+  t: { walk: t.walk, walkNo: t.walkNo, closed: t.closed, noSlots: t.noSlots, anyBarber: t.anyBarber, minutes: t.minutes, openNow: t.openNow, closedNow: t.closedNow, until: t.until, opensAt: t.opensAt, days: t.days, today: t.today, tomorrow: t.tomorrow, fullToday: t.fullToday, picked: t.picked, steps: t.steps, step: t.step, of: t.of, errName: t.errName, errTel: t.errTel },
 };
 const mapEmbed = 'https://maps.google.com/maps?q=Rechtstraat%20Maastricht&z=16&output=embed';
 const h1Words = t.h1.split(' ');
@@ -265,7 +250,8 @@ const h1Words = t.h1.split(' ');
         <Film name="barbier" lang={lang} alt={t.heroAlt} class="hero__film" />
         <div class="hero__in">
           <div class="hero__txt">
-            <h1 class="hero__h">{h1Words.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{i < h1Words.length - 1 ? ' ' : ''}</>)}</h1>
+            <h1 class="hero__h">{h1Words.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{i < h1Words.length - 1 ? ' ' : ''}{i < h1Words.length - 1 && w.endsWith('.') && <br />}</>)}</h1>
+            <ul class="door"><li><b data-walk>{t.walk} 18:30</b></li>{t.facts.map((f) => <li>{f}</li>)}</ul>
             <p class="hero__lede">{t.lede}</p>
             <div class="hero__cta">
               <a class="btn btn--bone" href="#boeken">{t.book}</a>
@@ -310,12 +296,14 @@ const h1Words = t.h1.split(' ');
         <div class="peek" data-peek aria-hidden="true"><img alt="" /></div>
       </section>
 
-      <!-- 3. photo band with the house rule -->
-      <section class="band">
+      <!-- 3. the note taped to the door -->
+      <section class="band" id="deur">
         <Film name="barbier-knip" lang={lang} lazy class="band__img" />
-        <div class="wrap band__in">
-          <p class="band__q">{t.bandQ}</p>
-          <ul class="band__f mono">{t.bandFacts.map((f) => <li>{f}</li>)}</ul>
+        <div class="wrap">
+          <div class="note rv">
+            <h2>{t.bandQ}</h2>
+            <dl>{t.bandFacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
         </div>
       </section>
 
@@ -437,20 +425,6 @@ const h1Words = t.h1.split(' ');
         </div>
       </section>
 
-      <!-- 7. reviews: one pull quote, two small -->
-      <section class="revs paper paper--2">
-        <div class="wrap">
-          <header class="shead">
-            <h2 class="h2">{t.revH}</h2>
-            <p class="shead__p">{t.revNote}</p>
-          </header>
-          <blockquote class="pull rv"><p>“{t.reviews[0][0]}”</p><cite class="mono">{t.reviews[0][1]}</cite></blockquote>
-          <div class="revs__sm">
-            {t.reviews.slice(1).map(([q, w], i) => <blockquote class="rev rv" style={`--d:${i * 90}ms`}><p>“{q}”</p><cite class="mono">{w}</cite></blockquote>)}
-          </div>
-        </div>
-      </section>
-
       <!-- 8. visit: hours + drawn map -->
       <section class="visit" id="langskomen">
         <div class="wrap visit__in">
@@ -467,6 +441,7 @@ const h1Words = t.h1.split(' ');
             </table>
             <h3 class="mono visit__h3">{t.addrH}</h3>
             <p class="visit__addr">Rechtstraat, 6221 Maastricht<br /><a href={`tel:${tel}`}>{phone}</a></p>
+            <p class="norev">{t.noRev}</p>
           </div>
           <div class="map" data-map>
             <svg class="map__svg" viewBox="0 0 400 320" role="img" aria-label={`${t.river}, Wyck, ${t.station}`}>
@@ -587,7 +562,7 @@ const h1Words = t.h1.split(' ');
   .pole i { position: absolute; inset: -20px 0 0; background: repeating-linear-gradient(135deg, var(--red) 0 4px, var(--bone) 4px 8px); animation: pole 1.6s linear infinite; }
   @keyframes pole { to { transform: translateY(11.3px); } }
   .hero__h { font: 400 clamp(3rem, 7.4vw, 7.2rem)/0.94 var(--ff-d); font-optical-sizing: auto; letter-spacing: -0.03em; max-width: 11ch; text-wrap: balance; }
-  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.14em 0.04em 0.12em 0; margin: -0.14em -0.04em -0.12em 0; }
   .w > span { display: inline-block; }
   .js .w > span { animation: rise 1s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
   @keyframes rise { from { transform: translateY(105%); } }
@@ -654,11 +629,6 @@ const h1Words = t.h1.split(' ');
   .band { position: relative; overflow: hidden; isolation: isolate; padding: clamp(6rem, 16vw, 12rem) 0; }
   .band__img { position: absolute; inset: 0; z-index: -2; --film-pos: 60% 30%; filter: brightness(0.8); }
   .band::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(17, 17, 18, 0.55), rgba(17, 17, 18, 0.25) 40%, rgba(17, 17, 18, 0.7)); }
-  .band__q { font: 400 clamp(2rem, 4.6vw, 3.9rem)/1.08 var(--ff-d); letter-spacing: -0.02em; max-width: 20ch; text-wrap: balance; }
-  .band__f { list-style: none; display: grid; gap: 0.6rem; margin-top: 2.6rem; font-size: 0.85rem; color: #d8d8dc; }
-  @media (min-width: 760px) { .band__f { grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.4rem; } }
-  .band__f li { display: flex; gap: 0.6rem; align-items: center; }
-  .band__f li::before { content: ''; width: 1.4rem; height: 1px; background: currentColor; opacity: 0.6; }
 
   /* barbers */
   .team { padding: clamp(5.5rem, 10vw, 8.5rem) 0; }
@@ -770,15 +740,7 @@ const h1Words = t.h1.split(' ');
   }
 
   /* reviews */
-  .revs { padding: clamp(5.5rem, 10vw, 8.5rem) 0; }
-  .pull { max-width: 58rem; margin-inline: auto; padding-left: 0; }
-  .pull p { font: 400 clamp(1.7rem, 3.6vw, 3rem)/1.18 var(--ff-d); letter-spacing: -0.015em; text-indent: -0.42em; hanging-punctuation: first; text-wrap: pretty; }
   @supports (hanging-punctuation: first) { .pull p, .rev p { text-indent: 0; } }
-  .pull cite, .rev cite { display: block; font-style: normal; margin-top: 1.2rem; font-size: 0.82rem; color: var(--mut); }
-  .revs__sm { display: grid; gap: 2rem; margin-top: 4rem; max-width: 58rem; margin-inline: auto; }
-  @media (min-width: 760px) { .revs__sm { grid-template-columns: 1fr 1fr; gap: 3rem; } }
-  .rev { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
-  .rev p { font: 400 1.25rem/1.4 var(--ff-d); text-indent: -0.42em; hanging-punctuation: first; }
 
   /* visit */
   .visit { padding: clamp(5.5rem, 10vw, 8.5rem) 0; }
@@ -837,6 +799,23 @@ const h1Words = t.h1.split(' ');
   .brb__sp { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--red); font-weight: 600; }
 
   .ft__cols { margin-top: 0; padding-top: 0; border-top: 0; }
+
+  /* facts of the day above the intro, and the note on the door */
+  .door { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 1.5rem; font: 500 0.98rem/1.35 var(--ff-b); color: #fff; }
+  .door li + li { color: #cfcfd3; font-weight: 400; }
+  @media (min-width: 760px) { .door li + li::before { content: '/'; margin-right: 1.1rem; color: #7d7d83; } }
+  @media (max-width: 759px) { .door { display: grid; } }
+  .note { max-width: 35rem; background: #fbfaf6; color: #1b1b1d; padding: clamp(1.5rem, 4vw, 2.6rem); transform: rotate(-1.1deg); box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.7); position: relative; }
+  .note::before, .note::after { content: ''; position: absolute; top: -0.8rem; width: 5.2rem; height: 1.6rem; background: rgba(226, 218, 190, 0.86); }
+  .note::before { left: 1.4rem; transform: rotate(-5deg); }
+  .note::after { right: 1.4rem; transform: rotate(4deg); }
+  .note h2 { font: 400 clamp(2rem, 4.4vw, 3rem)/1 var(--ff-d); letter-spacing: -0.02em; }
+  .note dl { margin-top: 1.3rem; }
+  .note dl div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 0.2rem 1rem; padding: 0.6rem 0; border-top: 1px solid #d9d6cb; }
+  .note dt { font-weight: 700; font-size: 0.95rem; }
+  .note dd { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+  .norev { margin-top: 1.6rem; max-width: 28rem; font-size: 0.86rem; color: var(--mut-d); }
+  @media (min-width: 900px) { .band .note { margin-left: auto; } }
 </style>
 
 <script>
@@ -870,6 +849,11 @@ const h1Words = t.h1.split(' ');
     for (let k = 0; k < 7; k++) { const dd = (wd + k) % 7, hh = cfg.hours[dd]; if (hh && (k > 0 || nowMin < hh[0])) { label = `${k === 0 ? '' : k === 1 ? T.tomorrow + ' ' : dayName(dd) + ' '}${fmt(hh[0])}`; break; } }
     st.classList.add('is-closed'); st.innerHTML = `<i></i>${T.closedNow} · ${T.opensAt} ${label}`;
   }
+
+  // last walk-in: half an hour before closing
+  const wk = $('[data-walk]');
+  if (wk && h && nowMin < h[1] - 30) wk.textContent = `${T.walk} ${fmt(h[1] - 30)}`;
+  else if (wk) wk.textContent = T.walkNo;
 
   // ---------- availability (one source for board, barbers and booking) ----------
   const dayList = () => {

@@ -25,6 +25,7 @@ const kwota = (n) => (en ? `PLN ${liczba(n)}` : `${liczba(n)} zł`);
 // `kat` to stały klucz filtra (taki sam w obu językach), `typ` to etykieta do wyświetlenia.
 const ofertyPl = [
   {
+    wada: 'Sypialnia wychodzi na podwórze z placem zabaw. Latem do dwudziestej jest głośno.',
     id: 'kob-48', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Wołomin, ul. Kobyłkowska', cena: 465000,
     m: 48, pok: 2, pietro: '3/4', rok: '2018', fotos: ['kontur/m2-salon.webp', 'kontur/m2-kuchnia.webp'], rynek: 'wtórny',
     stan: 'do wprowadzenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
@@ -34,6 +35,7 @@ const ofertyPl = [
     agent: 'Marta Sienkiewicz', agentTel: '+48 123 456 789',
   },
   {
+    wada: 'Do najbliższego sklepu trzeba jechać autem, a autobus jeździ raz na godzinę.',
     id: 'duc-142', kat: 'Dom', typ: 'Dom', gdzie: 'Duczki', cena: 1190000,
     m: 142, pok: 5, pietro: '—', rok: '2009', fotos: ['kontur/dom-las.webp', 'kontur/dom-jadalnia.webp'], rynek: 'wtórny',
     stan: 'dobry', ogrzewanie: 'gazowe', dostepne: 'od stycznia',
@@ -43,6 +45,7 @@ const ofertyPl = [
     agent: 'Tomasz Rybak', agentTel: '+48 123 456 788',
   },
   {
+    wada: 'Nie ma windy, a przy otwartym oknie słychać ulicę od szóstej rano.',
     id: 'cen-62', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Wołomin, centrum', cena: 549000,
     m: 62, pok: 3, pietro: '1/3', rok: '1998', fotos: ['kontur/m3-salon.webp', 'kontur/m3-pokoj.webp', 'kontur/m3-blok.webp'], rynek: 'wtórny',
     stan: 'do odświeżenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
@@ -52,6 +55,7 @@ const ofertyPl = [
     agent: 'Marta Sienkiewicz', agentTel: '+48 123 456 789',
   },
   {
+    wada: 'Po większym deszczu tył działki stoi w wodzie. Trzeba doliczyć drenaż.',
     id: 'zag-1100', kat: 'Działka', typ: 'Działka', gdzie: 'Zagościniec', cena: 289000,
     m: 1100, pok: 0, pietro: '—', rok: 'MPZP', fotos: ['kontur/dzialka.webp', 'kontur/las.webp'], rynek: 'wtórny',
     stan: 'niezabudowana', ogrzewanie: '—', dostepne: 'od zaraz',
@@ -61,6 +65,7 @@ const ofertyPl = [
     agent: 'Tomasz Rybak', agentTel: '+48 123 456 788',
   },
   {
+    wada: 'Wszystkie okna na wschód. Po południu trzeba zapalać światło.',
     id: 'kob-31', kat: 'Mieszkanie', typ: 'Mieszkanie', gdzie: 'Kobyłka', cena: 339000,
     m: 31, pok: 1, pietro: '2/5', rok: '2021', fotos: ['kontur/kawalerka.webp', 'kontur/kawalerka-kacik.webp', 'kontur/kawalerka-budynek.webp'], rynek: 'wtórny',
     stan: 'do wprowadzenia', ogrzewanie: 'miejskie', dostepne: 'od zaraz',
@@ -70,10 +75,11 @@ const ofertyPl = [
     agent: 'Marta Sienkiewicz', agentTel: '+48 123 456 789',
   },
   {
+    wada: 'Salon sąsiada jest zaraz za ścianą i czasem słychać jego telewizor.',
     id: 'mar-118', kat: 'Dom', typ: 'Dom', gdzie: 'Marki', cena: 985000,
     m: 118, pok: 4, pietro: '—', rok: '2016', fotos: ['kontur/blizniak-2.webp', 'kontur/blizniak-salon.webp'], rynek: 'wtórny',
     stan: 'bardzo dobry', ogrzewanie: 'pompa ciepła', dostepne: 'od marca',
-    opis: 'Dom w zabudowie bliźniaczej z 2016 roku, działka 320 m². Pompa ciepła i fotowoltaika 6 kWp: rachunki za ogrzewanie poniżej 200 zł miesięcznie. Salon z wyjściem na taras, cztery sypialnie na piętrze.',
+    opis: 'Dom w zabudowie bliźniaczej z 2016 roku, działka 320 m². Pompa ciepła i fotowoltaika 6 kWp: rachunki za ogrzewanie poniżej 200 zł miesięcznie. Salon z wyjściem na taras, trzy sypialnie na piętrze.',
     atuty: ['Fotowoltaika 6 kWp', 'Pompa ciepła', 'Działka 320 m²', 'Dwa miejsca postojowe', 'Rekuperacja'],
     okolica: [['Trasa S8', '1,5 km'], ['Szkoła', '600 m'], ['Galeria handlowa', '2 km'], ['Przystanek', '300 m']],
     agent: 'Tomasz Rybak', agentTel: '+48 123 456 788',
@@ -84,38 +90,44 @@ const ofertyPl = [
 // więc nie może zawierać kropki dziesiętnej.
 const ofertyEn = {
   'kob-48': {
+    wada: 'The bedroom faces a courtyard with a playground. In summer it’s noisy until eight.',
     typ: 'Apartment', gdzie: 'Wołomin, ul. Kobyłkowska', rynek: 'secondary', stan: 'move-in ready', ogrzewanie: 'district heating', dostepne: 'immediately',
     opis: 'Two rooms on the third floor of a four-storey building from 2018, with a lift. No walk-through rooms, a kitchen open to the living room and a bedroom facing the courtyard. One previous owner, no renovation needed.',
     atuty: ['Balcony 6 m²', 'Underground parking space', 'Lift', 'Storage room'],
     okolica: [['Primary school', '400 m'], ['Wołomin train station', '1.2 km'], ['Grocery shop', '150 m'], ['Park', '600 m']],
   },
   'duc-142': {
+    wada: 'You need a car for the nearest shop, and the bus runs once an hour.',
     typ: 'House', rynek: 'secondary', stan: 'good', ogrzewanie: 'gas', dostepne: 'from January',
     opis: 'A detached house on a 780 m² plot, with the living room and kitchen downstairs and four bedrooms upstairs. Integral garage and a south-facing terrace. Metal tile roof, replaced in 2019.',
     atuty: ['Plot 780 m²', 'Double garage', 'Terrace 24 m²', 'Fireplace', 'Landscaped garden'],
     okolica: [['Nursery school', '900 m'], ['S8 expressway', '3 km'], ['Forest', '350 m'], ['Bus stop', '250 m']],
   },
   'cen-62': {
+    wada: 'There’s no lift, and with a window open you hear the street from six in the morning.',
     typ: 'Apartment', gdzie: 'Wołomin, town centre', rynek: 'secondary', stan: 'needs refreshing', ogrzewanie: 'district heating', dostepne: 'immediately',
     opis: 'Three rooms on the first floor of a 1998 townhouse. High ceilings and large windows facing the street. The flat needs refreshing: the installations work, the floors and kitchen need replacing.',
     atuty: ['Ceiling height 2.9 m', 'Cellar 8 m²', 'Balcony', 'Low service charge'],
     okolica: [['Market square', '200 m'], ['Wołomin train station', '700 m'], ['GP clinic', '450 m'], ['Secondary school', '800 m']],
   },
   'zag-1100': {
+    wada: 'After heavy rain the back of the plot stands in water. Budget for drainage.',
     typ: 'Plot', rok: 'Zoned', rynek: 'secondary', stan: 'undeveloped', dostepne: 'immediately',
     opis: 'A 1,100 m² building plot covered by the local zoning plan for single-family housing. Rectangular, 22 × 50 m, with access from an asphalt road.',
     atuty: ['Zoned for a single-family house', 'Power and water in the road', 'Gas in the road', '22 × 50 m'],
     okolica: [['S8 expressway', '4 km'], ['School', '1.8 km'], ['Shop', '600 m'], ['Forest', '200 m']],
   },
   'kob-31': {
+    wada: 'All windows face east. In the afternoon you need the lights on.',
     typ: 'Apartment', rynek: 'secondary', stan: 'move-in ready', ogrzewanie: 'district heating', dostepne: 'immediately',
     opis: 'A 31 m² studio on the second floor of a 2021 building, with a lift. Kitchenette, a large balcony and east-facing windows. Ideal to let: rents in the area are PLN 1,900–2,200 a month.',
     atuty: ['Balcony 5 m²', 'Lift', 'Bike room in the building', 'Good for letting'],
     okolica: [['Kobyłka train station', '800 m'], ['Shop', '100 m'], ['Park', '450 m'], ['School', '700 m']],
   },
   'mar-118': {
+    wada: 'The neighbour’s living room is right behind the wall and you sometimes hear the TV.',
     typ: 'House', rynek: 'secondary', stan: 'very good', ogrzewanie: 'heat pump', dostepne: 'from March',
-    opis: 'A semi-detached house from 2016 on a 320 m² plot. Heat pump and 6 kWp solar panels, so heating bills stay under PLN 200 a month. Living room opening onto the terrace, four bedrooms upstairs.',
+    opis: 'A semi-detached house from 2016 on a 320 m² plot. Heat pump and 6 kWp solar panels, so heating bills stay under PLN 200 a month. Living room opening onto the terrace, three bedrooms upstairs.',
     atuty: ['Solar panels 6 kWp', 'Heat pump', 'Plot 320 m²', 'Two parking spaces', 'Heat recovery ventilation'],
     okolica: [['S8 expressway', '1.5 km'], ['School', '600 m'], ['Shopping centre', '2 km'], ['Bus stop', '300 m']],
   },
@@ -124,6 +136,8 @@ const oferty = en ? ofertyPl.map((o) => ({ ...o, ...ofertyEn[o.id] })) : ofertyP
 
 const T = {
   pl: {
+    wada: 'Wada',
+    biuro: 'Biuro jest na pierwszym piętrze, bez windy. Jeśli to kłopot, przyjedziemy do Ciebie. Parking pod PKP, dwie minuty pieszo.',
     title: 'Kontur: nieruchomości w powiecie wołomińskim',
     desc: 'Biuro nieruchomości w Wołominie. Mieszkania, domy i działki. Prowizja 2% + VAT, umowa na trzy miesiące. Umów oglądanie online.',
     ogDesc: 'Mieszkania, domy i działki. Prowizja 2% + VAT, umowa na trzy miesiące.',
@@ -131,8 +145,8 @@ const T = {
     navLabel: 'Nawigacja',
     kicker: 'Biuro nieruchomości · Wołomin',
     buyH: 'Kupuję', buyP: 'Zobacz sześć nieruchomości na sprzedaż', sellH: 'Sprzedaję', sellP: 'Podaj adres. W 48 godzin dostaniesz bezpłatną wycenę z porównaniem do transakcji z okolicy. Prowizja 2% + VAT, płatna dopiero po akcie.', sellBtn: 'Wyceń za darmo',
-    h1: ['Sprzedajemy nieruchomości', 'w powiecie wołomińskim.'],
-    lede: 'Jedna stawka, umowa na trzy miesiące, bez automatycznego przedłużania. Sześć nieruchomości w aktualnej sprzedaży.',
+    h1: ['Mieszkania i domy pod Wołominem.', 'Z wadami w opisie.'],
+    lede: 'Sześć ofert. Przy każdej piszemy, co jest nie tak, bo i tak zobaczysz to na oglądaniu. Prowizja 2% + VAT, płaci sprzedający, kupujący nic.',
     seeOffers: 'Kupuję: zobacz oferty', sell: 'Sprzedaję: bezpłatna wycena',
     stats: ['ofert w sprzedaży', 'prowizji + VAT, płatne po akcie', 'umowa, bez automatycznego przedłużania', 'gmin, w których pracujemy'],
     heroAlt: 'Agentka pokazuje mieszkanie parze',
@@ -181,7 +195,7 @@ const T = {
       count: ['oferta', 'oferty', 'ofert'],
       market: 'rynek', available: 'dostępne', photo: 'zdjęcie', of: 'z',
       data: 'Dane nieruchomości', area: 'Powierzchnia', rooms: 'Pokoje', floor: 'Piętro', year: 'Rok / status',
-      cond: 'Stan', heating: 'Ogrzewanie', perks: 'Atuty', around: 'Okolica',
+      cond: 'Stan', heating: 'Ogrzewanie', perks: 'Atuty', wada: 'Wada', around: 'Okolica',
       loan: 'Szacunkowa rata kredytu', deposit: 'Wkład własny', term: 'Okres', rate: 'Oprocentowanie', monthly: 'Rata miesięczna',
       loanNote: 'Wyliczenie orientacyjne, rata równa, bez ubezpieczeń, prowizji i kosztów okołokredytowych. Nie stanowi oferty w rozumieniu Kodeksu cywilnego ani doradztwa finansowego: zdolność kredytową ocenia bank.',
       agent: 'Opiekun oferty', book: 'Umów oglądanie', call: 'Zadzwoń',
@@ -196,6 +210,8 @@ const T = {
     },
   },
   en: {
+    wada: 'The catch',
+    biuro: 'The office is on the first floor with no lift. If that’s a problem, we’ll come to you. Park at the train station, two minutes on foot.',
     title: 'Kontur: real estate in the Wołomin area',
     desc: 'A real estate agency in Wołomin, near Warsaw. Apartments, houses and building plots. 2% + VAT commission, a three-month agreement. Book a viewing online.',
     ogDesc: 'Apartments, houses and building plots. 2% + VAT commission, a three-month agreement.',
@@ -203,8 +219,8 @@ const T = {
     navLabel: 'Navigation',
     kicker: 'Real estate agency · Wołomin',
     buyH: 'I’m buying', buyP: 'See the six properties for sale', sellH: 'I’m selling', sellP: 'Give us the address. Within 48 hours you get a free valuation compared with recent sales nearby. Commission 2% + VAT, paid only after completion.', sellBtn: 'Free valuation',
-    h1: ['We sell property', 'in the Wołomin area.'],
-    lede: 'One flat rate, a three-month agreement, no automatic renewal. Six properties currently for sale.',
+    h1: ['Flats and houses around Wołomin.', 'Drawbacks included.'],
+    lede: 'Six properties. Each one says what’s wrong with it, because you’d see it at the viewing anyway. Commission is 2% + VAT, paid by the seller. Buyers pay nothing.',
     seeOffers: 'Buying: see listings', sell: 'Selling: free valuation',
     stats: ['listings for sale', 'commission + VAT, paid after completion', 'agreement, no automatic renewal', 'municipalities we cover'],
     heroAlt: 'An agent shows a couple around an apartment',
@@ -253,7 +269,7 @@ const T = {
       count: ['listing', 'listings', 'listings'],
       market: '', available: 'available', photo: 'photo', of: 'of',
       data: 'Property details', area: 'Area', rooms: 'Rooms', floor: 'Floor', year: 'Year / status',
-      cond: 'Condition', heating: 'Heating', perks: 'Highlights', around: 'Nearby',
+      cond: 'Condition', heating: 'Heating', perks: 'Highlights', wada: 'The catch', around: 'Nearby',
       loan: 'Estimated mortgage payment', deposit: 'Deposit', term: 'Term', rate: 'Interest rate', monthly: 'Monthly payment',
       loanNote: 'An indicative figure: equal instalments, excluding insurance, fees and other loan costs. It is not a binding offer or financial advice; your borrowing capacity is assessed by the bank.',
       agent: 'Listing agent', book: 'Book a viewing', call: 'Call',
@@ -349,7 +365,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
     <!-- ============ HERO — bez zdjęcia, sama typografia i siatka ============ -->
     <section class="hero" id="gora">
-      <div class="wrap"><h1>{t.h1[0]} {t.h1[1]}</h1></div>
+      <div class="wrap"><h1>{t.h1[0]}<br />{t.h1[1]}</h1></div>
       <div class="wrap drzwi">
         <a class="drzwi__k" href="#oferty">
           <Film name="kontur-wizyta" lang={lang} alt={t.heroAlt} class="drzwi__film" />
@@ -431,6 +447,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
                   <div><dt>{t.floor}</dt><dd>{o.pietro}</dd></div>
                   <div><dt>{t.perM}</dt><dd>{kwota(Math.round(o.cena / o.m))}</dd></div>
                 </dl>
+                <p class="wada"><b>{t.wada}:</b> {o.wada}</p>
                 <div class="oferta__stopa">
                   <p class="oferta__cena">{kwota(o.cena)}</p>
                   <button class="oferta__btn" type="button" data-otworz={o.id}>{t.more}</button>
@@ -667,6 +684,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
         <div class="reveal">
           <address class="miejsce__adres">{biz.street}<br />{biz.zip} {biz.city}</address>
           <div class="miejsce__godziny">{biz.hours.map((h) => <p>{h}</p>)}</div>
+          <p class="biuro">{t.biuro}</p>
           <div class="miejsce__linki">
             <a href={biz.mapUrl} target="_blank" rel="noopener">Google Maps →</a>
             <a href={biz.instagram} target="_blank" rel="noopener">Instagram →</a>
@@ -1212,6 +1230,10 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
 
   @media (max-width: 640px) { .metryka { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; } .metryka > div { font-size: 0.86rem; } }
   .metryka > div { font-size: 0.86rem; }
+
+  .wada { margin: 0.2rem 0 1.1rem; font-size: 0.95rem; line-height: 1.45; } .wada b { font-weight: 700; }
+  .pnl__wada { line-height: 1.5; }
+  .biuro { max-width: 40ch; margin: 1rem 0; color: var(--szary); }
 </style>
 
 <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, dane: oferty, base, L: t.js }}>
@@ -1368,6 +1390,11 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       <div class="pnl__sekcja">
         <h4>${L.perks}</h4>
         <ul class="pnl__atuty">${o.atuty.map((a) => `<li>${a}</li>`).join('')}</ul>
+      </div>
+
+      <div class="pnl__sekcja">
+        <h4>${L.wada}</h4>
+        <p class="pnl__wada">${o.wada}</p>
       </div>
 
       <div class="pnl__sekcja pnl__okolica">

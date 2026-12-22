@@ -3,7 +3,6 @@
 import Restauracja from '../../layouts/Restauracja.astro';
 import Foto from '../../components/Foto.astro';
 import Film from '../../components/Film.astro';
-import GoogleReviews from '../../components/rest/GoogleReviews.astro';
 import MapaRest from '../../components/rest/MapaRest.astro';
 import { restauracja as bizPl, inLang } from '../../data/firmy.js';
 import * as PL from '../../data/restauracja.js';
@@ -17,6 +16,8 @@ const tel = biz.phone.replace(/[^+\d]/g, '');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const root = `${base}/restauracja${en ? '/en' : ''}`;
 
+// floor plan: [seats, x%, y%] for tables 1 to 12, 34 seats in total
+const STOLY = [[2, 11, 22], [2, 11, 46], [2, 11, 70], [4, 33, 27], [4, 33, 56], [6, 56, 55], [2, 54, 22], [4, 33, 84], [2, 57, 84], [2, 80, 34], [2, 80, 58], [2, 80, 84]];
 const wybor = [menu[0], menu[2]]; // Na początek + Dania główne
 const paskoweFoto = galeria.slice(0, 8);
 
@@ -25,14 +26,12 @@ const t = en ? {
   desc: 'An intimate restaurant in Wołomin, near Warsaw. A seasonal menu, natural wines and tasting dinners. Book a candlelit table for the evening.',
   heroAlt: 'The Ogrodowa 3 chef seasons a dish over the pan',
   kicker: 'Seasonal cooking · Natural wines · Wołomin',
-  h1: ['An evening, candlelight', 'and wine you remember'],
-  lede: 'We cook with produce from within forty kilometres and write the menu with the seasons. Just over a dozen tables and one evening to really slow down.',
+  h1: ['Twelve tables.', 'Two of them wobble.'],
+  lede: 'We cook Wednesday to Sunday, one menu a week. Mains from 54 zł. We pick up the phone from 15:00, before that our hands are in the dough.',
   book: 'Book a table', seeMenu: 'See the menu', scroll: 'scroll',
-  introP: 'A place where dinner lasts the whole evening, not fifteen minutes',
-  introLede: 'We run a small restaurant on Ogrodowa Street. No rush and no loud music. Wood, candles, a glass of good wine and a plate with a real supplier behind it.',
   pickKicker: 'From the menu', pickH2: 'What is worth coming for', fullMenu: 'Full menu →',
   signature: 'Signature', veg: 'Veg',
-  pickNote: 'Prices in PLN. We can prepare a vegetarian version of most dishes if you mention it when booking.',
+  pickNote: 'Prices in PLN. We can make a vegetarian version of most dishes if you mention it when booking. There is no children’s menu, but we’ll do pasta with butter.',
   chefAlt: 'Plates going out over the pass', chefCap: 'The pass, 19:00',
   kitchenKicker: 'Kitchen', kitchenH2: ['Suppliers from within', 'forty kilometres'],
   kitchenLede: 'Vegetables from a farm in Kobyłka, bread from the bakery on Legionów Street, fish twice a week. If a supplier does not have something, it is not on the menu that day.',
@@ -43,9 +42,10 @@ const t = en ? {
   wineList: 'Wine list →', wineAlt: 'Glasses of natural wine in the dining room',
   evKicker: 'Evenings', evH2: 'Reasons to stay longer', allEv: 'All evenings →',
   stripKicker: 'Dining room and plates', stripH2: 'Take a look inside', prev: 'Previous', next: 'Next', allGallery: 'Full gallery →',
-  revKicker: 'Guest reviews', revH2: 'What guests say', moreRev: 'More reviews →',
   rezKicker: 'Reservations', rezH2: ['Book a table', 'for the evening'],
-  rezLede: 'With just over a dozen tables, calling is quickest. We answer from 15:00. Groups of more than eight and private evenings are arranged by email.',
+  rezLede: 'We answer from 15:00 and hold a table for 15 minutes. Two steps at the entrance, no ramp: call and we’ll help. Your own wine is fine, corkage is 60 zł a bottle.',
+  planH: 'Pick your table', planP: 'Every table has something wrong with it. Tap one and read what.', seats: 'seats', ask: 'Ask for this table', kit: 'Kitchen', bar: 'Bar', win: 'Windows, Ogrodowa Street', door: 'Door', table: 'Table',
+  notes: ['The best light and the coldest feet. The window lets in a draught from November.', 'By the window, less draughty than table 1. The most requested one.', 'Next to the door. Everyone who comes in brings some cold along.', 'Four chairs, one table leg shorter. We put a cork under it.', 'In the middle of the room. You see everything, everyone sees you.', 'The long one for six. Sometimes we seat two couples here and ask first.', 'Quiet, under the shelf with the wine. Low lamp, tall people hit their heads.', 'The corner with a bench. Comfortable, but getting out means asking the others to move.', 'By the bar. You’ll hear the ice, and you’ll get your wine first.', 'Right by the kitchen. Loud and warm, and the cook sometimes hands out something to try.', 'Also wobbles. Good for a quick dinner before a train.', 'By the toilet door. We’re honest about it: we give it away last, with a glass of wine on us.'],
   hours: 'Opening hours', address: 'Address', formLink: 'Booking form →',
   s: { open: 'Open', last: 'last orders at', lastOrders: 'Last orders', ends: 'kitchen closes at', later: 'Opening today at', done: 'The kitchen is closed for today', closed: 'Closed today · we cook Wednesday to Sunday' },
 } : {
@@ -53,14 +53,12 @@ const t = en ? {
   desc: 'Kameralna restauracja w Wołominie. Karta sezonowa, wina naturalne, kolacje degustacyjne. Rezerwuj stolik wieczorem przy świecach.',
   heroAlt: 'Szef kuchni Ogrodowej 3 doprawia danie na patelni',
   kicker: 'Kuchnia sezonowa · Wina naturalne · Wołomin',
-  h1: ['Wieczór, świece', 'i wino, które pamiętasz'],
-  lede: 'Gotujemy z produktów z promienia czterdziestu kilometrów, a kartę piszemy wraz z sezonem. Kilkanaście stolików i jeden wieczór, żeby naprawdę zwolnić.',
+  h1: ['Dwanaście stolików.', 'Dwa się chwieją.'],
+  lede: 'Gotujemy od środy do niedzieli, jedna karta na tydzień, dania główne od 54 zł. Telefon odbieramy od 15:00, wcześniej mamy ręce w cieście.',
   book: 'Rezerwuj stolik', seeMenu: 'Zobacz kartę', scroll: 'przewiń',
-  introP: 'Miejsce, w którym kolacja trwa cały wieczór, a nie kwadrans',
-  introLede: 'Prowadzimy małą restaurację przy Ogrodowej. Bez pośpiechu i bez głośnej muzyki. Drewno, świece, kieliszek dobrego wina i talerz, za którym stoi konkretny dostawca.',
   pickKicker: 'Wybór z karty', pickH2: 'To, po co warto przyjść', fullMenu: 'Pełna karta →',
   signature: 'Sygnatura', veg: 'Wege',
-  pickNote: 'Ceny w złotych. Wersję wegetariańską większości dań przygotujemy, jeśli wspomnisz o tym przy rezerwacji.',
+  pickNote: 'Ceny w złotych. Wersję wegetariańską większości dań przygotujemy, jeśli wspomnisz o tym przy rezerwacji. Karty dla dzieci nie ma, ale makaron z masłem zrobimy.',
   chefAlt: 'Talerze na wydawce', chefCap: 'Wydawka, godzina 19:00',
   kitchenKicker: 'Kuchnia', kitchenH2: ['Dostawcy z promienia', 'czterdziestu kilometrów'],
   kitchenLede: 'Warzywa z gospodarstwa w Kobyłce, pieczywo z piekarni na Legionów, ryby dwa razy w tygodniu. Kiedy czegoś nie ma u dostawcy, tego dnia nie ma tego w karcie.',
@@ -71,9 +69,10 @@ const t = en ? {
   wineList: 'Karta win →', wineAlt: 'Kieliszki wina naturalnego na sali',
   evKicker: 'Wieczory', evH2: 'Powody, żeby zostać dłużej', allEv: 'Wszystkie wieczory →',
   stripKicker: 'Sala i talerze', stripH2: 'Zajrzyj do środka', prev: 'Poprzednie', next: 'Następne', allGallery: 'Cała galeria →',
-  revKicker: 'Opinie gości', revH2: 'Co mówią goście', moreRev: 'Więcej opinii →',
   rezKicker: 'Rezerwacja', rezH2: ['Zarezerwuj stolik', 'na wieczór'],
-  rezLede: 'Przy kilkunastu stolikach najszybszy jest telefon. Odbieramy od 15:00. Grupy powyżej ośmiu osób i wieczory na wyłączność ustalamy mailowo.',
+  rezLede: 'Odbieramy od 15:00, stolik trzymamy 15 minut. Przy wejściu są dwa stopnie i nie ma podjazdu, zadzwoń, pomożemy. Własne wino można przynieść, korkowe 60 zł od butelki.',
+  planH: 'Wybierz stolik', planP: 'Z każdym jest coś nie tak. Dotknij i przeczytaj co.', seats: 'miejsca', ask: 'Poproś o ten stolik', kit: 'Kuchnia', bar: 'Bar', win: 'Okna na Ogrodową', door: 'Wejście', table: 'Stolik',
+  notes: ['Najładniejsze światło i najzimniejsze stopy. Od listopada ciągnie od okna.', 'Przy oknie, ale wieje mniej niż przy jedynce. O ten proszą najczęściej.', 'Przy drzwiach. Każdy, kto wchodzi, wnosi trochę zimna.', 'Cztery krzesła, jedna noga stołu krótsza. Podkładamy korek.', 'Środek sali. Widzisz wszystko i wszyscy widzą Ciebie.', 'Długi, na sześć osób. Czasem sadzamy tu dwie pary, ale najpierw pytamy.', 'Cichy, pod półką z winem. Lampa wisi nisko, wysocy uderzają głową.', 'Kąt z ławą. Wygodnie, ale żeby wyjść, trzeba poprosić resztę o wstanie.', 'Przy barze. Słychać lód, za to wino dostajesz pierwsze.', 'Przy samej kuchni. Głośno i ciepło, a kucharz czasem poda coś na spróbowanie.', 'Też się chwieje. Dobry na szybką kolację przed pociągiem.', 'Przy drzwiach do toalety. Oddajemy go ostatni, z kieliszkiem wina na nasz koszt.'],
   hours: 'Godziny', address: 'Adres', formLink: 'Formularz rezerwacji →',
   s: { open: 'Otwarte', last: 'ostatnie zamówienia o', lastOrders: 'Ostatnie zamówienia', ends: 'kuchnia kończy o', later: 'Dziś otwieramy o', done: 'Kuchnia na dziś zamknięta', closed: 'Dziś zamknięte · gotujemy od środy do niedzieli' },
 };
@@ -85,7 +84,7 @@ const t = en ? {
     <Film name="restauracja" lang={lang} alt={t.heroAlt} class="hero__bg" />
     <div class="hero__veil"></div>
     <div class="wrap hero__in">
-      <h1>{t.h1[0]}{" "}<em>{t.h1[1]}</em></h1>
+      <h1><span style="display:block">{t.h1[0]}</span> <em style="display:block">{t.h1[1]}</em></h1>
       <p class="hero__lede">{t.lede}</p>
       <div class="hero__cta">
         <a class="btn btn--gold" href={`${root}/rezerwacja/`}>{t.book}</a>
@@ -95,11 +94,22 @@ const t = en ? {
     </div>
   </section>
 
-  <!-- ===================== INTRO / FILOZOFIA ===================== -->
-  <section class="band band--tight">
-    <div class="wrap--w center reveal">
-      <p class="h3" style="font-family:var(--serif);line-height:1.3;max-width:22ch;margin-inline:auto">{t.introP}</p>
-      <p class="lede" style="margin-inline:auto;text-align:center">{t.introLede}</p>
+  <!-- ===================== PLAN SALI ===================== -->
+  <section class="band" id="stoliki">
+    <div class="wrap plan">
+      <div>
+        <h2 class="h2">{t.planH}</h2>
+        <p class="lede">{t.planP}</p>
+        <div class="plan__opis" data-plan-opis aria-live="polite" data-l={JSON.stringify({ table: t.table, seats: t.seats, notes: t.notes, st: STOLY.map((s) => s[0]) })}>
+          <p class="plan__nr"><b>{t.table} 2</b> <span>2 {t.seats}</span></p>
+          <p class="plan__n">{t.notes[1]}</p>
+          <a class="btn btn--gold" href={`${root}/rezerwacja/?stolik=2`} data-root={`${root}/rezerwacja/?stolik=`}>{t.ask}</a>
+        </div>
+      </div>
+      <div class="sala" role="group" aria-label={t.planH}>
+        <span class="sala__okna">{t.win}</span><span class="sala__kuchnia">{t.kit}</span><span class="sala__bar">{t.bar}</span><span class="sala__drzwi">{t.door}</span><span class="sala__wc">WC</span>
+        {STOLY.map(([s, x, y], i) => <button type="button" class={`st st--${s}`} style={`left:${x}%;top:${y}%`} data-st={i + 1} aria-pressed={i === 1 ? 'true' : 'false'} aria-label={`${t.table} ${i + 1}, ${s} ${t.seats}`}>{i + 1}</button>)}
+      </div>
     </div>
   </section>
 
@@ -215,19 +225,6 @@ const t = en ? {
     </div>
   </section>
 
-  <!-- ===================== OPINIE GOOGLE ===================== -->
-  <section class="band band--krem">
-    <div class="wrap">
-      <div class="center reveal" style="margin-bottom:2.5rem">
-        <h2 class="h2">{t.revH2}</h2>
-      </div>
-      <GoogleReviews limit={3} cols3={true} lang={lang} />
-      <div class="center" style="margin-top:2.5rem">
-        <a class="btn btn--outline reveal" href={`${root}/opinie/`}>{t.moreRev}</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== REZERWACJA + MAPA ===================== -->
   <section class="band">
     <div class="wrap rez-grid">
@@ -255,6 +252,22 @@ const t = en ? {
   </section>
 
   <script>
+    // plan sali: opis stolika i link do formularza
+    const opis = document.querySelector<HTMLElement>('[data-plan-opis]');
+    if (opis) {
+      const l = JSON.parse(opis.dataset.l || '{}');
+      const link = opis.querySelector('a') as HTMLAnchorElement;
+      const sts = [...document.querySelectorAll<HTMLButtonElement>('[data-st]')];
+      sts.forEach((b) => b.addEventListener('click', () => {
+        const n = Number(b.dataset.st);
+        sts.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        opis.querySelector('.plan__nr b')!.textContent = `${l.table} ${n}`;
+        opis.querySelector('.plan__nr span')!.textContent = `${l.st[n - 1]} ${l.seats === 'miejsca' && l.st[n - 1] > 4 ? 'miejsc' : l.seats}`;
+        opis.querySelector('.plan__n')!.textContent = l.notes[n - 1];
+        link.href = `${link.dataset.root}${n}`;
+      }));
+    }
+
     // status kuchni: śr–sob 16–22, nd 12–18; ostatnie zamówienie 45 min przed
     const grafik: Record<number, [number, number] | null> = {
       0: [720, 1080], 1: null, 2: null, 3: [960, 1320], 4: [960, 1320], 5: [960, 1320], 6: [960, 1320],

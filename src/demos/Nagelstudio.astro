@@ -21,16 +21,17 @@ const COLORS = [
 ];
 const T = {
   nl: {
+    facts: ['Kinkerstraat, tweede verdieping', 'Maandag dicht', 'Pin of Tikkie'], way: 'Bel aan bij het bordje naast de bloemist. Parkeren is hier duur, kom liever met de tram of de fiets.',
     title: 'Studio Glans: nagelstudio in Amsterdam Oud-West',
     desc: 'Gellak, BIAB en nail art in Amsterdam Oud-West. Kies online je kleur en vraag je afspraak aan.',
     nav: ['Behandelingen', 'Kleuren', 'Cadeaubon', 'Contact'], book: 'Afspraak maken',
     kicker: 'Nagelstudio · Amsterdam Oud-West',
     handAlt: 'Twee handen met gelakte nagels in de gekozen kleur', filmAlt: 'Een stylist vijlt de nagels van een klant', shapeNote: 'De foto toont de amandelvorm.',
-    h1: ['Nagels die', 'drie weken', ' mooi blijven.'],
+    h1: ['Gellak voor €40.', 'Drie weken', ' netjes.'],
     lede: 'Gellak, BIAB en nail art in een rustige studio. Kies hieronder alvast je kleur, wij doen de rest.',
     pickColor: 'Kies je kleur',
-    why: [['Hygiënisch', 'Instrumenten gesteriliseerd na elke klant, vijlen per persoon.'], ['HEMA-vrij en vegan', 'Gellak zonder HEMA, dus veel minder kans op allergie.'], ['Glansgarantie', 'Laat er binnen 7 dagen iets los? We herstellen het gratis.']],
-    tLab: 'Behandelingen', tH: 'Kies wat bij je past',
+    why: [['38 treden, geen lift', 'We zitten op de tweede verdieping, boven de bloemist. Lukt de trap niet, app ons dan even.'], ['Twee tafels, geen wachtruimte', 'Kom op tijd, maar niet te vroeg. Een kwartier te laat? Dan slaan we de nail art over.'], ['Bellen heeft weinig zin', 'We hebben onze handen vol. App, dan antwoorden we tussen twee klanten door.'], ['Iets los binnen 7 dagen?', 'Dan herstellen we het gratis. Daarna €4 per nagel.'], ['Zonder HEMA', 'Dat geeft veel minder kans op allergie. Had je al eens een reactie, zeg het dan vooraf.']],
+    tLab: 'Behandelingen', tH: 'Wat het kost',
     tabs: { handen: 'Handen', voeten: 'Voeten', extra: 'Extra' },
     treatments: {
       handen: [['Gellak', 'Inclusief manicure en verzorgende olie', 45, '€40'], ['BIAB nieuwe set', 'Versterkende builder gel op je eigen nagel', 75, '€55'], ['BIAB opvullen', 'Na 3 tot 4 weken', 60, '€48'], ['Manicure', 'Vijlen, nagelriemen, handmassage', 30, '€30']],
@@ -39,14 +40,14 @@ const T = {
     },
     minutes: 'min',
     cLab: 'Kleurstudio', cH: 'Probeer je kleur alvast uit',
-    cLede: 'Klik op een kleur, kies vorm en afwerking. Met één klik neem je je keuze mee naar je afspraak.',
+    cLede: 'Tik op een kleur, kies vorm en afwerking. Je keuze gaat mee naar je afspraak. Verander je in de stoel nog van gedachten, dan is dat ook goed.',
     shape: 'Vorm', shapes: { amandel: 'Amandel', vierkant: 'Vierkant', rond: 'Rond' },
     finish: 'Afwerking', finishes: { glans: 'Glans', mat: 'Mat', chroom: 'Chroom' },
     yourChoice: 'Jouw keuze', bookColor: 'Boek met deze kleur',
     gLab: 'Uit de studio', gH: 'Recent werk',
     gallery: [['pastel.webp', 'Pastel mix'], ['donker.webp', 'Donker met goud'], ['nude.webp', 'Natuurlijk nude'], ['rood.webp', 'Rood met nail art'], ['flesjes.webp', 'Kleuren van dit seizoen']],
-    giftLab: 'Cadeaubon', giftH: 'Geef glans cadeau',
-    giftP: 'Digitale cadeaubon vanaf €25, direct in je mailbox en een jaar geldig. Ideaal voor verjaardagen en Moederdag.',
+    giftLab: 'Cadeaubon', giftH: 'Cadeaubon, vanaf €25',
+    giftP: 'Komt per mail en blijft een jaar geldig. Niet inwisselbaar voor geld, wel voor een ander, dus doorgeven mag.',
     giftBtn: 'Cadeaubon bestellen',
     bLab: 'Afspraak', bH: 'Vraag je afspraak aan',
     bLede: 'Je krijgt binnen een uur een bevestiging via WhatsApp met de precieze tijd.',
@@ -54,23 +55,23 @@ const T = {
     fName: 'Naam', fPhone: 'Telefoon', send: 'Aanvraag versturen',
     doneH: 'Dank je! Je aanvraag is verstuurd, nog niet bevestigd.',
     doneP: 'Demoversie: er is niets verstuurd. In de echte site krijgt de studio dit bericht op WhatsApp:',
-    rLab: 'Reviews', rH: 'Wat klanten zeggen', rNote: 'Voorbeeldreviews voor dit concept.', badge: ['HEMA-vrij', 'gellak, vegan'], closedDay: 'Op maandag zijn we gesloten. Kies een andere dag.', noEvening: 'Op zaterdag en zondag zijn we alleen overdag open.', noMorning: 'Op zondag openen we om 12:00.', picked: 'Uit de kleurstudio', cancel: 'Gratis verzetten tot 24 uur vooraf. Je afspraak staat vast zodra we hem via WhatsApp bevestigen.',
-    reviews: [['Mijn BIAB zit na vier weken nog perfect. En eindelijk een studio waar het rustig is in plaats van een fabriek.', 'Sanne, Oud-West'], ['Ik heb gevoelige huid en had allergie van gellak elders. Hier HEMA-vrij en nergens meer last van.', 'Fatima'], ['Kleur online uitgekozen, in de studio precies zo. Nail art is echt kunst.', 'Lotte V.']],
+    badge: ['HEMA-vrij', 'gellak, vegan'], closedDay: 'Op maandag zijn we gesloten. Kies een andere dag.', noEvening: 'Op zaterdag en zondag zijn we alleen overdag open.', noMorning: 'Op zondag openen we om 12:00.', picked: 'Uit de kleurstudio', cancel: 'Verzetten kan gratis tot 24 uur vooraf, daarna rekenen we de helft. Betalen met pin of Tikkie. Je afspraak staat vast zodra we hem via WhatsApp bevestigen.',
     vLab: 'Langskomen', vH: 'Tweede verdieping, boven de bloemist',
     hoursH: 'Openingstijden', hours: [['Maandag', 'gesloten'], ['Di – vr', '10:00 – 20:00'], ['Zaterdag', '09:30 – 17:00'], ['Zondag', '12:00 – 17:00']],
     demo: 'Conceptwebsite voor een fictieve nagelstudio, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗',
   },
   en: {
+    facts: ['Kinkerstraat, second floor', 'Closed on Monday', 'Card or Tikkie'], way: 'Ring the bell next to the florist. Parking is expensive here, so take the tram or your bike.',
     title: 'Studio Glans: nail studio in Amsterdam Oud-West',
     desc: 'Gel polish, BIAB and nail art in Amsterdam Oud-West. Choose your colour online and request your appointment.',
     nav: ['Treatments', 'Colours', 'Gift card', 'Contact'], book: 'Book now',
     kicker: 'Nail studio · Amsterdam Oud-West',
     handAlt: 'Two hands with polished nails in the colour you pick', filmAlt: 'A nail technician files a client’s nails', shapeNote: 'The photo shows almond.',
-    h1: ['Nails that still look new after', 'three weeks', '.'],
+    h1: ['Gel polish for €40. Tidy for', 'three weeks', '.'],
     lede: 'Gel polish, BIAB and nail art in a calm studio. Pick your colour below, we take care of the rest.',
     pickColor: 'Pick your colour',
-    why: [['Hygienic', 'Tools sterilised after every client, files are single-use.'], ['HEMA-free and vegan', 'Gel polish without HEMA, so far less risk of allergies.'], ['Shine guarantee', 'Something lifts within 7 days? We fix it for free.']],
-    tLab: 'Treatments', tH: 'Choose what suits you',
+    why: [['38 steps, no lift', 'We’re on the second floor, above the florist. If the stairs are a problem, message us first.'], ['Two tables, no waiting room', 'Be on time, but not early. Fifteen minutes late? Then we skip the nail art.'], ['Calling doesn’t help much', 'Our hands are full. Send a WhatsApp and we answer between two clients.'], ['Something lifts within 7 days?', 'We fix it for free. After that it’s €4 a nail.'], ['No HEMA', 'That means far less risk of allergies. If you’ve ever had a reaction, tell us beforehand.']],
+    tLab: 'Treatments', tH: 'What it costs',
     tabs: { handen: 'Hands', voeten: 'Feet', extra: 'Extras' },
     treatments: {
       handen: [['Gel polish', 'Including manicure and nourishing oil', 45, '€40'], ['BIAB new set', 'Strengthening builder gel on your natural nail', 75, '€55'], ['BIAB refill', 'After 3 to 4 weeks', 60, '€48'], ['Manicure', 'Filing, cuticles, hand massage', 30, '€30']],
@@ -79,14 +80,14 @@ const T = {
     },
     minutes: 'min',
     cLab: 'Colour studio', cH: 'Try your colour first',
-    cLede: 'Tap a colour, choose a shape and a finish. One click takes your choice to your booking.',
+    cLede: 'Tap a colour, choose a shape and finish. Your choice goes with your booking. Change your mind in the chair and that’s fine too.',
     shape: 'Shape', shapes: { amandel: 'Almond', vierkant: 'Square', rond: 'Round' },
     finish: 'Finish', finishes: { glans: 'Gloss', mat: 'Matte', chroom: 'Chrome' },
     yourChoice: 'Your choice', bookColor: 'Book with this colour',
     gLab: 'From the studio', gH: 'Recent work',
     gallery: [['pastel.webp', 'Pastel mix'], ['donker.webp', 'Dark with gold'], ['nude.webp', 'Natural nude'], ['rood.webp', 'Red with nail art'], ['flesjes.webp', 'This season’s colours']],
-    giftLab: 'Gift card', giftH: 'Give some shine',
-    giftP: 'Digital gift card from €25, straight to your inbox and valid for a year. Perfect for birthdays and Mother’s Day.',
+    giftLab: 'Gift card', giftH: 'Gift card, from €25',
+    giftP: 'Comes by email and stays valid for a year. You can’t swap it for cash, but you can pass it on to someone else.',
     giftBtn: 'Order a gift card',
     bLab: 'Appointment', bH: 'Request your appointment',
     bLede: 'You get a confirmation with the exact time on WhatsApp within an hour.',
@@ -94,23 +95,23 @@ const T = {
     fName: 'Name', fPhone: 'Phone', send: 'Send request',
     doneH: 'Thank you! Request sent, not confirmed yet.',
     doneP: 'Demo version: nothing was sent. On the real site the studio receives this message on WhatsApp:',
-    rLab: 'Reviews', rH: 'What clients say', rNote: 'Sample reviews written for this concept.', badge: ['HEMA-free', 'gel polish, vegan'], closedDay: 'We’re closed on Mondays. Please pick another day.', noEvening: 'On Saturday and Sunday we’re only open during the day.', noMorning: 'On Sunday we open at 12:00.', picked: 'From the colour studio', cancel: 'Free to move up to 24 hours before. Your appointment is fixed once we confirm it on WhatsApp.',
-    reviews: [['My BIAB still looks perfect after four weeks. And finally a studio that feels calm instead of like a factory.', 'Sanne, Oud-West'], ['I have sensitive skin and reacted to gel polish elsewhere. Here it’s HEMA-free and I’ve had no problems since.', 'Fatima'], ['Picked my colour online and it looked exactly the same in the studio. The nail art is real art.', 'Lotte V.']],
+    badge: ['HEMA-free', 'gel polish, vegan'], closedDay: 'We’re closed on Mondays. Please pick another day.', noEvening: 'On Saturday and Sunday we’re only open during the day.', noMorning: 'On Sunday we open at 12:00.', picked: 'From the colour studio', cancel: 'Moving it is free up to 24 hours before, after that we charge half. Pay by card or Tikkie. Your appointment is fixed once we confirm it on WhatsApp.',
     vLab: 'Visit', vH: 'Second floor, above the florist',
     hoursH: 'Opening hours', hours: [['Monday', 'closed'], ['Tue – Fri', '10:00 – 20:00'], ['Saturday', '09:30 – 17:00'], ['Sunday', '12:00 – 17:00']],
     demo: 'Concept website for a fictional nail studio, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗',
   },
   pl: {
+    facts: ['Kinkerstraat, drugie piętro', 'W poniedziałek zamknięte', 'Karta lub Tikkie'], way: 'Zadzwoń dzwonkiem przy tabliczce obok kwiaciarni. Parkowanie jest tu drogie, lepiej tramwajem albo rowerem.',
     title: 'Studio Glans: stylizacja paznokci, Amsterdam Oud-West',
     desc: 'Hybryda, BIAB i zdobienia w Amsterdamie, dzielnica Oud-West. Wybierz kolor online i poproś o termin.',
     nav: ['Zabiegi', 'Kolory', 'Bon podarunkowy', 'Kontakt'], book: 'Umów wizytę',
     kicker: 'Stylizacja paznokci · Amsterdam Oud-West',
     handAlt: 'Dwie dłonie z paznokciami w wybranym kolorze', filmAlt: 'Stylistka piłuje paznokcie klientki', shapeNote: 'Na zdjęciu kształt migdał.',
-    h1: ['Manicure, który', 'trzy tygodnie', ' wygląda jak nowy.'],
+    h1: ['Hybryda 40 €.', 'Trzy tygodnie', ' spokoju.'],
     lede: 'Hybryda, BIAB i zdobienia w spokojnym studiu. Wybierz kolor już teraz, a resztą zajmiemy się my.',
     pickColor: 'Wybierz kolor',
-    why: [['Higiena', 'Narzędzia sterylizowane po każdej klientce, pilniki jednorazowe.'], ['Bez HEMA, wegańskie', 'Lakiery hybrydowe bez HEMA, więc dużo mniejsze ryzyko alergii.'], ['Gwarancja trwałości', 'Coś odpryśnie w ciągu 7 dni? Poprawimy za darmo.']],
-    tLab: 'Zabiegi', tH: 'Wybierz coś dla siebie',
+    why: [['38 schodów, bez windy', 'Jesteśmy na drugim piętrze, nad kwiaciarnią. Jeśli schody to kłopot, napisz wcześniej.'], ['Dwa stanowiska, bez poczekalni', 'Przyjdź punktualnie, ale nie za wcześnie. Kwadrans spóźnienia? Wtedy bez zdobień.'], ['Dzwonienie niewiele da', 'Mamy zajęte ręce. Napisz na WhatsAppie, odpisujemy między klientkami.'], ['Coś odprysło w ciągu 7 dni?', 'Poprawiamy za darmo. Później 4 € za paznokieć.'], ['Bez HEMA', 'To dużo mniejsze ryzyko alergii. Jeśli kiedyś była reakcja, powiedz przed wizytą.']],
+    tLab: 'Zabiegi', tH: 'Ile to kosztuje',
     tabs: { handen: 'Dłonie', voeten: 'Stopy', extra: 'Dodatki' },
     treatments: {
       handen: [['Hybryda', 'Z manicure i odżywczym olejkiem', 45, '40 €'], ['BIAB, nowa stylizacja', 'Wzmacniający żel na naturalnej płytce', 75, '55 €'], ['BIAB, uzupełnienie', 'Po 3–4 tygodniach', 60, '48 €'], ['Manicure', 'Piłowanie, skórki, masaż dłoni', 30, '30 €']],
@@ -119,14 +120,14 @@ const T = {
     },
     minutes: 'min',
     cLab: 'Studio kolorów', cH: 'Przymierz kolor, zanim przyjdziesz',
-    cLede: 'Kliknij kolor, wybierz kształt i wykończenie. Jednym kliknięciem przeniesiesz swój wybór do formularza.',
+    cLede: 'Kliknij kolor, wybierz kształt i wykończenie. Wybór przejdzie do formularza. Rozmyślisz się w fotelu? Też dobrze.',
     shape: 'Kształt', shapes: { amandel: 'Migdał', vierkant: 'Kwadrat', rond: 'Owal' },
     finish: 'Wykończenie', finishes: { glans: 'Połysk', mat: 'Mat', chroom: 'Chrom' },
     yourChoice: 'Twój wybór', bookColor: 'Umów się z tym kolorem',
     gLab: 'Ze studia', gH: 'Ostatnie stylizacje',
     gallery: [['pastel.webp', 'Pastelowy mix'], ['donker.webp', 'Ciemne ze złotem'], ['nude.webp', 'Naturalny nude'], ['rood.webp', 'Czerwień ze zdobieniem'], ['flesjes.webp', 'Kolory tego sezonu']],
-    giftLab: 'Bon podarunkowy', giftH: 'Podaruj komuś piękne paznokcie',
-    giftP: 'Elektroniczny bon od 25 €, od razu na maila i ważny przez rok. Idealny na urodziny i Dzień Matki.',
+    giftLab: 'Bon podarunkowy', giftH: 'Bon podarunkowy od 25 €',
+    giftP: 'Przychodzi mailem i jest ważny rok. Nie wymieniamy na gotówkę, ale możesz go komuś oddać.',
     giftBtn: 'Zamów bon',
     bLab: 'Wizyta', bH: 'Poproś o termin',
     bLede: 'W ciągu godziny dostaniesz na WhatsAppie potwierdzenie z dokładną godziną.',
@@ -134,8 +135,7 @@ const T = {
     fName: 'Imię', fPhone: 'Telefon', send: 'Wyślij prośbę',
     doneH: 'Dziękujemy! Prośba wysłana, czeka na potwierdzenie.',
     doneP: 'Wersja pokazowa: nic nie zostało wysłane. Na prawdziwej stronie studio dostałoby taką wiadomość na WhatsAppie:',
-    rLab: 'Opinie', rH: 'Co mówią klientki', rNote: 'Przykładowe opinie napisane do tego konceptu.', badge: ['Bez HEMA', 'hybryda, wegańska'], closedDay: 'W poniedziałki jesteśmy zamknięci. Wybierz inny dzień.', noEvening: 'W sobotę i niedzielę pracujemy tylko w dzień.', noMorning: 'W niedzielę otwieramy o 12:00.', picked: 'Z pracowni kolorów', cancel: 'Bezpłatna zmiana do 24 godzin przed wizytą. Termin jest pewny, gdy potwierdzimy go na WhatsAppie.',
-    reviews: [['Mój BIAB po czterech tygodniach dalej wygląda idealnie. I wreszcie studio, w którym jest spokojnie, a nie jak w fabryce.', 'Sanne, Oud-West'], ['Mam wrażliwą skórę i gdzie indziej hybryda mnie uczulała. Tutaj bez HEMA i zero problemów.', 'Fatima'], ['Kolor wybrałam online i w studiu wyszedł dokładnie taki sam. Zdobienia to prawdziwa sztuka.', 'Lotte V.']],
+    badge: ['Bez HEMA', 'hybryda, wegańska'], closedDay: 'W poniedziałki jesteśmy zamknięci. Wybierz inny dzień.', noEvening: 'W sobotę i niedzielę pracujemy tylko w dzień.', noMorning: 'W niedzielę otwieramy o 12:00.', picked: 'Z pracowni kolorów', cancel: 'Zmiana terminu bez opłat do 24 godzin przed wizytą, później liczymy połowę. Płatność kartą lub przez Tikkie. Termin jest pewny, gdy potwierdzimy go na WhatsAppie.',
     vLab: 'Dojazd', vH: 'Drugie piętro, nad kwiaciarnią',
     hoursH: 'Godziny otwarcia', hours: [['Poniedziałek', 'nieczynne'], ['Wt – pt', '10:00 – 20:00'], ['Sobota', '09:30 – 17:00'], ['Niedziela', '12:00 – 17:00']],
     demo: 'Strona koncepcyjna fikcyjnego studia paznokci, wykonana przez Vervo Studio.', credit: 'Strona: Vervo Studio ↗',
@@ -187,6 +187,7 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
         </div>
         <div class="hero__txt">
           <h1>{t.h1[0]} {t.h1[1]}{t.h1[2]}</h1>
+          <p class="fx">{t.facts.join(' · ')}</p>
           <p class="lede">{t.cLede}</p>
             <div class="sw" role="radiogroup" aria-label={t.cLab}>
               {cfg.colors.map((c, i) => <button type="button" class="sw__b" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-color={c.id} style={`--c:${c.hex}`}><i aria-hidden="true"></i><span>{c.name}</span></button>)}
@@ -232,17 +233,6 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
         </div>
       </section>
 
-      <section class="gift" id="cadeau">
-        <div class="wrap gift__in">
-          <div class="gift__card rv" aria-hidden="true"><span>Studio <em>Glans</em></span><b>€50</b><small>{t.nav[2]}</small></div>
-          <div class="rv">
-            <h2 class="h2">{t.giftH}</h2>
-            <p class="lede">{t.giftP}</p>
-            <a class="btn btn--ink" href="#afspraak">{t.giftBtn}</a>
-          </div>
-        </div>
-      </section>
-
       <section class="sec sec--book" id="afspraak">
         <div class="wrap book">
           <div>
@@ -274,23 +264,26 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
         </div>
       </section>
 
-      <section class="sec">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.rH}</h2>
-          <p class="muted rv">{t.rNote}</p>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
-        </div>
-      </section>
-
       <section class="sec sec--visit" id="contact">
         <div class="wrap visit">
           <div>
             <h2 class="h2">{t.vH}</h2>
             <p class="addr">Kinkerstraat · 1053 Amsterdam<br /><a href={`tel:${tel}`}>{phone}</a></p>
+            <p class="way">{t.way}</p>
           </div>
           <div>
             <h3 class="h3">{t.hoursH}</h3>
             <table class="hours"><tbody>{t.hours.map(([d, h]) => <tr><th>{d}</th><td>{h}</td></tr>)}</tbody></table>
+          </div>
+        </div>
+      </section>
+      <section class="gift" id="cadeau">
+        <div class="wrap gift__in">
+          <div class="gift__card rv" aria-hidden="true"><span>Studio <em>Glans</em></span><b>€50</b><small>{t.nav[2]}</small></div>
+          <div class="rv">
+            <h2 class="h2">{t.giftH}</h2>
+            <p class="lede">{t.giftP}</p>
+            <a class="btn btn--ink" href="#afspraak">{t.giftBtn}</a>
           </div>
         </div>
       </section>
@@ -426,11 +419,6 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
   .done pre { white-space: pre-wrap; font: 400 0.88rem/1.5 var(--ff-b); background: #dcf8c6; color: #1b2a17; padding: 0.9rem 1rem; border-radius: 12px 12px 12px 2px; }
 
   .stars { color: #c9973e; font: 400 0.5em var(--ff-b); letter-spacing: 0.12em; vertical-align: middle; }
-  .revs { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
-  @media (min-width: 860px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .revs blockquote { background: #fff; border-radius: 22px; padding: 1.5rem; border: 1px solid var(--line); }
-  .revs p { font: 400 1.2rem/1.45 var(--ff-d); }
-  .revs cite { display: block; margin-top: 0.9rem; font-style: normal; color: var(--mut); font-size: 0.84rem; }
 
   .sec--visit { background: #fff; border-top: 1px solid var(--line); }
   .visit { display: grid; gap: 2.4rem; }
@@ -468,6 +456,10 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
 
   @media (max-width: 899px) { .gal figure:last-child:nth-child(odd) { grid-column: 1 / -1; } .gal figure:last-child:nth-child(odd) img { aspect-ratio: 16 / 10; } }
   .gal figure, .gal figure.rv:nth-child(odd).is-in { transform: none; }
+
+  .fx { margin-top: 0.9rem; font: 600 0.92rem/1.45 var(--ff-b); color: var(--rose); }
+  .way { margin-top: 0.9rem; max-width: 26rem; color: var(--mut); }
+  .why__in { gap: 1.1rem; }
 </style>
 
 <script>

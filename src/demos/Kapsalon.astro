@@ -35,13 +35,14 @@ const hairSvg = (y) => `<path class="sh" d="M3 48 C4 40.5 10 37.5 16.5 36.5 V29 
 
 const T = {
   nl: {
+    wait: 'Wachttijd', wont: 'Doet niet', upH: 'Vooraf even eerlijk', upfront: [['Van zwart naar blond in één keer?', 'Kan niet. Reken op twee of drie afspraken.'], ['Voor het eerst kleuren?', 'Zonder huidtest van 48 uur beginnen we niet. Ook niet als je al jaren verft.'], ['Kwartier te laat?', 'Dan knippen we je nog, maar föhn je zelf. Er zit iemand na je.'], ['Kind mee?', 'Prima, maar er is geen speelhoek. Wel een bak Duplo.']],
     title: 'Kapsalon Kruin: kapper in het Boschstraatkwartier, Maastricht',
     desc: 'Knippen, kleuren en balayage in Maastricht. We knippen op je haartype en laten zien hoe je het thuis stylt. Bereken direct wat je afspraak kost.',
     nav: ['Prijzen', 'Werk', 'Team', 'Afspraak'], book: 'Afspraak maken',
     meta: ['Kapsalon', 'Boschstraatkwartier, Maastricht'],
     heroAlt: 'Een stylist föhnt lang haar, een collega knipt op de achtergrond', lenH: 'Knippen en föhnen, op lengte',
     h1: 'Haar dat ook goed valt als je het zelf föhnt.',
-    lede: 'Een kapsalon in het Boschstraatkwartier. We knippen op je haartype en laten je zien hoe je het thuis in een paar minuten stylt, zonder een plank vol producten.',
+    lede: 'Boschstraat, Maastricht. Zondag en maandag dicht, donderdag open tot 21:00. We knippen op je haartype en laten je zien hoe je het thuis föhnt. Potten verkopen we je niet.',
     calcBtn: 'Bereken je prijs', rating: 'Kleuren? Altijd eerst een gratis allergietest.', cap: 'Noor aan het föhnen',
     trust: [['3', 'stylisten, elk met een eigen specialiteit'], ['2014', 'in het Boschstraatkwartier'], ['48 uur', 'gratis huidtest vóór je eerste kleuring'], ['7 dagen', 'zit iets niet goed? We passen het gratis aan']],
     cLab: 'Wat kost het?', cH: 'Bereken je prijs',
@@ -53,15 +54,14 @@ const T = {
     extras: { olaplex: 'Olaplex-behandeling', toner: 'Toner of glossing', massage: 'Hoofdhuidmassage' },
     res: 'Prijs', resTime: 'Tijd in de stoel', min: 'min', hour: 'uur', take: 'Plan deze afspraak',
     tip: { knip: 'Aan het eind laten we zien hoe je het thuis föhnt. Neem gerust je eigen borstel mee.', kleur: 'Voor het eerst kleuren bij ons? Kom 48 uur van tevoren even langs voor een gratis huidtest.', balayage: 'Een balayage begint altijd met een kwartier advies. Je weet de prijs voordat we beginnen.', fohn: 'Feest of fotoshoot? Plan het op de dag zelf, dan zit het ’s avonds nog goed.' },
-    pLab: 'Prijzen', pH: 'Alle prijzen op een rij',
+    pLab: 'Prijzen', pH: 'Prijzen',
     prices: [['Dames', [['Knippen en föhnen', 'vanaf € 42'], ['Wassen en föhnen', 'vanaf € 32'], ['Opsteken', 'vanaf € 55']]], ['Heren', [['Knippen', '€ 34'], ['Tondeuse en schaar', '€ 29'], ['Baard bijwerken', '€ 15']]], ['Kinderen', [['Tot 12 jaar', '€ 24'], ['Tot 4 jaar', '€ 16']]], ['Kleur', [['Uitgroei kleuren', 'vanaf € 52'], ['Balayage of highlights', 'vanaf € 125'], ['Toner of glossing', '€ 22'], ['Olaplex-behandeling', '€ 25']]]],
-    pNote: 'Dit zijn de prijzen bij Lieke. Bij Noor betaal je ongeveer 10% meer, bij Fleur 20%.',
+    pNote: 'Dit zijn de prijzen bij Lieke. Noor is ongeveer 10% duurder, Fleur 20%. Pin of contant, fooi gaat in de pot voor de zaterdaghulp.',
     wLab: 'Werk', wH: 'Net uit de stoel',
     work: [['golven.webp', 'Zachte golven', 'Lang haar · 1 uur · Noor'], ['lila.webp', 'Pastel lila', 'Bleken en toner · 4 uur · Fleur'], ['krullen.webp', 'Krullen die mogen blijven', 'Droog geknipt, per krul · 1 uur · Noor'], ['kort.webp', 'Kort en naturel', 'Knippen · 40 min · Lieke'], ['vlecht.webp', 'Gevlochten knot', 'Bruiloft · 1,5 uur · Lieke'], ['opsteek.webp', 'Opsteken voor een gala', 'Met proefsessie · Fleur']],
-    tLab: 'Team', tH: 'Drie stylisten, elk met een eigen vak',
-    team: [['Fleur', 'Eigenaar en kleurspecialist', 'Begon Kruin in 2014. Doet de lastige kleuren: van zwart naar blond, of een mislukte thuiskleuring terug naar iets moois.'], ['Noor', 'Senior stylist', 'Knipt krullen droog, krul voor krul, zodat je ziet hoe ze echt vallen. Ook goed in korte coupes.'], ['Lieke', 'Stylist', 'Opsteken, vlechten en bruidskapsels. Altijd met een proefsessie, zodat er op de dag zelf geen verrassingen zijn.']],
-    rLab: 'Reviews', rH: 'Wat klanten zeggen', rNote: 'Voorbeeldreviews voor dit concept.', cancel: 'Gratis verzetten of annuleren tot 24 uur vooraf. Je afspraak staat pas vast als we hem bevestigen.', fTime: 'Liefst', times: ['Ochtend', 'Middag', 'Avond (alleen do)'],
-    reviews: [['Eindelijk een kapper die vraagt hoe ik mijn haar ’s ochtends doe. Mijn pony zit nu ook goed als ik hem zelf föhn.', 'Sanne, Wyck'], ['Fleur heeft mijn oranje thuiskleuring weggewerkt zonder dat mijn haar kapotging. Twee afspraken, en ze zei vooraf precies wat het zou kosten.', 'Ilona, Heer'], ['Ik heb krullen en werd altijd te kort geknipt. Noor knipt ze droog. Nu weet ik pas hoe mijn haar eigenlijk valt.', 'Maud, Céramique']],
+    tLab: 'Team', tH: 'Bij wie moet je zijn?',
+    team: [['Fleur', 'Eigenaar, kleur', 'Begon Kruin in 2014. Doet de lastige kleuren: van zwart naar blond, of een mislukte thuiskleuring terug naar iets moois.', '3 tot 4 weken', 'Extensions. Ook niet als je aandringt.'], ['Noor', 'Senior stylist', 'Knipt krullen droog, krul voor krul. Ook goed in korte coupes.', 'ongeveer 2 weken', 'Met de tondeuse. Vraag dan Lieke.'], ['Lieke', 'Stylist', 'Opsteken, vlechten, bruidskapsels en heren. Voor een bruiloft altijd eerst een proefsessie.', 'meestal deze week', 'Balayage alleen samen met Fleur.']],
+    cancel: 'Gratis verzetten of annuleren tot 24 uur vooraf. Je afspraak staat pas vast als we hem bevestigen.', fTime: 'Liefst', times: ['Ochtend', 'Middag', 'Avond (alleen do)'],
     bLab: 'Afspraak', bH: 'Maak een afspraak',
     bLede: 'Laat je gegevens achter. We bellen of appen je binnen een werkdag met een tijd die past.',
     fName: 'Naam', fPhone: 'Telefoon', fWho: 'Voorkeur voor', anyone: 'Maakt niet uit', fDay: 'Voorkeursdag', anyDay: 'Maakt niet uit', fNote: 'Iets wat we moeten weten?', fNotePh: 'Bijv. voor het eerst kleuren, of een foto van wat je wilt', send: 'Afspraak aanvragen',
@@ -71,13 +71,14 @@ const T = {
     demo: 'Conceptwebsite voor een fictieve kapsalon, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗', call: 'Bel',
   },
   en: {
+    wait: 'Waiting time', wont: 'Doesn’t do', upH: 'Better to know beforehand', upfront: [['Black to blonde in one go?', 'Not possible. Count on two or three visits.'], ['First time colouring?', 'We don’t start without the 48-hour skin test. Not even if you’ve dyed for years.'], ['Fifteen minutes late?', 'We’ll still cut it, but you do your own blow-dry. Someone is booked after you.'], ['Bringing a child?', 'Fine, but there’s no play corner. There is a box of Duplo.']],
     title: 'Kapsalon Kruin: hair salon in Maastricht’s Boschstraatkwartier',
     desc: 'Cuts, colour and balayage in Maastricht. We cut for your hair type and show you how to style it at home. See straight away what your appointment costs.',
     nav: ['Prices', 'Work', 'Team', 'Book'], book: 'Book an appointment',
     meta: ['Hair salon', 'Boschstraatkwartier, Maastricht'],
     heroAlt: 'A stylist blow-dries long hair while a colleague cuts in the background', lenH: 'Cut and blow-dry, by hair length',
     h1: 'Hair that still sits right when you do it yourself.',
-    lede: 'A hair salon in Maastricht’s Boschstraatkwartier. We cut for your hair type and show you how to style it at home in a few minutes, without a shelf full of products.',
+    lede: 'Boschstraat, Maastricht. Closed on Sunday and Monday, open until 21:00 on Thursday. We cut for your hair type and show you how to blow-dry it at home. We won’t push products on you.',
     calcBtn: 'Work out your price', rating: 'Colouring? Always a free patch test first.', cap: 'Noor at the blow-dry',
     trust: [['3', 'stylists, each with a speciality'], ['2014', 'in the Boschstraatkwartier'], ['48 hours', 'free patch test before your first colour'], ['7 days', 'something not right? We fix it for free']],
     cLab: 'What does it cost?', cH: 'Work out your price',
@@ -89,15 +90,14 @@ const T = {
     extras: { olaplex: 'Olaplex treatment', toner: 'Toner or gloss', massage: 'Scalp massage' },
     res: 'Price', resTime: 'Time in the chair', min: 'min', hour: 'h', take: 'Book this appointment',
     tip: { knip: 'At the end we show you how to blow-dry it at home. Feel free to bring your own brush.', kleur: 'First colour with us? Pop in 48 hours before for a free patch test.', balayage: 'A balayage always starts with fifteen minutes of advice. You know the price before we begin.', fohn: 'Party or photo shoot? Book it for the day itself and it will still look right in the evening.' },
-    pLab: 'Prices', pH: 'All our prices',
+    pLab: 'Prices', pH: 'Prices',
     prices: [['Women', [['Cut and blow-dry', 'from € 42'], ['Wash and blow-dry', 'from € 32'], ['Updo', 'from € 55']]], ['Men', [['Cut', '€ 34'], ['Clippers and scissors', '€ 29'], ['Beard tidy', '€ 15']]], ['Children', [['Up to 12', '€ 24'], ['Up to 4', '€ 16']]], ['Colour', [['Root colour', 'from € 52'], ['Balayage or highlights', 'from € 125'], ['Toner or gloss', '€ 22'], ['Olaplex treatment', '€ 25']]]],
-    pNote: 'These are Lieke’s prices. With Noor you pay about 10% more, with Fleur 20%.',
+    pNote: 'These are Lieke’s prices. Noor is about 10% more, Fleur 20%. Card or cash, tips go in the jar for our Saturday help.',
     wLab: 'Work', wH: 'Fresh out of the chair',
     work: [['golven.webp', 'Soft waves', 'Long hair · 1 hour · Noor'], ['lila.webp', 'Pastel lilac', 'Lightening and toner · 4 hours · Fleur'], ['krullen.webp', 'Curls left to be curls', 'Dry cut, curl by curl · 1 hour · Noor'], ['kort.webp', 'Short and natural', 'Cut · 40 min · Lieke'], ['vlecht.webp', 'Braided bun', 'Wedding · 1.5 hours · Lieke'], ['opsteek.webp', 'Updo for a gala', 'With a trial run · Fleur']],
-    tLab: 'Team', tH: 'Three stylists, each with their own speciality',
-    team: [['Fleur', 'Owner and colour specialist', 'Opened Kruin in 2014. Takes on the tricky colours: black to blonde, or a home dye gone wrong back to something lovely.'], ['Noor', 'Senior stylist', 'Cuts curls dry, one curl at a time, so you can see how they really fall. Great with short cuts too.'], ['Lieke', 'Stylist', 'Updos, braids and wedding hair. Always with a trial run, so there are no surprises on the day.']],
-    rLab: 'Reviews', rH: 'What clients say', rNote: 'Sample reviews written for this concept.', cancel: 'Free to move or cancel up to 24 hours before. Your appointment is only fixed once we confirm it.', fTime: 'Best time', times: ['Morning', 'Afternoon', 'Evening (Thu only)'],
-    reviews: [['Finally a hairdresser who asks how I do my hair in the morning. My fringe now looks right when I blow-dry it myself too.', 'Sanne, Wyck'], ['Fleur sorted out my orange home dye without wrecking my hair. Two appointments, and she told me exactly what it would cost beforehand.', 'Ilona, Heer'], ['I have curls and always got cut too short. Noor cuts them dry. Only now do I know how my hair actually falls.', 'Maud, Céramique']],
+    tLab: 'Team', tH: 'Who should you ask for?',
+    team: [['Fleur', 'Owner, colour', 'Opened Kruin in 2014. Takes the tricky colours: black to blonde, or a home dye gone wrong back to something lovely.', '3 to 4 weeks', 'Extensions. Not even if you insist.'], ['Noor', 'Senior stylist', 'Cuts curls dry, one curl at a time. Good with short cuts too.', 'about 2 weeks', 'Clipper cuts. Ask for Lieke.'], ['Lieke', 'Stylist', 'Updos, braids, wedding hair and men’s cuts. For a wedding there is always a trial first.', 'usually this week', 'Balayage only together with Fleur.']],
+    cancel: 'Free to move or cancel up to 24 hours before. Your appointment is only fixed once we confirm it.', fTime: 'Best time', times: ['Morning', 'Afternoon', 'Evening (Thu only)'],
     bLab: 'Book', bH: 'Book an appointment',
     bLede: 'Leave your details. We’ll call or message you within one working day with a time that suits you.',
     fName: 'Name', fPhone: 'Phone', fWho: 'Preferred stylist', anyone: 'No preference', fDay: 'Preferred day', anyDay: 'Any day', fNote: 'Anything we should know?', fNotePh: 'E.g. first time colouring, or a photo of what you want', send: 'Request an appointment',
@@ -107,13 +107,14 @@ const T = {
     demo: 'Concept website for a fictional hair salon, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗', call: 'Call',
   },
   pl: {
+    wait: 'Czeka się', wont: 'Nie robi', upH: 'Lepiej wiedzieć wcześniej', upfront: [['Z czarnego w blond za jednym razem?', 'Nie da się. Licz dwie, trzy wizyty.'], ['Pierwsza koloryzacja?', 'Bez testu skórnego 48 godzin wcześniej nie zaczynamy. Nawet jeśli farbujesz od lat.'], ['Kwadrans spóźnienia?', 'Ostrzyżemy, ale suszysz się bez nas. Po Tobie ktoś czeka.'], ['Przychodzisz z dzieckiem?', 'Proszę bardzo, kącika zabaw nie ma. Jest pudło Duplo.']],
     title: 'Kapsalon Kruin: salon fryzjerski w Maastricht, Boschstraatkwartier',
     desc: 'Strzyżenie, koloryzacja i balayage w Maastricht. Strzyżemy pod rodzaj włosów i pokazujemy, jak ułożyć je w domu. Sprawdź od razu, ile kosztuje wizyta.',
     nav: ['Cennik', 'Realizacje', 'Zespół', 'Wizyta'], book: 'Umów wizytę',
     meta: ['Salon fryzjerski', 'Boschstraatkwartier, Maastricht'],
     heroAlt: 'Stylista suszy długie włosy, w tle trwa strzyżenie', lenH: 'Strzyżenie z modelowaniem, według długości',
     h1: 'Fryzura, która dobrze się układa także po suszeniu w domu.',
-    lede: 'Salon fryzjerski w dzielnicy Boschstraatkwartier w Maastricht. Strzyżemy pod rodzaj włosów i pokazujemy, jak w kilka minut ułożyć je w domu, bez półki pełnej kosmetyków.',
+    lede: 'Boschstraat, Maastricht. W niedzielę i poniedziałek zamknięte, w czwartek do 21:00. Strzyżemy pod rodzaj włosów i pokazujemy, jak je wysuszyć w domu. Kosmetyków nie wciskamy.',
     calcBtn: 'Oblicz cenę', rating: 'Koloryzacja? Zawsze najpierw darmowy test uczuleniowy.', cap: 'Noor przy suszeniu',
     trust: [['3', 'stylistki, każda z własną specjalnością'], ['2014', 'w Boschstraatkwartier'], ['48 godz.', 'bezpłatny test uczuleniowy przed pierwszą koloryzacją'], ['7 dni', 'coś jest nie tak? Poprawimy za darmo']],
     cLab: 'Ile to kosztuje?', cH: 'Oblicz swoją cenę',
@@ -125,15 +126,14 @@ const T = {
     extras: { olaplex: 'Zabieg Olaplex', toner: 'Toner lub glossing', massage: 'Masaż skóry głowy' },
     res: 'Cena', resTime: 'Czas w fotelu', min: 'min', hour: 'godz.', take: 'Umów tę wizytę',
     tip: { knip: 'Na koniec pokazujemy, jak wysuszyć włosy w domu. Można przynieść własną szczotkę.', kleur: 'Pierwsza koloryzacja u nas? Wpadnij 48 godzin wcześniej na bezpłatny test uczuleniowy.', balayage: 'Balayage zawsze zaczynamy od kwadransa konsultacji. Cenę znasz, zanim zaczniemy.', fohn: 'Impreza albo sesja zdjęciowa? Umów się na ten sam dzień, a wieczorem fryzura nadal będzie wyglądać dobrze.' },
-    pLab: 'Cennik', pH: 'Wszystkie ceny w jednym miejscu',
+    pLab: 'Cennik', pH: 'Cennik',
     prices: [['Panie', [['Strzyżenie i suszenie', 'od 42 €'], ['Mycie i modelowanie', 'od 32 €'], ['Upięcie', 'od 55 €']]], ['Panowie', [['Strzyżenie', '34 €'], ['Maszynka i nożyczki', '29 €'], ['Korekta brody', '15 €']]], ['Dzieci', [['Do 12 lat', '24 €'], ['Do 4 lat', '16 €']]], ['Koloryzacja', [['Farbowanie odrostów', 'od 52 €'], ['Balayage lub pasemka', 'od 125 €'], ['Toner lub glossing', '22 €'], ['Zabieg Olaplex', '25 €']]]],
-    pNote: 'To ceny u Lieke. U Noor płaci się około 10% więcej, u Fleur 20%.',
+    pNote: 'To ceny u Lieke. U Noor około 10% więcej, u Fleur 20%. Karta albo gotówka, napiwki idą do słoika dla dziewczyny od sobót.',
     wLab: 'Realizacje', wH: 'Prosto z fotela',
     work: [['golven.webp', 'Miękkie fale', 'Długie włosy · 1 godz. · Noor'], ['lila.webp', 'Pastelowy liliowy', 'Rozjaśnianie i toner · 4 godz. · Fleur'], ['krullen.webp', 'Loki, które zostają lokami', 'Strzyżone na sucho, lok po loku · 1 godz. · Noor'], ['kort.webp', 'Krótko i naturalnie', 'Strzyżenie · 40 min · Lieke'], ['vlecht.webp', 'Kok z warkoczy', 'Ślub · 1,5 godz. · Lieke'], ['opsteek.webp', 'Upięcie na bal', 'Z próbną fryzurą · Fleur']],
-    tLab: 'Zespół', tH: 'Trzy stylistki, każda z własną specjalnością',
-    team: [['Fleur', 'Właścicielka i specjalistka od koloru', 'Otworzyła Kruin w 2014 roku. Bierze trudne koloryzacje: z czarnego w blond albo nieudane farbowanie w domu z powrotem w coś ładnego.'], ['Noor', 'Starsza stylistka', 'Strzyże loki na sucho, lok po loku, żeby było widać, jak naprawdę się układają. Świetnie radzi sobie też z krótkimi fryzurami.'], ['Lieke', 'Stylistka', 'Upięcia, warkocze i fryzury ślubne. Zawsze z próbną fryzurą, żeby w dniu uroczystości nie było niespodzianek.']],
-    rLab: 'Opinie', rH: 'Co mówią klienci', rNote: 'Przykładowe opinie napisane do tego konceptu.', cancel: 'Bezpłatna zmiana lub odwołanie do 24 godzin przed wizytą. Termin jest pewny dopiero po naszym potwierdzeniu.', fTime: 'Pora dnia', times: ['Rano', 'Po południu', 'Wieczorem (tylko czw.)'],
-    reviews: [['Wreszcie fryzjerka, która pyta, jak układam włosy rano. Grzywka wygląda dobrze także wtedy, gdy suszę ją sama.', 'Sanne, Wyck'], ['Fleur uratowała moje rude domowe farbowanie i nie zniszczyła przy tym włosów. Dwie wizyty, a koszt znałam z góry co do euro.', 'Ilona, Heer'], ['Mam loki i zawsze ścinano mi je za krótko. Noor strzyże je na sucho. Dopiero teraz wiem, jak moje włosy naprawdę się układają.', 'Maud, Céramique']],
+    tLab: 'Zespół', tH: 'Do kogo się umówić?',
+    team: [['Fleur', 'Właścicielka, kolor', 'Otworzyła Kruin w 2014 roku. Bierze trudne koloryzacje: z czarnego w blond albo nieudane farbowanie w domu z powrotem w coś ładnego.', '3–4 tygodnie', 'Doczepiane. Nawet jak bardzo prosisz.'], ['Noor', 'Starsza stylistka', 'Strzyże loki na sucho, lok po loku. Dobra też w krótkich fryzurach.', 'około 2 tygodni', 'Strzyżenie maszynką. Od tego jest Lieke.'], ['Lieke', 'Stylistka', 'Upięcia, warkocze, śluby i panowie. Przed ślubem zawsze próbna fryzura.', 'zwykle w tym tygodniu', 'Balayage tylko razem z Fleur.']],
+    cancel: 'Bezpłatna zmiana lub odwołanie do 24 godzin przed wizytą. Termin jest pewny dopiero po naszym potwierdzeniu.', fTime: 'Pora dnia', times: ['Rano', 'Po południu', 'Wieczorem (tylko czw.)'],
     bLab: 'Wizyta', bH: 'Umów wizytę',
     bLede: 'Zostaw dane kontaktowe. W ciągu jednego dnia roboczego zadzwonimy albo napiszemy z pasującym terminem.',
     fName: 'Imię i nazwisko', fPhone: 'Telefon', fWho: 'Preferowana stylistka', anyone: 'Obojętnie', fDay: 'Preferowany dzień', anyDay: 'Obojętnie', fNote: 'Coś, o czym powinniśmy wiedzieć?', fNotePh: 'Np. pierwsza koloryzacja albo zdjęcie wymarzonej fryzury', send: 'Poproś o termin',
@@ -198,13 +198,6 @@ const cfg = {
         </div>
       </section>
 
-      <section class="sec sec--work" id="werk">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.wH}</h2>
-        </div>
-        <div class="strip" tabindex="0">{t.work.map(([f, n, d]) => <figure class="rv"><img src={img(f)} alt={n} loading="lazy" /><figcaption><b>{n}</b><span>{d}</span></figcaption></figure>)}</div>
-      </section>
-
       <section class="sec sec--calc" id="bereken">
         <div class="wrap">
           <h2 class="h2">{t.cH}</h2>
@@ -250,9 +243,16 @@ const cfg = {
           <figure class="team__pic rv"><img src={img('team.webp')} alt="" loading="lazy" /></figure>
           <div>
             <h2 class="h2 rv">{t.tH}</h2>
-            <ol class="team__list">{t.team.map(([n, r, p]) => <li class="rv"><h3>{n}</h3><span>{r}</span><p>{p}</p></li>)}</ol>
+            <ol class="team__list">{t.team.map(([n, r, p, w, x]) => <li class="rv"><h3>{n}</h3><span>{r}</span><p>{p}</p><p class="team__x"><b>{t.wait}:</b> {w}. <b>{t.wont}:</b> {x}</p></li>)}</ol>
           </div>
         </div>
+      </section>
+
+      <section class="sec sec--work" id="werk">
+        <div class="wrap">
+          <h2 class="h2 rv">{t.wH}</h2>
+        </div>
+        <div class="strip" tabindex="0">{t.work.map(([f, n, d]) => <figure class="rv"><img src={img(f)} alt={n} loading="lazy" /><figcaption><b>{n}</b><span>{d}</span></figcaption></figure>)}</div>
       </section>
 
       <section class="sec" id="prijzen">
@@ -260,14 +260,7 @@ const cfg = {
           <h2 class="h2 rv">{t.pH}</h2>
           <div class="menu">{t.prices.map(([g, rows]) => <div class="menu__g rv"><h3>{g}</h3><dl>{rows.map(([n, p]) => <div><dt>{n}</dt><dd>{p}</dd></div>)}</dl></div>)}</div>
           <p class="menu__note rv">{t.pNote}</p>
-        </div>
-      </section>
-
-      <section class="sec sec--revs">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.rH}</h2>
-          <p class="menu__note rv">{t.rNote}</p>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>“{q}”</p><cite>{w}</cite></blockquote>)}</div>
+          <div class="up rv"><h3>{t.upH}</h3><dl>{t.upfront.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></div>
         </div>
       </section>
 
@@ -443,13 +436,6 @@ const cfg = {
   .team__list span { font-size: 0.78rem; color: var(--wine); font-weight: 600; font-size: 0.95rem; }
   .team__list p { color: var(--mut); font-size: 0.95rem; }
 
-  .sec--revs { background: var(--ink); color: var(--bg); }
-  .sec--revs .lab { color: var(--blush); }
-  .revs { display: grid; gap: 2.2rem; margin-top: 2.8rem; }
-  @media (min-width: 900px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
-  .revs p { font: 400 clamp(1.15rem, 2vw, 1.3rem)/1.45 var(--ff-d); }
-  .revs cite { display: block; margin-top: 1rem; font-style: normal; font-size: 0.88rem; color: #d3c5de; }
-  .revs cite b { color: var(--blush); letter-spacing: 0.08em; font-weight: 400; margin-right: 0.6rem; }
 
   .sec--book { background: var(--bg); }
   .book { display: grid; gap: 2.6rem; }
@@ -491,7 +477,6 @@ const cfg = {
 
   .hero h1 { letter-spacing: -0.03em; line-height: 1.06; }
   .h2 { letter-spacing: -0.025em; }
-  .sec--revs .menu__note { color: #d3c5de; }
   @media (max-width: 719px) {
     .sec { padding: 3.6rem 0; }
     .hero__film { aspect-ratio: 1; }
@@ -509,6 +494,14 @@ const cfg = {
 
   .calc__res, .sec--revs { background: #3c1a47; }
   .btn, .opt span, .ex span, .f input, .f select, .f textarea { border-radius: 6px; }
+
+  .team__list .team__x { grid-column: 2; font-size: 0.88rem; margin-top: 0.45rem; color: var(--ink); }
+  .team__x b { font-weight: 600; color: var(--mut); }
+  .up { margin-top: clamp(2.6rem, 5vw, 4rem); background: var(--ink); color: var(--bg); padding: clamp(1.5rem, 4vw, 2.8rem); display: grid; gap: 1.4rem 3rem; }
+  .up h3 { font: 400 clamp(1.6rem, 3vw, 2.3rem)/1.1 var(--ff-d); letter-spacing: -0.015em; max-width: 12ch; }
+  .up dl { display: grid; gap: 1.2rem 2.4rem; }
+  .up dt { font-weight: 600; } .up dd { margin: 0.2rem 0 0; color: #d3c5de; font-size: 0.95rem; }
+  @media (min-width: 860px) { .up { grid-template-columns: 16rem 1fr; } .up dl { grid-template-columns: 1fr 1fr; } }
 </style>
 
 <script>

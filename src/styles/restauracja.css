@@ -311,8 +311,8 @@ body.menu-open .drawer { opacity: 1; visibility: visible; transform: none; }
    ========================================================================= */
 .cards { display: grid; gap: 1.25rem; margin-top: 2.75rem; }
 @media (min-width: 720px) { .cards--2 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 860px) { .cards--3 { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 720px) { .cards--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 860px) { .cards--3 { grid-template-columns: repeat(3, 1fr); } }
 .card {
   border: 1px solid var(--linia); border-radius: 3px; padding: 1.9rem 1.7rem;
   display: flex; flex-direction: column; gap: 0.9rem; background: rgba(255,255,255,0.012);
@@ -549,3 +549,21 @@ body { padding-bottom: 3.4rem; }
 .course__name, .card__k, .card__m, .facts dd, .figure__cap, .foot h4, .infocard h3, .field span { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
 .brand__sub { letter-spacing: 0.08em; text-transform: none; }
 .review__ava { display: none; }
+
+/* plan sali na stronie głównej */
+.plan { display: grid; gap: 2.5rem 4rem; align-items: center; }
+.plan > * { min-width: 0; }
+.plan__opis { margin-top: 1.8rem; border-top: 1px solid var(--linia-2); padding-top: 1.4rem; min-height: 13.5rem; }
+.plan__nr b { font: 500 1.7rem/1.1 var(--serif); color: var(--zloto-jasne); } .plan__nr span { margin-left: 0.6rem; color: var(--krem-2); font-size: 0.95rem; }
+.plan__n { margin: 0.6rem 0 1.4rem; max-width: 40ch; font-size: 1.08rem; line-height: 1.55; }
+.sala { position: relative; aspect-ratio: 1 / 1; border: 2px solid var(--linia-2); background: var(--noc-2); }
+.sala > span { position: absolute; font-size: 0.82rem; color: var(--krem-2); pointer-events: none; }
+.sala__okna { left: 0; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); background: var(--noc); padding: 0 0.7rem; white-space: nowrap; }
+.sala__kuchnia { right: 0; top: 0; width: 34%; height: 17%; display: grid; place-items: center; background: var(--noc-3); border: 1px solid var(--linia-2); border-width: 0 0 1px 1px; }
+.sala__bar { left: 44%; bottom: 0; width: 28%; height: 7%; display: grid; place-items: center; background: var(--noc-3); border: 1px solid var(--linia-2); border-bottom: 0; }
+.sala__drzwi { left: 5%; bottom: 0; transform: translateY(50%); background: var(--noc); padding: 0 0.6rem; }
+.sala__wc { right: 0; bottom: 0; padding: 0.35rem 0.6rem; border: 1px solid var(--linia-2); border-width: 1px 0 0 1px; }
+.st { position: absolute; transform: translate(-50%, -50%); width: clamp(44px, 11%, 60px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--zloto); background: transparent; color: var(--krem); font: 500 1.1rem/1 var(--serif); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.st--4 { border-radius: 4px; width: clamp(52px, 14%, 76px); } .st--6 { border-radius: 4px; width: clamp(54px, 13%, 72px); aspect-ratio: 1 / 1.9; }
+.st:hover { background: rgba(236, 184, 134, 0.18); } .st[aria-pressed='true'] { background: var(--zloto); color: var(--noc); }
+@media (min-width: 900px) { .plan { grid-template-columns: 1fr 1.15fr; } .sala { aspect-ratio: 7 / 6; } }

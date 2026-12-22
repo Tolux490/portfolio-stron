@@ -17,14 +17,15 @@ const CHIP_NL = [['#e9e4d8', 'Kalkwit'], ['#c9b79c', 'Zandsteen'], ['#8a9a7b', '
 const CHIP_T = { en: ['Chalk white', 'Sandstone', 'Marl green', 'Maas green', 'Forest green', 'Ochre', 'Terracotta', 'Slate'], pl: ['Biel wapienna', 'Piaskowiec', 'Zieleń marglowa', 'Zieleń Mozy', 'Zieleń leśna', 'Ochra', 'Terakota', 'Łupek'] };
 const T = {
   nl: {
+    nextWk: 'Eerste vrije week: week {n}',
     title: 'Kwast & Kleur: schildersbedrijf in Maastricht en Heuvelland',
     desc: 'Binnen- en buitenschilderwerk in Maastricht en Heuvelland. Vaste prijs vooraf, 2 jaar garantie. Bereken direct een prijsindicatie.',
     nav: ['Diensten', 'Prijs berekenen', 'Projecten', 'Werkwijze'], quote: 'Gratis offerte', calcBtn: 'Bereken je prijs',
     kicker: 'Schildersbedrijf · Maastricht & Heuvelland',
     roomAlt: 'Woonkamer met een geschilderde muur, leren bank en ingelijste foto’s', roomH: 'Kies een kleur voor de muur', roomTake: 'Offerte in deze kleur', roomPre: 'Kleur',
-    h1: 'Schilders die klaar zijn op de dag die ze beloven.',
-    lede: 'Binnen- en buitenschilderwerk met een vaste prijs vooraf. We plakken alles af, werken netjes en laten je huis schoner achter dan we het vonden.',
-    rating: 'We werken met Sikkens en Sigma · start meestal binnen 3 tot 6 weken', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
+    h1: 'Twee schilders, één bus. Klaar op de afgesproken dag.',
+    lede: 'Maastricht en het Heuvelland, tot een half uur rijden. Vaste prijs vooraf. Klussen van minder dan een dag doen we niet, behangen ook niet.',
+    rating: 'We werken met Sikkens en Sigma · start meestal binnen 3 tot 6 weken', 
     usp: ['Vaste prijs vooraf', '2 jaar garantie', 'Schoon opgeleverd', 'Binnenwerk ook in de winter'],
     cLab: 'Prijsindicatie', cH: 'Wat kost het ongeveer?',
     cLede: 'Vul in wat er geschilderd moet worden. Je ziet direct een indicatie; de exacte prijs krijg je na een gratis bezoek.',
@@ -34,16 +35,14 @@ const T = {
     result: 'Indicatie', incl: 'incl. btw', days: 'Ongeveer', daysU: 'werkdagen',
     btwNote: 'Op arbeidsloon voor woningen ouder dan 2 jaar geldt 9% btw. Het exacte bedrag staat in je offerte.',
     takeCalc: 'Vraag offerte aan met deze berekening',
-    sLab: 'Diensten', sH: 'Waar we je mee helpen',
+    sLab: 'Diensten', sH: 'Wat we doen',
     services: [['werk-binnen.webp', 'Binnenschilderwerk', 'Muren, plafonds, trappen en deuren. Latex of krijtverf, strak tot in de hoeken.'], ['hero.webp', 'Buitenschilderwerk', 'Kozijnen, deuren en gevels. Eerst goed schuren en gronden, dan pas lakken.'], ['woonkamer.webp', 'Kleuradvies', 'Twijfel je tussen twee tinten? We zetten proefvlakken op de muur, gratis bij elke klus.'], ['wit.webp', 'Onderhoudsplan', 'Elke 6 jaar je buitenwerk laten checken, zodat je nooit voor houtrot betaalt.']],
     kLab: 'Kleuradvies', kH: 'Kleuren die passen bij Limburg',
     kP: 'Onze favorieten voor huizen in Maastricht en het Heuvelland: warm, rustig en mooi bij mergel en baksteen.',
-    pLab: 'Projecten', pH: 'Recent opgeleverd',
-    projects: [['groen.webp', 'Woonkamer in Maasgroen', 'Wyck · 3 dagen'], ['geel.webp', 'Lichte zithoek', 'Sint Pieter · 2 dagen'], ['slaapkamer.webp', 'Slaapkamer, muren en plafond', 'Heer · 2 dagen'], ['gang.webp', 'Hal en trap', 'Meerssen · 4 dagen'], ['gevel.webp', 'Kozijnen en gevel', 'Gulpen · 6 dagen']],
-    wLab: 'Werkwijze', wH: 'Zo gaat het',
-    how: [['Bezoek', 'We komen gratis langs, meten op en bespreken kleuren.'], ['Vaste prijs', 'Binnen 2 werkdagen een offerte met een vaste prijs en startdatum.'], ['Schilderen', 'Alles wordt afgedekt. Elke dag ruimen we op voordat we gaan.'], ['Oplevering', 'Samen lopen we alles na. Pas als jij tevreden bent, sturen we de factuur.']],
-    rLab: 'Reviews', rH: 'Wat klanten zeggen',
-    reviews: [['Precies op de afgesproken dag begonnen en een dag eerder klaar. Geen spatje op de vloer.', 'Familie Hermans, Heer'], ['Het kleuradvies was goud waard. We twijfelden maanden, na de proefvlakken wisten we het meteen.', 'Ingrid, Wyck'], ['Vaste prijs was ook echt de eindprijs. Dat maak je niet vaak mee.', 'Bas, Meerssen']],
+    pLab: 'Projecten', pH: 'Wat het kostte, en wat er misging',
+    projects: [['groen.webp', 'Woonkamer in Maasgroen', 'Wyck · 3 dagen · €1.480', 'Drie lagen in plaats van twee. Donkergroen dekt slecht over oud beige.'], ['geel.webp', 'Lichte zithoek', 'Sint Pieter · 2 dagen · €690', 'Op dag twee werd het toch een ander geel. Dat kostte een halve dag.'], ['slaapkamer.webp', 'Slaapkamer, muren en plafond', 'Heer · 2 dagen · €840', 'Scheur boven de deur eerst gevuld. Daarom een week later pas afgelakt.'], ['gang.webp', 'Gang en trap', 'Meerssen · 4 dagen · €1.950', 'De trap in twee helften gedaan, anders kon niemand naar boven.'], ['gevel.webp', 'Kozijnen en gevel', 'Gulpen · 6 dagen · €3.900', 'Twee dagen stilgelegen door regen. Niet doorberekend.']],
+    wLab: 'Werkwijze', wH: 'Wat we van jou nodig hebben',
+    how: [['Plek voor de bus', 'Binnen twintig meter van de deur. In Wyck en het centrum heb je een bezoekerspas nodig, anders rekenen we het parkeren door.'], ['Een stopcontact, een kraan, een toilet', 'Koffie is fijn, maar we hebben ook een thermoskan.'], ['Kleine spullen weg', 'Kasten en banken schuiven we samen. De tv en je planten liever jij.'], ['Droog weer voor buiten', 'Onder 8 graden of in de regen verven we niet buiten. Van november tot maart doen we binnenwerk.'], ['Een ronde aan het eind', 'We lopen samen langs elke muur. Daarna de factuur, binnen 14 dagen overmaken. Boven €2.500 vragen we 30% bij de start.'], ['Een seintje als het niet doorgaat', 'Tot een week vooraf kost het niets. Daarna rekenen we één dag.']],
     oLab: 'Gratis offerte', oH: 'Vertel wat er geschilderd moet worden',
     oP: 'Je hoort binnen één werkdag van ons. Foto’s helpen, maar zijn niet nodig.',
     fName: 'Naam', fPhone: 'Telefoon', fZip: 'Postcode', fWhat: 'Wat moet er gebeuren?', fWhatPh: 'Bijv. woonkamer en hal, muren en plafond, kleur nog niet gekozen', fPhotos: 'Foto’s (optioneel)', fWhen: 'Gewenste periode', when: ['Zo snel mogelijk', 'Binnen 1 tot 2 maanden', 'Later dit jaar'], send: 'Offerte aanvragen',
@@ -52,14 +51,15 @@ const T = {
     demo: 'Conceptwebsite voor een fictief schildersbedrijf, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗',
   },
   en: {
+    nextWk: 'First free week: week {n}',
     title: 'Kwast & Kleur: painters in Maastricht and the Heuvelland',
     desc: 'Interior and exterior painting in Maastricht and the Heuvelland. Fixed price upfront, 2-year guarantee. Get an instant price estimate.',
     nav: ['Services', 'Price estimate', 'Projects', 'How we work'], quote: 'Free quote', calcBtn: 'Estimate your price',
     kicker: 'Painters · Maastricht & Heuvelland',
     roomAlt: 'Living room with a painted wall, a leather sofa and framed photos', roomH: 'Pick a colour for the wall', roomTake: 'Quote in this colour', roomPre: 'Colour',
-    h1: 'Painters who finish on the day they promised.',
-    lede: 'Interior and exterior painting at a fixed price agreed upfront. We cover everything, work tidily and leave your home cleaner than we found it.',
-    rating: 'We use Sikkens and Sigma paints · work usually starts within 3 to 6 weeks', rNote: 'Sample comments for this concept site, not real clients.',
+    h1: 'Two painters, one van. Done on the day we agreed.',
+    lede: 'Maastricht and the Heuvelland, up to half an hour’s drive. Fixed price beforehand. We don’t take jobs under one day, and we don’t do wallpaper.',
+    rating: 'We use Sikkens and Sigma paints · work usually starts within 3 to 6 weeks', 
     usp: ['Fixed price upfront', '2-year guarantee', 'Left spotless', 'Indoor work all winter'],
     cLab: 'Price estimate', cH: 'Roughly how much will it cost?',
     cLede: 'Fill in what needs painting. You see an estimate right away; you get the exact price after a free visit.',
@@ -69,16 +69,14 @@ const T = {
     result: 'Estimate', incl: 'incl. VAT', days: 'About', daysU: 'working days',
     btwNote: 'Labour on homes older than 2 years is taxed at 9% VAT in the Netherlands. The exact amount is in your quote.',
     takeCalc: 'Request a quote with this estimate',
-    sLab: 'Services', sH: 'What we can do for you',
+    sLab: 'Services', sH: 'What we do',
     services: [['werk-binnen.webp', 'Interior painting', 'Walls, ceilings, stairs and doors. Latex or chalk paint, crisp right into the corners.'], ['hero.webp', 'Exterior painting', 'Window frames, doors and facades. Sanded and primed properly before the top coat.'], ['woonkamer.webp', 'Colour advice', 'Torn between two shades? We paint sample patches on your wall, free with every job.'], ['wit.webp', 'Maintenance plan', 'A check of your exterior every 6 years, so you never pay for wood rot.']],
     kLab: 'Colour advice', kH: 'Colours that suit Limburg',
     kP: 'Our favourites for homes in Maastricht and the Heuvelland: warm, calm and lovely next to marl stone and brick.',
-    pLab: 'Projects', pH: 'Recently finished',
-    projects: [['groen.webp', 'Living room in Maas green', 'Wyck · 3 days'], ['geel.webp', 'Bright reading corner', 'Sint Pieter · 2 days'], ['slaapkamer.webp', 'Bedroom, walls and ceiling', 'Heer · 2 days'], ['gang.webp', 'Hallway and stairs', 'Meerssen · 4 days'], ['gevel.webp', 'Window frames and facade', 'Gulpen · 6 days']],
-    wLab: 'How we work', wH: 'What to expect',
-    how: [['Visit', 'We come by for free, measure up and talk colours.'], ['Fixed price', 'Within 2 working days, a quote with a fixed price and a start date.'], ['Painting', 'Everything gets covered. We tidy up every day before we leave.'], ['Handover', 'We walk through it together. Only when you’re happy do we send the invoice.']],
-    rLab: 'Reviews', rH: 'What clients say',
-    reviews: [['Started exactly on the agreed day and finished a day early. Not a single drop on the floor.', 'The Hermans family, Heer'], ['The colour advice was worth gold. We doubted for months; after the sample patches we knew straight away.', 'Ingrid, Wyck'], ['The fixed price really was the final price. You don’t see that often.', 'Bas, Meerssen']],
+    pLab: 'Projects', pH: 'What it cost, and what went wrong',
+    projects: [['groen.webp', 'Living room in Maas green', 'Wyck · 3 days · €1,480', 'Three coats instead of two. Dark green covers old beige badly.'], ['geel.webp', 'Bright reading corner', 'Sint Pieter · 2 days · €690', 'On day two it became a different yellow after all. That cost half a day.'], ['slaapkamer.webp', 'Bedroom, walls and ceiling', 'Heer · 2 days · €840', 'Filled a crack above the door first, so the last coat came a week later.'], ['gang.webp', 'Hallway and stairs', 'Meerssen · 4 days · €1,950', 'Did the stairs in two halves, or nobody could have gone up to bed.'], ['gevel.webp', 'Window frames and facade', 'Gulpen · 6 days · €3,900', 'Stood still for two days because of rain. Not charged.']],
+    wLab: 'How we work', wH: 'What we need from you',
+    how: [['Space for the van', 'Within twenty metres of the door. In Wyck and the centre you need a visitor permit, otherwise we add the parking to the bill.'], ['A socket, a tap, a toilet', 'Coffee is nice, but we have a flask too.'], ['Small things out of the way', 'We’ll move cupboards and sofas with you. The TV and your plants are better in your hands.'], ['Dry weather for outside work', 'Below 8 degrees or in the rain we don’t paint outside. From November to March we work indoors.'], ['One round at the end', 'We walk past every wall together. Then you get the invoice, to pay within 14 days. Above €2,500 we ask for 30% at the start.'], ['A heads-up if it’s off', 'Up to a week before, it costs nothing. After that we charge one day.']],
     oLab: 'Free quote', oH: 'Tell us what needs painting',
     oP: 'You’ll hear from us within one working day. Photos help, but aren’t required.',
     fName: 'Name', fPhone: 'Phone', fZip: 'Postcode', fWhat: 'What needs doing?', fWhatPh: 'E.g. living room and hallway, walls and ceiling, colour not chosen yet', fPhotos: 'Photos (optional)', fWhen: 'Preferred timing', when: ['As soon as possible', 'Within 1 to 2 months', 'Later this year'], send: 'Request a quote',
@@ -87,14 +85,15 @@ const T = {
     demo: 'Concept website for a fictional painting company, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗',
   },
   pl: {
+    nextWk: 'Pierwszy wolny termin: tydzień {n}',
     title: 'Kwast & Kleur: firma malarska w Maastricht i okolicach',
     desc: 'Malowanie wnętrz i elewacji w Maastricht i Heuvelland. Stała cena z góry, 2 lata gwarancji. Sprawdź od razu orientacyjny koszt.',
     nav: ['Usługi', 'Ile to kosztuje?', 'Realizacje', 'Jak pracujemy'], quote: 'Bezpłatna wycena', calcBtn: 'Oblicz koszt',
     kicker: 'Firma malarska · Maastricht i Heuvelland',
     roomAlt: 'Salon z pomalowaną ścianą, skórzaną sofą i zdjęciami w ramkach', roomH: 'Wybierz kolor ściany', roomTake: 'Wycena w tym kolorze', roomPre: 'Kolor',
-    h1: 'Malarze, którzy kończą w dniu, który obiecali.',
-    lede: 'Malowanie wnętrz i elewacji za cenę ustaloną z góry. Wszystko zabezpieczamy, pracujemy czysto i zostawiamy dom w lepszym stanie, niż go zastaliśmy.',
-    rating: 'Pracujemy na farbach Sikkens i Sigma · start zwykle w ciągu 3–6 tygodni', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
+    h1: 'Dwóch malarzy, jeden bus. Kończymy w umówionym dniu.',
+    lede: 'Maastricht i Heuvelland, do pół godziny jazdy. Cena ustalona z góry. Nie bierzemy zleceń krótszych niż jeden dzień i nie tapetujemy.',
+    rating: 'Pracujemy na farbach Sikkens i Sigma · start zwykle w ciągu 3–6 tygodni', 
     usp: ['Stała cena z góry', '2 lata gwarancji', 'Sprzątamy po sobie', 'Wnętrza malujemy też zimą'],
     cLab: 'Orientacyjny koszt', cH: 'Ile to mniej więcej kosztuje?',
     cLede: 'Zaznacz, co trzeba pomalować, a od razu zobaczysz orientacyjną kwotę. Dokładną cenę podamy po bezpłatnych oględzinach.',
@@ -104,16 +103,14 @@ const T = {
     result: 'Szacunek', incl: 'z VAT', days: 'Około', daysU: 'dni roboczych',
     btwNote: 'W Holandii robocizna przy domach starszych niż 2 lata ma obniżony VAT 9%. Dokładną kwotę podamy w wycenie.',
     takeCalc: 'Poproś o wycenę z tym szacunkiem',
-    sLab: 'Usługi', sH: 'W czym możemy pomóc',
+    sLab: 'Usługi', sH: 'Co robimy',
     services: [['werk-binnen.webp', 'Malowanie wnętrz', 'Ściany, sufity, schody i drzwi. Farba lateksowa lub kredowa, równo aż po same narożniki.'], ['hero.webp', 'Malowanie na zewnątrz', 'Ramy okienne, drzwi i elewacje. Najpierw porządne szlifowanie i podkład, dopiero potem lakier.'], ['woonkamer.webp', 'Doradztwo kolorystyczne', 'Wahasz się między dwoma odcieniami? Malujemy próbki na ścianie, gratis przy każdym zleceniu.'], ['wit.webp', 'Plan konserwacji', 'Przegląd stolarki zewnętrznej co 6 lat, żeby nigdy nie trzeba było płacić za zgniłe drewno.']],
     kLab: 'Doradztwo kolorystyczne', kH: 'Kolory, które pasują do Limburgii',
     kP: 'Nasze ulubione odcienie do domów w Maastricht i Heuvelland: ciepłe, spokojne i ładnie grające z marglem i cegłą.',
-    pLab: 'Realizacje', pH: 'Ostatnio oddane',
-    projects: [['groen.webp', 'Salon w zieleni znad Mozy', 'Wyck · 3 dni'], ['geel.webp', 'Jasny kącik do czytania', 'Sint Pieter · 2 dni'], ['slaapkamer.webp', 'Sypialnia, ściany i sufit', 'Heer · 2 dni'], ['gang.webp', 'Korytarz i schody', 'Meerssen · 4 dni'], ['gevel.webp', 'Ramy okienne i elewacja', 'Gulpen · 6 dni']],
-    wLab: 'Jak pracujemy', wH: 'Jak to wygląda',
-    how: [['Oględziny', 'Przyjeżdżamy bezpłatnie, mierzymy i rozmawiamy o kolorach.'], ['Stała cena', 'W ciągu 2 dni roboczych dostajesz wycenę ze stałą ceną i datą startu.'], ['Malowanie', 'Wszystko zabezpieczamy. Codziennie sprzątamy przed wyjściem.'], ['Odbiór', 'Razem wszystko sprawdzamy. Fakturę wystawiamy dopiero wtedy, gdy wszystko Ci się podoba.']],
-    rLab: 'Opinie', rH: 'Co mówią klienci',
-    reviews: [['Zaczęli dokładnie w umówiony dzień i skończyli dzień wcześniej. Ani jednej kropli na podłodze.', 'Rodzina Hermans, Heer'], ['Porada kolorystyczna była na wagę złota. Wahaliśmy się miesiącami, a po próbkach na ścianie od razu wiedzieliśmy.', 'Ingrid, Wyck'], ['Stała cena naprawdę okazała się ceną końcową. Rzadko się to zdarza.', 'Bas, Meerssen']],
+    pLab: 'Realizacje', pH: 'Ile kosztowało i co poszło nie tak',
+    projects: [['groen.webp', 'Salon w zieleni znad Mozy', 'Wyck · 3 dni · 1480 €', 'Trzy warstwy zamiast dwóch. Ciemna zieleń słabo kryje stary beż.'], ['geel.webp', 'Jasny kącik do czytania', 'Sint Pieter · 2 dni · 690 €', 'Drugiego dnia żółty jednak miał być inny. Kosztowało to pół dnia.'], ['slaapkamer.webp', 'Sypialnia, ściany i sufit', 'Heer · 2 dni · 840 €', 'Najpierw trzeba było wypełnić pęknięcie nad drzwiami, więc ostatnia warstwa tydzień później.'], ['gang.webp', 'Korytarz i schody', 'Meerssen · 4 dni · 1950 €', 'Schody malowane na dwie raty, inaczej nikt nie wszedłby na górę.'], ['gevel.webp', 'Okna i elewacja', 'Gulpen · 6 dni · 3900 €', 'Dwa dni przestoju przez deszcz. Nie doliczyliśmy.']],
+    wLab: 'Jak pracujemy', wH: 'Czego potrzebujemy od Ciebie',
+    how: [['Miejsce na busa', 'Do dwudziestu metrów od drzwi. W Wyck i w centrum potrzebna jest karta dla gości, inaczej doliczamy parkowanie.'], ['Gniazdko, kran i toaleta', 'Kawa miło widziana, ale termos też mamy.'], ['Drobiazgi schowane', 'Szafy i kanapy przesuwamy razem. Telewizor i kwiaty lepiej przenieś bez nas.'], ['Sucha pogoda na zewnątrz', 'Poniżej 8 stopni i w deszczu nie malujemy na zewnątrz. Od listopada do marca robimy wnętrza.'], ['Obchód na koniec', 'Oglądamy razem każdą ścianę. Potem faktura, przelew w 14 dni. Powyżej 2500 € prosimy o 30% na start.'], ['Znać, jeśli nic z tego', 'Do tygodnia przed nic to nie kosztuje. Później liczymy jeden dzień.']],
     oLab: 'Bezpłatna wycena', oH: 'Napisz, co trzeba pomalować',
     oP: 'Odezwiemy się w ciągu jednego dnia roboczego. Zdjęcia pomagają, ale nie są konieczne.',
     fName: 'Imię i nazwisko', fPhone: 'Telefon', fZip: 'Kod pocztowy', fWhat: 'Co trzeba zrobić?', fWhatPh: 'Np. salon i przedpokój, ściany i sufit, kolor jeszcze niewybrany', fPhotos: 'Zdjęcia (opcjonalnie)', fWhen: 'Preferowany termin', when: ['Jak najszybciej', 'W ciągu 1–2 miesięcy', 'Później w tym roku'], send: 'Poproś o wycenę',
@@ -170,6 +167,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
           <h1>{t.h1}</h1>
           <div>
             <p class="lede">{t.lede}</p>
+            <p class="wk" data-wk={t.nextWk} hidden></p>
             <div class="hero__cta">
               <a class="btn btn--green" href="#prijs">{t.calcBtn}</a>
               <a class="btn btn--line" href="#offerte">{t.quote}</a>
@@ -224,6 +222,15 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
         </div>
       </section>
 
+      <section class="sec" id="projecten">
+        <div class="wrap">
+          <h2 class="h2 rv">{t.pH}</h2>
+        </div>
+        <div class="proj" tabindex="0">
+          {t.projects.map(([f, h, m, x]) => <figure><img src={img(f)} alt={h} loading="lazy" /><figcaption><b>{h}</b><span>{m}</span><p>{x}</p></figcaption></figure>)}
+        </div>
+      </section>
+
       <section class="sec" id="diensten">
         <div class="wrap">
           <h2 class="h2 rv">{t.sH}</h2>
@@ -233,27 +240,10 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
         </div>
       </section>
 
-      <section class="sec" id="projecten">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.pH}</h2>
-        </div>
-        <div class="proj" tabindex="0">
-          {t.projects.map(([f, h, m]) => <figure><img src={img(f)} alt={h} loading="lazy" /><figcaption><b>{h}</b><span>{m}</span></figcaption></figure>)}
-        </div>
-      </section>
-
       <section class="sec sec--how" id="werkwijze">
         <div class="wrap">
           <h2 class="h2 rv">{t.wH}</h2>
-          <ol class="how">{t.how.map(([h, p], i) => <li class="rv"><span>{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
-        </div>
-      </section>
-
-      <section class="sec">
-        <div class="wrap">
-          <h2 class="h2 rv">{t.rH}</h2>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
-          <p class="rnote">{t.rNote}</p>
+          <dl class="need">{t.how.map(([h, p]) => <div class="rv"><dt>{h}</dt><dd>{p}</dd></div>)}</dl>
         </div>
       </section>
 
@@ -414,20 +404,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   .proj span { color: var(--mut); font-size: 0.86rem; }
 
   .sec--how { background: var(--paper); border-block: 1px solid var(--line); }
-  .how { list-style: none; display: grid; gap: 1rem; margin-top: 2.6rem; }
-  @media (min-width: 860px) { .how { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .how li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.3rem; }
-  .how span { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ochre); font: 700 0.95rem var(--ff-d); }
-  .how h3 { font: 700 1.1rem var(--ff-d); margin: 0.9rem 0 0.35rem; }
-  .how p { color: var(--mut); font-size: 0.93rem; }
 
-  .revs { display: grid; gap: 1rem; margin-top: 2.4rem; }
-  @media (min-width: 860px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .revs blockquote { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; }
-  .revs span { color: var(--ochre); letter-spacing: 0.08em; font-size: 0.9rem; }
-  .revs p { margin: 0.6rem 0 0.8rem; font-size: 1.02rem; }
-  .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
-  .revs cite { font-style: normal; color: var(--mut); font-size: 0.86rem; }
 
   .sec--offer { background: var(--green); color: #fff; }
   .sec--offer .lab { color: var(--ochre); }
@@ -471,7 +448,6 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
 
   .calc__box { background: #fff; }
   .hd { background: rgba(255, 255, 255, 0.95); }
-  .how li { background: none; border: 0; border-top: 3px solid var(--green); border-radius: 0; padding: 1.2rem 0 0; }
 
   @media (max-width: 639px) {
     .svc { gap: 0; margin-top: 1.4rem; }
@@ -481,9 +457,28 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
   }
 
   .res__l small { font-size: 0.8rem; }
+
+  .wk { margin-top: 1rem; font: 700 1.05rem/1.3 var(--ff-d); color: #a04a16; }
+  .proj p { margin-top: 0.35rem; font-size: 0.94rem; line-height: 1.45; }
+  .need { margin-top: 2.2rem; }
+  .need div { display: grid; gap: 0.2rem 3rem; padding: 1.1rem 0; border-top: 1px solid rgba(29, 36, 32, 0.22); }
+  .need dt { font: 700 1.1rem/1.3 var(--ff-d); letter-spacing: -0.02em; } .need dd { margin: 0; color: var(--mut); max-width: 44rem; }
+  @media (min-width: 820px) { .need div { grid-template-columns: 20rem 1fr; } }
 </style>
 
 <script>
+  // first free start: four weeks from now, shown as the week number people here plan with
+  {
+    const el = document.querySelector('[data-wk]');
+    if (el) {
+      const d = new Date(); d.setDate(d.getDate() + 28);
+      const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7));
+      const n = Math.ceil(((+x - Date.UTC(x.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+      el.textContent = el.dataset.wk.replace('{n}', n); el.hidden = false;
+    }
+  }
+
   const cfg = JSON.parse(document.getElementById('cfg').textContent);
   const R = cfg.rates, L = cfg.t;
   const $ = (s, el = document) => el.querySelector(s);

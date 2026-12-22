@@ -491,3 +491,10 @@ html[lang='pl'] .rev__t::before { content: '„'; }
 }
 
 .foot h4 { font-size: 1rem; }
+
+/* before you come: open answers, no accordion */
+.zasady { margin: 2.2rem 0 0; columns: 1; }
+.zasady div { break-inside: avoid; padding: 0 0 1.7rem; }
+.zasady dt { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; }
+.zasady dd { margin: 0.35rem 0 0; color: var(--muted); max-width: 52ch; }
+@media (min-width: 860px) { .zasady { columns: 2; column-gap: 4.5rem; } }
