@@ -567,3 +567,12 @@ body { padding-bottom: 3.4rem; }
 .st--4 { border-radius: 4px; width: clamp(52px, 14%, 76px); } .st--6 { border-radius: 4px; width: clamp(54px, 13%, 72px); aspect-ratio: 1 / 1.9; }
 .st:hover { background: rgba(236, 184, 134, 0.18); } .st[aria-pressed='true'] { background: var(--zloto); color: var(--noc); }
 @media (min-width: 900px) { .plan { grid-template-columns: 1fr 1.15fr; } .sala { aspect-ratio: 7 / 6; } }
+
+/* home hero: the plate and the person making it, not covered by the headline */
+.hero .hero__bg img { object-position: 50% 60%; }
+.hero h1 > * { text-wrap: wrap; }
+@media (min-width: 761px) {
+  .hero > .hero__bg:has(> img) { left: 30%; }
+  .hero > .hero__bg:has(> img) + .hero__veil { background: linear-gradient(90deg, var(--noc) 30%, rgba(25, 12, 15, 0.72) 42%, rgba(25, 12, 15, 0) 62%), linear-gradient(180deg, rgba(25, 12, 15, 0.75) 0%, rgba(25, 12, 15, 0) 9rem); }
+}
+@media (max-width: 760px) { .hero { padding-top: 21rem; } .hero h1 { max-width: none; font-size: clamp(2.2rem, 10.4vw, 2.6rem); } .hero .hero__bg { height: 23.5rem; } .hero .hero__bg img { object-position: 48% 82%; } .hero__veil { background: linear-gradient(180deg, rgba(25, 12, 15, 0.6) 0%, rgba(25, 12, 15, 0) 6rem, rgba(25, 12, 15, 0) 17rem, var(--noc) 23.5rem); } }

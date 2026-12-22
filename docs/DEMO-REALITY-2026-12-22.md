@@ -30,3 +30,21 @@
 **What still needs a real client.** Photos of the actual team and shop, the real Google score, the real address and licence numbers. The demos use licensed stock photos; the bar at the top says the business and its details are made up.
 
 **Offer.** The site has one offer: free preview, nothing upfront, then the founding price. The version online before this branch still says "half upfront". The old `/calc/` price calculator, which held different złoty prices, has been removed.
+
+## Portfolio cards, seen as a client
+
+**Main finding.** On a phone, each card showed a whole computer screen squeezed to phone width. The headline was unreadable, so there was no reason to tap.
+
+**Now.** Phones show the phone version of each site (`public/img/sites/phone/`), at a size where headline and price can be read. Computers show a smaller screen, so the text is larger. Trades are mixed, so two dark or two beauty sites no longer sit side by side.
+
+| Card | Why an owner would scroll past | Change on the site itself |
+| --- | --- | --- |
+| Scheermes | Dark, and a shave under a haircut headline | Barber cutting hair in a warm, busy shop |
+| Ogrodowa 3 | Stern chef, no food | Chef finishing a plate, food visible next to the headline |
+| Kontur | Dark flat, people from behind | Bright living room |
+| Pluis | Dog hidden under the buttons on phones | Dog in a towel first, right under the headline |
+| Kołodziej | No picture on phones, thin line drawing | Painted car, moved up under the headline |
+| Studio Adem | Pale, washed-out frame | Stronger colour and contrast, no cut-off heads |
+| Bron | White haze over the photo, headline cut off on the card | Clearer photo, shorter on phones |
+| Kruin, Prolog | Headline below the fold of the card | Shorter photo on phones |
+| Kern, Mos, Studio Glans, Kwast & Kleur, OKTAN | Works | New card image only |

@@ -541,6 +541,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .dom div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--linia); }
   .dom dt { font-weight: 700; } .dom dd { margin: 0; color: var(--dym); }
   @media (min-width: 900px) { .konczy { grid-template-columns: 1.35fr 1fr; } }
+  @media (max-width: 640px) { .hero__rzad { height: clamp(13rem, 34svh, 17rem); } }
 </style>
 
 <script>

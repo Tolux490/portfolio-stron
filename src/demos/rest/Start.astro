@@ -24,7 +24,7 @@ const paskoweFoto = galeria.slice(0, 8);
 const t = en ? {
   title: 'Ogrodowa 3 · Seasonal cooking and natural wines, Wołomin',
   desc: 'An intimate restaurant in Wołomin, near Warsaw. A seasonal menu, natural wines and tasting dinners. Book a candlelit table for the evening.',
-  heroAlt: 'The Ogrodowa 3 chef seasons a dish over the pan',
+  heroAlt: 'The Ogrodowa 3 chef finishes a plate with herbs',
   kicker: 'Seasonal cooking · Natural wines · Wołomin',
   h1: ['Twelve tables.', 'Two of them wobble.'],
   lede: 'We cook Wednesday to Sunday, one menu a week. Mains from 54 zł. We pick up the phone from 15:00, before that our hands are in the dough.',
@@ -51,7 +51,7 @@ const t = en ? {
 } : {
   title: 'Ogrodowa 3 · Kuchnia sezonowa i wina naturalne, Wołomin',
   desc: 'Kameralna restauracja w Wołominie. Karta sezonowa, wina naturalne, kolacje degustacyjne. Rezerwuj stolik wieczorem przy świecach.',
-  heroAlt: 'Szef kuchni Ogrodowej 3 doprawia danie na patelni',
+  heroAlt: 'Szef kuchni Ogrodowej 3 wykańcza danie ziołami',
   kicker: 'Kuchnia sezonowa · Wina naturalne · Wołomin',
   h1: ['Dwanaście stolików.', 'Dwa się chwieją.'],
   lede: 'Gotujemy od środy do niedzieli, jedna karta na tydzień, dania główne od 54 zł. Telefon odbieramy od 15:00, wcześniej mamy ręce w cieście.',
@@ -81,7 +81,7 @@ const t = en ? {
 
   <!-- ===================== HERO ===================== -->
   <section class="hero">
-    <Film name="restauracja" lang={lang} alt={t.heroAlt} class="hero__bg" />
+    <div class="hero__bg"><img src={`${base}/img/restauracja/szef-detal.webp`} alt={t.heroAlt} width="1700" height="1133" fetchpriority="high" /></div>
     <div class="hero__veil"></div>
     <div class="wrap hero__in">
       <h1><span style="display:block">{t.h1[0]}</span> <em style="display:block">{t.h1[1]}</em></h1>

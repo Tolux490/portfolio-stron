@@ -40,7 +40,7 @@ const T = {
     h1: 'Knippen €32. Loop gerust binnen.',
     lede: 'Drie stoelen aan de Rechtstraat in Wyck. Is er een vrij, dan ga je zitten. Wil je zeker zijn van een tijd, boek dan.',
     seeMenu: 'Bekijk het menu',
-    heroAlt: 'Barbier trimt de baard van een klant in de stoel', boardTap: 'Tik op een tijd, dan staat hij klaar in je aanvraag.',
+    heroAlt: 'Barbier knipt een klant voor de spiegel', boardTap: 'Tik op een tijd, dan staat hij klaar in je aanvraag.',
     boardH: 'De stoelen', boardCols: ['Stoel', 'Barber', 'Eerst vrij'],
     openNow: 'Nu open', closedNow: 'Nu dicht', until: 'tot', opensAt: 'opent',
     today: 'vandaag', tomorrow: 'morgen',
@@ -93,7 +93,7 @@ const T = {
     h1: 'Haircuts €32. Just walk in.',
     lede: 'Three chairs on Rechtstraat in Wyck. If one is free, sit down. If you want a set time, book it.',
     seeMenu: 'See the menu',
-    heroAlt: 'A barber trims a client’s beard in the chair', boardTap: 'Tap a time and it is filled in on your request.',
+    heroAlt: 'A barber cuts a client’s hair at the mirror', boardTap: 'Tap a time and it is filled in on your request.',
     boardH: 'The chairs', boardCols: ['Chair', 'Barber', 'Next free'],
     openNow: 'Open now', closedNow: 'Closed now', until: 'until', opensAt: 'opens',
     today: 'today', tomorrow: 'tomorrow',
@@ -146,7 +146,7 @@ const T = {
     h1: 'Strzyżenie 32 €. Wejdź z ulicy.',
     lede: 'Trzy fotele przy Rechtstraat w Wyck. Jak któryś jest wolny, siadasz. Chcesz mieć pewną godzinę, to się umów.',
     seeMenu: 'Zobacz menu',
-    heroAlt: 'Barber przycina brodę klienta na fotelu', boardTap: 'Dotknij godziny, a wpiszemy ją do prośby o wizytę.',
+    heroAlt: 'Barber strzyże klienta przy lustrze', boardTap: 'Dotknij godziny, a wpiszemy ją do prośby o wizytę.',
     boardH: 'Fotele', boardCols: ['Fotel', 'Barber', 'Wolny od'],
     openNow: 'Teraz otwarte', closedNow: 'Teraz zamknięte', until: 'do', opensAt: 'otwieramy',
     today: 'dziś', tomorrow: 'jutro',
@@ -247,7 +247,7 @@ const h1Words = t.h1.split(' ');
     <main id="top">
       <!-- 1. hero: film of the shop over the full width, live chair board you can tap -->
       <section class="hero">
-        <Film name="barbier" lang={lang} alt={t.heroAlt} class="hero__film" />
+        <div class="film hero__film"><img src={img('werk.webp')} alt={t.heroAlt} width="1400" height="930" fetchpriority="high" /></div>
         <div class="hero__in">
           <div class="hero__txt">
             <h1 class="hero__h">{h1Words.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{i < h1Words.length - 1 ? ' ' : ''}{i < h1Words.length - 1 && w.endsWith('.') && <br />}</>)}</h1>
@@ -816,6 +816,11 @@ const h1Words = t.h1.split(' ');
   .note dd { margin: 0; font-size: 0.95rem; line-height: 1.45; }
   .norev { margin-top: 1.6rem; max-width: 28rem; font-size: 0.86rem; color: var(--mut-d); }
   @media (min-width: 900px) { .band .note { margin-left: auto; } }
+  /* hero: a haircut in warm light, matching the headline */
+  .hero__film { --film-pos: 50% 22%; }
+  @media (min-width: 960px) { .hero__film { left: 16%; } .hero .hero__film::after { background: linear-gradient(90deg, var(--ink) 0%, rgba(17, 17, 18, 0.5) 24%, rgba(17, 17, 18, 0) 46%), linear-gradient(0deg, rgba(17, 17, 18, 0.95) 0%, rgba(17, 17, 18, 0.5) 34%, rgba(17, 17, 18, 0) 62%); } }
+  .hero__film::after { background: linear-gradient(0deg, rgba(12, 12, 13, 0.92) 0%, rgba(12, 12, 13, 0.62) 34%, rgba(12, 12, 13, 0) 66%), linear-gradient(90deg, rgba(12, 12, 13, 0.4), rgba(12, 12, 13, 0) 50%); }
+  @media (max-width: 759px) { .hero__film { --film-pos: 46% 20%; } .hero__film::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(17, 17, 18, 0.55) 28%, rgba(17, 17, 18, 0) 58%); } }
 </style>
 
 <script>

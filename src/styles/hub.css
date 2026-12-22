@@ -664,3 +664,11 @@ main > .stage { background: transparent; }
 @media (max-width: 899px) { .sites__cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.2rem; } .sites__cats::-webkit-scrollbar { display: none; } .sites__cat { flex: none; } }
 
 .fld > span i, .fset legend i { font-style: normal; opacity: 0.7; }
+
+/* portfolio cards on phones: the phone version of the site, at a readable size */
+.site__img picture { display: contents; }
+@media (max-width: 639px) {
+  .site__img { aspect-ratio: 39 / 50; }
+  .site__win { border-radius: 18px; }
+  .site__bar { justify-content: center; } .site__bar span:first-child { display: none; }
+}

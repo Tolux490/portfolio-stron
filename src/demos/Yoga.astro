@@ -465,6 +465,9 @@ const cfg = {
 
   .teach article:nth-child(even) { margin-top: 0 !important; }
   .payn { margin-top: 1.8rem; max-width: 44rem; color: var(--mut); }
+  .hero__film img, .hero__film video { filter: contrast(1.14) saturate(1.22) brightness(0.96); }
+  @media (min-width: 701px) { .hero__film { --film-pos: 50% 42%; } }
+  @media (max-width: 700px) { .hero__film { height: min(42svh, 21rem); } }
 </style>
 
 <script>

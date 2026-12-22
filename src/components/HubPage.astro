@@ -5,7 +5,7 @@ import '@fontsource-variable/geist-mono';
 import '../styles/hub.css';
 import Curtain from './Curtain.astro';
 import {
-  T, LANGS, DEFAULT_LANG, SKILLS, CASE_MEDIA, SITES, SHOWCASE_SLUGS, SITE_CATS, siteHref, siteThumb, PRICES,
+  T, LANGS, DEFAULT_LANG, SKILLS, CASE_MEDIA, SITES, SHOWCASE_SLUGS, SITE_CATS, siteHref, siteThumb, sitePhone, PRICES,
   WHATSAPP, KVK, GITHUB_URL, FICHES_URL, FORM_ID, EMAIL_PARTS, LAB,
 } from '../data/hub-i18n.js';
 import { OFFER, OWNER, MARKETS, MARKET_ORDER, MARKET_FOR, money, PROVES } from '../data/offer.js';
@@ -325,7 +325,7 @@ const P = t.pricing;
                   <a class="showc" href={`${b}${siteHref(s, lang)}`} data-cursor="open" data-curtain={s.name}>
                     <span class="site__win">
                       <span class="site__bar"><span><i></i><i></i><i></i></span><span>vervostudio.com{siteHref(s, lang)}</span></span>
-                      <span class="site__img"><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${it.bran}`} loading="lazy" decoding="async" /></span>
+                      <span class="site__img"><picture><source media="(max-width: 639px)" srcset={asset(sitePhone(s, lang))} width="780" height="1000" /><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${it.bran}`} loading="lazy" decoding="async" /></picture></span>
                     </span>
                     <span class="showc__meta">
                       <span class="showc__h">{s.name}</span>
@@ -544,7 +544,7 @@ const P = t.pricing;
                     <a class="site" href={`${b}${siteHref(s, lang)}`} data-cursor="open" data-curtain={s.name} data-cat={s.cat}>
                       <span class="site__win">
                         <span class="site__bar"><span><i></i><i></i><i></i></span><span>vervostudio.com{siteHref(s, lang)}</span></span>
-                        <span class="site__img"><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${r.bran}`} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /></span>
+                        <span class="site__img"><picture><source media="(max-width: 639px)" srcset={asset(sitePhone(s, lang))} width="780" height="1000" /><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${r.bran}`} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /></picture></span>
                       </span>
                       <span class="site__meta">
                         <span class="site__h">{s.name}</span>

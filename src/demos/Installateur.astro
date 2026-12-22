@@ -515,6 +515,8 @@ const cfg = { lang, hours: HOURS, probs: Object.fromEntries(PROBLEMS.map((k) => 
   .bus { margin-top: 1.2rem; max-width: 24rem; color: #b9c5d3; font-size: 0.95rem; }
   @media (min-width: 640px) { .log { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .log { grid-template-columns: repeat(4, minmax(0, 1fr)); } .log li:nth-child(even) { margin-top: 1.4rem; } }
+  @media (max-width: 959px) { .hero__film { aspect-ratio: 1.6; } }
+  @media (min-width: 960px) { .hero__film::after { background: linear-gradient(90deg, rgba(242, 247, 250, 0.97) 0%, rgba(242, 247, 250, 0.93) 32%, rgba(242, 247, 250, 0) 56%); } }
 </style>
 
 <script>

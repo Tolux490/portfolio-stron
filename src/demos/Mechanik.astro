@@ -231,13 +231,13 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
                 <pattern id="kratka" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".4" opacity=".18" /></pattern>
               </defs>
               <g class="rys__auto" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
-                <path pathLength="1" class="rys__l" stroke-width="2.2" d="M58 232 V200 Q60 176 92 170 L238 150 Q284 106 346 92 L506 88 Q566 92 612 140 L716 156 Q752 164 756 196 V232 H668 A52 52 0 0 0 564 232 H246 A52 52 0 0 0 142 232 Z" />
-                <path pathLength="1" class="rys__l" stroke-width="1.4" d="M262 150 Q300 112 352 104 L420 102 V150 Z M434 102 L500 100 Q546 104 584 146 L434 150 Z" />
+                <path pathLength="1" class="rys__l rys__bud" stroke-width="2.2" d="M58 232 V200 Q60 176 92 170 L238 150 Q284 106 346 92 L506 88 Q566 92 612 140 L716 156 Q752 164 756 196 V232 H668 A52 52 0 0 0 564 232 H246 A52 52 0 0 0 142 232 Z" />
+                <path pathLength="1" class="rys__l rys__szk" stroke-width="1.4" d="M262 150 Q300 112 352 104 L420 102 V150 Z M434 102 L500 100 Q546 104 584 146 L434 150 Z" />
                 <path pathLength="1" class="rys__l" stroke-width="1.2" d="M424 150 V226 M150 186 H200 M690 176 H740 M92 196 H120" />
-                <circle pathLength="1" class="rys__l" cx="194" cy="232" r="42" stroke-width="2.2" />
-                <circle pathLength="1" class="rys__l" cx="616" cy="232" r="42" stroke-width="2.2" />
-                <circle cx="194" cy="232" r="22" stroke-width="1" opacity=".5" />
-                <circle cx="616" cy="232" r="22" stroke-width="1" opacity=".5" />
+                <circle pathLength="1" class="rys__l rys__kol" cx="194" cy="232" r="42" stroke-width="2.2" />
+                <circle pathLength="1" class="rys__l rys__kol" cx="616" cy="232" r="42" stroke-width="2.2" />
+                <circle cx="194" cy="232" r="22" stroke-width="1" class="rys__fel" />
+                <circle cx="616" cy="232" r="22" stroke-width="1" class="rys__fel" />
                 <path class="rys__l" pathLength="1" stroke-width="1" stroke-dasharray="4 5" d="M96 286 H716" opacity=".55" />
               </g>
               <g class="rys__wym" fill="currentColor">
@@ -782,6 +782,13 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .nie__k { font-family: var(--serif); font-size: 1.35rem; width: 24%; }
   .nie td:last-child { color: var(--dim); padding-right: 0; }
   @media (max-width: 760px) { .nie tr { display: block; padding: 1rem 0; } .nie th, .nie td { display: block; width: auto; padding: 0; } .nie__k { margin: 0.1rem 0 0.25rem; } }
+  /* the car is painted, so it reads as a car and not as a blueprint */
+  .rys__bud { fill: #1f9a5d; } .rys__szk { fill: #d9ebe3; } .rys__kol { fill: #1a2a23; } .rys__fel { fill: #cfd9d4; }
+  @media (max-width: 999px) {
+    .objawy > .wrap { display: flex; flex-direction: column; }
+    .top, .top > div { display: contents; }
+    .top__h { order: 1; } .top__q { order: 2; margin-top: 1rem; } .objawy__in { order: 3; } .top__p { order: 4; margin-top: 1.6rem; } .top__cta { order: 5; }
+  }
 </style>
 
 <script>

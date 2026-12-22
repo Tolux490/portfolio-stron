@@ -173,8 +173,8 @@ const cfg = {
           <a class="btn btn--blue" href="#afspraak">{t.book}</a>
         </div>
         <div class="trio">
-          <figure class="trio__a"><img src={img('handdoek.webp')} alt={t.alts[0]} width="1200" height="800" fetchpriority="high" /></figure>
-          <figure class="trio__b"><Film name="trimsalon-bad" lang={lang} alt={t.alts[1]} /><p class="stick">{t.stick1[0]} {t.stick1[1]}</p></figure>
+          <figure class="trio__a"><Film name="trimsalon-bad" lang={lang} alt={t.alts[1]} /></figure>
+          <figure class="trio__b"><img src={img('handdoek.webp')} alt={t.alts[0]} width="1200" height="800" fetchpriority="high" /><p class="stick">{t.stick1[0]} {t.stick1[1]}</p></figure>
           <figure class="trio__c"><Film name="trimsalon-borstel" lang={lang} alt={t.alts[2]} /></figure>
         </div>
         <p class="rating">{t.rating} {t.stick2}.</p>
@@ -459,6 +459,9 @@ const cfg = {
   .dogs span { font-size: 0.92rem; line-height: 1.4; display: block; margin-top: 0.15rem; }
   /* Fredoka has no Polish letters such as ż and ę */
   html[lang='pl'] { --ff-d: 'Baloo 2', system-ui, sans-serif; }
+  /* the towel dog leads: it is the friendliest picture of the three */
+  .trio__a .film { --film-pos: 24% 40%; } .trio__b img { object-position: 40% 40%; }
+  @media (max-width: 859px) { .hero { display: flex; flex-direction: column; } .hero .trio { order: 1; margin-top: 1.3rem; } .hero > .lede { order: 2; } .hero__cta { order: 3; } .hero > .rating { order: 4; } }
 </style>
 
 <script>

@@ -43,26 +43,28 @@ export const CASE_MEDIA = [
 ];
 // Strony demo: nowe (NL / EN / PL, NL pod adresem głównym) i starsze (PL / EN, PL pod adresem głównym).
 export const SITES = [
-  { slug: 'barbier', name: 'Scheermes', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'beauty' },
   { slug: 'kapsalon', name: 'Kruin', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'beauty' },
-  { slug: 'nagelstudio', name: 'Studio Glans', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'beauty' },
   { slug: 'trainer', name: 'Kern', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'fitness' },
-  { slug: 'schilder', name: 'Kwast & Kleur', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'trades' },
-  { slug: 'installateur', name: 'Bron', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'trades' },
   { slug: 'bloemist', name: 'Mos', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'food' },
-  { slug: 'trimsalon', name: 'Pluis', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'beauty' },
-  { slug: 'yoga', name: 'Studio Adem', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'fitness' },
+  { slug: 'barbier', name: 'Scheermes', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'beauty' },
+  { slug: 'schilder', name: 'Kwast & Kleur', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'trades' },
   { slug: 'restauracja', name: 'Ogrodowa 3', langs: ['pl', 'en'], base: 'pl', cat: 'food' },
+  { slug: 'nagelstudio', name: 'Studio Glans', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'beauty' },
+  { slug: 'installateur', name: 'Bron', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'trades' },
+  { slug: 'trimsalon', name: 'Pluis', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'beauty' },
   { slug: 'kawiarnia', name: 'Prolog', langs: ['pl', 'en'], base: 'pl', cat: 'food' },
+  { slug: 'yoga', name: 'Studio Adem', langs: ['nl', 'en', 'pl'], base: 'nl', neu: true, cat: 'fitness' },
   { slug: 'oktan', name: 'OKTAN', langs: ['pl', 'en'], base: 'pl', cat: 'trades' },
-  { slug: 'mechanik', name: 'Serwis Kołodziej', langs: ['pl', 'en'], base: 'pl', cat: 'trades' },
   { slug: 'nieruchomosci', name: 'Kontur', langs: ['pl', 'en'], base: 'pl', cat: 'property' },
+  { slug: 'mechanik', name: 'Serwis Kołodziej', langs: ['pl', 'en'], base: 'pl', cat: 'trades' },
 ];
 // home page showcase: a mix of trades, in this order
 export const SHOWCASE_SLUGS = ['kapsalon', 'bloemist', 'installateur', 'barbier', 'yoga', 'restauracja'];
 export const SITE_CATS = ['beauty', 'food', 'fitness', 'trades', 'property'];
 const siteLang = (s, lang) => (s.langs.includes(lang) ? lang : 'en');
 export const siteHref = (s, lang) => { const l = siteLang(s, lang); return l === s.base ? `/${s.slug}/` : `/${s.slug}/${l}/`; };
+// phones show the phone version of each site, so the headline is readable on the card
+export const sitePhone = (s, lang) => `img/sites/phone/${s.slug}-${siteLang(s, lang)}.webp`;
 export const siteThumb = (s, lang) => { const l = siteLang(s, lang); return s.neu ? `img/sites/${s.slug}-${l}.webp` : `img/sites/${s.slug}${l === 'pl' ? '' : '-en'}.webp`; };
 
 export const FICHES_URL = 'https://tolux490.github.io/Fiches/';

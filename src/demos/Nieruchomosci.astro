@@ -2,7 +2,6 @@
 // Kontur Nieruchomości (demo) w dwóch językach. Strony: src/pages/nieruchomosci/index.astro (PL)
 // i src/pages/nieruchomosci/en/index.astro (EN). Style i skrypt wspólne, różni się tylko tekst.
 import Foto from '../components/Foto.astro';
-import Film from '../components/Film.astro';
 import DemoLang from '../components/DemoLang.astro';
 import { nieruchomosci as bizPl, inLang } from '../data/firmy.js';
 
@@ -149,7 +148,7 @@ const T = {
     lede: 'Sześć ofert. Przy każdej piszemy, co jest nie tak, bo i tak zobaczysz to na oglądaniu. Prowizja 2% + VAT, płaci sprzedający, kupujący nic.',
     seeOffers: 'Kupuję: zobacz oferty', sell: 'Sprzedaję: bezpłatna wycena',
     stats: ['ofert w sprzedaży', 'prowizji + VAT, płatne po akcie', 'umowa, bez automatycznego przedłużania', 'gmin, w których pracujemy'],
-    heroAlt: 'Agentka pokazuje mieszkanie parze',
+    heroAlt: 'Jasny salon z aneksem kuchennym i dużymi oknami',
     val: { label: 'Sprzedajesz?', h: ['Bezpłatna wycena', 'w ciągu 48 godzin.'], lede: 'Podaj kilka danych. Oddzwonimy, umówimy oględziny i przygotujemy wycenę z porównaniem do transakcji z okolicy. Bez zobowiązań.', type: 'Rodzaj', types: ['Mieszkanie', 'Dom', 'Działka'], where: 'Miejscowość i ulica', area: 'Powierzchnia (m²)', phone: 'Telefon', send: 'Poproś o wycenę', done: 'Dziękujemy. To prośba o kontakt: oddzwonimy w ciągu dnia roboczego. (Wersja pokazowa, nic nie zostało wysłane.)', bad: 'Uzupełnij miejscowość i poprawny numer telefonu.' },
     offersLabel: 'Oferty', offersH2: 'W sprzedaży',
     filterLabel: 'Filtruj oferty', chips: ['Wszystkie', 'Mieszkania', 'Domy', 'Działki'], saved: 'Zapisane',
@@ -223,7 +222,7 @@ const T = {
     lede: 'Six properties. Each one says what’s wrong with it, because you’d see it at the viewing anyway. Commission is 2% + VAT, paid by the seller. Buyers pay nothing.',
     seeOffers: 'Buying: see listings', sell: 'Selling: free valuation',
     stats: ['listings for sale', 'commission + VAT, paid after completion', 'agreement, no automatic renewal', 'municipalities we cover'],
-    heroAlt: 'An agent shows a couple around an apartment',
+    heroAlt: 'A bright living room with an open kitchen and large windows',
     val: { label: 'Selling?', h: ['A free valuation', 'within 48 hours.'], lede: 'Give us a few details. We call back, arrange a viewing and prepare a valuation compared with recent sales nearby. No obligation.', type: 'Type', types: ['Apartment', 'House', 'Plot'], where: 'Town and street', area: 'Floor area (m²)', phone: 'Phone', send: 'Request a valuation', done: 'Thank you. This is a request for contact: we will call back within one working day. (Demo version, nothing was sent.)', bad: 'Please add the town and a valid phone number.' },
     offersLabel: 'Listings', offersH2: 'For sale',
     filterLabel: 'Filter listings', chips: ['All', 'Apartments', 'Houses', 'Plots'], saved: 'Saved',
@@ -368,7 +367,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
       <div class="wrap"><h1>{t.h1[0]}<br />{t.h1[1]}</h1></div>
       <div class="wrap drzwi">
         <a class="drzwi__k" href="#oferty">
-          <Film name="kontur-wizyta" lang={lang} alt={t.heroAlt} class="drzwi__film" />
+          <span class="film drzwi__film"><img src={`${base}/img/kontur/blizniak-salon.webp`} alt={t.heroAlt} width="1400" height="933" fetchpriority="high" /></span>
           <span class="drzwi__t"><b>{t.buyH}</b><span>{t.buyP}</span></span>
         </a>
         <form class="drzwi__s" data-sprzedaz>
@@ -1234,6 +1233,9 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .wada { margin: 0.2rem 0 1.1rem; font-size: 0.95rem; line-height: 1.45; } .wada b { font-weight: 700; }
   .pnl__wada { line-height: 1.5; }
   .biuro { max-width: 40ch; margin: 1rem 0; color: var(--szary); }
+  .drzwi__film { display: block; overflow: hidden; }
+  .drzwi__film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .drzwi__k .film::after { background: linear-gradient(0deg, rgba(10, 12, 14, 0.88) 0%, rgba(10, 12, 14, 0.66) 24%, rgba(10, 12, 14, 0) 58%); }
 </style>
 
 <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, dane: oferty, base, L: t.js }}>
