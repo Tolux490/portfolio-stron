@@ -8,6 +8,7 @@ import {
   T, LANGS, DEFAULT_LANG, SKILLS, CASE_MEDIA, SITES, SHOWCASE_SLUGS, SITE_CATS, siteHref, siteThumb, PRICES,
   WHATSAPP, KVK, GITHUB_URL, FICHES_URL, FORM_ID, EMAIL_PARTS, LAB,
 } from '../data/hub-i18n.js';
+import { OFFER, OWNER, MARKETS, MARKET_ORDER, MARKET_FOR, money, PROVES } from '../data/offer.js';
 
 // page: 'home' | 'websites' | 'pricing' | 'about' | 'work' | 'lab' — strona studia w 3 językach.
 // work i lab to starsze strony z projektami danych: działają dalej, ale nie ma ich w głównej nawigacji.
@@ -17,10 +18,12 @@ const home = page === 'home';
 // ceny w walucie i formacie danego języka; {PRICE0} itd. w tekstach podmieniamy raz, tutaj
 const LOCALE = { en: 'en-IE', nl: 'nl-NL', pl: 'pl-PL' }[lang];
 const eur = (n) => new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
-const PLACE = { PRICE0: eur(PRICES.packages[0]), FOUNDING: eur(PRICES.founding), LEFT: String(PRICES.foundingLeft), CARE: eur(PRICES.care) };
+const PLACE = { PRICE0: eur(PRICES.packages[0]), OWNER: OWNER.first };
 const fill = (v) => (typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, k) => PLACE[k] ?? m) : Array.isArray(v) ? v.map(fill) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)])) : v);
 const t = fill(T[lang] || T[DEFAULT_LANG]);
 const ui = t.ui;
+const O = OFFER[lang] || OFFER[DEFAULT_LANG];
+const M0 = MARKET_FOR[lang] || 'nl';
 
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const site = Astro.site ? Astro.site.origin : 'https://vervostudio.com';
@@ -34,9 +37,12 @@ const slug = (p, l = lang) => (p === 'home' ? '' : `${SLUGS[p]?.[l] ?? p}/`);
 const pageUrl = (p, l = lang) => `${b}${langPath(l)}${slug(p, l)}`;
 const urls = Object.fromEntries(LANGS.map((l) => [l, `${site}${langPath(l)}${slug(page, l)}`]));
 const canonical = urls[lang];
-const contactUrl = home ? '#contact' : `${pageUrl('home')}#contact`;
+const hasForm = home || page === 'pricing';
+const contactUrl = hasForm ? '#contact' : `${pageUrl('home')}#contact`;
 
-const meta = home
+const meta = page === 'free'
+  ? { title: O.ended.title, description: O.ended.desc, ogTitle: O.ended.title, ogDescription: O.ended.desc }
+  : home
   ? { title: t.meta.title, description: t.meta.description, ogTitle: t.meta.ogTitle, ogDescription: t.meta.ogDescription }
   : { title: ui.pageMeta[page].title, description: ui.pageMeta[page].description, ogTitle: ui.pageMeta[page].title, ogDescription: ui.pageMeta[page].description };
 
@@ -48,21 +54,13 @@ const pad = (n) => String(n).padStart(2, '0');
 const ORDER = ['websites', 'pricing', 'about'];
 const NAV = [['home', pageUrl('home')], ...ORDER.map((k) => [k, pageUrl(k)]), ['contact', contactUrl]];
 const MORE = ['work', 'lab'];
-const nextOf = { websites: 'pricing', pricing: 'about', work: 'lab', lab: 'websites', free: 'websites' };
-const CHAPTERS = ['websites', 'pricing', 'about', 'work'];
-const CHAPTER_IMG = {
-  websites: siteThumb(SITES[0], lang),
-  pricing: siteThumb(SITES[3], lang),
-  about: siteThumb(SITES[1], lang),
-  work: CASE_MEDIA[0].poster,
-};
+const nextOf = { websites: 'pricing', pricing: 'about', work: 'lab', lab: 'websites', };
 const socials = [{ k: 'github', label: 'GitHub', href: GITHUB_URL }].filter((s) => s.href);
 
 const THEMES = ['paper', 'mono'];
 const config = {
-  lang, page, formId: FORM_ID, parts: EMAIL_PARTS, msgs: t.formMsgs, submitLabel: t.kontakt.form.submit,
-  ...(page === 'free' ? { freeMsgs: t.free.msgs, freeSubmit: t.free.form.submit, newsText: t.free.form.news } : {}),
-  copied: ui.copied, copyEmail: ui.copyEmail, loading: ui.loading, cursor: ui.cursor, bored: ui.bored,
+  lang, page, formId: FORM_ID, parts: EMAIL_PARTS, msgs: { ...t.formMsgs, ok: O.form.ok, subject: O.form.subject, bad: O.form.bad }, submitLabel: O.form.submit, market: M0,
+  copied: ui.copied, copyEmail: ui.copyEmail, cursor: ui.cursor, bored: ui.bored,
 };
 
 const schema = {
@@ -73,33 +71,22 @@ const schema = {
   url: `${site}${langPath(lang)}`,
   image: abs('og/vervo.jpg'),
   inLanguage: lang,
-  priceRange: `${eur(PRICES.packages[0])}–${eur(PRICES.packages[2])}`,
+  priceRange: `${money(M0, MARKETS[M0].setup)}+`,
   address: { '@type': 'PostalAddress', addressLocality: 'Maastricht', addressCountry: 'NL' },
-  areaServed: ['NL', 'PL'],
-  founder: { '@type': 'Person', name: 'Anthony A.', knowsAbout: SKILLS },
+  areaServed: ['NL', 'GB', 'PL'],
+  founder: { '@type': 'Person', name: OWNER.full, knowsAbout: SKILLS },
   sameAs: socials.map((s) => s.href),
 };
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   inLanguage: lang,
-  mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: O.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 const isNum = (v) => /^\d+$/.test(v);
-// ikony „w każdej stronie” (rysują się przy przewijaniu: pathLength=1)
-const INC_ICONS = [
-  '<path d="M4 20l4-1 10-10-3-3L5 16l-1 4z"/><path d="M13.5 7.5l3 3"/>',
-  '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/>',
-  '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/>',
-  '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5l2 2 4-4"/>',
-  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5S14.6 18.1 12 20.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>',
-  '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
-  '<rect x="3.5" y="4.5" width="17" height="6" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',
-  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
-];
-// dowód w hero na telefonie: trzy dema jako zrzuty z telefonu (czytelne, klikalne)
-const HPROOF = ['barbier', 'kapsalon', 'bloemist'].map((slug) => SITES.find((s) => s.slug === slug));
-const HPROOF_L = { en: 'Concept websites', pl: 'Strony koncepcyjne', nl: 'Conceptwebsites' }[lang];
+// hero: cztery dema jako prawdziwe zrzuty (komputer + telefon z ceną i rezerwacją), przełączane zakładkami
+const STAGE = ['kapsalon', 'barbier', 'installateur', 'restauracja'].map((slug) => SITES.find((s) => s.slug === slug));
+const stageImg = (s, kind) => asset(`img/sites/stage/${s.slug}-${s.langs.includes(lang) ? lang : 'en'}-${kind}.webp`);
 // karta z faktami o studiu w sekcji „O nas” (bez żartów w kodzie, same konkrety)
 const SF = {
   en: { owner: 'Run by', reply: 'Replies', replyV: 'within 24 hours', kvk: 'KvK' },
@@ -108,7 +95,7 @@ const SF = {
 }[lang];
 const sfacts = [
   ...t.about.facts.map((f) => [f.k, f.v]),
-  [SF.owner, 'Anthony A.'],
+  [SF.owner, OWNER.full],
   [SF.reply, SF.replyV],
   ...(KVK ? [[SF.kvk, KVK]] : []),
 ];
@@ -117,26 +104,25 @@ const wordmark = 'Vervo.'.split('');
 // nagłówki podstron: etykieta, tytuł, opis i scena 3D obok
 const HEADS = {
   websites: { n: '01', label: t.sites.label, h: t.sites.h2, lede: t.sites.note, stage: 'wave' },
-  pricing: { n: '02', label: t.pricing.label, h: t.pricing.h2, lede: t.pricing.lede, stage: 'donut' },
+  pricing: { n: '02', label: t.pricing.label, h: O.pricing.h, lede: O.pricing.lede, stage: 'donut' },
   about: { n: '03', label: t.about.label, h: t.about.h2, lede: t.about.p[0], stage: 'helix' },
   work: { n: '04', label: ui.pages.work, h: t.work.h2, lede: t.work.lede, stage: 'sheet' },
   lab: { n: '05', label: t.lab.label, h: t.lab.h2, lede: t.lab.lede, stage: 'globe' },
-  free: { n: '★', label: t.free.label, h: t.free.h, lede: t.free.lede, stage: 'donut' },
+  free: { n: '', label: O.strip.k, h: O.ended.h, lede: O.ended.p, stage: 'donut' },
 };
 const head = HEADS[page];
 // ściany kostki-nawigacji w kolejności materiałów BoxGeometry: +x, -x, +y, -y, +z, -z
 const CUBE = [
-  { k: 'pricing', n: '02', t: ui.pages.pricing, s: ui.chapters.items.pricing.n, href: pageUrl('pricing') },
-  { k: 'contact', n: '05', t: ui.pages.contact, s: ui.cube.contactSub, href: '#contact' },
-  { k: 'about', n: '03', t: ui.pages.about, s: ui.chapters.items.about.n, href: pageUrl('about') },
+  { k: 'pricing', n: '02', t: ui.pages.pricing, s: ui.pages.pricing, href: pageUrl('pricing') },
+  { k: 'contact', n: '05', t: ui.pages.contact, s: ui.cube.contactSub, href: contactUrl },
+  { k: 'about', n: '03', t: ui.pages.about, s: ui.pages.about, href: pageUrl('about') },
   { k: 'pong', n: '06', t: ui.cube.pongTop, s: ui.cube.pongSub, href: '#bored' },
-  { k: 'websites', n: '01', t: ui.pages.websites, s: ui.chapters.items.websites.n, href: pageUrl('websites') },
-  { k: 'work', n: '04', t: ui.pages.work, s: ui.chapters.items.work.n, href: pageUrl('work') },
+  { k: 'websites', n: '01', t: ui.pages.websites, s: '14', href: pageUrl('websites') },
+  { k: 'work', n: '04', t: ui.pages.work, s: ui.pages.work, href: pageUrl('work') },
 ];
 const nextKey = nextOf[page];
 const SHOWCASE = SHOWCASE_SLUGS.map((slug) => SITES.find((s) => s.slug === slug));
 const P = t.pricing;
-const F = page === 'free' ? t.free.form : null;
 ---
 <!doctype html>
 <html lang={lang} data-theme="paper" data-page={page} class="no-js">
@@ -145,9 +131,11 @@ const F = page === 'free' ? t.free.form : null;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
-    <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={urls[l]} />)}
-    <link rel="alternate" hreflang="x-default" href={urls[DEFAULT_LANG]} />
+    <link rel="canonical" href={page === 'free' ? `${site}${langPath(lang)}pricing/` : canonical} />
+    {page === 'free' && <meta name="robots" content="noindex, follow" />}
+    {page === 'free' && <meta http-equiv="refresh" content={`12; url=${pageUrl('pricing')}`} />}
+    {page !== 'free' && LANGS.map((l) => <link rel="alternate" hreflang={l} href={urls[l]} />)}
+    {page !== 'free' && <link rel="alternate" hreflang="x-default" href={urls[DEFAULT_LANG]} />}
     <meta name="theme-color" content="#f4f2ee" />
     <link rel="icon" href={`${b}/favicon.svg`} type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -254,42 +242,57 @@ const F = page === 'free' ? t.free.form : null;
 
     <main id="main">
       {home && (
-        <section class="hero stage" id="top" data-stage="chart">
-          <div class="hero__veil" aria-hidden="true"></div>
+        <section class="hero" id="top">
           <div class="wrap hero__in">
-            <p class="avail mono"><span class="live"></span>{t.hero.available}</p>
-            <h1 class="hero__h" aria-label={ui.heroLines.join(' ')}>
-              {ui.heroLines.map((l, i) => <span class={`hl hl--${i}`} aria-hidden="true"><span class="hl__in">{l}</span></span>)}
-            </h1>
-            <div class="hero__row">
-              <p class="hero__lede">{t.hero.lede}</p>
-              <dl class="hfacts">
-                {ui.heroFacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-              </dl>
+            <div class="hero__txt">
+              <h1 class="hero__h" aria-label={ui.heroLines.join(' ')}>
+                {ui.heroLines.map((l, i) => <span class={`hl hl--${i}`} aria-hidden="true"><span class="hl__in">{l}</span></span>)}
+              </h1>
+              <div class="hero__row">
+                <p class="hero__lede">{t.hero.lede}</p>
+                <p class="hero__deal">{O.heroLine}</p>
+              </div>
+              <div class="hero__cta">
+                <a class="btn btn--acc" href="#contact" data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
+                <a class="btn btn--line" href={pageUrl('websites')} data-cursor="hover"><span>{t.cta.seeWork}</span><span aria-hidden="true">→</span></a>
+              </div>
             </div>
-            <div class="hero__cta">
-              <a class="btn btn--acc magnetic" href="#contact" data-cursor="hover"><span>{t.cta.quote}</span><span aria-hidden="true">→</span></a>
-              <a class="btn btn--line magnetic" href={pageUrl('websites')} data-cursor="hover"><span>{t.cta.seeWork}</span><span aria-hidden="true">→</span></a>
+            <div class="stg" id="stg" role="group" aria-label={O.stage.label}>
+              <div class="stg__tabs">
+                {STAGE.map((s, i) => <button type="button" class="stg__tab" data-stg={s.slug} aria-pressed={i === 0 ? 'true' : 'false'}>{O.stage.tabs[s.slug]}</button>)}
+              </div>
+              <div class="stg__view">
+                {STAGE.map((s, i) => (
+                  <a class:list={['stg__f', { on: i === 0 }]} data-stg-f={s.slug} href={`${b}${siteHref(s, lang)}`} data-cursor="open" aria-label={`${s.name}, ${t.sites.items[s.slug].bran}. ${O.stage.open}`} tabindex={i === 0 ? undefined : -1}>
+                    <span class="stg__desk"><img src={stageImg(s, 'd')} width="1280" height="800" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
+                    <span class="stg__ph"><img src={stageImg(s, 'm')} width="780" height="1500" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : undefined} /></span>
+                    <span class="stg__cap"><b>{s.name}</b><span>{O.stage.note}</span><span class="stg__go">{O.stage.open} <span aria-hidden="true">→</span></span></span>
+                  </a>
+                ))}
+              </div>
             </div>
-            <ul class="hproof" aria-label={HPROOF_L}>
-              {HPROOF.map((s) => (
-                <li><a href={`${b}${siteHref(s, lang)}`}>
-                  <img src={asset(`img/sites/phone/${s.slug}-${lang}.webp`)} width="360" height="720" alt={`${s.name}: ${t.sites.items[s.slug].bran}`} loading="eager" decoding="async" />
-                  <span><b>{s.name}</b>{t.sites.items[s.slug].bran}</span>
-                </a></li>
-              ))}
-            </ul>
           </div>
-          <a class="badge" href={pageUrl('about')} aria-label={t.about.h2} data-cursor="hover">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <defs><path id="badgeCirc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
-              <text><textPath href="#badgeCirc" textLength="502">{ui.badge}{ui.badge}</textPath></text>
-            </svg>
-            <svg class="badge__mk" viewBox="0 0 68 60" aria-hidden="true"><path d="M6 10 L34 48 L62 10" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <div class="term" aria-hidden="true">
-            <div class="term__bar"><span>{ui.term}</span><span class="live"></span></div>
-            <ol class="term__out" id="term"></ol>
+        </section>
+      )}
+
+      {home && (
+        <section class="deal" id="founding" aria-label={O.strip.k}>
+          <div class="wrap deal__in">
+            <div class="deal__txt">
+              <p class="deal__k">{O.strip.k}</p>
+              <h2 class="deal__h">{O.strip.h}</h2>
+              <p class="deal__p">{O.strip.p}</p>
+            </div>
+            <dl class="deal__m">
+              {[M0, ...MARKET_ORDER.filter((m) => m !== M0)].map((m) => (
+                <div><dt>{O.strip.markets[m]}</dt><dd><b>{money(m, MARKETS[m].setup)}</b> <span>{O.strip.once}</span></dd><dd><b>{O.strip.plus} {money(m, MARKETS[m].month)}</b> <span>{O.strip.month}</span></dd></div>
+              ))}
+            </dl>
+            <ul class="deal__t">{O.strip.terms.map((x) => <li>{x}</li>)}</ul>
+            <div class="deal__cta">
+              <a class="btn btn--acc" href="#contact" data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
+              <a class="deal__more" href={pageUrl('pricing')}>{P.more}</a>
+            </div>
           </div>
         </section>
       )}
@@ -298,29 +301,12 @@ const F = page === 'free' ? t.free.form : null;
         <section class="phead stage" id="top" data-stage={head.stage} data-autoclean={page === 'work' ? '' : undefined}>
           <div class="wrap phead__in">
             <div class="phead__txt">
-              <p class="lab mono"><span class="lab__n">{head.n}</span>{head.label}</p>
+              <p class="lab mono">{head.label}</p>
               <h1 class="phead__h"><span class="hl"><span class="hl__in">{head.h}</span></span></h1>
               <p class="phead__lede">{head.lede}</p>
-              {page === 'websites' && <p class="mono sites__hint">{ui.sideways} <span aria-hidden="true">→</span></p>}
+              {page === 'free' && <p class="phead__cta"><a class="btn btn--acc" href={pageUrl('pricing')}><span>{O.ended.a}</span><span aria-hidden="true">→</span></a></p>}
             </div>
             <div class="phead__space" data-space aria-hidden="true"></div>
-          </div>
-        </section>
-      )}
-
-      {home && (
-        <section class="kit" aria-label={t.includes.label}>
-          <div class="wrap">
-            <p class="lab mono">{t.includes.label}</p>
-            <ol class="kit__grid">
-              {t.includes.items.map(([h, p], i) => (
-                <li class="kit__i">
-                  <span class="kit__top"><span class="mono kit__n">{pad(i + 1)}</span><svg class="kit__ic draw" viewBox="0 0 24 24" aria-hidden="true" set:html={INC_ICONS[i].replace(/<(path|rect|ellipse|circle)/g, '<$1 pathLength="1"')}></svg></span>
-                  <span class="kit__h">{h}</span>
-                  <span class="kit__p">{p}</span>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
       )}
@@ -329,12 +315,11 @@ const F = page === 'free' ? t.free.form : null;
         <section class="band show" id="showcase">
           <div class="wrap">
             <header class="shead">
-              <p class="lab mono">{t.show.label}</p>
               <h2 class="h2 split">{t.show.h2}</h2>
               <p class="shead__lede">{t.show.lede}</p>
             </header>
             <div class="show__grid">
-              {SHOWCASE.map((s, i) => {
+              {SHOWCASE.map((s) => {
                 const it = t.sites.items[s.slug];
                 return (
                   <a class="showc" href={`${b}${siteHref(s, lang)}`} data-cursor="open" data-curtain={s.name}>
@@ -344,8 +329,8 @@ const F = page === 'free' ? t.free.form : null;
                     </span>
                     <span class="showc__meta">
                       <span class="showc__h">{s.name}</span>
-                      <span class="mono showc__k">{pad(i + 1)} · {it.bran}</span>
-                      <span class="showc__p">{it.opis}</span>
+                      <span class="mono showc__k">{it.bran}</span>
+                      <span class="showc__p">{(PROVES[s.slug] || {})[lang] || it.opis}</span>
                       <span class="mono showc__tag">{t.show.concept}</span>
                     </span>
                   </a>
@@ -358,14 +343,15 @@ const F = page === 'free' ? t.free.form : null;
       )}
 
       {home && (
-        <section class="mani band stage" aria-label="Vervo Studio" data-stage="globe">
+        <section class="mani band" aria-label={O.outcomes.label}>
           <div class="wrap">
-            <p class="lab mono">Vervo Studio</p>
-            <p class="mani__txt" data-words>{ui.manifesto}</p>
+            <p class="mani__txt">{ui.manifesto}</p>
+            <h2 class="outc__k">{O.outcomes.h}</h2>
+            <ul class="outc">
+              {O.outcomes.items.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+            </ul>
             <ul class="proof">
-              {t.hero.proof.map((f) => (
-                <li><b data-count={isNum(f.b) ? f.b : undefined}>{f.b}</b><span>{f.t}</span></li>
-              ))}
+              {O.proof.map((f) => <li><b>{f.b}</b><span>{f.t}</span></li>)}
             </ul>
           </div>
         </section>
@@ -376,96 +362,69 @@ const F = page === 'free' ? t.free.form : null;
           <div class="wrap">
             {home && (
               <header class="shead">
-                <p class="lab mono">{P.label}</p>
                 <h2 class="h2 split">{P.h2}</h2>
-                <p class="shead__lede">{P.lede}</p>
+                <p class="shead__lede">{O.pricing.regularP}</p>
               </header>
             )}
+            <div class="mkt" role="group" aria-label={O.pricing.switchLabel}>
+              <span class="mkt__l">{O.pricing.switchLabel}</span>
+              {MARKET_ORDER.map((m) => <button type="button" class="mkt__b" data-market={m} aria-pressed={m === M0 ? 'true' : 'false'}>{O.strip.markets[m]}</button>)}
+            </div>
+            {!home && <article class="fnd">
+              <div class="fnd__a">
+                <h3 class="fnd__h">{O.pricing.foundH}</h3>
+                {MARKET_ORDER.map((m) => (
+                  <p class="fnd__p" data-m={m} hidden={m !== M0}><b>{money(m, MARKETS[m].setup)}</b> <span>{O.strip.once}</span> <b class="fnd__mo">{O.strip.plus} {money(m, MARKETS[m].month)}</b> <span>{O.strip.month}</span></p>
+                ))}
+                <p class="fnd__d">{O.pricing.foundP}</p>
+                <a class="btn" href={contactUrl} data-about={O.pricing.foundH} data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
+              </div>
+              <div class="fnd__b">
+                <ul class="pkg__f">{O.pricing.foundF.map((x) => <li>{x}</li>)}</ul>
+                <p class="fnd__s">{O.strip.terms[1]}. {O.pricing.foundAsk}</p>
+                {MARKET_ORDER.map((m) => <p class="fnd__s" data-m={m} hidden={m !== M0}>{O.pricing.domain[m]}</p>)}
+              </div>
+            </article>}
+            {!home && <div class="reg">
+              <h3 class="reg__h">{O.pricing.regular}</h3>
+              <p class="reg__p">{O.pricing.regularP}</p>
+            </div>}
             <div class="pkgs">
               {P.packages.map((p, i) => (
-                <article class:list={['pkg', { 'pkg--top': i === 1 }]}>
-                  {i === 1 && <span class="pkg__tag mono">{P.popular}</span>}
-                  <p class="pkg__n">{p.n}</p>
-                  <p class="pkg__p">{i === 2 && <small>{P.from} </small>}<b>{eur(PRICES.packages[i])}</b></p>
-                  <p class="pkg__ex mono">{P.ex}</p>
+                <article class="pkg">
+                  <h4 class="pkg__n">{p.n}</h4>
+                  <p class="pkg__p" data-m="nl" hidden={M0 !== 'nl'}>{i === 2 && <small>{P.from} </small>}<b>{eur(PRICES.packages[i])}</b> <small>{P.ex}</small></p>
+                  <p class="pkg__p pkg__p--q" data-m="uk" hidden={M0 !== 'uk'}>{O.pricing.quote.uk}</p>
+                  <p class="pkg__p pkg__p--q" data-m="pl" hidden={M0 !== 'pl'}>{O.pricing.quote.pl}</p>
                   <p class="pkg__d">{p.d}</p>
                   <ul class="pkg__f">{p.f.map((x) => <li>{x}</li>)}</ul>
-                  <a class:list={['btn', 'btn--full', i === 1 ? 'btn--acc' : 'btn--line']} href={contactUrl} data-cursor="hover"><span>{t.cta.ask}</span><span aria-hidden="true">→</span></a>
+                  <a class="btn btn--line btn--full" href={contactUrl} data-about={p.n} data-cursor="hover"><span>{O.cta}</span><span aria-hidden="true">→</span></a>
                 </article>
               ))}
             </div>
-            {PRICES.foundingLeft > 0 && (
-              <aside class="found">
-                <div class="found__l">
-                  <p class="lab mono">{P.founding.k}</p>
-                  <h3 class="found__h">{P.founding.h}</h3>
-                  <p class="found__p">{P.founding.p}</p>
-                </div>
-                <div class="found__r">
-                  <p class="found__spots mono">
-                    <span class="found__dots" aria-hidden="true">{[0, 1, 2].map((k) => <i class:list={{ on: k < PRICES.foundingLeft }}></i>)}</span>
-                    {P.founding.spots}
-                  </p>
-                  <a class="btn btn--acc magnetic" href={pageUrl('free')} data-cursor="hover"><span>{P.founding.cta}</span><span aria-hidden="true">→</span></a>
-                </div>
-              </aside>
-            )}
             {page === 'pricing' && (
               <div class="care">
                 <div>
-                  <p class="lab mono">{P.care.k}</p>
                   <h3 class="care__h">{P.care.h}</h3>
-                  <p class="care__p">{P.care.p}</p>
+                  <p class="care__p">{O.pricing.careP}</p>
                 </div>
-                <p class="care__price"><b>{P.care.price}</b><span class="mono">{P.care.per}</span></p>
+                {MARKET_ORDER.map((m) => <p class="care__price" data-m={m} hidden={m !== M0}><b>{money(m, MARKETS[m].month)}</b><span class="mono">{P.care.per}</span></p>)}
                 <ul class="care__f">{P.care.f.map((x) => <li>{x}</li>)}</ul>
               </div>
             )}
-            <p class="prc__note mono">{P.note}</p>
-            {home && <a class="btn btn--line magnetic" href={pageUrl('pricing')} data-cursor="hover"><span>{P.more}</span><span aria-hidden="true">→</span></a>}
+            <p class="prc__note mono">{O.pricing.note}</p>
+            {home && <a class="btn btn--line" href={pageUrl('pricing')} data-cursor="hover"><span>{P.more}</span><span aria-hidden="true">→</span></a>}
           </div>
         </section>
       )}
 
-      {home && (
-        <section class="band chap" id="index">
+      {hasForm && (
+        <section class="band how" id="how">
           <div class="wrap">
-            <header class="shead">
-              <p class="lab mono">{ui.chapters.label}</p>
-              <h2 class="h2 split">{ui.chapters.h2}</h2>
-            </header>
-            <div class="chap__grid">
-            <div class="chap__cube">
-              <canvas id="navCube" data-faces={JSON.stringify(CUBE)} data-cursor="drag" aria-hidden="true"></canvas>
-              <p class="chap__hint mono">{ui.cube.hint}</p>
-            </div>
-            <ol class="chap__list">
-              {CHAPTERS.map((k, i) => (
-                <li>
-                  <a class="chap__a" href={pageUrl(k)} data-img={asset(CHAPTER_IMG[k])} data-cursor="open">
-                    <span class="chap__n mono">{pad(i + 1)}</span>
-                    <span class="chap__t">{ui.pages[k]}</span>
-                    <span class="chap__d">{ui.chapters.items[k].d}</span>
-                    <span class="chap__c mono">{ui.chapters.items[k].n}</span>
-                    <span class="chap__arr" aria-hidden="true">→</span>
-                    <span class="chap__thumb" aria-hidden="true"><img src={asset(CHAPTER_IMG[k])} alt="" loading="lazy" decoding="async" /></span>
-                  </a>
-                </li>
-              ))}
+            <h2 class="h2 how__h">{O.steps.h}</h2>
+            <ol class="how__l" id="process">
+              {O.steps.items.map((x, i) => <li><span class="how__n">{i + 1}</span><h3>{x.t}</h3><p>{x.o}</p></li>)}
             </ol>
-            </div>
-          </div>
-          <div class="chap__float" aria-hidden="true"><img id="chapImg" alt="" /></div>
-        </section>
-      )}
-
-      {home && (
-        <section class="bored" id="bored">
-          <canvas class="bored__bg" id="pongAttract" aria-hidden="true"></canvas>
-          <div class="wrap bored__in">
-            <h2 class="bored__q">{ui.bored.q}</h2>
-            <p class="bored__p">{ui.bored.p}</p>
-            <button class="btn btn--acc magnetic" type="button" data-pong data-cursor="hover"><span>{ui.bored.play}</span><span aria-hidden="true">▶</span></button>
           </div>
         </section>
       )}
@@ -551,51 +510,18 @@ const F = page === 'free' ? t.free.form : null;
         </section>
       )}
 
-      {page === 'free' && (
-        <section class="band band--first freep" id="apply">
-          <div class="wrap freep__grid">
-            <div class="freep__info">
-              <p class="found__spots mono"><span class="found__dots" aria-hidden="true"><i class="on"></i></span>{t.free.spots}</p>
-              {[t.free.get, t.free.ask].map((g) => (
-                <div class="freep__blk"><p class="lab mono">{g.k}</p><ul class="pkg__f">{g.items.map((x) => <li>{x}</li>)}</ul></div>
-              ))}
-              {[t.free.pay, t.free.pick].map((g) => (
-                <div class="freep__blk"><p class="lab mono">{g.k}</p><p class="freep__p">{g.p}</p></div>
-              ))}
+      {page === 'lab' && (
+        <section class="band play" id="bored">
+          <div class="wrap play__in">
+            <div>
+              <h2 class="h2">{O.play.h}</h2>
+              <p class="shead__lede">{O.play.p}</p>
+              <button class="btn btn--acc" type="button" data-pong data-cursor="hover"><span>{ui.bored.play}</span><span aria-hidden="true">→</span></button>
             </div>
-            <form id="fForm" class="form freep__form" novalidate>
-              <h2 class="freep__h">{F.h}</h2>
-              <div class="frow">
-                <label class="fld"><span class="mono">{F.naam}</span><input type="text" name="naam" autocomplete="name" required /></label>
-                <label class="fld"><span class="mono">{F.bedrijf}</span><input type="text" name="bedrijf" autocomplete="organization" required /></label>
-              </div>
-              <div class="frow">
-                <label class="fld"><span class="mono">{F.branche}</span>
-                  <select name="branche" required><option value="">{F.choose}</option>{F.branches.map((x) => <option value={x}>{x}</option>)}</select>
-                </label>
-                <label class="fld"><span class="mono">{F.plaats}</span><input type="text" name="plaats" autocomplete="address-level2" required /></label>
-              </div>
-              <div class="frow">
-                <label class="fld"><span class="mono">{F.email}</span><input type="email" name="email" autocomplete="email" inputmode="email" required /></label>
-                <label class="fld"><span class="mono">{F.tel} <i>· {F.opt}</i></span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" /></label>
-              </div>
-              <label class="fld"><span class="mono">{F.site} <i>· {F.opt}</i></span><input type="text" name="site" inputmode="url" placeholder={F.sitePh} /></label>
-              <fieldset class="fset">
-                <legend class="mono">{F.doel} <i>· {F.opt}</i></legend>
-                <div class="pills">{F.doelen.map((x) => <label class="pill"><input type="checkbox" name="doel" value={x} /><span>{x}</span></label>)}</div>
-              </fieldset>
-              <fieldset class="fset">
-                <legend class="mono">{F.budget} <i>· {F.opt}</i></legend>
-                <div class="pills">{F.budgets.map((x) => <label class="pill"><input type="radio" name="budget" value={x} /><span>{x}</span></label>)}</div>
-                <p class="fset__note">{F.budgetNote}</p>
-              </fieldset>
-              <label class="fld"><span class="mono">{F.msg} <i>· {F.opt}</i></span><textarea name="bericht" rows="3" placeholder={F.msgPh}></textarea></label>
-              <label class="consent"><input type="checkbox" name="news" value="ja" /><span>{F.news} <em>{F.newsNote}</em></span></label>
-              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0" />
-              <button class="btn btn--acc btn--full magnetic" type="submit" id="fBtn" data-cursor="hover"><span>{F.submit}</span><span aria-hidden="true">→</span></button>
-              <p class="kstat mono" id="fStat" role="status" aria-live="polite"></p>
-              <p class="freep__priv">{F.privacy}</p>
-            </form>
+            <div class="chap__cube">
+              <canvas id="navCube" data-faces={JSON.stringify(CUBE)} data-cursor="drag" aria-hidden="true"></canvas>
+              <p class="chap__hint mono">{ui.cube.hint}</p>
+            </div>
           </div>
         </section>
       )}
@@ -611,21 +537,19 @@ const F = page === 'free' ? t.free.form : null;
               ))}
             </div>
             <div class="sites__view">
-              <div class="sites__track" id="sitesTrack">
+              <div class="wrap sites__grid" id="sitesTrack">
                 {SITES.map((s, i) => {
                   const r = t.sites.items[s.slug];
                   return (
                     <a class="site" href={`${b}${siteHref(s, lang)}`} data-cursor="open" data-curtain={s.name} data-cat={s.cat}>
                       <span class="site__win">
                         <span class="site__bar"><span><i></i><i></i><i></i></span><span>vervostudio.com{siteHref(s, lang)}</span></span>
-                        <span class="site__img"><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${r.bran}`} loading="lazy" decoding="async" /></span>
+                        <span class="site__img"><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${r.bran}`} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /></span>
                       </span>
                       <span class="site__meta">
-                        <span class="mono site__n">{pad(i + 1)} / {pad(SITES.length)}</span>
                         <span class="site__h">{s.name}</span>
                         <span class="mono site__bran">{r.bran} · {s.langs.map((x) => x.toUpperCase()).join(' / ')}</span>
-                        <span class="site__p">{r.opis}</span>
-                        <span class="tags mono">{r.tagi.map((x) => <span>{x}</span>)}</span>
+                        <span class="site__p">{(PROVES[s.slug] || {})[lang] || r.opis}</span>
                       </span>
                     </a>
                   );
@@ -644,7 +568,6 @@ const F = page === 'free' ? t.free.form : null;
                 </a>
               </div>
             </div>
-            <div class="wrap"><div class="sites__prog" aria-hidden="true"><i id="sitesProg"></i></div></div>
           </div>
         </section>
       )}
@@ -671,39 +594,15 @@ const F = page === 'free' ? t.free.form : null;
       )}
 
       {page === 'pricing' && (
-        <section class="process stage" id="process" data-stage="sheet">
-          <div class="process__pin">
-            <div class="wrap process__in">
-              <header class="shead">
-                <p class="lab mono">{t.proces.label}</p>
-                <h2 class="h2 split">{t.proces.h2}</h2>
-              </header>
-              <div class="sheet-space" data-space aria-hidden="true"></div>
-              <ol class="pstep">
-                {t.proces.steps.map((s, i) => (
-                  <li class="pstep__i" data-step={i}>
-                    <span class="pstep__n">{pad(i + 1)}</span>
-                    <div><h3>{s.t}</h3><p>{s.o}</p></div>
-                  </li>
-                ))}
-              </ol>
-              <div class="process__bar" aria-hidden="true"><span>build</span><i><b id="cleanBar"></b></i><span id="cleanPct">0%</span></div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {page === 'pricing' && (
         <section class="band" id="faq">
           <div class="wrap faqw">
             <header class="shead">
-              <p class="lab mono">{t.faq.label}</p>
               <h2 class="h2 split">{t.faq.h2}</h2>
             </header>
             <div class="faq">
-              {t.faq.items.map((f, i) => (
+              {O.faq.map((f, i) => (
                 <details>
-                  <summary data-cursor="hover"><span class="mono">{pad(i + 1)}</span><span>{f.q}</span></summary>
+                  <summary data-cursor="hover"><span>{f.q}</span></summary>
                   <p>{f.a}</p>
                 </details>
               ))}
@@ -712,45 +611,29 @@ const F = page === 'free' ? t.free.form : null;
         </section>
       )}
 
-      {home && (
-        <section class="contact stage" id="contact">
-          <div class="wrap">
-            <div class="contact__top" data-stage="logo">
-              <div>
-                <p class="lab mono">{t.kontakt.label}</p>
-                <h2 class="contact__big" aria-label={ui.contactBig.join(' ')}>
-                  {ui.contactBig.map((l, i) => <span class={`hl hl--${i === 1 ? 2 : 0}`} aria-hidden="true"><span class="hl__in">{l}</span></span>)}
-                </h2>
-              </div>
-              <div class="logo-space" data-space aria-hidden="true"></div>
+      {hasForm && (
+        <section class="contact" id="contact">
+          <div class="wrap contact__grid">
+            <div class="contact__side">
+              <h2 class="contact__big">{O.contactBig.map((l, i) => <span class={i ? 'acc' : undefined}>{l}</span>)}</h2>
+              <p class="contact__p">{O.form.p}</p>
+              <p class="contact__p contact__p--s">{O.heroLine}</p>
+              <ul class="soc">
+                {wa && <li><a href={wa} {...extLink} data-cursor="hover"><span>{ui.whatsapp}</span><span>↗</span></a></li>}
+                <li><button type="button" data-copy-email data-cursor="copy"><span>{ui.copyEmail}</span><span aria-hidden="true">⧉</span></button></li>
+                <li><a href="#contact" data-mailto data-cursor="hover"><span>{ui.emailMe}</span><span aria-hidden="true">→</span></a></li>
+              </ul>
             </div>
-
-            <a class="cta-bar" href={wa || '#kForm'} {...(wa ? extLink : {})} data-cursor="hover">
-              <span>{ui.startProject}</span><span>{wa ? ui.whatsapp : t.cta.quote} {wa ? '↗' : '↓'}</span>
-            </a>
-
-            <div class="contact__grid">
-              <div class="contact__side">
-                <p class="contact__p">{t.kontakt.p}</p>
-                <p class="lab mono">{ui.elsewhere}</p>
-                <ul class="soc">
-                  {wa && <li><a href={wa} {...extLink} data-cursor="hover"><span>{ui.whatsapp}</span><span>↗</span></a></li>}
-                  <li><button type="button" data-copy-email data-cursor="copy"><span>{ui.copyEmail}</span><span>⧉</span></button></li>
-                  <li><a href="#contact" data-mailto data-cursor="hover"><span>{ui.emailMe}</span><span>→</span></a></li>
-                </ul>
-              </div>
-              <form id="kForm" class="form" novalidate>
-                <div class="frow">
-                  <label class="fld"><span class="mono">{t.kontakt.form.imie}</span><input type="text" name="imie" autocomplete="name" required /></label>
-                  <label class="fld"><span class="mono">{t.kontakt.form.email}</span><input type="email" name="email" autocomplete="email" required /></label>
-                </div>
-                <label class="fld"><span class="mono">{t.kontakt.form.wiadomosc}</span><textarea name="wiadomosc" rows="4" placeholder={t.kontakt.form.wiadomoscPlaceholder} required></textarea></label>
-                <label class="consent"><input type="checkbox" name="zgoda" value="tak" required /><span>{t.kontakt.form.consent}</span></label>
-                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0" />
-                <button class="btn btn--acc btn--full magnetic" type="submit" id="kBtn" data-cursor="hover"><span>{t.kontakt.form.submit}</span><span aria-hidden="true">→</span></button>
-                <p class="kstat mono" id="kStat" role="status" aria-live="polite"></p>
-              </form>
-            </div>
+            <form id="kForm" class="form" novalidate>
+              <p class="form__about" id="kAbout" hidden><span>{O.form.about}:</span> <b></b><button type="button" aria-label={ui.close}>✕</button></p>
+              <label class="fld"><span>{O.form.biz}</span><input type="text" name="biz" autocomplete="organization" placeholder={O.form.bizPh} required /></label>
+              <label class="fld"><span>{O.form.link} <i>({O.form.opt})</i></span><input type="text" name="link" inputmode="url" autocapitalize="none" placeholder={O.form.linkPh} /></label>
+              <label class="fld"><span>{O.form.reach}</span><input type="text" name="reach" autocomplete="email" autocapitalize="none" placeholder={O.form.reachPh} required aria-describedby="kStat" /></label>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0" />
+              <button class="btn btn--acc btn--full" type="submit" id="kBtn" data-cursor="hover"><span>{O.form.submit}</span><span aria-hidden="true">→</span></button>
+              <p class="kstat" id="kStat" role="status" aria-live="polite"></p>
+              <p class="form__priv">{O.form.privacy}</p>
+            </form>
           </div>
         </section>
       )}
@@ -769,7 +652,7 @@ const F = page === 'free' ? t.free.form : null;
     <footer class="foot">
       <div class="wrap foot__row mono">
         <span>© {new Date().getFullYear()} Vervo Studio{KVK ? ` · ${t.footer.kvk} ${KVK}` : ''}</span>
-        <span class="foot__mid">{ui.handmade}</span>
+        <a class="foot__mid" href={`${pageUrl('lab')}#bored`}>{O.footPlay}</a>
         <a href="#top" data-cursor="hover">{ui.backTop} ↑</a>
       </div>
       <div class="wrap foot__tx">
@@ -785,7 +668,7 @@ const F = page === 'free' ? t.free.form : null;
       <p id="lbCap" class="mono"></p>
     </dialog>
 
-    {home && (
+    {page === 'lab' && (
       <dialog class="pong" id="pongDlg" aria-label="Pong">
         <div class="pong__bar">
           <span class="pong__t">Pong<i>.</i></span>
