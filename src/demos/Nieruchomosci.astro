@@ -1188,6 +1188,17 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .mapa__puls { transform-origin: 232px 150px; animation: mpuls 2.4s ease-out infinite; }
   @keyframes mpuls { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(2.2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .mapa__puls { animation: none; } .kbar i { transition: none; } }
+
+  /* phone: thumb-sized controls, and 16px fields so iOS does not zoom in */
+  @media (max-width: 820px) {
+    .filtry button { min-height: 44px; }
+    .sortowanie select { min-height: 44px; font-size: 1rem; }
+    .pole input, .pole select, .pole textarea { font-size: 1rem; }
+    .widok__btn { width: 2.75rem; height: 2.75rem; }
+    .serce { width: 2.75rem; height: 2.75rem; }
+    .oferta__btn { min-height: 44px; border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; }
+    .oferta__stopa { align-items: center; }
+  }
 </style>
 
 <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, dane: oferty, base, L: t.js }}>

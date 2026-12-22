@@ -540,3 +540,4 @@ body { padding-bottom: 3.4rem; }
 .wydawka { aspect-ratio: 3 / 2; }
 @media (max-width: 760px) { .hero { padding-top: 21rem; min-height: 0; } .hero .hero__bg { bottom: auto; height: 27rem; --film-pos: 68% 20%; } .hero__veil { background: linear-gradient(180deg, rgba(14,12,10,0.6) 0%, rgba(14,12,10,0) 7rem, rgba(14,12,10,0.1) 16rem, var(--noc) 27rem); } }
 .review, .review blockquote, blockquote.review__t, .review__t { margin: 0; }
+@media (max-width: 760px) { .hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 9rem; z-index: 1; pointer-events: none; background: linear-gradient(rgba(12, 10, 8, 0.82), rgba(12, 10, 8, 0.45) 60%, transparent); } }

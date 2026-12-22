@@ -453,6 +453,9 @@ const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci
   .rv.is-in { opacity: 1; transform: none; }
   .gal figure.rv:nth-child(odd).is-in { transform: translateY(1.4rem); }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+
+  .tabs button { min-height: 44px; }
+  @media (max-width: 760px) { .seg button { min-height: 44px; } }
 </style>
 
 <script>

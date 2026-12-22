@@ -92,7 +92,7 @@ const T = {
     title: 'Mos: kwiaciarnia i bukiety w Maastricht',
     desc: 'Bukiety, abonament na kwiaty, florystyka ślubna i pogrzebowa z Jekerkwartier. Zamówienia do 14:00 dostarczamy w Maastricht jeszcze tego samego dnia.',
     nav: ['Bukiety', 'Abonament', 'Śluby i pogrzeby', 'Kwiaciarnia'], order: 'Zamów bukiet',
-    h1: 'Świeże kwiaty z dostawą w Maastricht jeszcze dziś.',
+    h1: 'Świeże kwiaty z dostawą w Maastricht jeszcze dziś.',
     lede: 'Mała pracownia florystyczna w Jekerkwartier. Trzy razy w tygodniu sami wybieramy kwiaty na giełdzie w Venlo, dlatego nasze bukiety długo, często ponad tydzień, wyglądają pięknie.',
     cdBefore: 'Zamów w ciągu {t}, a dostarczymy jeszcze dziś.', cdAfter: 'Na dziś nie mamy już miejsc. Zamów teraz, a dostarczymy {day}.', tomorrow: 'jutro', monday: 'w poniedziałek', hr: 'godz.', mn: 'min',
     heroAlt: 'Florystka wiąże bukiet w kwiaciarni', shopAlt: 'Florystka podaje bukiet klientowi', tulipAlt: 'Różowe tulipany w szklanym wazonie',
@@ -476,6 +476,8 @@ const cfg = {
   .ic { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; vertical-align: -0.15em; margin-right: 0.35rem; }
   .mbar a { grid-auto-flow: column; gap: 0.35rem; }
   .mbar a .ic { margin-right: 0; }
+
+  @media (max-width: 760px) { .hero__h { font-size: clamp(1.9rem, 8.6vw, 2.5rem); text-wrap: balance; } .hero__h br { display: none; } }
 </style>
 
 <script>
