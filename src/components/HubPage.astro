@@ -8,11 +8,13 @@ import {
   T, LANGS, DEFAULT_LANG, SKILLS, CASE_MEDIA, SITES, SHOWCASE_SLUGS, SITE_CATS, siteHref, siteThumb, sitePhone,
   WHATSAPP, KVK, GITHUB_URL, FICHES_URL, FORM_ID, EMAIL_PARTS, LAB,
 } from '../data/hub-i18n.js';
+import { GUIDES } from '../data/guides.js';
 import { OFFER, MARKETS, MARKETS_ON, money, PROVES } from '../data/offer.js';
 
 // page: 'home' | 'websites' | 'pricing' | 'work' | 'lab' — strona studia w 3 językach.
 // work i lab to starsze strony z projektami danych: działają dalej, ale nie ma ich w głównej nawigacji.
-const { lang = DEFAULT_LANG, page = 'home' } = Astro.props;
+// guide: strona pod wyszukiwarkę (src/data/guides.js), jedna wersja językowa, bez odpowiedników w innych językach
+const { lang = DEFAULT_LANG, page = 'home', guide = '' } = Astro.props;
 const home = page === 'home';
 
 const t = T[lang] || T[DEFAULT_LANG];
@@ -20,6 +22,12 @@ const ui = t.ui;
 const O = OFFER[lang] || OFFER[DEFAULT_LANG];
 const MKTS = MARKETS_ON[lang] || ['nl'];
 const M0 = MKTS[0];
+const amount = { setup: money(M0, MARKETS[M0].setup), month: money(M0, MARKETS[M0].month), year1: money(M0, MARKETS[M0].setup + 12 * MARKETS[M0].month), min6: money(M0, MARKETS[M0].setup + 6 * MARKETS[M0].month) };
+const fill = (v) => (typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, k) => amount[k] ?? m) : Array.isArray(v) ? v.map(fill) : v);
+const G = guide ? Object.fromEntries(Object.entries(GUIDES[guide]).map(([k, v]) => [k, fill(v)])) : null;
+const GUIDE_LINKS = Object.entries(GUIDES).filter(([, g]) => g.lang === lang);
+const GT = { nl: { ex: 'Voorbeelden om te proberen', also: 'Lees ook', guides: 'Meer lezen' }, pl: { ex: 'Przykłady do wypróbowania', also: 'Zobacz też', guides: 'Więcej' } }[lang];
+const FAQ = G ? G.faq.map(([q, a]) => ({ q, a })) : O.faq;
 
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const site = Astro.site ? Astro.site.origin : 'https://vervostudio.com';
@@ -29,12 +37,16 @@ const asset = (p) => `${b}/${p}`;
 const langPath = (l) => (l === DEFAULT_LANG ? '/' : `/${l}/`);
 const slug = (p) => (p === 'home' ? '' : `${p}/`);
 const pageUrl = (p, l = lang) => `${b}${langPath(l)}${slug(p)}`;
-const urls = Object.fromEntries(LANGS.map((l) => [l, `${site}${langPath(l)}${slug(page)}`]));
+const urls = Object.fromEntries(LANGS.map((l) => [l, `${site}${langPath(l)}${G ? `${guide}/` : slug(page)}`]));
 const canonical = urls[lang];
-const hasForm = home || page === 'pricing';
+const hasForm = home || page === 'pricing' || !!G;
+// język bez odpowiednika tej strony prowadzi na stronę główną w tym języku
+const langUrl = (l) => (G ? (l === lang ? `${b}${langPath(l)}${guide}/` : pageUrl('home', l)) : pageUrl(page, l));
 const contactUrl = hasForm ? '#contact' : `${pageUrl('home')}#contact`;
 
-const meta = home
+const meta = G
+  ? { title: G.title, description: G.desc, ogTitle: G.title, ogDescription: G.desc }
+  : home
   ? { title: t.meta.title, description: t.meta.description, ogTitle: t.meta.ogTitle, ogDescription: t.meta.ogDescription }
   : { title: ui.pageMeta[page].title, description: ui.pageMeta[page].description, ogTitle: ui.pageMeta[page].title, ogDescription: ui.pageMeta[page].description };
 
@@ -69,11 +81,18 @@ const schema = {
   knowsAbout: SKILLS,
   sameAs: socials.map((s) => s.href),
 };
+// nazwa witryny w wynikach Google („Vervo Studio” zamiast samego adresu)
+const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Vervo Studio', alternateName: 'Vervo', url: `${site}/` };
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   inLanguage: lang,
-  mainEntity: O.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const crumbs = G && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Vervo Studio', item: `${site}${langPath(lang)}` }, { '@type': 'ListItem', position: 2, name: G.nav, item: canonical }],
 };
 const isNum = (v) => /^\d+$/.test(v);
 // hero: cztery dema jako prawdziwe zrzuty (komputer + telefon z ceną i rezerwacją), przełączane zakładkami
@@ -88,7 +107,7 @@ const HEADS = {
   work: { n: '03', label: ui.pages.work, h: t.work.h2, lede: t.work.lede, stage: 'sheet' },
   lab: { n: '04', label: t.lab.label, h: t.lab.h2, lede: t.lab.lede, stage: 'globe' },
 };
-const head = HEADS[page];
+const head = G ? { label: G.nav, h: G.h, lede: G.lede, stage: 'wave' } : HEADS[page];
 // ściany kostki-nawigacji w kolejności materiałów BoxGeometry: +x, -x, +y, -y, +z, -z
 const CUBE = [
   { k: 'pricing', n: '02', t: ui.pages.pricing, s: ui.pages.pricing, href: pageUrl('pricing') },
@@ -110,8 +129,9 @@ const P = t.pricing;
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
     <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={urls[l]} />)}
-    <link rel="alternate" hreflang="x-default" href={urls[DEFAULT_LANG]} />
+    {!G && LANGS.map((l) => <link rel="alternate" hreflang={l} href={urls[l]} />)}
+    {!G && <link rel="alternate" hreflang="x-default" href={urls[DEFAULT_LANG]} />}
+    {crumbs && <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />}
     <meta name="theme-color" content="#f4f2ee" />
     <link rel="icon" href={`${b}/favicon.svg`} type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -128,7 +148,8 @@ const P = t.pricing;
     <meta name="twitter:description" content={meta.ogDescription} />
     <meta name="twitter:image" content={abs('og/vervo.jpg')} />
     {home && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    {page === 'pricing' && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+    {home && <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />}
+    {(page === 'pricing' || G) && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
     <script is:inline>
       // Motyw i preloader ustawiamy przed pierwszym malowaniem, żeby nic nie mrugało.
       (function () {
@@ -165,7 +186,7 @@ const P = t.pricing;
           {THEMES.map((th) => <button type="button" class={`sw sw--${th}`} data-set-theme={th} aria-label={`${ui.theme}: ${ui.themes[th]}`} title={ui.themes[th]}></button>)}
         </div>
         <div class="lang mono" role="group" aria-label="Language">
-          {LANGS.map((l) => <a class:list={['lang__a', { on: l === lang }]} href={pageUrl(page, l)} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
+          {LANGS.map((l) => <a class:list={['lang__a', { on: l === lang }]} href={langUrl(l)} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
         </div>
         <button class="menubtn mono" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" data-cursor="hover">
           <span class="menubtn__tx"><span class="scr">{ui.menu}</span><span class="scr">{ui.close}</span></span>
@@ -202,7 +223,7 @@ const P = t.pricing;
             <div class="menu__grp">
               <p class="menu__lab">Language</p>
               <div class="lang lang--menu">
-                {LANGS.map((l) => <a class:list={['lang__a', { on: l === lang }]} href={pageUrl(page, l)} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
+                {LANGS.map((l) => <a class:list={['lang__a', { on: l === lang }]} href={langUrl(l)} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
               </div>
             </div>
             <div class="menu__grp">
@@ -283,7 +304,7 @@ const P = t.pricing;
           <div class="wrap phead__in">
             <div class="phead__txt">
               <p class="lab mono">{head.label}</p>
-              <h1 class="phead__h"><span class="hl"><span class="hl__in">{head.h}</span></span></h1>
+              <h1 class:list={['phead__h', { 'phead__h--g': G }]}><span class="hl"><span class="hl__in">{head.h}</span></span></h1>
               <p class="phead__lede">{head.lede}</p>
             </div>
             <div class="phead__space" data-space aria-hidden="true"></div>
@@ -337,8 +358,34 @@ const P = t.pricing;
         </section>
       )}
 
-      {page === 'pricing' && (
-        <section class="band prc band--first" id="pricing">
+      {G && (
+        <section class="band band--first gd">
+          <div class="wrap gd__in">
+            {G.parts.map(([h, ps, link]) => (
+              <article class="gd__p"><h2>{h}</h2><div>{ps.map((x) => <p>{x}</p>)}{link && <p><a href={link[1]} {...extLink}>{link[0]} ↗</a></p>}</div></article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {G && (
+        <section class="band gd__ex">
+          <div class="wrap">
+            <h2 class="h2">{GT.ex}</h2>
+            <div class="gd__grid">
+              {G.demos.map((d) => SITES.find((s) => s.slug === d)).map((s) => (
+                <a class="gd__c" href={`${b}${siteHref(s, lang)}`}>
+                  <picture><source media="(max-width: 639px)" srcset={asset(sitePhone(s, lang))} width="780" height="1000" /><img src={asset(siteThumb(s, lang))} width="960" height="600" alt={`${s.name}, ${t.sites.items[s.slug].bran}`} loading="lazy" decoding="async" /></picture>
+                  <b>{s.name}</b><span>{t.show.concept}. {(PROVES[s.slug] || {})[lang]}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {(page === 'pricing' || G) && (
+        <section class:list={['band', 'prc', { 'band--first': !G }]} id="pricing">
           <div class="wrap">
             {MKTS.length > 1 && (
               <div class="mkt" role="group" aria-label={O.pricing.switchLabel}>
@@ -520,14 +567,14 @@ const P = t.pricing;
         </section>
       )}
 
-      {page === 'pricing' && (
+      {(page === 'pricing' || G) && (
         <section class="band" id="faq">
           <div class="wrap faqw">
             <header class="shead">
               <h2 class="h2 split">{t.faq.h2}</h2>
             </header>
             <div class="faq">
-              {O.faq.map((f, i) => (
+              {FAQ.map((f) => (
                 <details>
                   <summary data-cursor="hover"><span>{f.q}</span></summary>
                   <p>{f.a}</p>
@@ -564,7 +611,11 @@ const P = t.pricing;
         </section>
       )}
 
-      {!home && (
+      {G && G.more.length > 0 && (
+        <section class="band gd__more"><div class="wrap"><h2>{GT.also}</h2><ul>{G.more.map((k) => <li><a href={`${b}${langPath(lang)}${k}/`}>{GUIDES[k].nav} <span aria-hidden="true">→</span></a></li>)}</ul></div></section>
+      )}
+
+      {!home && !G && (
         <section class="nextp">
           <a class="nextp__a wrap" href={nextKey ? pageUrl(nextKey) : contactUrl} data-cursor="open">
             <span class="nextp__k mono">{nextKey ? `${ui.next} · ${HEADS[nextKey].n}` : ui.pages.contact}</span>
@@ -583,6 +634,7 @@ const P = t.pricing;
       </div>
       <div class="wrap foot__tx">
         {t.footer.tx}
+        {GUIDE_LINKS.length > 0 && <span class="foot__data">{GT.guides}: {GUIDE_LINKS.map(([k, g], i) => <>{i > 0 && ' · '}<a href={`${b}${langPath(lang)}${k}/`}>{g.nav}</a></>)}</span>}
         <span class="foot__data">{t.footer.data} {MORE.map((k, i) => <>{i > 0 && ' · '}<a href={pageUrl(k)}>{ui.pages[k]}</a></>)}</span>
       </div>
       <p class="word" aria-hidden="true">{wordmark.map((c) => <span>{c}</span>)}</p>

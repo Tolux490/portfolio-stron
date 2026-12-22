@@ -92,7 +92,7 @@ export const T = {
       theme: 'Theme', themes: { paper: 'Light', mono: 'Dark' },
       pages: { home: 'Home', websites: 'Work', pricing: 'Pricing', work: 'Data projects', lab: 'Lab', contact: 'Contact' },
       pageMeta: {
-        websites: { title: 'Work: concept websites for local businesses | Vervo Studio', description: 'Working demo websites for a barbershop, a hair salon, a nail studio, a dog groomer, a florist, a yoga studio, a personal trainer, painters, a plumber, restaurants, a café, car services and a real estate agency. Try them on your phone.' },
+        websites: { title: 'Example websites for salons, trades and restaurants | Vervo Studio', description: 'Working demo websites for a barbershop, a hair salon, a nail studio, a dog groomer, a florist, a yoga studio, a personal trainer, painters, a plumber, restaurants, a café, car services and a real estate agency. Try them on your phone.' },
         pricing: { title: 'Website price: one founding offer, free preview first | Vervo Studio', description: 'See a free preview of your own site first and pay only if you want it live. One fixed founding price for the first 3 clients in each country, plus a small monthly fee.' },
         work: { title: 'Data projects: from messy file to clean report | Vervo Studio', description: 'Two data projects from start to finish: an Excel clean-up of 300 webshop orders and a Google Sheets order system for a bakery.' },
         lab: { title: 'Lab: interactive data and web concepts | Vervo Studio', description: 'Five self-initiated projects that run live in your browser: a sales dashboard, an SQL playground, a CSV cleaner, a cohort analysis and an invoice generator.' },
@@ -104,7 +104,7 @@ export const T = {
     },
     meta: {
       ogLocale: 'en_US',
-      title: 'Vervo Studio | Websites for local businesses, Maastricht',
+      title: 'Web design in Maastricht for local businesses | Vervo Studio',
       description: 'Custom websites for restaurants, salons, trainers and tradespeople in Dutch, English and Polish. Free preview first, pay only if you want it live.',
       ogTitle: 'Vervo Studio | Websites that bring in customers',
       ogDescription: 'Fast, custom websites for local businesses. See the demo sites and the prices.',
@@ -238,7 +238,7 @@ export const T = {
       theme: 'Motyw', themes: { paper: 'Jasny', mono: 'Ciemny' },
       pages: { home: 'Start', websites: 'Realizacje', pricing: 'Cennik', work: 'Projekty z danymi', lab: 'Lab', contact: 'Kontakt' },
       pageMeta: {
-        websites: { title: 'Realizacje: strony koncepcyjne dla lokalnych firm | Vervo Studio', description: 'Działające strony demonstracyjne dla barbera, salonu fryzjerskiego, studia paznokci, salonu dla psów, kwiaciarni, studia jogi, trenera personalnego, firmy malarskiej, hydraulika, restauracji, kawiarni, warsztatów i biura nieruchomości. Sprawdź je w telefonie.' },
+        websites: { title: 'Przykładowe strony dla salonu, warsztatu i gastronomii | Vervo Studio', description: 'Działające strony demonstracyjne dla barbera, salonu fryzjerskiego, studia paznokci, salonu dla psów, kwiaciarni, studia jogi, trenera personalnego, firmy malarskiej, hydraulika, restauracji, kawiarni, warsztatów i biura nieruchomości. Sprawdź je w telefonie.' },
         pricing: { title: 'Cennik: strona dla firmy za 1000 zł na start | Vervo Studio', description: 'Najpierw bezpłatny podgląd, płacisz tylko, jeśli chcesz opublikować stronę. Cena na start dla pierwszych 3 klientów: 1000 zł i 99 zł miesięcznie.' },
         work: { title: 'Projekty z danymi: od chaotycznego pliku do przejrzystego raportu | Vervo Studio', description: 'Dwa projekty od początku do końca: uporządkowanie 300 zamówień sklepu internetowego w Excelu i system zamówień dla piekarni w Arkuszach Google.' },
         lab: { title: 'Lab: interaktywne projekty z danymi | Vervo Studio', description: 'Pięć własnych projektów, które działają na żywo w przeglądarce: dashboard sprzedaży, edytor SQL, narzędzie do porządkowania plików CSV, analiza kohortowa i generator faktur.' },
@@ -250,7 +250,7 @@ export const T = {
     },
     meta: {
       ogLocale: 'pl_PL',
-      title: 'Vervo Studio | Strony internetowe dla lokalnych firm',
+      title: 'Strony internetowe dla małych firm | Vervo Studio',
       description: 'Strony na miarę dla restauracji, salonów, trenerów i fachowców, po polsku, angielsku i niderlandzku. Najpierw bezpłatny podgląd, płacisz tylko, jeśli chcesz ją opublikować.',
       ogTitle: 'Vervo Studio | Strony, które przynoszą klientów',
       ogDescription: 'Szybkie strony na miarę dla lokalnych firm. Zobacz strony demonstracyjne i cennik.',
@@ -384,7 +384,7 @@ export const T = {
       theme: 'Thema', themes: { paper: 'Licht', mono: 'Donker' },
       pages: { home: 'Home', websites: 'Werk', pricing: 'Prijzen', work: 'Datawerk', lab: 'Lab', contact: 'Contact' },
       pageMeta: {
-        websites: { title: 'Werk: conceptwebsites voor lokale ondernemers | Vervo Studio', description: 'Werkende demowebsites voor een barbershop, kapsalon, nagelstudio, trimsalon, bloemist, yogastudio, personal trainer, schilders, installateur, restaurants, een café, autogarages en een makelaar. Probeer ze op je telefoon.' },
+        websites: { title: 'Voorbeeldwebsites voor kapper, barber en vakman | Vervo Studio', description: 'Werkende demowebsites voor een barbershop, kapsalon, nagelstudio, trimsalon, bloemist, yogastudio, personal trainer, schilders, installateur, restaurants, een café, autogarages en een makelaar. Probeer ze op je telefoon.' },
         pricing: { title: 'Prijzen: website voor je zaak voor €500 | Vervo Studio', description: 'Eerst een gratis voorbeeld, je betaalt alleen als je het live wilt. Startersprijs voor de eerste 3 klanten: €500 en €50 per maand.' },
         work: { title: 'Dataprojecten: van rommelig bestand tot helder rapport | Vervo Studio', description: 'Twee dataprojecten van begin tot eind: een Excel-opschoning van 300 webshopbestellingen en een bestelsysteem in Google Sheets voor een bakkerij.' },
         lab: { title: 'Lab: interactieve data- en webprojecten | Vervo Studio', description: 'Vijf eigen projecten die live in je browser draaien: een verkoopdashboard, een SQL-playground, een CSV-opschoner, een cohortanalyse en een factuurgenerator.' },
@@ -396,7 +396,7 @@ export const T = {
     },
     meta: {
       ogLocale: 'nl_NL',
-      title: 'Vervo Studio | Websites voor lokale ondernemers, Maastricht',
+      title: 'Website laten maken voor je zaak | Vervo Studio',
       description: 'Websites op maat voor restaurants, salons, trainers en vakmensen, in het Nederlands, Engels en Pools. Eerst een gratis voorbeeld, je betaalt alleen als je het live wilt.',
       ogTitle: 'Vervo Studio | Websites die klanten opleveren',
       ogDescription: 'Snelle websites op maat voor lokale ondernemers. Bekijk de demosites en de prijzen.',
