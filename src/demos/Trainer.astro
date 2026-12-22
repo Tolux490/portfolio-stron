@@ -65,7 +65,7 @@ const T = {
     coachLab: 'Je coach', coachH: 'Lotte',
     coachQ: 'Mijn favoriete moment: als iemand na acht weken zonder twijfel een oefening doet die eerst eng voelde.',
     coachP: 'Ik train vooral mensen die zeggen dat ze niet sportief zijn. Rustig beginnen, goed uitleggen, en meten in plaats van gokken.',
-    creds: [['Opleiding', 'Personal trainer, EREPS niveau 5'], ['Ook', 'Leefstijlcoach'], ['Veiligheid', 'EHBO en reanimatie (BLS) actueel'], ['Verzekerd', 'Beroepsaansprakelijkheid'], ['Werkt met', 'Fysiotherapeuten in Maastricht']],
+    creds: [['Opleiding', 'Personal trainer, EREPS niveau 5 (voorbeeld)'], ['Ook', 'Leefstijlcoach'], ['Veiligheid', 'EHBO en reanimatie (BLS) actueel'], ['Verzekerd', 'Beroepsaansprakelijkheid (voorbeeld)'], ['Werkt met', 'Fysiotherapeuten in Maastricht']],
     rLab: 'Verhalen', rH: 'Hoe een traject kan lopen',
     results: [['squat.webp', 'Kracht', 'Na de zwangerschap', 'Na mijn zwangerschap wist ik niet waar te beginnen. We bouwden het rustig op en ik voel me weer sterk.', 'Eva, 34'], ['mat.webp', 'Techniek', 'Eerste keer krachttraining', 'Ik dacht dat ik niet sterk kon worden. Lotte liet me zien dat het techniek is, geen talent.', 'Mark, 41'], ['core.webp', 'Vertrouwen', 'Na een hernia, samen met de fysio', 'Na een hernia trainde ik bang. In overleg met mijn fysio train ik nu weer met vertrouwen.', 'Sophie, 29']],
     rNote: 'Voorbeeldverhalen voor deze conceptsite, geen echte klanten. Resultaten verschillen per persoon.',
@@ -125,7 +125,7 @@ const T = {
     coachLab: 'Your coach', coachH: 'Lotte',
     coachQ: 'My favourite moment: when, after eight weeks, someone does an exercise without hesitation that used to scare them.',
     coachP: 'Most of the people I train say they are not sporty. Start calmly, explain things properly, and measure instead of guessing.',
-    creds: [['Trained as', 'Personal trainer, EREPS level 5'], ['Also', 'Lifestyle coach'], ['Safety', 'First aid and BLS up to date'], ['Insured', 'Professional liability'], ['Works with', 'Physiotherapists in Maastricht']],
+    creds: [['Trained as', 'Personal trainer, EREPS level 5 (sample)'], ['Also', 'Lifestyle coach'], ['Safety', 'First aid and BLS up to date'], ['Insured', 'Professional liability (sample)'], ['Works with', 'Physiotherapists in Maastricht']],
     rLab: 'Stories', rH: 'What a programme can look like',
     results: [['squat.webp', 'Strength', 'After pregnancy', 'After my pregnancy I didn’t know where to start. We built it up slowly and I feel strong again.', 'Eva, 34'], ['mat.webp', 'Technique', 'First time lifting', 'I thought I couldn’t get strong. Lotte showed me it’s technique, not talent.', 'Mark, 41'], ['core.webp', 'Confidence', 'After a slipped disc, with her physio', 'After a slipped disc I trained scared. Working alongside my physio, I train with confidence again.', 'Sophie, 29']],
     rNote: 'Sample stories for this concept site, not real clients. Results differ from person to person.',
@@ -185,7 +185,7 @@ const T = {
     coachLab: 'Twoja trenerka', coachH: 'Lotte',
     coachQ: 'Mój ulubiony moment: kiedy po ośmiu tygodniach ktoś bez wahania robi ćwiczenie, którego wcześniej się bał.',
     coachP: 'Najczęściej trenuję osoby, które mówią o sobie, że nie są wysportowane. Spokojny start, porządne tłumaczenie i pomiary zamiast zgadywania.',
-    creds: [['Wykształcenie', 'Trenerka personalna, EREPS poziom 5'], ['Również', 'Coach zdrowego stylu życia'], ['Bezpieczeństwo', 'Aktualna pierwsza pomoc i BLS'], ['Ubezpieczenie', 'OC zawodowe'], ['Współpraca', 'Fizjoterapeuci w Maastricht']],
+    creds: [['Wykształcenie', 'Trenerka personalna, EREPS poziom 5 (przykład)'], ['Również', 'Coach zdrowego stylu życia'], ['Bezpieczeństwo', 'Aktualna pierwsza pomoc i BLS'], ['Ubezpieczenie', 'OC zawodowe (przykład)'], ['Współpraca', 'Fizjoterapeuci w Maastricht']],
     rLab: 'Historie', rH: 'Jak może wyglądać współpraca',
     results: [['squat.webp', 'Siła', 'Po ciąży', 'Po ciąży nie wiedziałam, od czego zacząć. Budowaliśmy formę spokojnie i znów czuję się silna.', 'Eva, 34 lata'], ['mat.webp', 'Technika', 'Pierwszy raz na siłowni', 'Myślałem, że nie dam rady być silny. Lotte pokazała mi, że to kwestia techniki, a nie talentu.', 'Mark, 41 lat'], ['core.webp', 'Pewność', 'Po dyskopatii, z fizjoterapeutą', 'Po dyskopatii bałam się ćwiczyć. W porozumieniu z fizjoterapeutą znów trenuję z pewnością siebie.', 'Sophie, 29 lat']],
     rNote: 'Przykładowe historie na potrzeby strony koncepcyjnej, nie prawdziwi klienci. Efekty są różne u każdego.',
@@ -348,7 +348,7 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
           <div class="quiz__box" data-quiz>
             {t.qs.map(([q, opts], i) => (
               <div class="quiz__q" data-q={i} hidden={i !== 0}>
-                <p class="mono quiz__n">0{i + 1} / 03</p>
+                <p class="mono quiz__n">{i + 1} / 3</p>
                 <h3>{q}</h3>
                 <div class="quiz__opts">{opts.map(([v, l], k) => <button type="button" data-v={v}><span class="mono">{k + 1}</span>{l}</button>)}</div>
               </div>

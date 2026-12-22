@@ -56,7 +56,7 @@ const T = {
     h1: 'Diagnoza, zanim wymienimy choćby jedną część.',
     lede: 'Nie wymieniamy części na chybił trafił. Najpierw protokół z pomiarów, potem wycena, dopiero na końcu klucz.',
     ctaCall: 'Zadzwoń i umów termin', ctaCalc: 'Policz koszt',
-    facts: [['150 zł', 'diagnostyka, odliczana od naprawy'], ['12', 'miesięcy gwarancji na robociznę'], ['2 h', 'typowy czas do wyceny'], ['HV', 'hybrydy i elektryki, z uprawnieniami']],
+    facts: [['150 zł', 'diagnostyka, odliczana od naprawy'], ['12', 'miesięcy gwarancji na robociznę'], ['2 h', 'typowy czas do wyceny'], ['HV', 'hybrydy i auta elektryczne']],
     brands: 'Obsługiwane marki',
     zLab: 'Zakres', zH: ['Cztery obszary,', 'w których jesteśmy dokładni.'],
     zLede: 'Nie robimy blacharstwa ani lakiernictwa. Wolimy być bardzo dobrzy w wąskim zakresie niż przeciętni we wszystkim.',
@@ -112,7 +112,7 @@ const T = {
     h1: 'We diagnose before we change a single part.',
     lede: 'We don’t replace parts on a hunch. First a measured report, then a quote, and only then the spanner.',
     ctaCall: 'Call to book a slot', ctaCalc: 'Estimate the cost',
-    facts: [['150 PLN', 'diagnostics, deducted from the repair'], ['12', 'months warranty on labour'], ['2 h', 'typical time to a quote'], ['HV', 'hybrids and EVs, certified']],
+    facts: [['150 PLN', 'diagnostics, deducted from the repair'], ['12', 'months warranty on labour'], ['2 h', 'typical time to a quote'], ['HV', 'hybrids and electric cars']],
     brands: 'Makes we service',
     zLab: 'Services', zH: ['Four areas', 'where we are precise.'],
     zLede: 'We don’t do bodywork or paint. We would rather be very good at a narrow range than average at everything.',
@@ -416,7 +416,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
       <div class="wrap galeria reveal" id="galeria">
         {t.galeria.map(([plik, opis], i) => (
           <button class="galeria__kafel reveal" data-opis={opis} type="button">
-            <Foto src={plik} alt={opis} ratio={i % 3 === 0 ? '3/4' : '4/3'} label={opis} />
+            <Foto src={plik} alt={opis} ratio="4/3" label={opis} />
           </button>
         ))}
       </div>
@@ -641,6 +641,8 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .galeria { margin-top: 3rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 900px) { .galeria { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
   .galeria__kafel { padding: 0; display: block; overflow: hidden; }
+  .galeria__kafel:first-child, .galeria__kafel:last-child { grid-column: span 2; }
+  @media (min-width: 900px) { .galeria__kafel:first-child { grid-row: span 2; } .galeria__kafel:last-child { grid-column: auto; } .galeria__kafel :global(.foto) { height: 100%; object-fit: cover; } }
   .galeria__kafel :global(img), .galeria__kafel :global(.ph) { transition: transform 0.7s var(--ease); width: 100%; }
   .galeria__kafel:hover :global(img), .galeria__kafel:hover :global(.ph) { transform: scale(1.04); }
 
@@ -702,7 +704,8 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   /* ---------- pasek mobilny ---------- */
   .pasek { position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: rgba(14,16,18,0.95); backdrop-filter: blur(10px); }
   .pasek a { padding: 1rem 0.5rem; text-align: center; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
-  .pasek a:first-child { background: var(--bone); color: var(--graphite); }
+  .pasek a { color: #f1eee7; }
+  .pasek a:first-child { background: #f1eee7; color: #16181a; }
   body { padding-bottom: 3.4rem; }
   @media (min-width: 1000px) { .pasek { display: none; } body { padding-bottom: 0; } }
 
@@ -842,7 +845,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
 
     if (!zaznaczone.length) {
       if (kwotaEl) kwotaEl.textContent = EN ? 'Pick a job' : 'Wybierz usługę';
-      if (czasEl) czasEl.textContent = '—';
+      if (czasEl) czasEl.textContent = EN ? 'after you pick' : 'po wyborze';
       if (ileEl) ileEl.textContent = '0';
       return;
     }

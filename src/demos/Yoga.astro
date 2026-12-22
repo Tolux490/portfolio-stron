@@ -233,7 +233,6 @@ const cfg = {
       <section class="adem" aria-labelledby="ademH">
         <div class="wrap adem__in">
           <div class="adem__txt">
-            <p class="lab">{B.lab}</p>
             <h2 class="h2" id="ademH">{B.h}</h2>
             <p class="adem__p">{B.p}</p>
             <button type="button" class="btn btn--light adem__btn" data-adem-btn data-start={B.start} data-pause={B.pause} data-again={B.opnieuw}>{B.start}</button>
@@ -466,14 +465,15 @@ const cfg = {
   .adem__ring, .adem__bol { position: absolute; border-radius: 50%; }
   .adem__ring--3 { inset: 0; border: 1px solid rgba(243, 239, 230, 0.12); }
   .adem__ring--2 { inset: 14%; border: 1px solid rgba(243, 239, 230, 0.18); }
-  .adem__bol { inset: 22%; background: radial-gradient(circle at 38% 32%, #f6e3d3 0%, #d99a74 45%, #b0603a 100%); box-shadow: 0 30px 80px -20px rgba(40, 30, 20, 0.55), inset 0 -12px 40px rgba(120, 50, 20, 0.25); transform: scale(0.62); will-change: transform; }
+  .adem__bol { inset: 22%; background: radial-gradient(circle at 38% 32%, #f6e3d3 0%, #d99a74 45%, #b0603a 100%); box-shadow: 0 30px 80px -20px rgba(40, 30, 20, 0.55), inset 0 -12px 40px rgba(120, 50, 20, 0.25); transform: scale(0.72); will-change: transform; }
   .adem__klok { position: absolute; inset: 4%; width: 92%; height: 92%; transform: rotate(-90deg); fill: none; }
   .adem__klok circle { stroke: rgba(243, 239, 230, 0.12); stroke-width: 1.2; }
   .adem__klok .adem__voort { stroke: #f3efe6; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
   .adem__label { position: relative; text-align: center; color: #2b2925; }
-  .adem__fase { font-family: var(--ff-d); font-size: clamp(1.15rem, 2.4vw, 1.5rem); transition: opacity 0.4s; }
+  .adem__fase { font-family: var(--ff-d); font-size: clamp(0.98rem, 2.2vw, 1.3rem); line-height: 1.2; transition: opacity 0.4s; }
   .adem__tel { font-family: var(--ff-d); font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 1; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
-  .adem__ronde { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+  .adem__label { width: 100%; }
+  .adem__ronde { position: absolute; left: 0; right: 0; top: calc(50% + min(8.6rem, 33vw)); color: #f1ebe2; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
 </style>
 
 <script>
@@ -579,7 +579,7 @@ const cfg = {
     const teken = () => {
       const ronde = Math.min(RONDES, Math.floor(t / CYCLUS) + 1), c = t % CYCLUS;
       const f = c < 4 ? 0 : c < 8 ? 1 : 2, start = f === 0 ? 0 : f === 1 ? 4 : 8, p = (c - start) / DUUR[f];
-      const sc = f === 0 ? 0.62 + 0.38 * ease(p) : f === 1 ? 1 : 1 - 0.38 * ease(p);
+      const sc = f === 0 ? 0.72 + 0.28 * ease(p) : f === 1 ? 1 : 1 - 0.28 * ease(p);
       if (!still) bol.style.transform = `scale(${sc})`;
       voort.style.strokeDashoffset = String(1 - c / CYCLUS);
       if (faseEl.textContent !== FASE[f]) faseEl.textContent = FASE[f];
@@ -593,7 +593,7 @@ const cfg = {
     };
     const stop = (klaar = false) => {
       loopt = false; cancelAnimationFrame(raf);
-      if (klaar) { t = 0; faseEl.textContent = vis.dataset.klaar || ''; telEl.textContent = '✓'; bol.style.transform = 'scale(0.62)'; voort.style.strokeDashoffset = '0'; btn.textContent = btn.dataset.again || ''; }
+      if (klaar) { t = 0; faseEl.textContent = vis.dataset.klaar || ''; telEl.textContent = '✓'; bol.style.transform = 'scale(0.72)'; voort.style.strokeDashoffset = '0'; btn.textContent = btn.dataset.again || ''; }
       else btn.textContent = btn.dataset.start || '';
     };
     btn.addEventListener('click', () => {

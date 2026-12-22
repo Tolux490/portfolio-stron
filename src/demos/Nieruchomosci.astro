@@ -638,7 +638,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
               ) : (
                 <p>
                   Podanie danych jest dobrowolne, ale bez imienia i telefonu nie umówimy terminu.
-                  Dane przechowujemy 12 miesięcy od ostatniego kontaktu, a jeśli dojdzie do transakcji —
+                  Dane przechowujemy 12 miesięcy od ostatniego kontaktu, a jeśli dojdzie do transakcji,
                   przez okres wymagany przepisami podatkowymi. Odbiorcami mogą być dostawca hostingu
                   i dostawca usługi obsługi formularza, działający na podstawie umowy powierzenia.
                   Masz prawo dostępu do danych, sprostowania, usunięcia, ograniczenia przetwarzania,
@@ -1134,6 +1134,7 @@ const godziny = ['9:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00'];
   .koszt { background: #f4f4f1; border-top: 1px solid var(--linia); }
   .koszt__in { display: grid; gap: 2.5rem; }
   .koszt__in > * { min-width: 0; }
+  .ksum b { white-space: nowrap; }
   @media (min-width: 960px) { .koszt__in { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } }
   .koszt__form { display: grid; gap: 1.1rem; margin-top: 2rem; max-width: 30rem; }
   .kpole { display: flex; align-items: baseline; gap: 0.6rem; border-bottom: 1px solid var(--atrament); padding-bottom: 0.4rem; position: relative; }

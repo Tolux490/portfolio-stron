@@ -291,7 +291,6 @@ const h1Words = t.h1.split(' ');
       <section class="menu paper" id="menu">
         <div class="wrap menu__in">
           <header class="shead">
-            <span class="mono shead__n">01</span>
             <h2 class="h2">{t.menuH}</h2>
             <p class="shead__p">{t.menuP}</p>
           </header>
@@ -324,7 +323,6 @@ const h1Words = t.h1.split(' ');
       <section class="team paper" id="barbers">
         <div class="wrap">
           <header class="shead">
-            <span class="mono shead__n">02</span>
             <h2 class="h2">{t.teamH}</h2>
             <p class="shead__p">{t.teamP}</p>
           </header>
@@ -334,7 +332,6 @@ const h1Words = t.h1.split(' ');
                 <div class="brb__img"><img src={img(b.img)} alt={`${t.barbers[b.id][0]}, ${t.barbers[b.id][1].toLowerCase()}`} loading="lazy" /></div>
                 <div class="brb__top">
                   <h3>{t.barbers[b.id][0]}</h3>
-                  <span class="mono brb__chair">0{b.chair}</span>
                 </div>
                 <p class="brb__sp mono">{t.barbers[b.id][1]}</p>
                 <p class="brb__bio">{t.barbers[b.id][2]}</p>
@@ -350,7 +347,6 @@ const h1Words = t.h1.split(' ');
       <section class="book" id="boeken">
         <div class="wrap">
           <header class="shead shead--dark">
-            <span class="mono shead__n">03</span>
             <h2 class="h2">{t.bookH}</h2>
             <p class="shead__p">{t.bookP}</p>
           </header>
@@ -415,7 +411,7 @@ const h1Words = t.h1.split(' ');
                 <div><dt>{t.sumDay}</dt><dd data-c="day"></dd></div>
                 <div><dt>{t.sumTime}</dt><dd data-c="time"></dd></div>
               </dl>
-              <div class="card__tot"><span>{t.total}</span><b class="mono" data-c="total">{eur(0)}</b></div>
+              <div class="card__tot"><span>{t.total}</span><b class="mono" data-c="total"></b></div>
               <p class="card__note">{t.cancel}</p>
               <span class="card__stamp mono" data-stamp aria-hidden="true">{t.stamp}</span>
             </aside>
@@ -427,7 +423,6 @@ const h1Words = t.h1.split(' ');
       <section class="work paper" id="werk">
         <div class="wrap">
           <header class="shead">
-            <span class="mono shead__n">04</span>
             <h2 class="h2">{t.workH}</h2>
             <p class="shead__p">{t.workP}</p>
           </header>
@@ -446,7 +441,6 @@ const h1Words = t.h1.split(' ');
       <section class="revs paper paper--2">
         <div class="wrap">
           <header class="shead">
-            <span class="mono shead__n">05</span>
             <h2 class="h2">{t.revH}</h2>
             <p class="shead__p">{t.revNote}</p>
           </header>
@@ -462,7 +456,6 @@ const h1Words = t.h1.split(' ');
         <div class="wrap visit__in">
           <div>
             <header class="shead shead--dark">
-              <span class="mono shead__n">06</span>
               <h2 class="h2">{t.visitH}</h2>
               <p class="shead__p">{t.visitP}</p>
             </header>
@@ -626,9 +619,7 @@ const h1Words = t.h1.split(' ');
 
   /* section heads: number, serif title, short line */
   .shead { display: grid; gap: 0.6rem 2rem; margin-bottom: clamp(2rem, 4vw, 3.4rem); }
-  @media (min-width: 860px) { .shead { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 22rem); align-items: end; } }
-  .shead__n { font-size: 0.8rem; color: var(--mut); padding-bottom: 0.7rem; }
-  .shead--dark .shead__n { color: var(--mut-d); }
+  @media (min-width: 860px) { .shead { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: end; } }
   .h2 { font: 400 clamp(2.3rem, 5vw, 4.2rem)/1 var(--ff-d); letter-spacing: -0.022em; text-wrap: balance; }
   .shead__p { color: var(--mut); font-size: 0.98rem; padding-bottom: 0.5rem; }
   .shead--dark .shead__p { color: var(--mut-d); }
@@ -793,7 +784,7 @@ const h1Words = t.h1.split(' ');
   /* visit */
   .visit { padding: clamp(5.5rem, 10vw, 8.5rem) 0; }
   .visit__in { display: grid; gap: 3rem; }
-  @media (min-width: 960px) { .visit__in { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } .visit .shead { grid-template-columns: 3rem minmax(0, 1fr); } .visit .shead__p { grid-column: 2; } }
+  @media (min-width: 960px) { .visit__in { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } .visit .shead { grid-template-columns: minmax(0, 1fr); } }
   .visit__h3 { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut-d); margin: 1.8rem 0 0.7rem; }
   .hours { width: 100%; max-width: 28rem; border-collapse: collapse; font-size: 0.95rem; }
   .hours th, .hours td { text-align: left; padding: 0.55rem 0; border-bottom: 1px solid var(--rule-d); font-weight: 400; }
@@ -1000,6 +991,7 @@ const h1Words = t.h1.split(' ');
   let shown = 0;
   const rollTo = (n) => {
     const el = $('[data-c="total"]'), from = shown; shown = n;
+    if (!n) { el.textContent = ''; return; }
     if (reduce || from === n) { el.textContent = eur(n); return; }
     const t0 = performance.now();
     const step = (t) => { const p = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - p, 3); el.textContent = eur(Math.round(from + (n - from) * e)); if (p < 1) requestAnimationFrame(step); };

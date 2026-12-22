@@ -69,6 +69,8 @@ const home = lang === 'pl' ? '/pl/websites/' : lang === 'nl' ? '/nl/websites/' :
   /* the demo's fixed header sits under the ribbon and slides up with it */
   [data-cb] { top: calc(var(--cb-off, 0px) + var(--cb-gap, 0px)) !important; }
   /* phone bar: stays out of the way on the first screen, where the main buttons already are */
+  /* sections appear quickly: content never waits for an animation */
+  .js :is(.reveal, .rv) { transition-duration: 0.3s !important; transition-delay: 0s !important; }
   .mbar, .pasek, .callbar { transition: transform 0.25s ease, visibility 0.25s; }
   html.at-top:has(.hero, .top__h) :is(.mbar, .pasek, .callbar) { transform: translateY(160%); visibility: hidden; }
   /* content is visible without JavaScript; reveal animations only start once JS runs */

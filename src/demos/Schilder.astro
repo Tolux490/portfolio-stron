@@ -13,7 +13,8 @@ const PHONE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 
 // stawki do kalkulatora (EUR, z VAT), orientacyjne
 const RATES = { wall: 13, ceiling: 16, door: 85, frameOut: 175, facade: 24, darkPct: 0.12 };
-const CHIPS = [['#e9e4d8', 'Kalkwit'], ['#c9b79c', 'Zandsteen'], ['#8a9a7b', 'Mergelgroen'], ['#3f5b4f', 'Maasgroen'], ['#1e3d33', 'Bosgroen'], ['#d39b2a', 'Oker'], ['#a9573a', 'Terracotta'], ['#2d3540', 'Leisteen']];
+const CHIP_NL = [['#e9e4d8', 'Kalkwit'], ['#c9b79c', 'Zandsteen'], ['#8a9a7b', 'Mergelgroen'], ['#3f5b4f', 'Maasgroen'], ['#1e3d33', 'Bosgroen'], ['#d39b2a', 'Oker'], ['#a9573a', 'Terracotta'], ['#2d3540', 'Leisteen']];
+const CHIP_T = { en: ['Chalk white', 'Sandstone', 'Marl green', 'Maas green', 'Forest green', 'Ochre', 'Terracotta', 'Slate'], pl: ['Biel wapienna', 'Piaskowiec', 'Zieleń marglowa', 'Zieleń Mozy', 'Zieleń leśna', 'Ochra', 'Terakota', 'Łupek'] };
 const T = {
   nl: {
     title: 'Kwast & Kleur: schildersbedrijf in Maastricht en Heuvelland',
@@ -122,6 +123,7 @@ const T = {
   },
 };
 const t = T[lang];
+const CHIPS = CHIP_NL.map(([c, n], i) => [c, CHIP_T[lang]?.[i] ?? n]);
 const cfg = { lang, rates: RATES, t: { m2: t.m2, pcs: t.pcs, walls: t.walls, ceilings: t.ceilings, doors: t.doors, frames: t.frames, facade: t.facade, dark: t.dark, roomPre: t.roomPre, prefix: t.calcPrefix } };
 const range = (name, label, min, max, val, unit) => ({ name, label, min, max, val, unit });
 const IN = [range('walls', t.walls, 0, 300, 80, t.m2), range('ceilings', t.ceilings, 0, 150, 30, t.m2), range('doors', t.doors, 0, 20, 2, t.pcs)];
@@ -281,7 +283,7 @@ const OUT = [range('frames', t.frames, 0, 30, 8, t.pcs), range('facade', t.facad
     <footer class="ft">
       <div class="wrap ft__in">
         <p class="ft__logo">Kwast <b>&</b> Kleur</p>
-        <p>Maastricht · VCA-gecertificeerd</p>
+        <p>Maastricht</p>
         <p>{t.demo} <a href={`${base}/`}>{t.credit}</a></p>
       </div>
     </footer>
