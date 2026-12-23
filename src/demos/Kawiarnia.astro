@@ -2,6 +2,7 @@
 // Kawiarnia Prolog (demo) w dwóch językach. Strony: src/pages/kawiarnia/index.astro (PL) i /en/ (EN).
 import { kawiarnia as bizPl, inLang } from '../data/firmy.js';
 import Foto from '../components/Foto.astro';
+import Film from '../components/Film.astro';
 import DemoLang from '../components/DemoLang.astro';
 
 const { lang = 'pl' } = Astro.props;
@@ -14,13 +15,18 @@ const mapEmbed = 'https://maps.google.com/maps?q=Wo%C5%82omin%20Ko%C5%9Bcielna%2
 
 const T = {
   pl: {
+    kH: 'Co się kiedy kończy', kLede: 'Godziny z tygodnia. W sobotę i niedzielę otwieramy o 9:00, więc dolicz półtorej godziny.', kTeraz: 'teraz', kJest: 'jeszcze jest', kBrak: 'pewnie już nie ma', kPo: 'do',
+    konczy: [['Stolik przy gniazdku', 7.5, 8.75], ['Drożdżówka pistacjowa', 7.5, 9.75], ['Cynamonka', 7.5, 11.5], ['Śniadania z kuchni', 8, 12.5], ['Banana bread', 7.5, 16], ['Kawa', 7.5, 17.75]],
+    dom: [['Laptop', 'W tygodniu do południa. W weekend prosimy bez.'], ['Pies', 'Tak. Miska z wodą stoi przy drzwiach.'], ['Płatność', 'Karta, BLIK, gotówka. Z dwustu złotych rano nie wydamy.'], ['Auto', 'Kościelna do 30 minut, dłużej za kościołem.'], ['Toaleta', 'Jedna, klucz przy barze.'], ['Wózek', 'Wjedzie, próg ma dwa centymetry. Dwa wózki naraz to już ciasno.']],
     title: 'Prolog: kawa speciality i wypieki, Wołomin',
     desc: 'Kawiarnia speciality w Wołominie, ul. Kościelna 7. Przelewy single origin, matcha ceremonialna, wypieki z własnego pieca. Karta stałego gościa: ósma kawa gratis.',
     ogDesc: 'Przelewy single origin, matcha ceremonialna, wypieki z własnego pieca.',
     nav: ['Menu', 'Karta stałego gościa', 'Miejsce', 'Kontakt'],
+    bunAlt: 'Świeże croissanty na paterze',
+    doughAlt: 'Piekarz wyrabia ciasto na bułki',
     h1: 'Dzień dobry, Wołomin.', greet: { night: 'Dobry wieczór', morning: 'Dzień dobry', afternoon: 'Dzień dobry', evening: 'Dobry wieczór' }, place: 'Wołomin', stamp1: 'Bułki z pieca', stamp2: 'na otwarcie: 7:30, w weekend 9:00',
-    lede: 'Przelewy z ziaren palonych dwa tygodnie przed zaparzeniem, matcha ceremonialna z Uji i wypieki, które wyjmujemy z pieca tuż przed otwarciem.',
-    ctaMenu: 'Zobacz menu', ctaWay: 'Jak trafić', heroAlt: 'Cynamonka i latte Café Prolog',
+    lede: 'Kościelna 7, sto metrów od rynku. Flat white 18 zł, mleko owsiane bez dopłaty. Drożdżówki pistacjowe zwykle kończą się przed dziesiątą i drugi raz ich nie pieczemy.',
+    ctaMenu: 'Zobacz menu', ctaWay: 'Jak trafić', heroAlt: 'Barista spienia mleko przy ekspresie',
     menuH: 'Krótka karta, wszystko na miejscu', menuTabs: 'Kategorie menu', all: 'Wszystko',
     menu: [
       ['kawa', 'Kawa', [['Espresso', 'ziarno sezonowe, Brazylia lub Etiopia', '12'], ['Flat white', 'podwójne espresso, mleko 3,8%', '18'], ['Przelew V60', 'single origin, parzony na miejscu', '22'], ['Cold brew', 'macerowany 16 godzin, lato', '20']]],
@@ -34,24 +40,24 @@ const T = {
     cardLede: 'Bez aplikacji i bez konta. Karta zapisuje się w Twoim telefonie, przy kasie pokazujesz ekran, a my przybijamy pieczątkę.',
     cardNote: 'Wersja pokazowa: pieczątkę „przybijasz" sam przyciskiem, żeby zobaczyć, jak to działa. U klienta pieczątka wpada po zeskanowaniu kodu przy kasie.',
     cardStart: 'Zbierz osiem pieczątek, ósma kawa dowolna, na nasz koszt.', stamp: 'Przybij pieczątkę', clear: 'Wyczyść kartę',
-    galLab: 'Z naszego baru', galH: 'Codziennie świeżo', matchaAlt: 'Iced matcha latte Café Prolog', interiorAlt: 'Wnętrze kawiarni Prolog',
-    revLab: 'Przykładowe opinie gości', revNote: 'Opinie napisane na potrzeby strony koncepcyjnej, nie prawdziwi goście.',
-    opinie: [
-      ['Jedyne miejsce w Wołominie, gdzie przelew nie jest z ekspresu przelewowego, tylko naprawdę parzony ręcznie. Drożdżówki znikają przed dziesiątą.', 'Karolina W.'],
-      ['Matcha na poziomie warszawskich miejscówek, ale bez dojeżdżania pół godziny. Wnętrze ciche, da się popracować na laptopie rano.', 'Michał S.'],
-    ],
+    interiorAlt: 'Wnętrze kawiarni Prolog',
     placeLab: 'Miejsce', placeH: 'Sto metrów od rynku',
     mapNote: ['Mapa Google ładuje się po kliknięciu.', 'Dzięki temu strona nie zapisuje cookies bez Twojej decyzji.'], showMap: 'Pokaż mapę',
     contact: 'Kontakt', findUs: 'Znajdź nas', credit: 'Realizacja · Vervo Studio ↗', privacy: 'Polityka prywatności', directions: 'Dojazd',
   },
   en: {
+    kH: 'What runs out, and when', kLede: 'Weekday times. On Saturday and Sunday we open at 9:00, so add an hour and a half.', kTeraz: 'now', kJest: 'still here', kBrak: 'probably gone', kPo: 'until',
+    konczy: [['Table by the socket', 7.5, 8.75], ['Pistachio bun', 7.5, 9.75], ['Cinnamon roll', 7.5, 11.5], ['Breakfast from the kitchen', 8, 12.5], ['Banana bread', 7.5, 16], ['Coffee', 7.5, 17.75]],
+    dom: [['Laptops', 'Weekdays until noon. At weekends, please don’t.'], ['Dogs', 'Yes. There’s a water bowl by the door.'], ['Payment', 'Card, BLIK, cash. We can’t change a 200 zł note in the morning.'], ['Parking', 'Up to 30 minutes on Kościelna, longer behind the church.'], ['Toilet', 'One, the key is at the bar.'], ['Pushchairs', 'They fit, the doorstep is two centimetres. Two at once gets tight.']],
     title: 'Prolog: specialty coffee and baking, Wołomin',
     desc: 'A specialty coffee shop in Wołomin, Poland. Single-origin pour-overs, ceremonial matcha and baking from our own oven. Loyalty card: the eighth coffee is on us.',
     ogDesc: 'Single-origin pour-overs, ceremonial matcha and baking from our own oven.',
     nav: ['Menu', 'Loyalty card', 'Visit', 'Contact'],
+    bunAlt: 'Fresh croissants on a tray',
+    doughAlt: 'A baker kneads dough for the buns',
     h1: 'Hello, Wołomin.', greet: { night: 'Hello', morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' }, place: 'Wołomin', stamp1: 'Buns out of the oven', stamp2: 'at opening: 7:30, weekends 9:00',
-    lede: 'Pour-overs from beans roasted two weeks before brewing, ceremonial matcha from Uji, and pastries that come out of the oven just before we open.',
-    ctaMenu: 'See the menu', ctaWay: 'How to find us', heroAlt: 'Cinnamon bun and latte at Café Prolog',
+    lede: 'Kościelna 7, a hundred metres from the market square. Flat white 18 zł, oat milk at no extra charge. Pistachio buns are usually gone before ten, and we don’t bake a second batch.',
+    ctaMenu: 'See the menu', ctaWay: 'How to find us', heroAlt: 'A barista steams milk at the espresso machine',
     menuH: 'A short menu, all made in house', menuTabs: 'Menu categories', all: 'All',
     menu: [
       ['kawa', 'Coffee', [['Espresso', 'seasonal beans, Brazil or Ethiopia', '12'], ['Flat white', 'double espresso, 3.8% milk', '18'], ['V60 pour-over', 'single origin, brewed to order', '22'], ['Cold brew', 'steeped for 16 hours, summer only', '20']]],
@@ -65,12 +71,7 @@ const T = {
     cardLede: 'No app and no account. The card lives on your phone: show the screen at the till and we add a stamp.',
     cardNote: 'Demo version: press the button to add a stamp yourself and see how it works. In the live version, the stamp is added when we scan a code at the till.',
     cardStart: 'Collect eight stamps and your eighth coffee is on us.', stamp: 'Add a stamp', clear: 'Reset card',
-    galLab: 'From our bar', galH: 'Fresh every day', matchaAlt: 'Iced matcha latte at Café Prolog', interiorAlt: 'Inside Café Prolog',
-    revLab: 'Sample guest reviews', revNote: 'Reviews written for this concept site, not real guests.',
-    opinie: [
-      ['The only place in Wołomin where a pour-over is actually brewed by hand, not by a filter machine. The sweet buns are gone before ten.', 'Karolina W.'],
-      ['Matcha as good as the best spots in Warsaw, without the half-hour drive. A quiet space where you can work on your laptop in the morning.', 'Michał S.'],
-    ],
+    interiorAlt: 'Inside Café Prolog',
     placeLab: 'Visit', placeH: 'A hundred metres from the market square',
     mapNote: ['The Google map loads when you click.', 'That way the site sets no cookies without your say-so.'], showMap: 'Show map',
     contact: 'Contact', findUs: 'Find us', credit: 'Built by Vervo Studio ↗', privacy: 'Privacy policy', directions: 'Directions',
@@ -136,29 +137,29 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 
     <!-- ============ HERO: dzielony, jasny ============ -->
     <section class="hero" id="gora">
-      <div class="hero__tekst">
-        <h1 data-greet={JSON.stringify({ ...t.greet, place: t.place })}>{t.h1}</h1>
-        <p class="hero__lede">{t.lede}</p>
-        <div class="hero__cta">
-          <a class="btn btn--pelny" href="#menu">{t.ctaMenu}</a>
-          <a class="btn btn--ramka" href="#miejsce">{t.ctaWay}</a>
+      <div class="hero__rzad">
+        <Film name="kawiarnia" lang={lang} alt={t.heroAlt} class="hero__film" />
+        <div class="hero__wyp">
+          <img src={`${base}/img/kawiarnia-croissanty.webp`} alt={t.bunAlt} width="1200" height="800" />
+          <p class="stamp" aria-hidden="true"><b>{t.stamp1}</b><span>{t.stamp2}</span></p>
         </div>
-        <p class="hero__status" id="statusOtwarcia" aria-live="polite"></p>
       </div>
-      <div class="hero__foto">
-        <Foto src="kawiarnia-hero.webp" alt={t.heroAlt} ratio="4/5" label="Hero" />
-        <p class="stamp" aria-hidden="true"><b>{t.stamp1}</b><span>{t.stamp2}</span></p>
-      </div>
-      <div class="hero__foto-mobile">
-        <Foto src="kawiarnia-hero.webp" alt={t.heroAlt} ratio="3/4" label="Hero mobile" />
-        <p class="stamp" aria-hidden="true"><b>{t.stamp1}</b><span>{t.stamp2}</span></p>
+      <h1 data-greet={JSON.stringify({ ...t.greet, place: t.place })}>{t.h1}</h1>
+      <div class="hero__dol">
+        <p class="hero__lede">{t.lede}</p>
+        <div>
+          <div class="hero__cta">
+            <a class="btn btn--pelny" href="#menu">{t.ctaMenu}</a>
+            <a class="btn btn--ramka" href="#miejsce">{t.ctaWay}</a>
+          </div>
+          <p class="hero__status" id="statusOtwarcia" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
     <!-- ============ MENU z filtrami ============ -->
     <section id="menu" class="band">
       <div class="wrap--srodek">
-        <p class="label reveal">Menu</p>
         <h2 class="h2 reveal">{t.menuH}</h2>
 
         <div class="menu__filtry reveal" role="tablist" aria-label={t.menuTabs}>
@@ -192,14 +193,27 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 
     <!-- ============ PAS ZE ZDJĘCIEM ============ -->
     <section class="pas" aria-hidden="false">
-      <Foto src="kawiarnia-barista.webp" alt={t.baristaAlt} ratio="21/9" label="Barista" />
+      <Film name="kawiarnia-ciasto" lang={lang} lazy alt={t.doughAlt} class="pas__film" />
+    </section>
+
+    <!-- ============ CO SIĘ KIEDY KOŃCZY ============ -->
+    <section class="band" id="konczy">
+      <div class="wrap konczy">
+        <div>
+          <h2 class="h2">{t.kH}</h2>
+          <ol class="os" data-os data-jest={t.kJest} data-brak={t.kBrak}>
+            {t.konczy.map(([n, a, b]) => <li data-a={a} data-b={b} style={`--a:${(a - 7.5) / 10.5};--b:${(b - 7.5) / 10.5}`}><b>{n}</b><span class="os__t">{t.kPo} {Math.floor(b)}:{String((b % 1) * 60).padStart(2, '0')}</span><i class="os__p"><u></u></i><em></em></li>)}
+          </ol>
+          <p class="drobne">{t.kLede}</p>
+        </div>
+        <div class="konczy__f"><Foto src="kawiarnia-bar.webp" alt={t.interiorAlt} ratio="4/5" label="Interior" /></div>
+      </div>
     </section>
 
     <!-- ============ KARTA STAŁEGO GOŚCIA (demo bez backendu) ============ -->
     <section id="karta" class="band band--ciemny">
       <div class="wrap karta">
         <div class="reveal">
-          <p class="label">{t.cardLab}</p>
           <h2 class="h2">{t.cardH}</h2>
           <p class="lede">{t.cardLede}</p>
           <p class="karta__nota">{t.cardNote}</p>
@@ -220,43 +234,10 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
       </div>
     </section>
 
-    <!-- ============ GALERIA ============ -->
-    <section class="band">
-      <div class="wrap--srodek reveal" style="margin-bottom:2.5rem">
-        <p class="label">{t.galLab}</p>
-        <h2 class="h2">{t.galH}</h2>
-      </div>
-      <div class="wrap galeria">
-        <div class="galeria__kadr reveal">
-          <Foto src="kawiarnia-matcha.webp" alt={t.matchaAlt} ratio="4/5" label="Matcha" />
-        </div>
-        <div class="galeria__kadr reveal">
-          <Foto src="kawiarnia-wnetrze.webp" alt={t.interiorAlt} ratio="4/5" label="Interior" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ OPINIE ============ -->
-    <section class="band">
-      <div class="wrap--srodek">
-        <p class="label reveal">{t.revLab}</p>
-        <div class="opinie">
-          {t.opinie.map(([tx, a]) => (
-            <figure class="reveal">
-              <blockquote><p>{tx}</p></blockquote>
-              <figcaption>{a}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="onote">{t.revNote}</p>
-      </div>
-    </section>
-
     <!-- ============ MIEJSCE: adres + mapa (ładowana po kliknięciu) ============ -->
     <section id="miejsce" class="band band--papier">
       <div class="wrap miejsce">
         <div class="reveal">
-          <p class="label">{t.placeLab}</p>
           <h2 class="h2">{t.placeH}</h2>
           <address class="miejsce__adres">
             {biz.street}<br />{biz.zip} {biz.city}
@@ -264,6 +245,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
           <div class="miejsce__godziny">
             {biz.hours.map((h) => <p>{h}</p>)}
           </div>
+          <dl class="dom">{t.dom.map(([k, o]) => <div><dt>{k}</dt><dd>{o}</dd></div>)}</dl>
           <div class="miejsce__linki">
             <a href={biz.mapUrl} target="_blank" rel="noopener">Google Maps →</a>
             <a href={biz.instagram} target="_blank" rel="noopener">Instagram →</a>
@@ -321,15 +303,15 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
      Young Serif w nagłówkach + Hanken Grotesk.
      ========================================================= */
   :root {
-    --papier: #f8f5ee;
-    --papier-2: #efeadf;
+    --papier: #fffdf8;
+    --papier-2: #f3f0e4;
     --espresso: #221a13;
     --espresso-2: #2c2318;
-    --zielen: #46543a;
+    --zielen: #3f6135;
     --dym: rgba(34, 26, 19, 0.62);
-    --dym-jasny: rgba(248, 245, 238, 0.62);
+    --dym-jasny: rgba(255, 253, 248, 0.62);
     --linia: rgba(34, 26, 19, 0.14);
-    --linia-jasna: rgba(248, 245, 238, 0.16);
+    --linia-jasna: rgba(255, 253, 248, 0.16);
     --serif: 'Young Serif', Georgia, serif;
     --sans: 'Hanken Grotesk', system-ui, sans-serif;
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -356,7 +338,7 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .band--papier { background: var(--papier-2); }
 
   .label {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--zielen); margin-bottom: 1.6rem; display: inline-block;
   }
   .band--ciemny .label { color: var(--papier); opacity: 0.85; }
@@ -388,9 +370,9 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
 
   .ph {
     display: grid; place-items: center; text-align: center; padding: 1.5rem;
-    background: linear-gradient(140deg, rgba(70,84,58,0.08), transparent 55%), var(--papier-2);
+    background: linear-gradient(140deg, rgba(63, 97, 53,0.08), transparent 55%), var(--papier-2);
     border: 1px solid var(--linia); color: var(--dym);
-    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
   }
   .band--ciemny .ph { background: var(--espresso-2); border-color: var(--linia-jasna); color: var(--dym-jasny); }
 
@@ -398,11 +380,11 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .hdr { position: fixed; inset: 0 0 auto 0; z-index: 60; padding-block: 1.4rem; transition: all 0.4s var(--ease); border-bottom: 1px solid transparent; }
   .hdr::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: rgba(248, 245, 238, 0.9); backdrop-filter: blur(12px);
+    background: rgba(255, 253, 248, 0.9); backdrop-filter: blur(12px);
     transition: background 0.4s var(--ease);
   }
   .hdr.is-stuck { padding-block: 0.85rem; border-bottom-color: var(--linia); }
-  .hdr.is-stuck::before { background: rgba(248, 245, 238, 0.96); }
+  .hdr.is-stuck::before { background: rgba(255, 253, 248, 0.96); }
   .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
   .hdr__mark { font-family: var(--serif); font-size: 1.5rem; line-height: 1; }
   .hdr__mark span, .karta__logo span, .stopka__mark span { color: var(--zielen); }
@@ -415,30 +397,23 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   @media (min-width: 1000px) { .hdr__nav { display: flex; } .hdr__pin { display: inline; } }
 
   /* ---------- hero ---------- */
-  .hero { min-height: 100svh; display: grid; align-items: stretch; }
-  @media (min-width: 940px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
-  .hero__tekst { display: flex; flex-direction: column; justify-content: center; padding: clamp(7rem, 14vh, 10rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 6vh, 5rem); }
-  .hero h1 { font-size: clamp(3rem, 8.4vw, 6.4rem); letter-spacing: -0.035em; line-height: 0.98; max-width: 9ch; }
-  .hero__foto, .hero__foto-mobile { position: relative; }
   .stamp { position: absolute; display: grid; place-content: center; gap: 0.15rem; width: 9.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--zielen); color: var(--papier); text-align: center; padding: 1rem; transform: rotate(-9deg); box-shadow: 0 10px 30px rgba(34, 26, 19, 0.25); }
   .stamp b { font-family: var(--serif); font-weight: 400; font-size: 1.12rem; line-height: 1.1; }
   .stamp span { font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.85; }
-  .stamp::before { content: ''; position: absolute; inset: 0.4rem; border-radius: 50%; border: 1px dashed rgba(248, 245, 238, 0.45); }
-  .hero__foto .stamp { left: -4.75rem; bottom: 12%; }
-  .hero__foto-mobile .stamp { right: 1rem; top: -2.5rem; width: 7.6rem; }
-  .hero__foto-mobile .stamp b { font-size: 0.95rem; }
-  .hero__lede { margin-top: 1.6rem; max-width: 44ch; color: var(--dym); font-size: clamp(1rem, 1.7vw, 1.15rem); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.4rem; }
-  .hero__status { margin-top: 2.2rem; font-size: 0.8rem; color: var(--dym); }
-  .hero__status strong { color: var(--zielen); font-weight: 600; }
-  .hero__foto { display: none; }
-  @media (min-width: 940px) {
-    .hero__foto { display: block; }
-    .hero__foto .ph, .hero__foto img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto !important; border: 0; border-left: 1px solid var(--linia); }
-    .hero__foto-mobile { display: none; }
-  }
-  .hero__foto-mobile { margin-top: 2.5rem; }
-  .hero__foto-mobile .ph, .hero__foto-mobile img { width: 100%; }
+  .stamp::before { content: ''; position: absolute; inset: 0.4rem; border-radius: 50%; border: 1px dashed rgba(255, 253, 248, 0.45); }
+  .hero { padding: clamp(4.6rem, 9vh, 5.4rem) clamp(0.8rem, 2vw, 1.6rem) clamp(2rem, 4vw, 3.4rem); }
+  .hero__rzad { display: grid; grid-template-columns: 1.9fr 1fr; gap: clamp(0.5rem, 1vw, 0.9rem); height: clamp(15rem, 44svh, 30rem); }
+  .hero__film { border-radius: 10px; --film-pos: 60% 50%; }
+  .hero__wyp { position: relative; } .hero__wyp img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; position: absolute; inset: 0; }
+  .hero__wyp .stamp { position: absolute; left: -3.4rem; bottom: -1.6rem; right: auto; top: auto; }
+  .hero h1 { font-size: clamp(3rem, 7.9vw, 8rem); letter-spacing: -0.045em; line-height: 0.95; margin: clamp(1.6rem, 3.4vh, 2.4rem) 0 0; }
+  .hero__dol { display: grid; gap: 1.4rem; margin-top: 1.4rem; }
+  .hero__lede { max-width: 48ch; color: var(--dym); font-size: 1.1rem; margin: 0; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .hero__status { margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--dym); } .hero__status strong { color: var(--zielen); font-weight: 600; }
+  @media (min-width: 900px) { .hero__dol { grid-template-columns: 1fr auto; align-items: start; gap: 3rem; } }
+  @media (max-width: 640px) { .hero__rzad { grid-template-columns: 1.3fr 1fr; } .hero__wyp .stamp { left: -2.6rem; width: 6.6rem; padding: 0.5rem; } .hero__wyp .stamp b { font-size: 0.86rem; } .hero__wyp .stamp span { font-size: 0.74rem; } }
+  .pas__film { height: clamp(18rem, 62vh, 38rem); }
 
   /* ---------- menu ---------- */
   .menu__filtry { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.4rem 0 2.8rem; }
@@ -469,14 +444,14 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
     aspect-ratio: 1; border-radius: 50%; border: 1px dashed var(--linia-jasna);
     display: grid; place-items: center; transition: all 0.4s var(--ease);
   }
-  .karta__pole.is-full { border-style: solid; border-color: var(--papier); background: rgba(248,245,238,0.08); }
+  .karta__pole.is-full { border-style: solid; border-color: var(--papier); background: rgba(255, 253, 248,0.08); }
   .karta__pole svg { opacity: 0; transform: scale(0.5) rotate(-12deg); transition: all 0.45s var(--ease); }
   .karta__pole.is-full svg { opacity: 1; transform: none; }
   .karta__pole--nagroda { border-color: var(--zielen); border-style: solid; }
   .karta__stan { margin-top: 1.5rem; font-size: 0.85rem; color: var(--dym-jasny); min-height: 2.6em; }
   .karta__akcje { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; flex-wrap: wrap; }
   .karta__reset { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dym-jasny); border-bottom: 1px solid var(--linia-jasna); padding: 0 0 2px; }
-  .karta__panel.is-gotowe { border-color: var(--zielen); box-shadow: 0 0 0 4px rgba(70,84,58,0.35); }
+  .karta__panel.is-gotowe { border-color: var(--zielen); box-shadow: 0 0 0 4px rgba(63, 97, 53,0.35); }
 
   /* ---------- opinie ---------- */
   .onote { margin-top: 2rem; font-size: 0.8rem; opacity: 0.7; }
@@ -503,17 +478,17 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .mapa__zaslepka .btn { margin-inline: auto; }
 
   /* ---------- stopka ---------- */
-  .stopka { background: var(--espresso); color: var(--papier); padding-block: 3.5rem 2.5rem; }
+  .stopka { box-shadow: 0 3.4rem 0 var(--espresso); background: var(--espresso); color: var(--papier); padding-block: 3.5rem 2.5rem; }
   .stopka__gora { display: grid; gap: 2.5rem; padding-bottom: 2.5rem; }
   @media (min-width: 820px) { .stopka__gora { grid-template-columns: 1.4fr 1fr 1fr; } }
   .stopka__mark { font-family: var(--serif); font-size: 1.7rem; }
   .stopka__tag { color: var(--dym-jasny); font-size: 0.9rem; margin-top: 0.5rem; max-width: 32ch; }
-  .stopka__kol h3 { font-family: var(--sans); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dym-jasny); margin-bottom: 1rem; }
+  .stopka__kol h3 { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dym-jasny); margin-bottom: 1rem; }
   .stopka__kol a { display: block; padding: 0.25rem 0; font-size: 0.92rem; }
   .stopka__kol a:hover { text-decoration: underline; }
   .stopka__dol { border-top: 1px solid var(--linia-jasna); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; font-size: 0.74rem; color: var(--dym-jasny); }
 
-  .pasek { position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linia); background: rgba(248,245,238,0.95); backdrop-filter: blur(10px); }
+  .pasek { position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linia); background: rgba(255, 253, 248,0.95); backdrop-filter: blur(10px); }
   .pasek a { padding: 1rem 0.5rem; text-align: center; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; }
   .pasek a:first-child { background: var(--espresso); color: var(--papier); }
   body { padding-bottom: 3.4rem; }
@@ -530,9 +505,63 @@ const nav = ['#menu', '#karta', '#miejsce', '#kontakt'].map((href, i) => ({ href
   .galeria__kadr { overflow: hidden; }
   .galeria__kadr :global(img), .galeria__kadr :global(.ph) { transition: transform 0.7s var(--ease); width: 100%; }
   .galeria__kadr:hover :global(img), .galeria__kadr:hover :global(.ph) { transform: scale(1.03); }
+
+  .karta__reset { min-height: 44px; }
+  .hero__film .film__b { top: 0.8rem; bottom: auto; }
+
+  .btn--pelny { background: var(--zielen); color: #fff; }
+  .btn--pelny:hover { background: #2f4a27; }
+  .menu__filtr.is-active { background: var(--zielen); border-color: var(--zielen); }
+  #karta { background: #3f6135; }
+  #karta .karta__panel { background: rgba(0, 0, 0, 0.16); }
+  #karta p, #karta .karta__reset { color: rgba(255, 253, 248, 0.86); }
+  .btn, .hdr__nav a { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+  @media (max-width: 640px) { .hero__wyp .stamp { width: 7.6rem; left: -3.4rem; } .hero__wyp .stamp span { font-size: 0.66rem; line-height: 1.25; } .hero__wyp .stamp b { font-size: 0.92rem; } }
+  @media (min-width: 900px) { #menu .menu__lista { columns: 2; column-gap: 4rem; } .menu__grupa { break-inside: avoid; } }
+
+  #karta .karta__pole { border-color: rgba(255, 253, 248, 0.6); }
+  #karta .karta__pole.is-full { background: rgba(255, 253, 248, 0.18); border-color: #fffdf8; }
+  #karta .karta__pole--nagroda { background: rgba(255, 253, 248, 0.12); border-color: #fffdf8; }
+  #karta .karta__nota { padding-left: 0; border-left: 0; }
+
+  /* co się kiedy kończy */
+  .konczy { display: grid; gap: 2.5rem 5rem; align-items: center; }
+  .konczy > * { min-width: 0; }
+  .konczy__f img { width: 100%; }
+  .os { list-style: none; margin: 2.2rem 0 0; padding: 0; }
+  .os li { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.75rem 0; align-items: baseline; }
+  .os b { font: 400 1.25rem/1.2 var(--serif); }
+  .os__t { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .os__p { grid-column: 1 / -1; position: relative; height: 12px; background: var(--linia); display: block; }
+  .os__p u { position: absolute; inset-block: 0; left: calc(var(--a) * 100%); width: calc((var(--b) - var(--a)) * 100%); background: var(--zielen); }
+  .os.is-now .os__p::after { content: ''; position: absolute; left: calc(var(--now) * 100%); top: -5px; bottom: -5px; width: 2px; background: var(--espresso); }
+  .os em { grid-column: 1 / -1; font-style: normal; font-size: 0.92rem; color: var(--zielen); font-weight: 600; } .os em:empty { display: none; }
+  .os .is-off b, .os .is-off em, .os .is-off .os__t { color: var(--dym); } .os .is-off u { background: #a9b39f; }
+  .dom { margin: 1.8rem 0; }
+  .dom div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--linia); }
+  .dom dt { font-weight: 700; } .dom dd { margin: 0; color: var(--dym); }
+  @media (min-width: 900px) { .konczy { grid-template-columns: 1.35fr 1fr; } }
+  @media (max-width: 640px) { .hero__rzad { height: clamp(13rem, 34svh, 17rem); } }
 </style>
 
 <script>
+  // what is left right now: weekday scale 7:30 to 18:00, weekends shifted by 1.5 h
+  {
+    const os = document.querySelector('[data-os]');
+    if (os) {
+      const n = new Date(), we = n.getDay() === 0 || n.getDay() === 6;
+      const h = n.getHours() + n.getMinutes() / 60 - (we ? 1.5 : 0);
+      if (h >= 7.5 && h < (we ? 15.5 : 18)) {
+        os.style.setProperty('--now', (h - 7.5) / 10.5); os.classList.add('is-now');
+        os.querySelectorAll('li').forEach((li) => {
+          const on = h >= +li.dataset.a && h < +li.dataset.b;
+          li.classList.toggle('is-off', h >= +li.dataset.b);
+          li.querySelector('em').textContent = on ? os.dataset.jest : h >= +li.dataset.b ? os.dataset.brak : '';
+        });
+      }
+    }
+  }
+
   // powitanie zależne od godziny (HTML ma neutralną wersję, gdyby JS nie zadziałał)
   {
     const h1 = document.querySelector('[data-greet]');

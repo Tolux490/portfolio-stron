@@ -1,6 +1,7 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
+import Film from '../components/Film.astro';
 // Studio Glans (demo): nagelstudio w Amsterdamie, NL + EN. Strony: src/pages/nagelstudio/ (NL) i /en/ (EN).
 // Fikcyjna firma: numery, adres i opinie są przykładowe.
 
@@ -20,15 +21,17 @@ const COLORS = [
 ];
 const T = {
   nl: {
+    facts: ['Kinkerstraat, tweede verdieping', 'Maandag dicht', 'Pin of Tikkie'], way: 'Bel aan bij het bordje naast de bloemist. Parkeren is hier duur, kom liever met de tram of de fiets.',
     title: 'Studio Glans: nagelstudio in Amsterdam Oud-West',
     desc: 'Gellak, BIAB en nail art in Amsterdam Oud-West. Kies online je kleur en vraag je afspraak aan.',
     nav: ['Behandelingen', 'Kleuren', 'Cadeaubon', 'Contact'], book: 'Afspraak maken',
     kicker: 'Nagelstudio · Amsterdam Oud-West',
-    h1: ['Nagels die', 'drie weken', ' mooi blijven.'],
+    handAlt: 'Twee handen met gelakte nagels in de gekozen kleur', filmAlt: 'Een stylist vijlt de nagels van een klant', shapeNote: 'De foto toont de amandelvorm.',
+    h1: ['Gellak voor €40.', 'Drie weken', ' netjes.'],
     lede: 'Gellak, BIAB en nail art in een rustige studio. Kies hieronder alvast je kleur, wij doen de rest.',
     pickColor: 'Kies je kleur',
-    why: [['Hygiënisch', 'Instrumenten gesteriliseerd na elke klant, vijlen per persoon.'], ['HEMA-vrij en vegan', 'Gellak zonder HEMA, dus veel minder kans op allergie.'], ['Glansgarantie', 'Laat er binnen 7 dagen iets los? We herstellen het gratis.']],
-    tLab: 'Behandelingen', tH: 'Kies wat bij je past',
+    why: [['38 treden, geen lift', 'We zitten op de tweede verdieping, boven de bloemist. Lukt de trap niet, app ons dan even.'], ['Twee tafels, geen wachtruimte', 'Kom op tijd, maar niet te vroeg. Een kwartier te laat? Dan slaan we de nail art over.'], ['Bellen heeft weinig zin', 'We hebben onze handen vol. App, dan antwoorden we tussen twee klanten door.'], ['Iets los binnen 7 dagen?', 'Dan herstellen we het gratis. Daarna €4 per nagel.'], ['Zonder HEMA', 'Dat geeft veel minder kans op allergie. Had je al eens een reactie, zeg het dan vooraf.']],
+    tLab: 'Behandelingen', tH: 'Wat het kost',
     tabs: { handen: 'Handen', voeten: 'Voeten', extra: 'Extra' },
     treatments: {
       handen: [['Gellak', 'Inclusief manicure en verzorgende olie', 45, '€40'], ['BIAB nieuwe set', 'Versterkende builder gel op je eigen nagel', 75, '€55'], ['BIAB opvullen', 'Na 3 tot 4 weken', 60, '€48'], ['Manicure', 'Vijlen, nagelriemen, handmassage', 30, '€30']],
@@ -37,14 +40,14 @@ const T = {
     },
     minutes: 'min',
     cLab: 'Kleurstudio', cH: 'Probeer je kleur alvast uit',
-    cLede: 'Klik op een kleur, kies vorm en afwerking. Met één klik neem je je keuze mee naar je afspraak.',
+    cLede: 'Tik op een kleur, kies vorm en afwerking. Je keuze gaat mee naar je afspraak. Verander je in de stoel nog van gedachten, dan is dat ook goed.',
     shape: 'Vorm', shapes: { amandel: 'Amandel', vierkant: 'Vierkant', rond: 'Rond' },
     finish: 'Afwerking', finishes: { glans: 'Glans', mat: 'Mat', chroom: 'Chroom' },
     yourChoice: 'Jouw keuze', bookColor: 'Boek met deze kleur',
     gLab: 'Uit de studio', gH: 'Recent werk',
     gallery: [['pastel.webp', 'Pastel mix'], ['donker.webp', 'Donker met goud'], ['nude.webp', 'Natuurlijk nude'], ['rood.webp', 'Rood met nail art'], ['flesjes.webp', 'Kleuren van dit seizoen']],
-    giftLab: 'Cadeaubon', giftH: 'Geef glans cadeau',
-    giftP: 'Digitale cadeaubon vanaf €25, direct in je mailbox en een jaar geldig. Ideaal voor verjaardagen en Moederdag.',
+    giftLab: 'Cadeaubon', giftH: 'Cadeaubon, vanaf €25',
+    giftP: 'Komt per mail en blijft een jaar geldig. Niet inwisselbaar voor geld, wel voor een ander, dus doorgeven mag.',
     giftBtn: 'Cadeaubon bestellen',
     bLab: 'Afspraak', bH: 'Vraag je afspraak aan',
     bLede: 'Je krijgt binnen een uur een bevestiging via WhatsApp met de precieze tijd.',
@@ -52,22 +55,23 @@ const T = {
     fName: 'Naam', fPhone: 'Telefoon', send: 'Aanvraag versturen',
     doneH: 'Dank je! Je aanvraag is verstuurd, nog niet bevestigd.',
     doneP: 'Demoversie: er is niets verstuurd. In de echte site krijgt de studio dit bericht op WhatsApp:',
-    rLab: 'Reviews', rH: 'Wat klanten zeggen', rNote: 'Voorbeeldreviews voor dit concept.', badge: ['HEMA-vrij', 'gellak, vegan'], closedDay: 'Op maandag zijn we gesloten. Kies een andere dag.', noEvening: 'Op zaterdag en zondag zijn we alleen overdag open.', noMorning: 'Op zondag openen we om 12:00.', picked: 'Uit de kleurstudio', cancel: 'Gratis verzetten tot 24 uur vooraf. Je afspraak staat vast zodra we hem via WhatsApp bevestigen.',
-    reviews: [['Mijn BIAB zit na vier weken nog perfect. En eindelijk een studio waar het rustig is in plaats van een fabriek.', 'Sanne, Oud-West'], ['Ik heb gevoelige huid en had allergie van gellak elders. Hier HEMA-vrij en nergens meer last van.', 'Fatima'], ['Kleur online uitgekozen, in de studio precies zo. Nail art is echt kunst.', 'Lotte V.']],
+    badge: ['HEMA-vrij', 'gellak, vegan'], closedDay: 'Op maandag zijn we gesloten. Kies een andere dag.', noEvening: 'Op zaterdag en zondag zijn we alleen overdag open.', noMorning: 'Op zondag openen we om 12:00.', picked: 'Uit de kleurstudio', cancel: 'Verzetten kan gratis tot 24 uur vooraf, daarna rekenen we de helft. Betalen met pin of Tikkie. Je afspraak staat vast zodra we hem via WhatsApp bevestigen.',
     vLab: 'Langskomen', vH: 'Tweede verdieping, boven de bloemist',
     hoursH: 'Openingstijden', hours: [['Maandag', 'gesloten'], ['Di – vr', '10:00 – 20:00'], ['Zaterdag', '09:30 – 17:00'], ['Zondag', '12:00 – 17:00']],
     demo: 'Conceptwebsite voor een fictieve nagelstudio, gemaakt door Vervo Studio.', credit: 'Website door Vervo Studio ↗',
   },
   en: {
+    facts: ['Kinkerstraat, second floor', 'Closed on Monday', 'Card or Tikkie'], way: 'Ring the bell next to the florist. Parking is expensive here, so take the tram or your bike.',
     title: 'Studio Glans: nail studio in Amsterdam Oud-West',
     desc: 'Gel polish, BIAB and nail art in Amsterdam Oud-West. Choose your colour online and request your appointment.',
     nav: ['Treatments', 'Colours', 'Gift card', 'Contact'], book: 'Book now',
     kicker: 'Nail studio · Amsterdam Oud-West',
-    h1: ['Nails that still look new after', 'three weeks', '.'],
+    handAlt: 'Two hands with polished nails in the colour you pick', filmAlt: 'A nail technician files a client’s nails', shapeNote: 'The photo shows almond.',
+    h1: ['Gel polish for €40. Tidy for', 'three weeks', '.'],
     lede: 'Gel polish, BIAB and nail art in a calm studio. Pick your colour below, we take care of the rest.',
     pickColor: 'Pick your colour',
-    why: [['Hygienic', 'Tools sterilised after every client, files are single-use.'], ['HEMA-free and vegan', 'Gel polish without HEMA, so far less risk of allergies.'], ['Shine guarantee', 'Something lifts within 7 days? We fix it for free.']],
-    tLab: 'Treatments', tH: 'Choose what suits you',
+    why: [['38 steps, no lift', 'We’re on the second floor, above the florist. If the stairs are a problem, message us first.'], ['Two tables, no waiting room', 'Be on time, but not early. Fifteen minutes late? Then we skip the nail art.'], ['Calling doesn’t help much', 'Our hands are full. Send a WhatsApp and we answer between two clients.'], ['Something lifts within 7 days?', 'We fix it for free. After that it’s €4 a nail.'], ['No HEMA', 'That means far less risk of allergies. If you’ve ever had a reaction, tell us beforehand.']],
+    tLab: 'Treatments', tH: 'What it costs',
     tabs: { handen: 'Hands', voeten: 'Feet', extra: 'Extras' },
     treatments: {
       handen: [['Gel polish', 'Including manicure and nourishing oil', 45, '€40'], ['BIAB new set', 'Strengthening builder gel on your natural nail', 75, '€55'], ['BIAB refill', 'After 3 to 4 weeks', 60, '€48'], ['Manicure', 'Filing, cuticles, hand massage', 30, '€30']],
@@ -76,14 +80,14 @@ const T = {
     },
     minutes: 'min',
     cLab: 'Colour studio', cH: 'Try your colour first',
-    cLede: 'Tap a colour, choose a shape and a finish. One click takes your choice to your booking.',
+    cLede: 'Tap a colour, choose a shape and finish. Your choice goes with your booking. Change your mind in the chair and that’s fine too.',
     shape: 'Shape', shapes: { amandel: 'Almond', vierkant: 'Square', rond: 'Round' },
     finish: 'Finish', finishes: { glans: 'Gloss', mat: 'Matte', chroom: 'Chrome' },
     yourChoice: 'Your choice', bookColor: 'Book with this colour',
     gLab: 'From the studio', gH: 'Recent work',
     gallery: [['pastel.webp', 'Pastel mix'], ['donker.webp', 'Dark with gold'], ['nude.webp', 'Natural nude'], ['rood.webp', 'Red with nail art'], ['flesjes.webp', 'This season’s colours']],
-    giftLab: 'Gift card', giftH: 'Give some shine',
-    giftP: 'Digital gift card from €25, straight to your inbox and valid for a year. Perfect for birthdays and Mother’s Day.',
+    giftLab: 'Gift card', giftH: 'Gift card, from €25',
+    giftP: 'Comes by email and stays valid for a year. You can’t swap it for cash, but you can pass it on to someone else.',
     giftBtn: 'Order a gift card',
     bLab: 'Appointment', bH: 'Request your appointment',
     bLede: 'You get a confirmation with the exact time on WhatsApp within an hour.',
@@ -91,22 +95,23 @@ const T = {
     fName: 'Name', fPhone: 'Phone', send: 'Send request',
     doneH: 'Thank you! Request sent, not confirmed yet.',
     doneP: 'Demo version: nothing was sent. On the real site the studio receives this message on WhatsApp:',
-    rLab: 'Reviews', rH: 'What clients say', rNote: 'Sample reviews written for this concept.', badge: ['HEMA-free', 'gel polish, vegan'], closedDay: 'We’re closed on Mondays. Please pick another day.', noEvening: 'On Saturday and Sunday we’re only open during the day.', noMorning: 'On Sunday we open at 12:00.', picked: 'From the colour studio', cancel: 'Free to move up to 24 hours before. Your appointment is fixed once we confirm it on WhatsApp.',
-    reviews: [['My BIAB still looks perfect after four weeks. And finally a studio that feels calm instead of like a factory.', 'Sanne, Oud-West'], ['I have sensitive skin and reacted to gel polish elsewhere. Here it’s HEMA-free and I’ve had no problems since.', 'Fatima'], ['Picked my colour online and it looked exactly the same in the studio. The nail art is real art.', 'Lotte V.']],
+    badge: ['HEMA-free', 'gel polish, vegan'], closedDay: 'We’re closed on Mondays. Please pick another day.', noEvening: 'On Saturday and Sunday we’re only open during the day.', noMorning: 'On Sunday we open at 12:00.', picked: 'From the colour studio', cancel: 'Moving it is free up to 24 hours before, after that we charge half. Pay by card or Tikkie. Your appointment is fixed once we confirm it on WhatsApp.',
     vLab: 'Visit', vH: 'Second floor, above the florist',
     hoursH: 'Opening hours', hours: [['Monday', 'closed'], ['Tue – Fri', '10:00 – 20:00'], ['Saturday', '09:30 – 17:00'], ['Sunday', '12:00 – 17:00']],
     demo: 'Concept website for a fictional nail studio, made by Vervo Studio.', credit: 'Website by Vervo Studio ↗',
   },
   pl: {
+    facts: ['Kinkerstraat, drugie piętro', 'W poniedziałek zamknięte', 'Karta lub Tikkie'], way: 'Zadzwoń dzwonkiem przy tabliczce obok kwiaciarni. Parkowanie jest tu drogie, lepiej tramwajem albo rowerem.',
     title: 'Studio Glans: stylizacja paznokci, Amsterdam Oud-West',
     desc: 'Hybryda, BIAB i zdobienia w Amsterdamie, dzielnica Oud-West. Wybierz kolor online i poproś o termin.',
     nav: ['Zabiegi', 'Kolory', 'Bon podarunkowy', 'Kontakt'], book: 'Umów wizytę',
     kicker: 'Stylizacja paznokci · Amsterdam Oud-West',
-    h1: ['Manicure, który', 'trzy tygodnie', ' wygląda jak nowy.'],
+    handAlt: 'Dwie dłonie z paznokciami w wybranym kolorze', filmAlt: 'Stylistka piłuje paznokcie klientki', shapeNote: 'Na zdjęciu kształt migdał.',
+    h1: ['Hybryda 40 €.', 'Trzy tygodnie', ' spokoju.'],
     lede: 'Hybryda, BIAB i zdobienia w spokojnym studiu. Wybierz kolor już teraz, a resztą zajmiemy się my.',
     pickColor: 'Wybierz kolor',
-    why: [['Higiena', 'Narzędzia sterylizowane po każdej klientce, pilniki jednorazowe.'], ['Bez HEMA, wegańskie', 'Lakiery hybrydowe bez HEMA, więc dużo mniejsze ryzyko alergii.'], ['Gwarancja trwałości', 'Coś odpryśnie w ciągu 7 dni? Poprawimy za darmo.']],
-    tLab: 'Zabiegi', tH: 'Wybierz coś dla siebie',
+    why: [['38 schodów, bez windy', 'Jesteśmy na drugim piętrze, nad kwiaciarnią. Jeśli schody to kłopot, napisz wcześniej.'], ['Dwa stanowiska, bez poczekalni', 'Przyjdź punktualnie, ale nie za wcześnie. Kwadrans spóźnienia? Wtedy bez zdobień.'], ['Dzwonienie niewiele da', 'Mamy zajęte ręce. Napisz na WhatsAppie, odpisujemy między klientkami.'], ['Coś odprysło w ciągu 7 dni?', 'Poprawiamy za darmo. Później 4 € za paznokieć.'], ['Bez HEMA', 'To dużo mniejsze ryzyko alergii. Jeśli kiedyś była reakcja, powiedz przed wizytą.']],
+    tLab: 'Zabiegi', tH: 'Ile to kosztuje',
     tabs: { handen: 'Dłonie', voeten: 'Stopy', extra: 'Dodatki' },
     treatments: {
       handen: [['Hybryda', 'Z manicure i odżywczym olejkiem', 45, '40 €'], ['BIAB, nowa stylizacja', 'Wzmacniający żel na naturalnej płytce', 75, '55 €'], ['BIAB, uzupełnienie', 'Po 3–4 tygodniach', 60, '48 €'], ['Manicure', 'Piłowanie, skórki, masaż dłoni', 30, '30 €']],
@@ -115,14 +120,14 @@ const T = {
     },
     minutes: 'min',
     cLab: 'Studio kolorów', cH: 'Przymierz kolor, zanim przyjdziesz',
-    cLede: 'Kliknij kolor, wybierz kształt i wykończenie. Jednym kliknięciem przeniesiesz swój wybór do formularza.',
+    cLede: 'Kliknij kolor, wybierz kształt i wykończenie. Wybór przejdzie do formularza. Rozmyślisz się w fotelu? Też dobrze.',
     shape: 'Kształt', shapes: { amandel: 'Migdał', vierkant: 'Kwadrat', rond: 'Owal' },
     finish: 'Wykończenie', finishes: { glans: 'Połysk', mat: 'Mat', chroom: 'Chrom' },
     yourChoice: 'Twój wybór', bookColor: 'Umów się z tym kolorem',
     gLab: 'Ze studia', gH: 'Ostatnie stylizacje',
     gallery: [['pastel.webp', 'Pastelowy mix'], ['donker.webp', 'Ciemne ze złotem'], ['nude.webp', 'Naturalny nude'], ['rood.webp', 'Czerwień ze zdobieniem'], ['flesjes.webp', 'Kolory tego sezonu']],
-    giftLab: 'Bon podarunkowy', giftH: 'Podaruj komuś piękne paznokcie',
-    giftP: 'Elektroniczny bon od 25 €, od razu na maila i ważny przez rok. Idealny na urodziny i Dzień Matki.',
+    giftLab: 'Bon podarunkowy', giftH: 'Bon podarunkowy od 25 €',
+    giftP: 'Przychodzi mailem i jest ważny rok. Nie wymieniamy na gotówkę, ale możesz go komuś oddać.',
     giftBtn: 'Zamów bon',
     bLab: 'Wizyta', bH: 'Poproś o termin',
     bLede: 'W ciągu godziny dostaniesz na WhatsAppie potwierdzenie z dokładną godziną.',
@@ -130,8 +135,7 @@ const T = {
     fName: 'Imię', fPhone: 'Telefon', send: 'Wyślij prośbę',
     doneH: 'Dziękujemy! Prośba wysłana, czeka na potwierdzenie.',
     doneP: 'Wersja pokazowa: nic nie zostało wysłane. Na prawdziwej stronie studio dostałoby taką wiadomość na WhatsAppie:',
-    rLab: 'Opinie', rH: 'Co mówią klientki', rNote: 'Przykładowe opinie napisane do tego konceptu.', badge: ['Bez HEMA', 'hybryda, wegańska'], closedDay: 'W poniedziałki jesteśmy zamknięci. Wybierz inny dzień.', noEvening: 'W sobotę i niedzielę pracujemy tylko w dzień.', noMorning: 'W niedzielę otwieramy o 12:00.', picked: 'Z pracowni kolorów', cancel: 'Bezpłatna zmiana do 24 godzin przed wizytą. Termin jest pewny, gdy potwierdzimy go na WhatsAppie.',
-    reviews: [['Mój BIAB po czterech tygodniach dalej wygląda idealnie. I wreszcie studio, w którym jest spokojnie, a nie jak w fabryce.', 'Sanne, Oud-West'], ['Mam wrażliwą skórę i gdzie indziej hybryda mnie uczulała. Tutaj bez HEMA i zero problemów.', 'Fatima'], ['Kolor wybrałam online i w studiu wyszedł dokładnie taki sam. Zdobienia to prawdziwa sztuka.', 'Lotte V.']],
+    badge: ['Bez HEMA', 'hybryda, wegańska'], closedDay: 'W poniedziałki jesteśmy zamknięci. Wybierz inny dzień.', noEvening: 'W sobotę i niedzielę pracujemy tylko w dzień.', noMorning: 'W niedzielę otwieramy o 12:00.', picked: 'Z pracowni kolorów', cancel: 'Zmiana terminu bez opłat do 24 godzin przed wizytą, później liczymy połowę. Płatność kartą lub przez Tikkie. Termin jest pewny, gdy potwierdzimy go na WhatsAppie.',
     vLab: 'Dojazd', vH: 'Drugie piętro, nad kwiaciarnią',
     hoursH: 'Godziny otwarcia', hours: [['Poniedziałek', 'nieczynne'], ['Wt – pt', '10:00 – 20:00'], ['Sobota', '09:30 – 17:00'], ['Niedziela', '12:00 – 17:00']],
     demo: 'Strona koncepcyjna fikcyjnego studia paznokci, wykonana przez Vervo Studio.', credit: 'Strona: Vervo Studio ↗',
@@ -142,12 +146,6 @@ const ci = { nl: 2, en: 3, pl: 4 }[lang];
 const tabs = Object.keys(t.tabs);
 const allTreat = tabs.flatMap((k) => t.treatments[k].map((x) => x[0]));
 const cfg = { lang, colors: COLORS.map((c) => ({ id: c[0], hex: c[1], name: c[ci] })), shapes: t.shapes, finishes: t.finishes, none: t.fColorNone, parts: t.parts, msg: { closedDay: t.closedDay, noEvening: t.noEvening, noMorning: t.noMorning, picked: t.picked } };
-// kształty paznokci (viewBox 0 0 60 100): ścieżki dla migdała, kwadratu i koła
-const NAIL = {
-  amandel: 'M30 2 C44 10 52 30 52 52 L52 92 Q52 98 46 98 L14 98 Q8 98 8 92 L8 52 C8 30 16 10 30 2 Z',
-  vierkant: 'M10 6 Q10 2 14 2 L46 2 Q50 2 50 6 L52 92 Q52 98 46 98 L14 98 Q8 98 8 92 Z',
-  rond: 'M30 2 C46 2 52 14 52 30 L52 92 Q52 98 46 98 L14 98 Q8 98 8 92 L8 30 C8 14 14 2 30 2 Z',
-};
 ---
 
 <!doctype html>
@@ -166,7 +164,7 @@ const NAIL = {
     <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f6efe9" />
+    <meta name="theme-color" content="#fff5f6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -181,31 +179,37 @@ const NAIL = {
     </header>
 
     <main id="top">
-      <section class="hero">
-        <div class="hero__txt">
-          <p class="kicker">{t.kicker}</p>
-          <h1>{t.h1[0]} <span class="mark">{t.h1[1]}</span>{t.h1[2]}</h1>
-          <p class="lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--ink" href="#afspraak">{t.book}</a>
-            <a class="btn btn--soft" href="#kleur">{t.pickColor}</a>
-          </div>
+      <section class="hero" id="kleur">
+        <div class="hand" data-nails data-finish="glans">
+          <img src={img('hand.webp')} alt={t.handAlt} width="1400" height="814" fetchpriority="high" />
+          <i class="hand__c" style={`--m:url(${img('hand-masker.webp')})`} aria-hidden="true"></i>
+          <img class="hand__l" src={img('hand-licht.webp')} alt="" width="1400" height="814" />
         </div>
-        <div class="hero__img">
-          <img src={img('hero.webp')} alt="" fetchpriority="high" />
-          <div class="hero__badge"><b>{t.badge[0]}</b><span>{t.badge[1]}</span></div>
+        <div class="hero__txt">
+          <h1>{t.h1[0]} {t.h1[1]}{t.h1[2]}</h1>
+          <p class="fx">{t.facts.join(' · ')}</p>
+          <p class="lede">{t.cLede}</p>
+            <div class="sw" role="radiogroup" aria-label={t.cLab}>
+              {cfg.colors.map((c, i) => <button type="button" class="sw__b" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-color={c.id} style={`--c:${c.hex}`}><i aria-hidden="true"></i><span>{c.name}</span></button>)}
+            </div>
+            <div class="seg"><span>{t.shape}</span>{Object.entries(t.shapes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-shape={k}>{v}</button>)}</div>
+            <div class="seg"><span>{t.finish}</span>{Object.entries(t.finishes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-finish={k}>{v}</button>)}</div>
+          <div class="choice">
+            <p><small>{t.yourChoice}</small><b data-choice aria-live="polite"></b></p>
+            <a class="btn btn--ink" href="#afspraak" data-take>{t.bookColor}</a>
+          </div>
         </div>
       </section>
 
       <section class="why">
-        <div class="wrap why__in">
-          {t.why.map(([h, p], i) => <div class="rv"><span class="why__n">0{i + 1}</span><h3>{h}</h3><p>{p}</p></div>)}
+        <Film name="nagels" lang={lang} lazy alt={t.filmAlt} class="why__film" />
+        <div class="why__in">
+          {t.why.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}
         </div>
       </section>
 
       <section class="sec" id="behandelingen">
         <div class="wrap">
-          <p class="lab rv">{t.tLab}</p>
           <h2 class="h2 rv">{t.tH}</h2>
           <div class="tabs rv" role="tablist">
             {tabs.map((k, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={k}>{t.tabs[k]}</button>)}
@@ -220,44 +224,8 @@ const NAIL = {
         </div>
       </section>
 
-      <section class="sec sec--studio" id="kleur">
-        <div class="wrap studio">
-          <div class="studio__ctl">
-            <p class="lab">{t.cLab}</p>
-            <h2 class="h2">{t.cH}</h2>
-            <p class="lede">{t.cLede}</p>
-            <div class="sw" role="radiogroup" aria-label={t.cLab}>
-              {cfg.colors.map((c, i) => <button type="button" class="sw__b" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-color={c.id} style={`--c:${c.hex}`}><i aria-hidden="true"></i><span>{c.name}</span></button>)}
-            </div>
-            <div class="seg"><span>{t.shape}</span>{Object.entries(t.shapes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-shape={k}>{v}</button>)}</div>
-            <div class="seg"><span>{t.finish}</span>{Object.entries(t.finishes).map(([k, v], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-finish={k}>{v}</button>)}</div>
-          </div>
-          <div class="studio__view">
-            <div class="nails" data-nails data-finish="glans">
-              {[0.82, 1, 1.06, 0.98, 0.78].map((s, i) => (
-                <svg viewBox="0 0 60 100" style={`--s:${s};--r:${[-8, -3, 0, 3, 8][i]}deg`} aria-hidden="true">
-                  <defs>
-                    <linearGradient id={`g${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55" /><stop offset=".35" stop-color="#fff" stop-opacity="0" /></linearGradient>
-                    <linearGradient id={`c${i}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".0" /><stop offset=".45" stop-color="#fff" stop-opacity=".7" /><stop offset=".55" stop-color="#fff" stop-opacity=".1" /><stop offset="1" stop-color="#000" stop-opacity=".25" /></linearGradient>
-                  </defs>
-                  <path class="nail__base" d={NAIL.amandel} />
-                  <path class="nail__chrome" d={NAIL.amandel} fill={`url(#c${i})`} />
-                  <path class="nail__gloss" d={NAIL.amandel} fill={`url(#g${i})`} />
-                </svg>
-              ))}
-            </div>
-            <div class="choice">
-              <span class="choice__dot" data-choice-dot></span>
-              <div><small>{t.yourChoice}</small><b data-choice></b></div>
-              <a class="btn btn--ink" href="#afspraak" data-take>{t.bookColor}</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="sec">
         <div class="wrap">
-          <p class="lab rv">{t.gLab}</p>
           <h2 class="h2 rv">{t.gH}</h2>
           <div class="gal">
             {t.gallery.map(([f, c]) => <figure class="rv"><img src={img(f)} alt={c} loading="lazy" /><figcaption>{c}</figcaption></figure>)}
@@ -265,25 +233,12 @@ const NAIL = {
         </div>
       </section>
 
-      <section class="gift" id="cadeau">
-        <div class="wrap gift__in">
-          <div class="gift__card rv" aria-hidden="true"><span>Studio <em>Glans</em></span><b>€50</b><small>cadeaubon</small></div>
-          <div class="rv">
-            <p class="lab">{t.giftLab}</p>
-            <h2 class="h2">{t.giftH}</h2>
-            <p class="lede">{t.giftP}</p>
-            <a class="btn btn--ink" href="#afspraak">{t.giftBtn}</a>
-          </div>
-        </div>
-      </section>
-
       <section class="sec sec--book" id="afspraak">
         <div class="wrap book">
           <div>
-            <p class="lab">{t.bLab}</p>
             <h2 class="h2">{t.bH}</h2>
             <p class="lede">{t.bLede}</p>
-            <img class="book__img" src={img('studio.webp')} alt="" loading="lazy" />
+            <img class="book__img" src={img('vijlen.webp')} alt="" loading="lazy" />
           </div>
           <form class="form" data-form novalidate>
             <p class="form__pick" data-pick hidden></p>
@@ -309,25 +264,26 @@ const NAIL = {
         </div>
       </section>
 
-      <section class="sec">
-        <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
-          <h2 class="h2 rv">{t.rH}</h2>
-          <p class="muted rv">{t.rNote}</p>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
-        </div>
-      </section>
-
       <section class="sec sec--visit" id="contact">
         <div class="wrap visit">
           <div>
-            <p class="lab">{t.vLab}</p>
             <h2 class="h2">{t.vH}</h2>
             <p class="addr">Kinkerstraat · 1053 Amsterdam<br /><a href={`tel:${tel}`}>{phone}</a></p>
+            <p class="way">{t.way}</p>
           </div>
           <div>
             <h3 class="h3">{t.hoursH}</h3>
             <table class="hours"><tbody>{t.hours.map(([d, h]) => <tr><th>{d}</th><td>{h}</td></tr>)}</tbody></table>
+          </div>
+        </div>
+      </section>
+      <section class="gift" id="cadeau">
+        <div class="wrap gift__in">
+          <div class="gift__card rv" aria-hidden="true"><span>Studio <em>Glans</em></span><b>€50</b><small>{t.nav[2]}</small></div>
+          <div class="rv">
+            <h2 class="h2">{t.giftH}</h2>
+            <p class="lede">{t.giftP}</p>
+            <a class="btn btn--ink" href="#afspraak">{t.giftBtn}</a>
           </div>
         </div>
       </section>
@@ -341,13 +297,13 @@ const NAIL = {
       </div>
     </footer>
     <a class="mbar" href="#afspraak">{t.book}</a>
-    <script type="application/json" id="cfg" set:html={JSON.stringify({ ...cfg, nail: NAIL })} />
+    <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
     <DemoPrivacy lang={lang} biz="Studio Glans" map={false} />
   </body>
 </html>
 
 <style is:global>
-  :root { --bg: #f6efe9; --bg2: #efe3da; --ink: #2b1d22; --mut: #7c6a6f; --rose: #b4566a; --line: rgba(43, 29, 34, 0.12); --ff-d: 'Gloock', Georgia, serif; --ff-b: 'DM Sans', system-ui, sans-serif; --c: #f2d4cf; }
+  :root { --bg: #fff5f6; --bg2: #fde3e8; --ink: #2b1520; --mut: #6c5560; --rose: #b3204f; --line: rgba(43, 29, 34, 0.12); --ff-d: 'Gloock', Georgia, serif; --ff-b: 'DM Sans', system-ui, sans-serif; --c: #f2d4cf; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--ff-b); overflow-x: hidden; }
@@ -365,7 +321,7 @@ const NAIL = {
   .btn--soft { background: #fff; color: var(--ink); border-color: var(--line); }
   .btn--full { width: 100%; margin-top: 0.4rem; }
 
-  .hd { position: fixed; z-index: 60; inset: 0.8rem 0.8rem auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.55rem 0.55rem 1.2rem; border-radius: 999px; background: rgba(246, 239, 233, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); }
+  .hd { position: fixed; z-index: 60; inset: 0.8rem 0.8rem auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.55rem 0.55rem 1.2rem; border-radius: 999px; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); }
   .hd__logo { font: 400 1.45rem/1 var(--ff-d); text-decoration: none; }
   .hd__logo em, .ft__logo em { color: var(--rose); font-style: normal; }
   .hd__nav { display: none; gap: 1.8rem; font-size: 0.9rem; color: var(--mut); }
@@ -376,23 +332,29 @@ const NAIL = {
   @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 880px) { .hd__nav { display: flex; } }
 
-  .hero { display: grid; gap: 2rem; padding: 7rem clamp(1.2rem, 4vw, 3rem) 3rem; max-width: 80rem; margin-inline: auto; align-items: center; }
-  @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 0.95fr; min-height: 100svh; padding-top: 6rem; } }
-  .kicker { font: 600 0.74rem/1 var(--ff-b); letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 1.2rem; }
-  .hero h1 { font: 400 clamp(2.7rem, 7.4vw, 5.6rem)/1.02 var(--ff-d); letter-spacing: -0.03em; text-wrap: balance; }
-  .hero h1 .mark { white-space: nowrap; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15c40-7 92-11 150-9 52 2 96 5 144 1' fill='none' stroke='%23b4566a' stroke-width='5' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") no-repeat 0 92% / 100% 0.32em; padding-bottom: 0.06em; }
+  .hero { position: relative; display: grid; background: #fde3e8; }
+  .hand { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+  .hand img, .hand__c { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% 60%; }
+  .hand__c { background: var(--c); transition: background-color 0.25s ease; -webkit-mask: var(--m) 12% 60% / cover no-repeat; mask: var(--m) 12% 60% / cover no-repeat; }
+  .hand__l { transition: opacity 0.25s ease; }
+  .hand[data-finish='mat'] .hand__l { opacity: 0.35; }
+  .hand[data-finish='chroom'] .hand__l { filter: contrast(1.3) brightness(1.2) drop-shadow(0 0 0 #fff); }
+  .hand[data-finish='chroom'] .hand__c { background: linear-gradient(115deg, color-mix(in srgb, var(--c) 45%, #fff) 0%, var(--c) 30%, color-mix(in srgb, var(--c) 55%, #fff) 48%, var(--c) 66%, color-mix(in srgb, var(--c) 70%, #000) 100%); background-size: 9% 9%; }
+  .hero__txt { padding: 2rem 1.2rem 2.6rem; background: var(--bg); }
+  .hero .lede { font-size: 1rem; }
+  @media (min-width: 960px) {
+    .hero { min-height: min(calc(100svh - 2.6rem), 56rem); }
+    .hand { position: absolute; inset: 0; aspect-ratio: auto; }
+    .hero__txt { position: relative; justify-self: end; align-self: center; width: min(43vw, 35rem); margin: 6.4rem clamp(1.5rem, 4vw, 4.5rem) 2rem 0; padding: 2rem 2.2rem; border-radius: 26px; }
+  }
+  .hero h1 { font: 400 clamp(2.4rem, min(3.9vw, 7.4vh), 3.7rem)/1.02 var(--ff-d); letter-spacing: -0.03em; text-wrap: balance; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; }
-  .hero__img { position: relative; }
-  .hero__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 24px 24px; }
-  .hero__badge { position: absolute; left: -0.6rem; bottom: 2rem; background: #fff; border-radius: 18px; padding: 0.8rem 1rem; display: flex; gap: 0.7rem; align-items: center; box-shadow: 0 20px 40px -20px rgba(43, 29, 34, 0.35); font-size: 0.72rem; color: var(--mut); line-height: 1.3; }
-  .hero__badge { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-  .hero__badge b { font: 400 1.35rem/1 var(--ff-d); color: var(--ink); }
-  .hero__badge span { color: var(--mut); }
 
   .why { border-block: 1px solid var(--line); background: #fff; }
-  .why__in { display: grid; gap: 1.6rem; padding: 2.6rem 0; }
-  @media (min-width: 800px) { .why__in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .why__n { font: 400 1.4rem/1 var(--ff-d); color: var(--rose); }
+  .why { display: grid; }
+  .why__film { aspect-ratio: 16 / 10; }
+  .why__in { display: grid; gap: 1.8rem; align-content: center; padding: 2.4rem 1.2rem; }
+  @media (min-width: 860px) { .why { grid-template-columns: 1.15fr 1fr; } .why__film { aspect-ratio: auto; min-height: 28rem; } .why__in { padding: 3rem clamp(2rem, 5vw, 5rem); } }
   .why h3 { font: 600 1.02rem/1.3 var(--ff-b); margin: 0.4rem 0 0.3rem; }
   .why p { color: var(--mut); font-size: 0.92rem; }
 
@@ -400,7 +362,7 @@ const NAIL = {
   .tabs { display: inline-flex; gap: 0.3rem; padding: 0.3rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; margin: 2rem 0 1rem; }
   .tabs button { border: 0; background: none; padding: 0.6rem 1.2rem; border-radius: 999px; font: 500 0.9rem var(--ff-b); color: var(--mut); cursor: pointer; }
   .tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); }
-  .treat { list-style: none; max-width: 46rem; }
+  .treat { list-style: none; max-width: 60rem; }
   .treat li { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
   .treat b { display: block; font: 400 1.6rem/1.15 var(--ff-d); }
   .treat div span { color: var(--mut); font-size: 0.86rem; }
@@ -408,35 +370,20 @@ const NAIL = {
   .treat__p { font: 600 1.15rem var(--ff-b); white-space: nowrap; }
 
   .sec--studio { background: var(--bg2); }
-  .studio { display: grid; gap: 2.4rem; align-items: center; }
-  @media (min-width: 920px) { .studio { grid-template-columns: 1fr 1fr; } }
-  .studio > * { min-width: 0; }
-  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); gap: 0.9rem 0.5rem; margin: 1.8rem 0 1.4rem; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); gap: 0.8rem 0.4rem; margin: 1.3rem 0 1rem; }
   .sw__b { display: grid; justify-items: center; gap: 0.4rem; border: 0; background: none; cursor: pointer; padding: 0; color: var(--ink); font: 500 0.72rem/1.2 var(--ff-b); text-align: center; }
   .sw__b i { width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(43, 29, 34, 0.1); transition: transform 0.2s; }
   .sw__b:hover i { transform: scale(1.08); }
-  .sw__b[aria-checked='true'] { box-shadow: 0 0 0 3px var(--bg2), 0 0 0 5px var(--ink); }
+  .sw__b[aria-checked='true'] { font-weight: 700; }
+  .sw__b[aria-checked='true'] i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
   .seg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.7rem; }
   .seg span { width: 5.6rem; font-size: 0.82rem; color: var(--mut); }
   .seg button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 0.5rem 0.95rem; font: 500 0.84rem var(--ff-b); cursor: pointer; color: var(--ink); }
   .seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .studio__view { background: #fff; border-radius: 28px; padding: clamp(1.4rem, 4vw, 2.6rem); box-shadow: 0 30px 60px -40px rgba(43, 29, 34, 0.5); }
-  .nails { display: flex; justify-content: center; align-items: flex-end; gap: clamp(0.4rem, 2vw, 1rem); height: clamp(11rem, 30vw, 15rem); }
-  .nails svg { width: clamp(3rem, 11vw, 5rem); height: auto; transform: scale(var(--s)) rotate(var(--r)); transform-origin: bottom center; overflow: visible; filter: drop-shadow(0 10px 12px rgba(43, 29, 34, 0.18)); }
-  .nail__base { fill: var(--c); transition: fill 0.35s; }
-  .nails[data-finish='mat'] .nail__gloss, .nails:not([data-finish='chroom']) .nail__chrome { display: none; }
-  .nails[data-finish='chroom'] .nail__gloss { opacity: 0.4; }
-  .choice { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 0.9rem; align-items: center; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .choice__dot { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.12); }
-  .form__pick { display: flex; align-items: center; gap: 0.55rem; font-size: 0.88rem; background: var(--bg); border-radius: 12px; padding: 0.7rem 0.9rem; }
-  .form__pick i { width: 1.1rem; height: 1.1rem; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(43, 29, 34, 0.15); }
-  .form__err { color: #a3152a; font-size: 0.88rem; }
-  .form__note { color: var(--mut); font-size: 0.82rem; }
-  .muted { color: var(--mut); }
-  .choice small { display: block; color: var(--mut); font-size: 0.76rem; }
-  .choice b { font: 600 1.1rem var(--ff-b); }
-  .choice .btn { grid-column: 1 / -1; }
-  @media (min-width: 560px) { .choice { grid-template-columns: auto 1fr auto; } .choice .btn { grid-column: auto; } }
+  .seg button { min-height: 40px; }
+  .choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  .choice small { display: block; color: var(--mut); font-size: 0.8rem; }
+  .choice b { font: 600 1.05rem var(--ff-b); }
 
   .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 2.4rem; }
   @media (min-width: 900px) { .gal { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -472,11 +419,6 @@ const NAIL = {
   .done pre { white-space: pre-wrap; font: 400 0.88rem/1.5 var(--ff-b); background: #dcf8c6; color: #1b2a17; padding: 0.9rem 1rem; border-radius: 12px 12px 12px 2px; }
 
   .stars { color: #c9973e; font: 400 0.5em var(--ff-b); letter-spacing: 0.12em; vertical-align: middle; }
-  .revs { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
-  @media (min-width: 860px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .revs blockquote { background: #fff; border-radius: 22px; padding: 1.5rem; border: 1px solid var(--line); }
-  .revs p { font: 400 1.2rem/1.45 var(--ff-d); }
-  .revs cite { display: block; margin-top: 0.9rem; font-style: normal; color: var(--mut); font-size: 0.84rem; }
 
   .sec--visit { background: #fff; border-top: 1px solid var(--line); }
   .visit { display: grid; gap: 2.4rem; }
@@ -499,6 +441,25 @@ const NAIL = {
   .rv.is-in { opacity: 1; transform: none; }
   .gal figure.rv:nth-child(odd).is-in { transform: translateY(1.4rem); }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+
+  .tabs button { min-height: 44px; }
+  @media (max-width: 760px) { .seg button { min-height: 44px; } }
+
+  .btn--ink, .mbar { background: var(--rose); color: #fff; }
+  .gift { background: #fbd3dc; color: var(--ink); }
+  .gift .lede { color: #5b3a48; }
+  .gift .btn--ink { background: var(--rose); color: #fff; }
+  .gift__card { background: var(--rose); color: #fff; box-shadow: 0 30px 50px -34px rgba(120, 15, 50, 0.7); }
+  .gift__card em { color: #ffd0dc; }
+  h2, h3, .revs p, .revs blockquote p { letter-spacing: -0.01em !important; }
+  .f input, .f select { background: var(--bg); }
+
+  @media (max-width: 899px) { .gal figure:last-child:nth-child(odd) { grid-column: 1 / -1; } .gal figure:last-child:nth-child(odd) img { aspect-ratio: 16 / 10; } }
+  .gal figure, .gal figure.rv:nth-child(odd).is-in { transform: none; }
+
+  .fx { margin-top: 0.9rem; font: 600 0.92rem/1.45 var(--ff-b); color: var(--rose); }
+  .way { margin-top: 0.9rem; max-width: 26rem; color: var(--mut); }
+  .why__in { gap: 1.1rem; }
 </style>
 
 <script>
@@ -521,7 +482,6 @@ const NAIL = {
   const paint = () => {
     document.documentElement.style.setProperty('--c', st.color.hex);
     nails.dataset.finish = st.finish;
-    $$('path', nails).forEach((p) => p.setAttribute('d', cfg.nail[st.shape]));
     $('[data-choice]').textContent = `${st.color.name} · ${cfg.shapes[st.shape]} · ${cfg.finishes[st.finish]}`;
   };
   $$('[data-color]').forEach((b) => b.addEventListener('click', () => {

@@ -17,7 +17,7 @@ const isDesktop = () => window.matchMedia('(min-width: 900px)').matches;
 export function initHub() {
   const cfg = JSON.parse($('#hubConfig')?.textContent || '{}');
   // stare linki do sekcji jednej długiej strony (np. /#work) prowadzą teraz na podstrony
-  const MOVED = { '#work': 'work/', '#lab': 'lab/', '#websites': 'websites/', '#about': 'about/', '#certificates': 'about/', '#process': 'pricing/#process', '#faq': 'pricing/#faq', '#services': 'pricing/' };
+  const MOVED = { '#work': 'work/', '#lab': 'lab/', '#websites': 'websites/', '#pricing': 'pricing/', '#process': 'pricing/#how', '#faq': 'pricing/#faq', '#services': 'pricing/' };
   if (cfg.page === 'home' && MOVED[location.hash]) { location.replace(location.pathname.replace(/\/?$/, '/') + MOVED[location.hash]); return; }
   let lenis = null;
   let world = null;
@@ -66,17 +66,7 @@ export function initHub() {
       world.setActive(stagesInView.size > 0);
       worldCanvas.classList.toggle('on', stagesInView.size > 0);
       if (activeStage) world.morphTo(activeStage);
-      heroAssembleStart();
     }).catch(() => { /* bez 3D strona działa normalnie */ });
-  }
-
-  // składanie wykresu w hero: animujemy parametr po zakończeniu preloadera
-  let heroReady = false, heroAnim = null;
-  const assembleProxy = { v: 0 };
-  function heroAssembleStart() {
-    if (!heroReady || !world || heroAnim) return;
-    if (reduced) { world.setAssemble(1); return; }
-    heroAnim = gsap.to(assembleProxy, { v: 1, duration: 3.2, ease: 'power2.inOut', onUpdate: () => world?.setAssemble(assembleProxy.v) });
   }
 
   // ---------- motywy ----------
@@ -150,15 +140,13 @@ export function initHub() {
   const hasHero = !!$('.hero'), hasHead = !!$('.phead');
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } }).to('.hdr', { opacity: 1, duration: 1 }, 0);
   if (hasHero) intro
-    .to('.hero .hl__in', { yPercent: 0, y: 0, duration: 1.4, stagger: 0.12 }, 0.05)
-    .to('.hero .avail, .hero__row, .hero__cta, .hproof, .badge', { opacity: 1, duration: 1.2, stagger: 0.1 }, 0.5)
-    .from('.hero__row, .hero__cta', { y: 24, duration: 1.2, stagger: 0.1 }, 0.5);
+    .to('.hero .hl__in', { yPercent: 0, y: 0, duration: 0.9, stagger: 0.07 }, 0)
+    .to('.hero__row, .hero__cta, .stg', { opacity: 1, duration: 0.6, stagger: 0.06 }, 0.2)
+    .from('.hero__row, .hero__cta, .stg', { y: 24, duration: 0.9, stagger: 0.06 }, 0.2);
   if (hasHead) intro
     .fromTo('.phead .hl__in', { yPercent: 110 }, { yPercent: 0, duration: 1.4 }, 0.05)
     .from('.phead .lab, .phead__lede, .phead .sites__hint', { opacity: 0, y: 24, duration: 1.2, stagger: 0.08 }, 0.35);
   function startIntro() {
-    heroReady = true;
-    heroAssembleStart();
     // bez animacji: od razu stan końcowy (inaczej .from() zostawia nagłówki podstron ukryte)
     if (reduced) { intro.progress(1); return; }
     if (hasHero) gsap.set('.hero .hl__in', { yPercent: 110 });
@@ -168,61 +156,50 @@ export function initHub() {
   if (reduced) startIntro();
   else gsap.delayedCall(seen ? 0.05 : 0.1, startIntro);
 
-  // ---------- terminal w hero: pisze kroki budowy strony demo (Scheermes) ----------
-  const term = $('#term');
-  if (term) {
-    const LINES = [
-      ['> new site scheermes', 'barbershop'],
-      ['> design  mobile-first', '✓'],
-      ['> pages   home · prices · team', '✓ 3'],
-      ['> booking service → time', '✓'],
-      ['> lang    nl · en · pl', '✓ 3'],
-      ['> seo     titles · sitemap', '✓'],
-      ['> plugins', '0'],
-      ['> build', '✓ static'],
-      ['> deploy', 'live'],
-    ];
-    let li = 0;
-    const typeLine = () => {
-      const [cmd, res] = LINES[li % LINES.length];
-      const el = document.createElement('li');
-      el.className = 'cur-line';
-      term.querySelectorAll('.cur-line').forEach((x) => x.classList.remove('cur-line'));
-      term.appendChild(el);
-      while (term.children.length > 8) term.firstChild.remove();
-      let c = 0;
-      const pad = ' '.repeat(Math.max(1, 30 - cmd.length));
-      const step = () => {
-        c++;
-        el.textContent = cmd.slice(0, c);
-        if (c < cmd.length) setTimeout(step, 28 + Math.random() * 40);
-        else setTimeout(() => {
-          el.innerHTML = '';
-          el.append(cmd + pad);
-          const b = document.createElement('b'); b.textContent = res; el.append(b);
-          li++;
-          setTimeout(typeLine, li % LINES.length === 0 ? 2600 : 520);
-        }, 260);
-      };
-      step();
+  // ---------- hero: zrzuty dem przełączane zakładkami (same przechodzą, dopóki ktoś nie wybierze) ----------
+  const stg = $('#stg');
+  if (stg) {
+    const tabs = $$('.stg__tab', stg), frames = $$('.stg__f', stg);
+    let at = 0, auto = null;
+    const show = (i) => {
+      at = i;
+      tabs.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+      frames.forEach((f, k) => { f.classList.toggle('on', k === i); if (k === i) f.removeAttribute('tabindex'); else f.tabIndex = -1; });
     };
-    // bez animacji: od razu cały log
-    if (reduced) LINES.slice(-8).forEach(([cmd, res]) => {
-      const el = document.createElement('li');
-      el.append(cmd + ' '.repeat(Math.max(1, 30 - cmd.length)));
-      const b = document.createElement('b'); b.textContent = res; el.append(b);
-      term.appendChild(el);
-    });
-    else setTimeout(typeLine, seen ? 1200 : 3600);
+    const stop = () => { clearInterval(auto); auto = null; };
+    tabs.forEach((x, i) => x.addEventListener('click', () => { stop(); show(i); }));
+    if (!reduced) {
+      let vis = false;
+      new IntersectionObserver(([en]) => { vis = en.isIntersecting; }).observe(stg);
+      auto = setInterval(() => { if (vis && !document.hidden) show((at + 1) % frames.length); }, 5200);
+      ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => stg.addEventListener(ev, stop, { once: true, passive: true }));
+    }
   }
 
-  // ---------- hero: postęp przewijania → scena ----------
-  if (hasHero) ScrollTrigger.create({
-    trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
-    onUpdate: (st) => world?.setScroll(st.progress),
-  });
-  if (!reduced && hasHero) {
-    gsap.to('.hero__in', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // ---------- ceny dla kraju na stronie angielskiej: UK / NL (także z linku: ?market=nl) ----------
+  const mBtns = $$('[data-market]');
+  if (mBtns.length) {
+    const setMarket = (m) => {
+      mBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.market === m)));
+      $$('[data-m]').forEach((el) => { el.hidden = el.dataset.m !== m; });
+    };
+    mBtns.forEach((x) => x.addEventListener('click', () => setMarket(x.dataset.market)));
+    const q = new URLSearchParams(location.search).get('market');
+    let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+    const m = mBtns.some((x) => x.dataset.market === q) ? q : tz === 'Europe/Amsterdam' ? 'nl' : '';
+    if (m) setMarket(m);
+  }
+
+  // ---------- telefon: stały przycisk „bezpłatny podgląd”, chowa się na pierwszym ekranie i przy formularzu ----------
+  const stick = $('#stick');
+  if (stick) {
+    // nie dublujemy przycisku tam, gdzie oferta albo formularz ma już swój
+    const own = $$('#contact, .deal__cta, .fnd .btn'), seen = new Set();
+    const upd = () => stick.classList.toggle('on', window.scrollY > window.innerHeight * 0.6 && !seen.size);
+    const io = new IntersectionObserver((es) => { es.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target))); upd(); });
+    own.forEach((el) => io.observe(el));
+    window.addEventListener('scroll', upd, { passive: true });
+    upd();
   }
 
   // ---------- sceny świata 3D ----------
@@ -251,11 +228,7 @@ export function initHub() {
   const wide = () => window.innerWidth >= 900;
   const centerOf = (sel, fx) => { const e = $(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { x: wide() ? window.innerWidth * fx : window.innerWidth / 2, y: r.top + r.height / 2 }; };
   const ANCHORS = {
-    chart: () => { const r = $('.hero').getBoundingClientRect(); return { x: wide() ? window.innerWidth * 0.68 : window.innerWidth / 2, y: r.top + (wide() ? 0.52 : 0.78) * window.innerHeight }; },
-    // na telefonie kształt stoi nad tekstem (sekcje mają na to miejsce u góry)
-    globe: () => (wide() ? centerOf('.mani', 0.76) : { x: window.innerWidth / 2, y: $('.mani').getBoundingClientRect().top + window.innerHeight * 0.26 }),
     sheet: () => ({ x: window.innerWidth * 0.66, y: window.innerHeight * 0.56 }),
-    logo: () => { const e = $('.logo-space'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; },
   };
   // scena z zarezerwowanym miejscem ([data-space]): kształt stoi w nim i jest dopasowany do jego rozmiaru
   const spaceAnchor = () => {
@@ -287,30 +260,6 @@ export function initHub() {
     world.burst((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
   }, { passive: true });
 
-  // ---------- proces: arkusz czyści się w rytm przewijania ----------
-  const steps = $$('.pstep__i'), cleanBar = $('#cleanBar'), cleanPct = $('#cleanPct');
-  const setClean = (p) => {
-    world?.setClean(p);
-    const idx = Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999));
-    steps.forEach((s, i) => { s.classList.toggle('on', i === idx); s.classList.toggle('done', i < idx); });
-    if (cleanBar) cleanBar.style.transform = `scaleX(${p})`;
-    if (cleanPct) cleanPct.textContent = `${Math.round((1 - p) * 20)}%`;
-  };
-  if ($('.process')) setClean(0);
-  const mmP = gsap.matchMedia();
-  mmP.add('(min-width: 900px) and (min-height: 620px)', () => {
-    if (!$('.process__pin')) return;
-    if (reduced) { setClean(1); return; }
-    const st = ScrollTrigger.create({ trigger: '.process__pin', start: 'top top', end: '+=160%', pin: true, scrub: true, onUpdate: (s) => setClean(s.progress) });
-    return () => st.kill();
-  });
-  mmP.add('(max-width: 899px), (max-height: 619px)', () => {
-    if (!$('.process')) return;
-    if (reduced) { setClean(1); return; }
-    const st = ScrollTrigger.create({ trigger: '.process', start: 'top 70%', end: 'bottom 40%', scrub: true, onUpdate: (s) => setClean(s.progress) });
-    return () => st.kill();
-  });
-
   // ---------- nagłówki sekcji: litery wyjeżdżają z maski ----------
   if (!reduced) {
     document.fonts?.ready.then(() => {
@@ -318,29 +267,18 @@ export function initHub() {
         const st = new SplitText(h, { type: 'lines,words', mask: 'lines', linesClass: 'sl' });
         gsap.from(st.words, { yPercent: 110, duration: 1.1, stagger: 0.04, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
       });
-      $$('.contact__big .hl__in').forEach((el, i) => {
-        gsap.from(el, { yPercent: 110, duration: 1.3, delay: i * 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.contact__big', start: 'top 85%' } });
-      });
       ScrollTrigger.refresh();
     });
-
-    // manifest: słowa rozjaśniają się w rytm przewijania
-    const mani = $('[data-words]');
-    if (mani) {
-      const st = new SplitText(mani, { type: 'words', wordsClass: 'w' });
-      gsap.to(st.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: mani, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-    }
 
     // ogólne odsłony bloków
     const reveal = (sel, opts = {}) => $$(sel).forEach((el) => {
       el.classList.add('rv');
       gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', ...opts, scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
-    reveal('.shead__lede, .case, .svc__row, .cert, .why__i, .faq details, .proof li, .contact__p, .soc li, .form, .cta-bar, .about__p, .labc, .sfacts, .chap__list li, .nextp__a');
-    if ($('.kit')) gsap.from('.kit__i', { opacity: 0, y: 30, duration: 1, stagger: 0.06, ease: 'expo.out', scrollTrigger: { trigger: '.kit', start: 'top 85%' } });
+    reveal('.shead__lede, .case, .svc__row, .cert, .faq details, .labc, .nextp__a');
 
     // 2D #1: etykiety sekcji i kart wsuwają się spokojnie, kropka „zapala się” chwilę później
-    $$('.lab, .labc__k, .case__bar span:first-child, .site__n').filter((el) => !el.closest('.phead')).forEach((el) => {
+    $$('.lab, .labc__k, .case__bar span:first-child').filter((el) => !el.closest('.phead')).forEach((el) => {
       gsap.from(el, { opacity: 0, x: -14, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
 
@@ -390,55 +328,17 @@ export function initHub() {
     });
   });
 
-  // ---------- strony www: przypięta sekcja przewijana w bok ----------
-  const sitesTrack = $('#sitesTrack'), sitesProg = $('#sitesProg'), view = $('.sites__view');
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px)', () => {
-    if (reduced || !sitesTrack || !$('.sites__pin')) return;
-    const dist = () => Math.max(0, sitesTrack.scrollWidth - window.innerWidth);
-    const tween = gsap.to(sitesTrack, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: {
-        trigger: '.sites__pin', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (st) => { if (sitesProg) sitesProg.style.transform = `scaleX(${st.progress})`; },
-      },
-    });
-    return () => tween.scrollTrigger?.kill();
-  });
-  mm.add('(max-width: 899px)', () => {
-    const onS = () => { const m = view.scrollWidth - view.clientWidth; if (sitesProg) sitesProg.style.transform = `scaleX(${m ? view.scrollLeft / m : 0})`; };
-    if (!view) return;
-    view.addEventListener('scroll', onS, { passive: true });
-    return () => view?.removeEventListener('scroll', onS);
-  });
-
   // ---------- filtr branż na stronie Realizacje ----------
   const catBtns = $$('.sites__cat');
+  const sitesTrack = $('#sitesTrack');
   if (catBtns.length && sitesTrack) {
     const cards = $$('.site', sitesTrack);
     const setCat = (cat) => {
       catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
-      const shown = cards.filter((c) => { const on = cat === 'all' || c.dataset.cat === cat; c.hidden = !on; return on; });
-      // numbering counts the concept websites only; the Fiches app card keeps its own label
-      const demos = shown.filter((c) => !c.classList.contains('site--app'));
-      const tot = String(demos.length).padStart(2, '0');
-      demos.forEach((c, i) => { const n = $('.site__n', c); if (n) n.textContent = `${String(i + 1).padStart(2, '0')} / ${tot}`; });
-      if (view) view.scrollLeft = 0;
+      cards.forEach((c) => { c.hidden = !(cat === 'all' || c.dataset.cat === cat); });
       ScrollTrigger.refresh();
     };
     catBtns.forEach((b) => b.addEventListener('click', () => setCat(b.dataset.cat)));
-  }
-
-  // ---------- spis rozdziałów: podgląd strony jedzie za kursorem ----------
-  const chapFloat = $('.chap__float'), chapImg = $('#chapImg');
-  if (chapFloat && finePointer && !reduced) {
-    const fx = gsap.quickTo(chapFloat, 'x', { duration: 0.6, ease: 'power3.out' });
-    const fy = gsap.quickTo(chapFloat, 'y', { duration: 0.6, ease: 'power3.out' });
-    $$('.chap__a').forEach((a) => {
-      a.addEventListener('pointerenter', () => { chapImg.src = a.dataset.img; chapFloat.classList.add('on'); });
-      a.addEventListener('pointerleave', () => chapFloat.classList.remove('on'));
-      a.addEventListener('pointermove', (e) => { fx(e.clientX + 40); fy(e.clientY); });
-    });
   }
 
   // ---------- Pong: tło sekcji „Nudzisz się?” gra samo, przycisk otwiera grę ----------
@@ -600,30 +500,31 @@ export function initHub() {
   lb?.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
   lb?.addEventListener('close', () => lenis?.start());
 
-  // ---------- formularz (FormSubmit) ----------
+  // ---------- formularz bezpłatnego podglądu: 3 pola (FormSubmit) ----------
   const form = $('#kForm'), stat = $('#kStat'), btn = $('#kBtn');
   const btnLabel = btn?.querySelector('span');
+  // przycisk przy pakiecie mówi formularzowi, o co chodzi
+  // e-mail albo numer telefonu (co najmniej 8 cyfr)
+  const reachable = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.replace(/\D/g, '').length >= 8;
   form?.addEventListener('submit', async (e) => {
-    e.preventDefault(); stat.textContent = ''; stat.className = 'kstat mono';
-    let ok = true;
-    form.querySelectorAll('[required]').forEach((p) => {
-      if (p.type === 'checkbox') { if (!p.checked) ok = false; return; }
-      const bad = !p.value.trim();
-      p.closest('.fld')?.classList.toggle('bad', bad);
-      if (bad) ok = false;
-    });
-    if (!ok) { stat.textContent = cfg.msgs.incomplete; stat.classList.add('err'); return; }
-    const d = Object.fromEntries(new FormData(form).entries());
-    if (d._honey) return; // pułapka na boty
+    e.preventDefault(); stat.textContent = ''; stat.className = 'kstat';
+    const F = form.elements, biz = F.biz.value.trim(), link = F.link.value.trim(), reach = F.reach.value.trim();
+    const mark = (el, bad) => { el.closest('.fld').classList.toggle('bad', bad); el.setAttribute('aria-invalid', String(bad)); };
+    mark(F.biz, !biz); mark(F.reach, !reachable(reach));
+    if (!biz || !reachable(reach)) {
+      stat.textContent = !biz || !reach ? cfg.msgs.incomplete : cfg.msgs.bad; stat.classList.add('err');
+      (!biz ? F.biz : F.reach).focus(); return;
+    }
+    if (F._honey.value) return; // pułapka na boty
     try {
       btn.disabled = true; btnLabel.textContent = cfg.msgs.sending;
-      const to = cfg.formId || emailAddr();
-      const res = await fetch('https://formsubmit.co/ajax/' + to, {
+      const res = await fetch('https://formsubmit.co/ajax/' + (cfg.formId || emailAddr()), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: cfg.msgs.subject, _template: 'table', _captcha: 'false',
-          'Imię': d.imie, 'E-mail': d.email, 'Wiadomość': d.wiadomosc, 'Język strony': cfg.lang,
+          _subject: `${cfg.msgs.subject}: ${biz}`, _template: 'table', _captcha: 'false', ...(reach.includes('@') ? { _replyto: reach } : {}),
+          'Firma i miejsce': biz, 'Link': link || 'brak', 'Kontakt': reach,
+          'Kraj (ceny)': $('[data-market][aria-pressed="true"]')?.dataset.market || cfg.market, 'Język strony': cfg.lang,
         }),
       });
       const r = await res.json();
@@ -632,50 +533,7 @@ export function initHub() {
     } catch { stat.textContent = cfg.msgs.fail; stat.classList.add('err'); }
     finally { btn.disabled = false; btnLabel.textContent = cfg.submitLabel; }
   });
-
-  // ---------- zgłoszenie po darmową stronę (FormSubmit) ----------
-  // Mail przychodzi z polskimi nazwami pól; zgoda na maile zapisana z datą i dokładnym tekstem (dowód zgody).
-  const ff = $('#fForm'), fStat = $('#fStat'), fBtn = $('#fBtn');
-  ff?.addEventListener('submit', async (e) => {
-    e.preventDefault(); fStat.textContent = ''; fStat.className = 'kstat mono';
-    const M = cfg.freeMsgs;
-    let bad = null;
-    ff.querySelectorAll('[required]').forEach((el) => {
-      const miss = !el.value.trim();
-      el.closest('.fld')?.classList.toggle('bad', miss);
-      if (miss && !bad) bad = el;
-    });
-    const em = ff.elements.email;
-    const emailBad = !bad && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
-    if (emailBad) { em.closest('.fld').classList.add('bad'); bad = em; }
-    if (bad) { fStat.textContent = emailBad ? M.email : M.incomplete; fStat.classList.add('err'); bad.focus({ preventScroll: false }); return; }
-    const fd = new FormData(ff);
-    if (fd.get('_honey')) return; // pułapka na boty
-    const v = (k) => String(fd.get(k) || '').trim();
-    const news = fd.get('news') === 'ja';
-    const label = fBtn.querySelector('span');
-    try {
-      fBtn.disabled = true; label.textContent = M.sending;
-      const res = await fetch('https://formsubmit.co/ajax/' + (cfg.formId || emailAddr()), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `${M.subject}: ${v('bedrijf')} (${v('plaats')})`, _template: 'table', _captcha: 'false', _replyto: v('email'),
-          'Imię': v('naam'), 'Firma': v('bedrijf'), 'Branża': v('branche'), 'Miasto': v('plaats'),
-          'E-mail': v('email'), 'Telefon': v('tel') || '—', 'Obecna strona': v('site') || '—',
-          'Cel strony': fd.getAll('doel').join(', ') || '—', 'Ile zapłaciliby': v('budget') || '—',
-          'Wiadomość': v('bericht') || '—',
-          'Zgoda na maile': news ? `TAK, ${new Date().toISOString()}: „${cfg.newsText}”` : 'nie',
-          'Język strony': cfg.lang,
-        }),
-      });
-      const r = await res.json();
-      if (r.success === true || r.success === 'true') { fStat.textContent = M.ok; fStat.classList.add('ok'); ff.reset(); }
-      else throw 0;
-    } catch { fStat.textContent = M.fail; fStat.classList.add('err'); }
-    finally { fBtn.disabled = false; label.textContent = cfg.freeSubmit; }
-  });
-  ff?.addEventListener('input', (e) => e.target.closest('.fld')?.classList.remove('bad'));
+  form?.addEventListener('input', (e) => { e.target.closest('.fld')?.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); });
 
   // podgląd stanu scen do testów: dodaj ?debug do adresu
   if (location.search.includes('debug')) window.__vervo = () => ({ form: world?.form, dbg: world?.debug, inView: [...stagesInView].map((e) => e.dataset.stage), y: window.scrollY, st: ScrollTrigger.getAll().filter((t) => t.trigger?.dataset?.stage).map((t) => [t.trigger.dataset.stage, Math.round(t.start), Math.round(t.end), t.isActive]) });

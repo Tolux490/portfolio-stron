@@ -38,7 +38,6 @@ const t = en ? {
 
   <section class="pagehead">
     <div class="wrap">
-      <p class="eyebrow reveal">{t.kicker}</p>
       <h1 class="reveal">{t.h1}</h1>
       <p class="lede reveal">{t.lede}</p>
     </div>
@@ -83,7 +82,6 @@ const t = en ? {
   <section class="band band--zielen">
     <div class="wrap split split--wide-l">
       <div class="reveal">
-        <p class="eyebrow">{t.tastingKicker}</p>
         <h2 class="h2">{degustacja.nazwa}</h2>
         <p class="lede">{degustacja.opis}</p>
         <div class="facts" style="margin-top:2.5rem">
@@ -96,7 +94,6 @@ const t = en ? {
         <ol class="divlist" style="counter-reset:s;list-style:none;padding:0;margin:0">
           {degustacja.serwisy.map((s, i) => (
             <div style="display:flex;gap:1.25rem;align-items:baseline">
-              <span style="font-family:var(--serif);font-size:1.4rem;color:var(--zloto);min-width:2rem">{String(i + 1).padStart(2, '0')}</span>
               <span style="font-family:var(--serif);font-size:1.35rem">{s}</span>
             </div>
           ))}
@@ -108,7 +105,6 @@ const t = en ? {
   <!-- ===================== CTA ===================== -->
   <section class="band cta">
     <div class="cta__in wrap--w">
-      <p class="eyebrow eyebrow--center reveal">{t.ctaKicker}</p>
       <h2 class="reveal">{t.ctaH2[0]}<br />{t.ctaH2[1]}</h2>
       <p class="lede reveal">{t.ctaLede}</p>
       <a class="btn btn--gold reveal" href={`${root}/rezerwacja/`}>{t.book}</a>

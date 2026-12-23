@@ -3,7 +3,7 @@ import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
 // Kern Personal Training (demo): personal trainer in Maastricht. NL / EN / PL. Pages: src/pages/trainer/.
 // Fictional business: phone, address, the 12-week example and the stories are samples.
-// Identity: graphite + chalk, Archivo (variable width) + Martian Mono for data.
+// Identity: black, cool white and training orange, Archivo (variable width).
 // Signature pieces: interactive 12-week chart ("no guesswork"), price toggle single / 10-card,
 // three-question advice that fills in the intake form.
 
@@ -20,14 +20,16 @@ const MEASURE = [0, 4, 8, 12];
 
 const T = {
   nl: {
+    nots: ['je in drie weken strandklaar wilt zijn', 'je een groepsles zoekt met harde muziek', 'je iemand wilt die schreeuwt', 'je supplementen verwacht, ik verkoop ze niet', 'je alleen op zondag kunt, dan ben ik dicht'],
     title: 'Kern Personal Training: sterker worden in Maastricht',
     desc: 'Personal training in een privéstudio in Maastricht-Randwyck, duo training en online coaching. Elke 4 weken gemeten. Plan een gratis intake.',
-    nav: ['Methode', 'Trajecten', 'Coach', 'FAQ'], cta: 'Gratis intake', call: 'Bel',
+    nav: ['Methode', 'Prijzen', 'Coach', 'Voor wie niet'], cta: 'Gratis intake', call: 'Bel',
     kicker: 'Personal training · Randwyck, Maastricht',
-    h1: 'Sterker worden, zonder giswerk.',
-    lede: 'Een plan dat past bij je lijf, je agenda en je doel. Je traint in een rustige privéstudio en elke vier weken meten we of het werkt.',
+    heroAlt: 'Coach Lotte corrigeert de houding van een klant bij het opdrukken',
+    h1: 'Een uur met Lotte. €65.',
+    lede: 'Kleine studio in Randwyck, twee mensen tegelijk, meer passen er niet in. Elke vier weken meten we of het werkt. Werkt het niet, dan gooien we het plan om.',
     second: 'Welk traject past bij mij?',
-    facts: [['1 op 1', 'Privéstudio, geen drukke sportschool'], ['30 min', 'Gratis intake, vrijblijvend'], ['4 weken', 'Tussen elke meting']],
+    facts: [['P gratis', 'Voor de deur, twee plekken'], ['24 uur', 'Later afzeggen? Dan telt de sessie'], ['Pin, Tikkie', 'Betalen na de training']],
     mLab: 'Methode', mH: 'Zo ziet twaalf weken eruit',
     mP: 'Schuif door een voorbeeldtraject. Elke vier weken meten we, en het plan beweegt mee.',
     mAxis: 'Squat, 5 herhalingen (kg)', week: 'Week', measured: 'Meting',
@@ -61,16 +63,13 @@ const T = {
     },
     goalLine: { afvallen: 'met focus op vetverlies en energie', sterk: 'met focus op kracht en techniek', blessure: 'rustig opgebouwd, in overleg met je fysio', sport: 'gericht op jouw sport en seizoen' },
     freq: { '1': '1 sessie per week, plus een thuisschema', '2': '2 sessies per week', '3': '2 sessies per week, plus een eigen training' },
-    coachLab: 'Je coach', coachH: 'Daan',
+    coachLab: 'Je coach', coachH: 'Lotte',
     coachQ: 'Mijn favoriete moment: als iemand na acht weken zonder twijfel een oefening doet die eerst eng voelde.',
-    coachP: 'Ik train vooral mensen die zeggen dat ze niet sportief zijn. Rustig beginnen, goed uitleggen, en meten in plaats van gokken.',
-    creds: [['Opleiding', 'Personal trainer, EREPS niveau 5'], ['Ook', 'Leefstijlcoach'], ['Veiligheid', 'EHBO en reanimatie (BLS) actueel'], ['Verzekerd', 'Beroepsaansprakelijkheid'], ['Werkt met', 'Fysiotherapeuten in Maastricht']],
-    rLab: 'Verhalen', rH: 'Hoe een traject kan lopen',
-    results: [['squat.webp', 'Kracht', 'Na de zwangerschap', 'Na mijn zwangerschap wist ik niet waar te beginnen. We bouwden het rustig op en ik voel me weer sterk.', 'Eva, 34'], ['mat.webp', 'Techniek', 'Eerste keer krachttraining', 'Ik dacht dat ik niet sterk kon worden. Daan liet me zien dat het techniek is, geen talent.', 'Mark, 41'], ['core.webp', 'Vertrouwen', 'Na een hernia, samen met de fysio', 'Na een hernia trainde ik bang. In overleg met mijn fysio train ik nu weer met vertrouwen.', 'Sophie, 29']],
-    rNote: 'Voorbeeldverhalen voor deze conceptsite, geen echte klanten. Resultaten verschillen per persoon.',
-    studioH: 'De studio', studioP: 'Een rustige ruimte in Randwyck, met gratis parkeren voor de deur. Nooit meer dan twee mensen tegelijk aan het trainen.',
-    fLab: 'FAQ', fH: 'Vaak gevraagd',
-    faq: [['Ik ben echt een beginner. Is dat erg?', 'Juist niet. De meeste klanten beginnen zonder ervaring. We starten op jouw niveau en bouwen rustig op.'], ['Ik heb een blessure of klachten. Kan ik toch beginnen?', 'Personal training is geen medische behandeling. Heb je pijn, een blessure of een aandoening, overleg dan eerst met je huisarts of fysiotherapeut. We stemmen de training af op hun advies, en bij twijfel verwijs ik je terug.'], ['Waar train ik?', 'In de privéstudio in Maastricht-Randwyck, met gratis parkeren. Thuis trainen kan ook, met een kleine toeslag.'], ['Hoe snel zie ik resultaat?', 'Na 4 weken meet je het verschil, na 8 tot 12 weken zie je het. Daarom meten we elke 4 weken.'], ['Kan ik tussentijds stoppen?', 'Ja. Strippenkaarten zijn een jaar geldig en online coaching is maandelijks opzegbaar.']],
+    coachP: 'Ik train vooral mensen die zeggen dat ze niet sportief zijn. ’s Ochtends vroeg ben ik op mijn best, na acht uur ’s avonds niet meer. Daarom stop ik dan ook.',
+    creds: [['Opleiding', 'Personal trainer, EREPS niveau 5 (voorbeeld)'], ['Ook', 'Leefstijlcoach'], ['Veiligheid', 'EHBO en reanimatie (BLS) actueel'], ['Verzekerd', 'Beroepsaansprakelijkheid (voorbeeld)'], ['Werkt met', 'Fysiotherapeuten in Maastricht']],
+    studioH: 'De studio', studioP: 'Randwyck, begane grond, naast de fietsenmaker. Twee rekken, één roeier, één douche. Gratis parkeren voor de deur.',
+    fLab: 'FAQ', fH: 'Niet voor jou als',
+    faq: [['Ik heb een blessure of klachten. Kan ik toch beginnen?', 'Personal training is geen medische behandeling. Heb je pijn, een blessure of een aandoening, overleg dan eerst met je huisarts of fysiotherapeut. We stemmen de training af op hun advies, en bij twijfel verwijs ik je terug.'], ['Kan het ook bij mij thuis?', 'Ja, binnen Maastricht, voor €15 extra. Je hebt twee bij twee meter vrije vloer nodig en een hond die het goed vindt.'], ['Kan ik stoppen?', 'Ja. Een strippenkaart blijft een jaar geldig en online coaching zeg je per maand op.']],
     iLab: 'Gratis intake', iH: 'Plan je kennismaking',
     iP: '30 minuten, vrijblijvend. Je hoort binnen een werkdag van me.',
     iName: 'Naam', iPhone: 'Telefoon', iGoal: 'Doel', iHealth: 'Blessures of klachten (optioneel)', iHealthPh: 'Bijv. knie, onderrug, hoge bloeddruk', iPlan: 'Advies', iNote: 'Een intake is een kennismaking, geen medisch advies. Afzeggen kan tot 24 uur vooraf.', iWhen: 'Wanneer schikt het?', when: ['Doordeweeks overdag', 'Doordeweeks ’s avonds', 'Zaterdag'], iSend: 'Intake aanvragen',
@@ -79,14 +78,16 @@ const T = {
     demo: 'Conceptwebsite voor een verzonnen personal trainer.', credit: 'Gemaakt door Vervo Studio', privacy: 'Privacy',
   },
   en: {
+    nots: ['you want to be beach-ready in three weeks', 'you’re after a group class with loud music', 'you want someone who shouts', 'you expect supplements, I don’t sell them', 'you can only do Sundays, I’m closed'],
     title: 'Kern Personal Training: get stronger in Maastricht',
     desc: 'Personal training in a private studio in Maastricht-Randwyck, duo training and online coaching. Measured every 4 weeks. Book a free intake.',
-    nav: ['Method', 'Programmes', 'Coach', 'FAQ'], cta: 'Free intake', call: 'Call',
+    nav: ['Method', 'Prices', 'Coach', 'Not for you if'], cta: 'Free intake', call: 'Call',
     kicker: 'Personal training · Randwyck, Maastricht',
-    h1: 'Get stronger, without the guesswork.',
-    lede: 'A plan that fits your body, your schedule and your goal. You train in a quiet private studio, and every four weeks we measure whether it is working.',
+    heroAlt: 'Coach Lotte corrects a client’s position during push-ups',
+    h1: 'One hour with Lotte. €65.',
+    lede: 'A small studio in Randwyck. Two people at a time, more won’t fit. Every four weeks we measure whether it works. If it doesn’t, we change the plan.',
     second: 'Which programme fits me?',
-    facts: [['1 on 1', 'Private studio, no crowded gym'], ['30 min', 'Free intake, no strings'], ['4 weeks', 'Between every check-in']],
+    facts: [['Free P', 'Outside the door, two spaces'], ['24 hours', 'Cancel later and the session counts'], ['Card, Tikkie', 'Pay after training']],
     mLab: 'Method', mH: 'What twelve weeks look like',
     mP: 'Scrub through an example programme. We measure every four weeks, and the plan moves with you.',
     mAxis: 'Squat, 5 reps (kg)', week: 'Week', measured: 'Check-in',
@@ -120,16 +121,13 @@ const T = {
     },
     goalLine: { afvallen: 'focused on fat loss and energy', sterk: 'focused on strength and technique', blessure: 'built up gently, together with your physio', sport: 'aimed at your sport and season' },
     freq: { '1': '1 session a week, plus a home plan', '2': '2 sessions a week', '3': '2 sessions a week, plus one on your own' },
-    coachLab: 'Your coach', coachH: 'Daan',
+    coachLab: 'Your coach', coachH: 'Lotte',
     coachQ: 'My favourite moment: when, after eight weeks, someone does an exercise without hesitation that used to scare them.',
-    coachP: 'Most of the people I train say they are not sporty. Start calmly, explain things properly, and measure instead of guessing.',
-    creds: [['Trained as', 'Personal trainer, EREPS level 5'], ['Also', 'Lifestyle coach'], ['Safety', 'First aid and BLS up to date'], ['Insured', 'Professional liability'], ['Works with', 'Physiotherapists in Maastricht']],
-    rLab: 'Stories', rH: 'What a programme can look like',
-    results: [['squat.webp', 'Strength', 'After pregnancy', 'After my pregnancy I didn’t know where to start. We built it up slowly and I feel strong again.', 'Eva, 34'], ['mat.webp', 'Technique', 'First time lifting', 'I thought I couldn’t get strong. Daan showed me it’s technique, not talent.', 'Mark, 41'], ['core.webp', 'Confidence', 'After a slipped disc, with her physio', 'After a slipped disc I trained scared. Working alongside my physio, I train with confidence again.', 'Sophie, 29']],
-    rNote: 'Sample stories for this concept site, not real clients. Results differ from person to person.',
-    studioH: 'The studio', studioP: 'A quiet room in Randwyck with free parking outside. Never more than two people training at once.',
-    fLab: 'FAQ', fH: 'Common questions',
-    faq: [['I’m a complete beginner. Is that a problem?', 'Not at all. Most clients start with no experience. We begin at your level and build up gradually.'], ['I have an injury or a health condition. Can I still start?', 'Personal training is not medical treatment. If you have pain, an injury or a condition, check with your GP or physiotherapist first. We shape the training around their advice, and if in doubt I refer you back to them.'], ['Where do I train?', 'In the private studio in Maastricht-Randwyck, with free parking. Training at home is possible too, for a small extra fee.'], ['How soon will I see results?', 'You can measure the difference after 4 weeks and see it after 8 to 12. That’s why we measure every 4 weeks.'], ['Can I stop in between?', 'Yes. Session cards are valid for a year and online coaching can be cancelled monthly.']],
+    coachP: 'I mostly train people who say they aren’t sporty. I’m at my best early in the morning and no use after eight at night. So that’s when I stop.',
+    creds: [['Trained as', 'Personal trainer, EREPS level 5 (sample)'], ['Also', 'Lifestyle coach'], ['Safety', 'First aid and BLS up to date'], ['Insured', 'Professional liability (sample)'], ['Works with', 'Physiotherapists in Maastricht']],
+    studioH: 'The studio', studioP: 'Randwyck, ground floor, next to the bike repair shop. Two racks, one rower, one shower. Free parking outside.',
+    fLab: 'FAQ', fH: 'Not for you if',
+    faq: [['I have an injury or a health condition. Can I still start?', 'Personal training is not medical treatment. If you have pain, an injury or a condition, check with your GP or physiotherapist first. We shape the training around their advice, and if in doubt I refer you back to them.'], ['Can you come to my home?', 'Yes, within Maastricht, for €15 extra. You need two by two metres of free floor and a dog that doesn’t mind.'], ['Can I stop?', 'Yes. A session card stays valid for a year and online coaching can be cancelled monthly.']],
     iLab: 'Free intake', iH: 'Book your first meeting',
     iP: '30 minutes, no strings attached. You’ll hear from me within one working day.',
     iName: 'Name', iPhone: 'Phone', iGoal: 'Goal', iHealth: 'Injuries or health issues (optional)', iHealthPh: 'E.g. knee, lower back, high blood pressure', iPlan: 'Advice', iNote: 'An intake is an introduction, not medical advice. You can cancel up to 24 hours ahead.', iWhen: 'When suits you?', when: ['Weekdays, daytime', 'Weekday evenings', 'Saturday'], iSend: 'Request intake',
@@ -138,14 +136,16 @@ const T = {
     demo: 'Concept website for a made-up personal trainer.', credit: 'Made by Vervo Studio', privacy: 'Privacy',
   },
   pl: {
+    nots: ['chcesz formy na plażę w trzy tygodnie', 'szukasz zajęć grupowych z głośną muzyką', 'potrzebujesz kogoś, kto krzyczy', 'liczysz na suplementy, nie sprzedaję ich', 'możesz tylko w niedzielę, wtedy mam zamknięte'],
     title: 'Kern Personal Training: trener personalny w Maastricht',
     desc: 'Treningi personalne w prywatnym studiu w Maastricht-Randwyck, treningi w parze i prowadzenie online. Pomiar co 4 tygodnie. Umów bezpłatną konsultację.',
-    nav: ['Metoda', 'Pakiety', 'Trener', 'FAQ'], cta: 'Bezpłatna konsultacja', call: 'Zadzwoń',
+    nav: ['Metoda', 'Cennik', 'Trenerka', 'Dla kogo nie'], cta: 'Bezpłatna konsultacja', call: 'Zadzwoń',
     kicker: 'Trener personalny · Randwyck, Maastricht',
-    h1: 'Więcej siły, zero zgadywania.',
-    lede: 'Plan dopasowany do Twojego ciała, grafiku i celu. Trenujesz w spokojnym, prywatnym studiu, a co cztery tygodnie sprawdzamy, czy to działa.',
+    heroAlt: 'Trenerka Lotte poprawia pozycję klienta podczas pompek',
+    h1: 'Godzina z Lotte. 65 €.',
+    lede: 'Małe studio w Randwyck. Dwie osoby naraz, więcej się nie zmieści. Co cztery tygodnie sprawdzamy pomiarem, czy to działa. Jak nie działa, zmieniamy plan.',
     second: 'Który pakiet do mnie pasuje?',
-    facts: [['1 na 1', 'Prywatne studio, bez tłoku'], ['30 min', 'Bezpłatna konsultacja'], ['4 tygodnie', 'Między pomiarami']],
+    facts: [['P gratis', 'Pod drzwiami, dwa miejsca'], ['24 godz.', 'Odwołasz później, sesja przepada'], ['Karta, Tikkie', 'Płacisz po treningu']],
     mLab: 'Metoda', mH: 'Jak wygląda dwanaście tygodni',
     mP: 'Przesuń suwak po przykładowym planie. Co cztery tygodnie mierzymy, a plan zmienia się razem z Tobą.',
     mAxis: 'Przysiad, 5 powtórzeń (kg)', week: 'Tydzień', measured: 'Pomiar',
@@ -179,16 +179,13 @@ const T = {
     },
     goalLine: { afvallen: 'z naciskiem na spalanie tkanki tłuszczowej i energię', sterk: 'z naciskiem na siłę i technikę', blessure: 'spokojnie, w porozumieniu z Twoim fizjoterapeutą', sport: 'pod Twoją dyscyplinę i sezon' },
     freq: { '1': '1 trening w tygodniu plus plan do domu', '2': '2 treningi w tygodniu', '3': '2 treningi w tygodniu plus jeden samodzielny' },
-    coachLab: 'Twój trener', coachH: 'Daan',
+    coachLab: 'Twoja trenerka', coachH: 'Lotte',
     coachQ: 'Mój ulubiony moment: kiedy po ośmiu tygodniach ktoś bez wahania robi ćwiczenie, którego wcześniej się bał.',
-    coachP: 'Najczęściej trenuję osoby, które mówią o sobie, że nie są wysportowane. Spokojny start, porządne tłumaczenie i pomiary zamiast zgadywania.',
-    creds: [['Wykształcenie', 'Trener personalny, EREPS poziom 5'], ['Również', 'Coach zdrowego stylu życia'], ['Bezpieczeństwo', 'Aktualna pierwsza pomoc i BLS'], ['Ubezpieczenie', 'OC zawodowe'], ['Współpraca', 'Fizjoterapeuci w Maastricht']],
-    rLab: 'Historie', rH: 'Jak może wyglądać współpraca',
-    results: [['squat.webp', 'Siła', 'Po ciąży', 'Po ciąży nie wiedziałam, od czego zacząć. Budowaliśmy formę spokojnie i znów czuję się silna.', 'Eva, 34 lata'], ['mat.webp', 'Technika', 'Pierwszy raz na siłowni', 'Myślałem, że nie dam rady być silny. Daan pokazał mi, że to kwestia techniki, a nie talentu.', 'Mark, 41 lat'], ['core.webp', 'Pewność', 'Po dyskopatii, z fizjoterapeutą', 'Po dyskopatii bałam się ćwiczyć. W porozumieniu z fizjoterapeutą znów trenuję z pewnością siebie.', 'Sophie, 29 lat']],
-    rNote: 'Przykładowe historie na potrzeby strony koncepcyjnej, nie prawdziwi klienci. Efekty są różne u każdego.',
-    studioH: 'Studio', studioP: 'Spokojna sala w Randwyck, z darmowym parkingiem pod drzwiami. Nigdy więcej niż dwie osoby trenujące naraz.',
-    fLab: 'FAQ', fH: 'Często zadawane pytania',
-    faq: [['Jestem zupełnie początkujący. Czy to problem?', 'Wręcz przeciwnie. Większość podopiecznych zaczyna bez doświadczenia. Startujemy od Twojego poziomu i spokojnie budujemy formę.'], ['Mam kontuzję lub problem zdrowotny. Czy mogę zacząć?', 'Trening personalny nie jest leczeniem. Jeśli masz ból, kontuzję lub chorobę, najpierw skonsultuj się z lekarzem rodzinnym lub fizjoterapeutą. Trening układamy zgodnie z ich zaleceniami, a w razie wątpliwości odsyłam Cię do nich.'], ['Gdzie odbywają się treningi?', 'W prywatnym studiu w Maastricht-Randwyck, z darmowym parkingiem. Możemy też trenować u Ciebie w domu, za niewielką dopłatą.'], ['Kiedy zobaczę efekty?', 'Po 4 tygodniach zmierzysz różnicę, po 8 do 12 ją zobaczysz. Dlatego mierzymy postępy co 4 tygodnie.'], ['Czy mogę przerwać w trakcie?', 'Tak. Karnety są ważne przez rok, a z prowadzenia online możesz zrezygnować w dowolnym miesiącu.']],
+    coachP: 'Trenuję głównie ludzi, którzy mówią, że nie są wysportowani. Najlepsza jestem rano, po dwudziestej już do niczego. Dlatego wtedy kończę.',
+    creds: [['Wykształcenie', 'Trenerka personalna, EREPS poziom 5 (przykład)'], ['Również', 'Coach zdrowego stylu życia'], ['Bezpieczeństwo', 'Aktualna pierwsza pomoc i BLS'], ['Ubezpieczenie', 'OC zawodowe (przykład)'], ['Współpraca', 'Fizjoterapeuci w Maastricht']],
+    studioH: 'Studio', studioP: 'Randwyck, parter, obok serwisu rowerowego. Dwa stojaki, jeden ergometr, jeden prysznic. Darmowy parking pod drzwiami.',
+    fLab: 'FAQ', fH: 'To nie dla Ciebie, jeśli',
+    faq: [['Mam kontuzję albo problemy zdrowotne. Mogę zacząć?', 'Trening personalny to nie leczenie. Jeśli coś boli, masz kontuzję lub chorobę, najpierw porozmawiaj z lekarzem albo fizjoterapeutą. Trening układamy według ich zaleceń, a w razie wątpliwości odsyłam z powrotem do nich.'], ['Czy przyjedziesz do domu?', 'Tak, na terenie Maastricht, za dopłatą 15 €. Potrzeba dwa na dwa metry wolnej podłogi i psa, któremu to nie przeszkadza.'], ['Czy mogę zrezygnować?', 'Tak. Karnet jest ważny rok, a trening online wypowiadasz z miesiąca na miesiąc.']],
     iLab: 'Bezpłatna konsultacja', iH: 'Umów się na pierwsze spotkanie',
     iP: '30 minut, bez zobowiązań. Odezwę się w ciągu jednego dnia roboczego.',
     iName: 'Imię', iPhone: 'Telefon', iGoal: 'Cel', iHealth: 'Kontuzje lub dolegliwości (opcjonalnie)', iHealthPh: 'Np. kolano, odcinek lędźwiowy, nadciśnienie', iPlan: 'Podpowiedź', iNote: 'Konsultacja to zapoznanie, nie porada medyczna. Odwołać można do 24 godzin wcześniej.', iWhen: 'Kiedy Ci pasuje?', when: ['W tygodniu, w dzień', 'W tygodniu, wieczorem', 'W sobotę'], iSend: 'Umów konsultację',
@@ -227,11 +224,11 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
     <meta property="og:image" content={new URL(`${base}/img/sites/trainer-${lang}.webp`, Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#121211" />
+    <meta name="theme-color" content="#0e1012" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Martian+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" />
     <link rel="preload" as="image" href={img('deadlift.webp')} />
   </head>
   <body>
@@ -245,9 +242,8 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
     <main id="top">
       <!-- 1. hero: full-bleed photo, sentence-case headline, three facts -->
       <section class="hero">
-        <img class="hero__img" src={img('deadlift.webp')} alt="" width="1400" height="933" fetchpriority="high" />
+        <img class="hero__img" src={img('coach.webp')} alt={t.heroAlt} width="1800" height="1200" fetchpriority="high" />
         <div class="hero__in">
-          <p class="mono hero__kick">{t.kicker}</p>
           <h1 class="hero__h">{t.h1}</h1>
           <p class="hero__lede">{t.lede}</p>
           <div class="hero__cta">
@@ -260,11 +256,49 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
         </ul>
       </section>
 
+      <!-- 5. coach: portrait + spec sheet -->
+      <section class="coach" id="coach">
+        <div class="wrap coach__in">
+          <figure class="coach__fig rv"><img src={img('lotte.webp')} alt={`${t.coachH}, ${t.coachLab.toLowerCase()}`} loading="lazy" /></figure>
+          <div class="coach__t">
+            <h2 class="h2 coach__h">{t.coachH}</h2>
+            <blockquote class="coach__q"><p>“{t.coachQ}”</p></blockquote>
+            <p class="coach__p">{t.coachP}</p>
+            <dl class="spec">{t.creds.map(([k, v]) => <div><dt class="mono">{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. programmes with price toggle -->
+      <section class="plans" id="trajecten">
+        <div class="wrap">
+          <div class="shead shead--row">
+            <div>
+              <h2 class="h2">{t.pH}</h2>
+            </div>
+            <div class="tog" role="radiogroup" aria-label={t.pH}>
+              {t.pToggle.map((l, i) => <label><input type="radio" name="bill" value={i ? 'card' : 'single'} checked={i === 0} /><span>{l}</span></label>)}
+              <i class="tog__pill" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="plgrid">
+            {t.plans.map((p, i) => (
+              <article class={`pl rv${i === 0 ? ' pl--top' : ''}`} style={`--d:${i * 80}ms`} data-plan-card={p.id}>
+                <div class="pl__hd"><h3>{p.n}</h3>{p.tag && <span class="mono pl__tag">{p.tag}</span>}</div>
+                <p class="pl__price"><b class="mono" data-price data-single={p.single} data-card={p.card}>{eur(p.single)}</b><span data-unit data-u1={p.u} data-u2={p.uCard}>{p.u}</span></p>
+                <p class="pl__d">{p.d}</p>
+                <ul class="pl__f">{p.f.map((x) => <li>{x}</li>)}</ul>
+                <a class="btn btn--line btn--full" href="#intake" data-choose={p.n}>{t.pChoose}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <!-- 2. method: interactive 12-week chart -->
       <section class="method" id="methode">
         <div class="wrap">
           <div class="shead">
-            <p class="mono lab">{t.mLab}</p>
             <h2 class="h2">{t.mH}</h2>
             <p class="shead__p">{t.mP}</p>
           </div>
@@ -310,38 +344,10 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
         </div>
       </section>
 
-      <!-- 3. programmes with price toggle -->
-      <section class="plans" id="trajecten">
-        <div class="wrap">
-          <div class="shead shead--row">
-            <div>
-              <p class="mono lab">{t.pLab}</p>
-              <h2 class="h2">{t.pH}</h2>
-            </div>
-            <div class="tog" role="radiogroup" aria-label={t.pH}>
-              {t.pToggle.map((l, i) => <label><input type="radio" name="bill" value={i ? 'card' : 'single'} checked={i === 0} /><span>{l}</span></label>)}
-              <i class="tog__pill" aria-hidden="true"></i>
-            </div>
-          </div>
-          <div class="plgrid">
-            {t.plans.map((p, i) => (
-              <article class={`pl rv${i === 0 ? ' pl--top' : ''}`} style={`--d:${i * 80}ms`} data-plan-card={p.id}>
-                <div class="pl__hd"><h3>{p.n}</h3>{p.tag && <span class="mono pl__tag">{p.tag}</span>}</div>
-                <p class="pl__price"><b class="mono" data-price data-single={p.single} data-card={p.card}>{eur(p.single)}</b><span data-unit data-u1={p.u} data-u2={p.uCard}>{p.u}</span></p>
-                <p class="pl__d">{p.d}</p>
-                <ul class="pl__f">{p.f.map((x) => <li>{x}</li>)}</ul>
-                <a class="btn btn--line btn--full" href="#intake" data-choose={p.n}>{t.pChoose}</a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <!-- 4. advice quiz -->
       <section class="quiz" id="quiz">
         <div class="wrap quiz__in">
           <div>
-            <p class="mono lab">{t.qLab}</p>
             <h2 class="h2">{t.qH}</h2>
             <ol class="quiz__seg" aria-hidden="true"><li data-seg="0"></li><li data-seg="1"></li><li data-seg="2"></li></ol>
             <p class="quiz__keys">{t.qKeys}</p>
@@ -349,7 +355,7 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
           <div class="quiz__box" data-quiz>
             {t.qs.map(([q, opts], i) => (
               <div class="quiz__q" data-q={i} hidden={i !== 0}>
-                <p class="mono quiz__n">0{i + 1} / 03</p>
+                <p class="mono quiz__n">{i + 1} / 3</p>
                 <h3>{q}</h3>
                 <div class="quiz__opts">{opts.map(([v, l], k) => <button type="button" data-v={v}><span class="mono">{k + 1}</span>{l}</button>)}</div>
               </div>
@@ -365,38 +371,14 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
         </div>
       </section>
 
-      <!-- 5. coach: portrait + spec sheet -->
-      <section class="coach" id="coach">
-        <div class="wrap coach__in">
-          <figure class="coach__fig rv"><img src={img('daan.webp')} alt={`${t.coachH}, ${t.coachLab.toLowerCase()}`} loading="lazy" /></figure>
-          <div class="coach__t">
-            <p class="mono lab">{t.coachLab}</p>
-            <h2 class="h2 coach__h">{t.coachH}</h2>
-            <blockquote class="coach__q"><p>“{t.coachQ}”</p></blockquote>
-            <p class="coach__p">{t.coachP}</p>
-            <dl class="spec">{t.creds.map(([k, v]) => <div><dt class="mono">{k}</dt><dd>{v}</dd></div>)}</dl>
+      <!-- 6. who should go elsewhere, plus three real questions -->
+      <section class="nots" id="faq">
+        <div class="wrap nots__in">
+          <div>
+            <h2 class="h2">{t.fH}</h2>
+            <ul class="nots__l">{t.nots.map((n) => <li>{n}</li>)}</ul>
           </div>
-        </div>
-      </section>
-
-      <!-- 6. stories -->
-      <section class="stories" id="resultaten">
-        <div class="wrap">
-          <div class="shead">
-            <p class="mono lab">{t.rLab}</p>
-            <h2 class="h2">{t.rH}</h2>
-            <p class="shead__p">{t.rNote}</p>
-          </div>
-          <div class="st">
-            {t.results.map(([f, b, s, q, w], i) => (
-              <article class="st__i rv" style={`--d:${i * 90}ms`}>
-                <div class="st__img"><img src={img(f)} alt="" loading="lazy" /></div>
-                <p class="mono st__tag">{b} · {s}</p>
-                <blockquote><p>“{q}”</p></blockquote>
-                <cite class="mono">{w}</cite>
-              </article>
-            ))}
-          </div>
+          <div class="faq">{t.faq.map(([q, a], i) => <details open={i === 0}><summary>{q}<i aria-hidden="true"></i></summary><p>{a}</p></details>)}</div>
         </div>
       </section>
 
@@ -409,19 +391,10 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
         </div>
       </section>
 
-      <!-- 8. faq -->
-      <section class="faqs" id="faq">
-        <div class="wrap faqs__in">
-          <div><p class="mono lab">{t.fLab}</p><h2 class="h2">{t.fH}</h2></div>
-          <div class="faq">{t.faq.map(([q, a]) => <details><summary>{q}<i aria-hidden="true"></i></summary><p>{a}</p></details>)}</div>
-        </div>
-      </section>
-
       <!-- 9. intake -->
       <section class="intake" id="intake">
         <div class="wrap intake__in">
           <div>
-            <p class="mono lab">{t.iLab}</p>
             <h2 class="h2">{t.iH}</h2>
             <p class="intake__p">{t.iP}</p>
             <p class="intake__tel"><a href={`tel:${tel}`}>{phone}</a></p>
@@ -465,13 +438,13 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
 
 <style is:global>
   :root {
-    --g0: #121211; --g1: #1a1a18; --g2: #262522; --g3: #34332f;
-    --chalk: #f0eee8; --chalk2: #e5e2da; --white: #faf9f6;
-    --tx: #141413; --mut: #605e58; --mut-d: #a3a19a;
-    --rule: rgba(20, 20, 19, 0.14); --rule-d: rgba(240, 238, 232, 0.13);
+    --g0: #0e1012; --g1: #171a1d; --g2: #23272b; --g3: #343a40;
+    --chalk: #f2f4f5; --chalk2: #e4e8eb; --white: #ffffff;
+    --tx: #101214; --mut: #565d63; --mut-d: #a4abb1;
+    --rule: rgba(16, 18, 20, 0.14); --rule-d: rgba(242, 244, 245, 0.13);
     --acc: #ff6a3d;
     --ff: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --ff-m: 'Martian Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ff-m: var(--ff);
     --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -522,17 +495,23 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   /* hero */
   .hero { position: relative; min-height: min(100svh, 58rem); display: grid; align-content: end; padding: 7rem clamp(1.25rem, 4vw, 3rem) 0; color: var(--chalk); isolation: isolate; overflow: hidden; background: var(--g0); }
   .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; z-index: -2; }
-  .js .hero__img { animation: settle 2.4s var(--ease) both; }
   @keyframes settle { from { transform: scale(1.08); opacity: 0.4; } }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background:
-    linear-gradient(to top, rgba(18, 18, 17, 0.97) 0%, rgba(18, 18, 17, 0.9) 34%, rgba(18, 18, 17, 0.66) 54%, rgba(18, 18, 17, 0.2) 78%, rgba(18, 18, 17, 0.35) 100%); }
-  @media (min-width: 960px) { .hero::after { background: linear-gradient(to right, rgba(18, 18, 17, 0.92) 0%, rgba(18, 18, 17, 0.74) 30%, rgba(18, 18, 17, 0.3) 58%, rgba(18, 18, 17, 0.1) 100%), linear-gradient(to top, rgba(18, 18, 17, 0.8), rgba(18, 18, 17, 0) 40%); } }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--g0) 34%, rgba(14, 16, 18, 0.25) 70%, rgba(14, 16, 18, 0.5)); }
+  @media (max-width: 959px) {
+    .hero__img { height: 26rem; object-position: 47% 30%; }
+    .hero::after { background: linear-gradient(to bottom, rgba(14, 16, 18, 0.35), rgba(14, 16, 18, 0) 9rem, var(--g0) 26rem); }
+    .hero { padding-top: 22.5rem; min-height: 0; }
+  }
+  @media (min-width: 960px) {
+    .hero__img { left: auto; right: 0; width: 66%; object-position: 30% 40%; }
+    .hero::after { background: linear-gradient(to right, var(--g0) 34%, rgba(14, 16, 18, 0.72) 44%, rgba(14, 16, 18, 0) 62%), linear-gradient(to top, rgba(14, 16, 18, 0.92) 2%, rgba(14, 16, 18, 0) 26%); }
+  }
   .hero__in { max-width: 76rem; width: 100%; margin-inline: auto; padding-bottom: 2.6rem; }
   .hero__kick { font-size: 0.74rem; color: var(--mut-d); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1.4rem; }
-  .hero__h { font: 650 clamp(2.7rem, 7.4vw, 7rem)/0.94 var(--ff); font-stretch: 106%; letter-spacing: -0.045em; max-width: 11ch; text-wrap: balance; }
+  .hero__h { font: 650 clamp(2.7rem, min(6vw, 11vh), 5.8rem)/0.94 var(--ff); font-stretch: 106%; letter-spacing: -0.045em; max-width: 11ch; text-wrap: balance; }
   .js .hero__h { animation: up 1.1s 0.15s var(--ease) both; }
   @keyframes up { from { opacity: 0; transform: translateY(28px); } }
-  .hero__lede { max-width: 33rem; margin-top: 1.5rem; color: #d4d2cb; font-size: clamp(1.02rem, 1.3vw, 1.15rem); }
+  .hero__lede { max-width: 33rem; margin-top: 1.5rem; color: #d3d8dc; font-size: clamp(1.02rem, 1.3vw, 1.15rem); }
   .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.8rem; margin-top: 2rem; }
   .hero__facts { list-style: none; max-width: 76rem; width: 100%; margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-d); }
   .hero__facts li { padding: 1.1rem 1rem 1.3rem 0; display: grid; gap: 0.2rem; }
@@ -544,12 +523,12 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   .method { padding: clamp(5.5rem, 10vw, 8.5rem) 0; }
   .chart { display: grid; gap: 1.2rem; }
   @media (min-width: 980px) { .chart { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.4rem; } }
-  .chart__plot, .chart__panel { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: clamp(1rem, 2.4vw, 1.6rem); box-shadow: 0 1px 0 rgba(20, 20, 19, 0.04), 0 22px 44px -30px rgba(40, 32, 20, 0.35); }
-  .chart__axis { font-size: 0.68rem; color: var(--mut); margin-bottom: 0.4rem; }
+  .chart__plot, .chart__panel { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: clamp(1rem, 2.4vw, 1.6rem); box-shadow: 0 1px 0 rgba(16, 18, 20, 0.04), 0 22px 44px -30px rgba(40, 32, 20, 0.35); }
+  .chart__axis { font-size: 0.74rem; color: var(--mut); margin-bottom: 0.4rem; }
   .chart__svg { width: 100%; height: auto; overflow: visible; }
-  .chart__ph { fill: rgba(20, 20, 19, 0.035); }
+  .chart__ph { fill: rgba(16, 18, 20, 0.035); }
   .chart__grid { stroke: var(--rule); stroke-width: 1; }
-  .chart__yt, .chart__xt { font: 400 10px var(--ff-m); fill: #8a877f; }
+  .chart__yt, .chart__xt { font: 400 10px var(--ff-m); fill: #6d747a; }
   .chart__yt { text-anchor: end; }
   @media (max-width: 600px) { .chart__yt, .chart__xt { font-size: 20px; } .chart__line { stroke-width: 4; } .chart__m { stroke-width: 3; } .chart__axis { font-size: 0.72rem; } }
   .chart__xt { text-anchor: middle; }
@@ -563,7 +542,7 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   .chart__cur line { stroke: var(--acc); stroke-width: 1.2; stroke-dasharray: 3 3; }
   .chart__cur circle { fill: var(--acc); stroke: var(--white); stroke-width: 3; transition: cy 0.45s var(--ease); }
   .scrub { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; margin-top: 0.6rem; padding-left: 0; }
-  .scrub__l { font-size: 0.7rem; color: var(--mut); text-transform: uppercase; }
+  .scrub__l { font-size: 0.74rem; color: var(--mut); text-transform: uppercase; }
   .scrub input { -webkit-appearance: none; appearance: none; width: 100%; height: 2.4rem; background: transparent; cursor: pointer; }
   .scrub input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--tx) var(--p, 0%), var(--rule) var(--p, 0%)); }
   .scrub input::-moz-range-track { height: 2px; background: var(--rule); }
@@ -571,12 +550,12 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   .scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.4rem; height: 1.4rem; margin-top: -0.65rem; border-radius: 50%; background: var(--tx); border: 4px solid var(--white); box-shadow: 0 0 0 1px var(--tx), 0 4px 10px rgba(0, 0, 0, 0.2); transition: transform 0.2s var(--ease); }
   .scrub input:active::-webkit-slider-thumb { transform: scale(1.15); }
   .scrub input::-moz-range-thumb { width: 1rem; height: 1rem; border-radius: 50%; background: var(--tx); border: 4px solid var(--white); box-shadow: 0 0 0 1px var(--tx); }
-  .chart__phs { display: grid; grid-template-columns: 4fr 4fr 4fr; font-size: 0.66rem; color: var(--mut); text-transform: uppercase; margin-top: 0.2rem; }
+  .chart__phs { display: grid; grid-template-columns: 4fr 4fr 4fr; font-size: 0.74rem; color: var(--mut); text-transform: uppercase; margin-top: 0.2rem; }
   .ph { border-top: 2px solid var(--rule); padding-top: 0.4rem; transition: border-color 0.3s, color 0.3s; }
   .ph.is-on { border-color: var(--tx); color: var(--tx); }
   .chart__panel { display: grid; align-content: start; gap: 0.3rem; }
   .panel__wk { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--mut); text-transform: uppercase; }
-  .panel__m { font-size: 0.66rem; padding: 0.25rem 0.5rem; border-radius: 99px; background: var(--tx); color: var(--chalk); opacity: 0; transform: scale(0.9); transition: opacity 0.25s, transform 0.3s var(--ease); }
+  .panel__m { font-size: 0.74rem; padding: 0.25rem 0.5rem; border-radius: 99px; background: var(--tx); color: var(--chalk); opacity: 0; transform: scale(0.9); transition: opacity 0.25s, transform 0.3s var(--ease); }
   .panel__m.is-on { opacity: 1; transform: none; }
   .panel__kg { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.4rem 0 0.2rem; }
   .panel__kg b { font: 600 clamp(3rem, 6vw, 4.2rem)/1 var(--ff); font-stretch: 100%; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
@@ -585,7 +564,7 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   .panel__kg span { color: var(--mut); }
   .chart__panel h3 { font: 650 1.4rem/1.1 var(--ff); font-stretch: 108%; letter-spacing: -0.03em; margin-top: 0.4rem; }
   .panel__p { color: var(--mut); font-size: 0.94rem; min-height: 3em; }
-  .panel__s { font-size: 0.68rem; text-transform: uppercase; color: var(--mut); margin-top: 0.9rem; }
+  .panel__s { font-size: 0.74rem; text-transform: uppercase; color: var(--mut); margin-top: 0.9rem; }
   .panel__ex { list-style: none; display: grid; }
   .panel__ex li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); font-size: 0.94rem; display: flex; justify-content: space-between; }
   .panel__ex li:last-child { border: 0; }
@@ -607,7 +586,7 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   .pl--top { background: var(--g0); color: var(--chalk); border-color: var(--g0); }
   .pl__hd { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .pl h3 { font: 650 1.6rem/1 var(--ff); font-stretch: 110%; letter-spacing: -0.035em; }
-  .pl__tag { font-size: 0.62rem; text-transform: uppercase; padding: 0.35rem 0.6rem; border-radius: 99px; background: var(--acc); color: var(--g0); white-space: nowrap; }
+  .pl__tag { font-size: 0.74rem; text-transform: uppercase; padding: 0.35rem 0.6rem; border-radius: 99px; background: var(--acc); color: var(--g0); white-space: nowrap; }
   .pl__price { display: grid; margin: 1.3rem 0 0.4rem; }
   .pl__price b { font-size: 2.6rem; font-weight: 500; letter-spacing: -0.06em; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .pl__price span { font-size: 0.84rem; opacity: 0.7; min-height: 1.4em; }
@@ -631,15 +610,15 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   .quiz__box { background: var(--g1); border: 1px solid var(--rule-d); border-radius: 10px; padding: clamp(1.3rem, 4vw, 2.2rem); min-height: 22rem; }
   .quiz__q:not([hidden]), .quiz__res:not([hidden]) { animation: qin 0.45s var(--ease); }
   @keyframes qin { from { opacity: 0; transform: translateX(14px); } }
-  .quiz__n { font-size: 0.7rem; color: var(--acc); text-transform: uppercase; }
+  .quiz__n { font-size: 0.74rem; color: var(--acc); text-transform: uppercase; }
   .quiz h3 { font: 650 clamp(1.5rem, 3.2vw, 2.1rem)/1.1 var(--ff); font-stretch: 106%; letter-spacing: -0.03em; margin: 0.6rem 0 1.4rem; }
   .quiz__opts { display: grid; gap: 0.55rem; }
   .quiz__opts button { display: flex; align-items: center; gap: 0.9rem; text-align: left; background: transparent; color: var(--chalk); border: 1px solid var(--rule-d); border-radius: 6px; padding: 0.95rem 1rem; font: 500 1rem var(--ff); cursor: pointer; transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease); }
   .quiz__opts button span { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1px solid var(--rule-d); border-radius: 4px; font-size: 0.72rem; color: var(--mut-d); flex: none; transition: background-color 0.2s, color 0.2s; }
-  .quiz__opts button:hover { border-color: rgba(240, 238, 232, 0.45); background: rgba(240, 238, 232, 0.04); }
+  .quiz__opts button:hover { border-color: rgba(242, 244, 245, 0.45); background: rgba(242, 244, 245, 0.04); }
   .quiz__opts button:hover span, .quiz__opts button.is-pick span { background: var(--chalk); color: var(--g0); border-color: var(--chalk); }
   .quiz__opts button.is-pick { border-color: var(--chalk); transform: scale(0.99); }
-  .quiz__res p { color: #cfcdc6; }
+  .quiz__res p { color: #cdd3d8; }
   .quiz__res ul { list-style: none; margin: 1.2rem 0 1.6rem; display: grid; gap: 0.5rem; }
   .quiz__res li { display: flex; gap: 0.7rem; }
   .quiz__res li::before { content: ''; width: 0.9rem; height: 1px; background: var(--acc); margin-top: 0.8rem; flex: none; }
@@ -650,40 +629,28 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   .coach__in { display: grid; gap: 2.4rem; }
   @media (min-width: 900px) { .coach__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 5rem; align-items: center; } }
   .coach__fig { margin: 0; overflow: hidden; border-radius: 8px; }
-  .coach__fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 38% 30%; filter: grayscale(0.25) contrast(1.04); }
+  .coach__fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
   .coach__h { font-size: clamp(3rem, 7vw, 6rem); }
   .coach__q p { font: 500 clamp(1.25rem, 2.2vw, 1.6rem)/1.35 var(--ff); letter-spacing: -0.02em; margin-top: 1.6rem; text-indent: -0.4em; hanging-punctuation: first; }
   @supports (hanging-punctuation: first) { .coach__q p { text-indent: 0; } }
   .coach__p { color: var(--mut); margin-top: 1rem; max-width: 34rem; }
   .spec { margin-top: 2rem; border-top: 1px solid var(--tx); }
   .spec div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
-  .spec dt { font-size: 0.7rem; text-transform: uppercase; color: var(--mut); padding-top: 0.2rem; }
+  .spec dt { font-size: 0.74rem; text-transform: uppercase; color: var(--mut); padding-top: 0.2rem; }
   .spec dd { font-size: 0.96rem; }
 
   /* stories */
-  .stories { padding: clamp(5rem, 9vw, 7.5rem) 0; background: var(--white); border-top: 1px solid var(--rule); }
-  .st { display: grid; gap: 2.4rem 1.4rem; }
-  @media (min-width: 860px) { .st { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .st__img { overflow: hidden; border-radius: 6px; background: var(--chalk2); }
-  .st__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.06); transition: transform 1.1s var(--ease), filter 0.6s; }
-  .st__i:hover .st__img img { transform: scale(1.03); filter: grayscale(0.4) contrast(1.04); }
-  .st__tag { font-size: 0.68rem; text-transform: uppercase; color: var(--mut); margin: 1rem 0 0.6rem; }
-  .st__i blockquote p { font: 500 1.12rem/1.45 var(--ff); letter-spacing: -0.015em; text-indent: -0.4em; hanging-punctuation: first; }
   @supports (hanging-punctuation: first) { .st__i blockquote p { text-indent: 0; } }
-  .st__i cite { display: block; font-style: normal; font-size: 0.74rem; color: var(--mut); margin-top: 0.8rem; }
 
   /* studio */
   .studio { position: relative; overflow: hidden; isolation: isolate; padding: clamp(8rem, 18vw, 13rem) 0 clamp(3rem, 6vw, 4.5rem); color: var(--chalk); background: var(--g0); }
   .studio__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(0.75); }
-  .studio::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(18, 18, 17, 0.9), rgba(18, 18, 17, 0.55) 38%, rgba(18, 18, 17, 0.1) 70%); }
+  .studio::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(14, 16, 18, 0.9), rgba(14, 16, 18, 0.55) 38%, rgba(14, 16, 18, 0.1) 70%); }
   .studio__in { display: grid; gap: 1rem; }
   @media (min-width: 860px) { .studio__in { grid-template-columns: 1fr 1fr; align-items: end; } }
-  .studio__in p { color: #d4d2cb; max-width: 30rem; }
+  .studio__in p { color: #d3d8dc; max-width: 30rem; }
 
   /* faq */
-  .faqs { padding: clamp(5.5rem, 10vw, 8.5rem) 0; }
-  .faqs__in { display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .faqs__in { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; } }
   .faq details { border-bottom: 1px solid var(--rule); }
   .faq details:first-child { border-top: 1px solid var(--tx); }
   .faq summary { cursor: pointer; font: 600 1.08rem/1.35 var(--ff); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 0; }
@@ -707,22 +674,22 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   @media (min-width: 560px) { .form__row { grid-template-columns: 1fr 1fr; } }
   .f { display: grid; gap: 0.4rem; font-size: 0.84rem; font-weight: 500; border: 0; min-width: 0; }
   .f legend { margin-bottom: 0.4rem; }
-  .f input, .f select, .f textarea { font: 400 1rem var(--ff); color: var(--tx); border: 1px solid rgba(20, 20, 19, 0.22); border-radius: 6px; padding: 0.85rem 0.9rem; background: var(--white); width: 100%; transition: border-color 0.2s, box-shadow 0.2s; }
+  .f input, .f select, .f textarea { font: 400 1rem var(--ff); color: var(--tx); border: 1px solid rgba(16, 18, 20, 0.22); border-radius: 6px; padding: 0.85rem 0.9rem; background: var(--white); width: 100%; transition: border-color 0.2s, box-shadow 0.2s; }
   .f textarea { resize: vertical; min-height: 3.4rem; }
-  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--tx); box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.08); }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--tx); box-shadow: 0 0 0 3px rgba(16, 18, 20, 0.08); }
   .f [aria-invalid='true'] { border-color: #c0392b; }
   .f__err { font-style: normal; font-size: 0.8rem; color: #b03a2e; }
   .shake { animation: shake 0.42s var(--ease); }
   @keyframes shake { 15%, 55% { transform: translateX(-7px); } 35%, 75% { transform: translateX(6px); } }
   .fplan { font-size: 0.9rem; background: var(--chalk); border-radius: 6px; padding: 0.7rem 0.9rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; align-items: baseline; }
-  .fplan span { font-size: 0.66rem; text-transform: uppercase; color: var(--mut); }
+  .fplan span { font-size: 0.74rem; text-transform: uppercase; color: var(--mut); }
   .fplan.is-new { animation: flash 0.9s var(--ease); }
   @keyframes flash { from { box-shadow: 0 0 0 3px var(--acc); } }
   .fnote { font-size: 0.82rem; color: var(--mut); }
   .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .pills label { cursor: pointer; position: relative; }
   .pills input { position: absolute; opacity: 0; pointer-events: none; }
-  .pills span { display: inline-block; border: 1px solid rgba(20, 20, 19, 0.22); border-radius: 99px; padding: 0.55rem 0.9rem; font-size: 0.86rem; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  .pills span { display: inline-block; border: 1px solid rgba(16, 18, 20, 0.22); border-radius: 99px; padding: 0.55rem 0.9rem; font-size: 0.86rem; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
   .pills input:checked + span { background: var(--tx); color: var(--chalk); border-color: var(--tx); }
   .pills input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 2px; }
   .done { display: flex; gap: 1rem; align-items: start; background: var(--chalk); border-radius: 8px; padding: 1.1rem; }
@@ -739,7 +706,7 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
   @media (min-width: 760px) { .ft__in { grid-template-columns: 1fr 1fr 1.4fr; align-items: start; } }
   .ft__logo { color: var(--chalk); font-size: 1.8rem; }
   .ft a { color: var(--chalk); text-underline-offset: 3px; }
-  .mbar { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); background: rgba(18, 18, 17, 0.96); border-top: 1px solid var(--rule-d); }
+  .mbar { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); background: rgba(14, 16, 18, 0.96); border-top: 1px solid var(--rule-d); }
   .mbar a { display: grid; place-items: center; min-height: 3rem; border-radius: 4px; text-decoration: none; font: 600 0.95rem var(--ff); }
   .mbar__call { border: 1px solid var(--rule-d); color: var(--chalk); }
   .mbar__go { background: var(--chalk); color: var(--tx); }
@@ -754,6 +721,19 @@ const phaseOf = (w) => (w <= 4 ? 0 : w <= 8 ? 1 : 2);
     .js .chart__area { opacity: 1; transition: none; }
     .chart__cur, .chart__cur circle { transition: none; }
   }
+
+  .btn--chalk { background: var(--acc); color: #14100d; }
+  .btn--chalk:hover { background: #ff8259; }
+  .pl--top .btn--line { background: var(--acc); border-color: var(--acc); color: #14100d; }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  .nots { background: var(--white); padding: clamp(5rem, 9vw, 7.5rem) 0; }
+  .nots__in { display: grid; gap: 3rem 5rem; align-items: start; }
+  .nots__in > * { min-width: 0; }
+  .nots__l { list-style: none; margin-top: 1.8rem; font: 500 clamp(1.1rem, 1.9vw, 1.35rem)/1.35 var(--ff); letter-spacing: -0.015em; }
+  .nots__l li { padding: 0.75rem 0 0.75rem 2rem; border-top: 1px solid var(--rule); position: relative; }
+  .nots__l li::before { content: '\00d7'; position: absolute; left: 0; color: var(--acc); font-size: 1.5em; line-height: 0.95; }
+  @media (min-width: 900px) { .nots__in { grid-template-columns: 1.1fr 1fr; } .nots .faq { padding-top: 0.6rem; } }
 </style>
 
 <script>

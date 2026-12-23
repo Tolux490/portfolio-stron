@@ -3,6 +3,7 @@
 import '../styles/premium.css';
 import { mechanik as bizPl, inLang } from '../data/firmy.js';
 import Foto from '../components/Foto.astro';
+import Film from '../components/Film.astro';
 import DemoLang from '../components/DemoLang.astro';
 
 const { lang = 'pl' } = Astro.props;
@@ -45,6 +46,15 @@ const S = {
 
 const T = {
   pl: {
+    nieH: 'O co ludzie pytają, zanim przyjadą', nie: [
+      ['Blacharka i lakier?', 'Nie.', 'Damy numer do warsztatu w Kobyłce, do którego sami jeździmy.'],
+      ['Wycięcie filtra DPF?', 'Nie.', 'I proszę nie pytać drugi raz.'],
+      ['Automatyczna skrzynia?', 'Tylko olej.', 'Wymienimy olej i filtr. Skrzyni nie otwieramy.'],
+      ['Własne części?', 'Można.', 'Na robociznę 12 miesięcy gwarancji, na przywiezioną część żadnej.'],
+      ['Auto zastępcze?', 'Są dwa.', 'Fabia i Corsa, obie po przejściach. Trzeba zarezerwować przy umawianiu terminu.'],
+      ['Na jutro, bo wyjazd?', 'Czasem.', 'W lipcu i przed Wielkanocą na pewno nie.'],
+      ['Zapłata?', 'Gotówka, karta, BLIK.', 'Auto nieodebrane po trzech dniach: 30 zł za dobę na placu.'],
+    ],
     title: 'Serwis Kołodziej: mechanika precyzyjna, Wołomin',
     desc: 'Serwis samochodowy w Wołominie. Diagnostyka z protokołem, mechanika silnika, zawieszenie, serwis okresowy. Wycena przed naprawą, 12 miesięcy gwarancji na robociznę.',
     ogDesc: 'Diagnostyka z protokołem, wycena przed naprawą, 12 miesięcy gwarancji na robociznę.',
@@ -53,11 +63,11 @@ const T = {
     heroAlt: 'Mechanik dokręca śrubę w komorze silnika',
     kicker: 'Diagnostyka bez zgadywania · Wołomin',
     h1: 'Diagnoza, zanim wymienimy choćby jedną część.',
-    lede: 'Nie wymieniamy części na chybił trafił. Najpierw protokół z pomiarów, potem wycena, dopiero na końcu klucz.',
+    lede: 'Nie wymieniamy części na chybił trafił. Diagnoza kosztuje 150 zł i odliczamy ją od naprawy. Na termin czeka się zwykle około tygodnia.',
     ctaCall: 'Zadzwoń i umów termin', ctaCalc: 'Policz koszt',
-    facts: [['150 zł', 'diagnostyka, odliczana od naprawy'], ['12', 'miesięcy gwarancji na robociznę'], ['2 h', 'typowy czas do wyceny'], ['HV', 'hybrydy i elektryki, z uprawnieniami']],
+    facts: [['150 zł', 'diagnostyka, odliczana od naprawy'], ['12', 'miesięcy gwarancji na robociznę'], ['2 h', 'typowy czas do wyceny'], ['HV', 'hybrydy i auta elektryczne']],
     brands: 'Obsługiwane marki',
-    zLab: 'Zakres', zH: ['Cztery obszary,', 'w których jesteśmy dokładni.'],
+    zLab: 'Zakres', zH: ['Cztery rzeczy,', 'które robimy dobrze.'],
     zLede: 'Nie robimy blacharstwa ani lakiernictwa. Wolimy być bardzo dobrzy w wąskim zakresie niż przeciętni we wszystkim.',
     zakres: [
       ['Diagnostyka', 'Pełny odczyt sterowników, pomiar parametrów na żywo, weryfikacja pod obciążeniem. Protokół w formie pisemnej.'],
@@ -75,25 +85,12 @@ const T = {
     est: 'Szacowana robocizna', time: 'Czas na stanowisku', items: 'Pozycji w zleceniu',
     note: 'Wynik orientacyjny, oparty na stawce 190 zł za roboczogodzinę. Ostateczną kwotę podajemy po oględzinach i zawsze przed rozpoczęciem pracy.',
     confirm: 'Potwierdź telefonicznie',
-    cLab: 'Cennik', cH: 'Stawki, których nie trzeba wyciągać przez telefon.',
+    cLab: 'Cennik', cH: 'Stawki za robociznę.',
     cLede: 'Podane kwoty dotyczą wyłącznie robocizny. Koszt części przedstawiamy osobno, zawsze z numerem katalogowym i alternatywą tańszą oraz oryginalną.',
     cennik: [['Serwis olejowy z filtrami', 'od 180 zł', '40 min'], ['Klocki hamulcowe, oś przednia', 'od 260 zł', '1 godz.'], ['Diagnostyka komputerowa z protokołem', '150 zł', '30 min'], ['Wymiana rozrządu z pompą', 'od 1 200 zł', '1 dzień'], ['Geometria 3D', '190 zł', '45 min'], ['Serwis klimatyzacji z odgrzybianiem', 'od 240 zł', '40 min']],
     gLab: 'Realizacje', gH: 'Warsztat od środka.', gLede: 'Kliknij zdjęcie, żeby zobaczyć je w powiększeniu.',
     galeria: [['kolodziej/komora.webp', 'Praca w komorze silnika'], ['kolodziej/hala.webp', 'Hala serwisu, auto na stanowisku'], ['kolodziej/elektryka.webp', 'Diagnostyka akumulatora i elektryki'], ['kolodziej/klucz.webp', 'Klucz przy silniku'], ['kolodziej/olej.webp', 'Wymiana oleju'], ['kolodziej/podwozie.webp', 'Praca przy podwoziu']],
-    oLab: 'Przykładowe opinie klientów', oNote: 'Opinie napisane na potrzeby strony koncepcyjnej, nie prawdziwi klienci. Na prawdziwej stronie podpinamy opinie z wizytówki Google.',
-    opinie: [
-      ['Przyjechałem z hałasem w zawieszeniu bez zapowiedzi. Zdiagnozowali przy mnie, pokazali luz na łączniku, wymienili i wyjechałem po godzinie z wydrukiem z geometrii.', 'Paweł M.'],
-      ['Jedyny warsztat, w którym dostałem wycenę telefonicznie i po odbiorze kwota zgadzała się co do złotówki. Dostałem też stare części w kartonie, bez proszenia.', 'Anna K.'],
-      ['Robili rozrząd w moim A6. Protokół, zdjęcia z każdego etapu na WhatsAppie, auto zastępcze na dwa dni. Poziom, jakiego oczekiwałem po ASO, a nie po warsztacie w Wołominie.', 'Marcin R.'],
-    ],
-    fLab: 'Pytania, które słyszymy najczęściej',
-    faq: [
-      ['Czy mogę przywieźć własne części?', 'Tak. Na robociznę dajemy wtedy standardowe 12 miesięcy gwarancji, ale nie odpowiadamy za samą część. Przed montażem sprawdzamy zgodność numeru katalogowego i informujemy, jeśli coś budzi wątpliwości.'],
-      ['Ile trwa wycena?', 'Diagnostykę wykonujemy w dniu przyjęcia auta. Wycenę podajemy telefonicznie, zwykle w ciągu dwóch godzin od oględzin. Do naprawy przystępujemy dopiero po Twoim potwierdzeniu.'],
-      ['Czy mam gwarancję na naprawę?', 'Na robociznę 12 miesięcy bez limitu przebiegu. Na części: gwarancja producenta, przeważnie 24 miesiące. Wszystko wpisujemy na zleceniu.'],
-      ['Co z autem na czas naprawy?', 'Przy naprawach powyżej jednego dnia udostępniamy auto zastępcze: dwa miejsca, warto zarezerwować przy umawianiu terminu.'],
-    ],
-    kontaktLab: 'Kontakt', kontaktH: ['Nie mamy formularza.', 'Mamy odebrany telefon.'],
+    kontaktLab: 'Kontakt', kontaktH: ['Bez formularza.', 'Po prostu zadzwoń.'],
     kontaktLede: 'Jeśli nie odbieramy, jesteśmy pod autem: oddzwaniamy tego samego dnia.',
     adres: 'Adres', wjazd: 'wjazd od podwórza', trasa: 'Wyznacz trasę →', godziny: 'Godziny',
     afterAlt: 'Auto po serwisie, gotowe do odbioru',
@@ -101,6 +98,15 @@ const T = {
     call: 'Zadzwoń', directions: 'Dojazd', close: 'Zamknij',
   },
   en: {
+    nieH: 'What people ask before they come', nie: [
+      ['Bodywork and paint?', 'No.', 'We’ll give you the number of a workshop in Kobyłka that we use ourselves.'],
+      ['Cutting out a DPF filter?', 'No.', 'And please don’t ask twice.'],
+      ['Automatic gearbox?', 'Oil only.', 'We change the oil and filter. We don’t open the gearbox.'],
+      ['Your own parts?', 'Fine.', 'Labour has a 12-month warranty, the part you brought has none.'],
+      ['Courtesy car?', 'We have two.', 'A Fabia and a Corsa, both with some history. Reserve one when you book.'],
+      ['By tomorrow, before a trip?', 'Sometimes.', 'In July and before Easter, definitely not.'],
+      ['Payment?', 'Cash, card, BLIK.', 'A car left longer than three days costs 30 zł a day on our yard.'],
+    ],
     title: 'Serwis Kołodziej: precision car repair, Wołomin',
     desc: 'Car service in Wołomin, Poland. Diagnostics with a written report, engine work, suspension and scheduled servicing. A quote before any repair and a 12-month warranty on labour.',
     ogDesc: 'Diagnostics with a written report, a quote before any repair, 12-month warranty on labour.',
@@ -109,11 +115,11 @@ const T = {
     heroAlt: 'A mechanic tightening a bolt in an engine bay',
     kicker: 'Diagnostics, not guesswork · Wołomin',
     h1: 'We diagnose before we change a single part.',
-    lede: 'We don’t replace parts on a hunch. First a measured report, then a quote, and only then the spanner.',
+    lede: 'We don’t replace parts on a hunch. A diagnosis costs 150 zł and comes off the repair bill. The wait for a slot is usually about a week.',
     ctaCall: 'Call to book a slot', ctaCalc: 'Estimate the cost',
-    facts: [['150 PLN', 'diagnostics, deducted from the repair'], ['12', 'months warranty on labour'], ['2 h', 'typical time to a quote'], ['HV', 'hybrids and EVs, certified']],
+    facts: [['150 PLN', 'diagnostics, deducted from the repair'], ['12', 'months warranty on labour'], ['2 h', 'typical time to a quote'], ['HV', 'hybrids and electric cars']],
     brands: 'Makes we service',
-    zLab: 'Services', zH: ['Four areas', 'where we are precise.'],
+    zLab: 'Services', zH: ['Four things', 'we do well.'],
     zLede: 'We don’t do bodywork or paint. We would rather be very good at a narrow range than average at everything.',
     zakres: [
       ['Diagnostics', 'Full ECU readout, live parameter measurements and testing under load. You get a written report.'],
@@ -131,24 +137,11 @@ const T = {
     est: 'Estimated labour', time: 'Time in the bay', items: 'Items in the order',
     note: 'An indicative figure based on 190 PLN per labour hour. We confirm the final price after inspection and always before any work begins.',
     confirm: 'Confirm by phone',
-    cLab: 'Prices', cH: 'Prices you don’t have to ask for on the phone.',
+    cLab: 'Prices', cH: 'Labour rates.',
     cLede: 'All prices are for labour only. Parts are quoted separately, always with the part number and both a budget and an original option.',
     cennik: [['Oil service with filters', 'from 180 PLN', '40 min'], ['Brake pads, front axle', 'from 260 PLN', '1 hr'], ['Computer diagnostics with report', '150 PLN', '30 min'], ['Timing belt and water pump', 'from 1,200 PLN', '1 day'], ['3D wheel alignment', '190 PLN', '45 min'], ['Air-con service with disinfection', 'from 240 PLN', '40 min']],
     gLab: 'Workshop', gH: 'Inside the workshop.', gLede: 'Click a photo to see it larger.',
     galeria: [['kolodziej/komora.webp', 'Working in the engine bay'], ['kolodziej/hala.webp', 'Service hall, car in the bay'], ['kolodziej/elektryka.webp', 'Battery and electrics diagnostics'], ['kolodziej/klucz.webp', 'Spanner at the engine'], ['kolodziej/olej.webp', 'Oil change'], ['kolodziej/podwozie.webp', 'Underbody work']],
-    oLab: 'Sample customer reviews', oNote: 'Reviews written for this concept site, not real customers. On a live site we pull them from the garage’s Google listing.',
-    opinie: [
-      ['I turned up unannounced with a noisy suspension. They diagnosed it in front of me, showed me the worn link, replaced it, and I drove off an hour later with an alignment printout.', 'Paweł M.'],
-      ['The only garage where the quote I got on the phone matched the bill to the last złoty. They even handed me the old parts in a box without being asked.', 'Anna K.'],
-      ['They did the timing belt on my A6. A written report, photos of every step on WhatsApp and a courtesy car for two days. Dealer-level service from a local garage.', 'Marcin R.'],
-    ],
-    fLab: 'Questions we hear most often',
-    faq: [
-      ['Can I bring my own parts?', 'Yes. Our usual 12-month warranty still covers the labour, but not the part itself. Before fitting, we check the part number and tell you if anything looks wrong.'],
-      ['How long does a quote take?', 'We run diagnostics on the day the car arrives and phone you with a quote, usually within two hours of the inspection. We only start the repair once you confirm.'],
-      ['Is the repair under warranty?', 'Labour is covered for 12 months with no mileage limit. Parts carry the manufacturer’s warranty, usually 24 months. Everything is written on the work order.'],
-      ['What do I drive while my car is in?', 'For repairs longer than a day we offer a courtesy car. We have two, so it’s worth booking one when you book the slot.'],
-    ],
     kontaktLab: 'Contact', kontaktH: ['No contact form.', 'Just a phone we answer.'],
     kontaktLede: 'If we don’t pick up, we’re under a car. We call back the same day.',
     adres: 'Address', wjazd: 'entrance from the courtyard', trasa: 'Get directions →', godziny: 'Opening hours',
@@ -188,7 +181,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': biz.schemaType,
@@ -217,25 +210,77 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     </header>
 
     <!-- ============ HERO ============ -->
-    <section class="hero" id="gora">
-      <div class="hero__media">
-        <Foto src="kolodziej/hala.webp" alt={t.heroAlt} ratio="16/9" label="Hero" eager={true} />
-      </div>
-      <div class="hero__veil"></div>
-
-      <div class="wrap hero__in">
-        <p class="hero__kicker">{t.kicker}</p>
-        <h1 class="hero__h1">{t.h1}</h1>
-        <p class="hero__lede">{t.lede}</p>
-        <div class="hero__cta">
-          <a class="btn btn--light" href={`tel:${tel}`}>{t.ctaCall}</a>
-          <a class="btn btn--outline" href="#wycena">{t.ctaCalc}</a>
+    <section id="gora" class="objawy">
+      <div class="wrap">
+        <div class="top">
+          <h1 class="top__h">{t.h1}</h1>
+          <div>
+            <p class="top__p">{t.lede}</p>
+            <div class="top__cta">
+              <a class="btn btn--light" href={`tel:${tel}`}>{t.ctaCall}</a>
+              <a class="btn btn--outline" href="#wycena">{t.ctaCalc}</a>
+            </div>
+          </div>
+        </div>
+        <h2 class="top__q">{S.h} <span>{S.lede}</span></h2>
+        <div class="objawy__in">
+          <figure class="rys is-in">
+            <div class="rys__plot">
+            <svg viewBox="0 0 800 330" aria-hidden="true" class="rys__svg">
+              <defs>
+                <pattern id="kratka" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".4" opacity=".18" /></pattern>
+              </defs>
+              <g class="rys__auto" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+                <path pathLength="1" class="rys__l rys__bud" stroke-width="2.2" d="M58 232 V200 Q60 176 92 170 L238 150 Q284 106 346 92 L506 88 Q566 92 612 140 L716 156 Q752 164 756 196 V232 H668 A52 52 0 0 0 564 232 H246 A52 52 0 0 0 142 232 Z" />
+                <path pathLength="1" class="rys__l rys__szk" stroke-width="1.4" d="M262 150 Q300 112 352 104 L420 102 V150 Z M434 102 L500 100 Q546 104 584 146 L434 150 Z" />
+                <path pathLength="1" class="rys__l" stroke-width="1.2" d="M424 150 V226 M150 186 H200 M690 176 H740 M92 196 H120" />
+                <circle pathLength="1" class="rys__l rys__kol" cx="194" cy="232" r="42" stroke-width="2.2" />
+                <circle pathLength="1" class="rys__l rys__kol" cx="616" cy="232" r="42" stroke-width="2.2" />
+                <circle cx="194" cy="232" r="22" stroke-width="1" class="rys__fel" />
+                <circle cx="616" cy="232" r="22" stroke-width="1" class="rys__fel" />
+                <path class="rys__l" pathLength="1" stroke-width="1" stroke-dasharray="4 5" d="M96 286 H716" opacity=".55" />
+              </g>
+              <g class="rys__wym" fill="currentColor">
+                <path d="M194 300 H616" stroke="currentColor" stroke-width=".8" />
+                <path d="M194 294 V306 M616 294 V306" stroke="currentColor" stroke-width=".8" />
+                <text x="405" y="318" text-anchor="middle">2 841</text>
+                <path d="M776 88 V232" stroke="currentColor" stroke-width=".8" />
+                <path d="M770 88 H782 M770 232 H782" stroke="currentColor" stroke-width=".8" />
+                <text x="790" y="164" transform="rotate(90 790 164)" text-anchor="middle">1 456</text>
+              </g>
+            </svg>
+            {S.strefy.map((z, i) => (
+              <button type="button" class:list={['rys__pkt', { 'is-on': i === 0 }]} style={`left:${z.x}%;top:${z.y}%`} data-strefa={z.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="objawPanel">
+                <span class="rys__nr">{i + 1}</span><span class="sr">{z.t}</span>
+              </button>
+            ))}
+            </div>
+            <figcaption>{S.fig}</figcaption>
+          </figure>
+          <div class="objaw" id="objawPanel" aria-live="polite">
+            {S.strefy.map((z, i) => (
+              <div class="objaw__karta" data-karta={z.id} hidden={i !== 0}>
+                <h3 class="objaw__t">{z.t}</h3>
+                <p class="objaw__lab">{S.sym}</p>
+                <ul class="objaw__lista">{z.s.map((x) => <li>{x}</li>)}</ul>
+                <p class="objaw__lab">{S.chk}</p>
+                <p class="objaw__chk">{z.c}</p>
+                <button type="button" class="btn btn--light objaw__btn" data-dodaj={z.u} data-added={S.added}>{S.add} →</button>
+              </div>
+            ))}
+            <nav class="objaw__lista-s" aria-label={S.h}>
+              {S.strefy.map((z, i) => <button type="button" data-strefa={z.id} class:list={[{ 'is-on': i === 0 }]}>{i + 1} {z.t}</button>)}
+            </nav>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="wrap hero__facts">
-        {t.facts.map(([n, s]) => <div><span>{n}</span><small>{s}</small></div>)}
-      </div>
+    <section class="hala">
+      <Film name="kolodziej" lang={lang} lazy alt={t.heroAlt} class="hala__film" />
+      <dl class="hala__f">
+        {t.facts.map(([n, s]) => <div><dt>{n}</dt><dd>{s}</dd></div>)}
+      </dl>
     </section>
 
     <!-- ============ MARKI — pasek przewijany ============ -->
@@ -254,7 +299,6 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     <section id="zakres" class="band">
       <div class="wrap zakres">
         <div class="zakres__intro reveal">
-          <p class="label">{t.zLab}</p>
           <h2 class="h2">{t.zH[0]}<br />{t.zH[1]}</h2>
           <p class="lede">{t.zLede}</p>
         </div>
@@ -262,7 +306,6 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
         <ol class="zakres__lista">
           {t.zakres.map(([tt, d], i) => (
             <li class="reveal">
-              <span class="zakres__n">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 class="h3">{tt}</h3>
                 <p>{d}</p>
@@ -278,78 +321,12 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     </section>
 
     <!-- ============ PASEK-PRZERYWNIK ============ -->
-    <section class="przerywnik reveal" aria-hidden="true">
-      <Foto src="kolodziej/silnik-pas.webp" alt="" ratio="21/9" label="Pas, komora silnika" />
-    </section>
-
-
     <!-- ============ GDZIE STUKA? (rysunek techniczny) ============ -->
-    <section id="objawy" class="band objawy">
-      <div class="wrap">
-        <div class="reveal objawy__head">
-          <p class="label">{S.lab}</p>
-          <h2 class="h2">{S.h}</h2>
-          <p class="lede">{S.lede}</p>
-        </div>
-        <div class="objawy__in">
-          <figure class="rys reveal">
-            <div class="rys__plot">
-            <svg viewBox="0 0 800 330" aria-hidden="true" class="rys__svg">
-              <defs>
-                <pattern id="kratka" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".4" opacity=".18" /></pattern>
-              </defs>
-              <g class="rys__auto" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
-                <path pathLength="1" class="rys__l" stroke-width="2.2" d="M58 232 V200 Q60 176 92 170 L238 150 Q284 106 346 92 L506 88 Q566 92 612 140 L716 156 Q752 164 756 196 V232 H668 A52 52 0 0 0 564 232 H246 A52 52 0 0 0 142 232 Z" />
-                <path pathLength="1" class="rys__l" stroke-width="1.4" d="M262 150 Q300 112 352 104 L420 102 V150 Z M434 102 L500 100 Q546 104 584 146 L434 150 Z" />
-                <path pathLength="1" class="rys__l" stroke-width="1.2" d="M424 150 V226 M150 186 H200 M690 176 H740 M92 196 H120" />
-                <circle pathLength="1" class="rys__l" cx="194" cy="232" r="42" stroke-width="2.2" />
-                <circle pathLength="1" class="rys__l" cx="616" cy="232" r="42" stroke-width="2.2" />
-                <circle cx="194" cy="232" r="22" stroke-width="1" opacity=".5" />
-                <circle cx="616" cy="232" r="22" stroke-width="1" opacity=".5" />
-                <path class="rys__l" pathLength="1" stroke-width="1" stroke-dasharray="4 5" d="M96 286 H716" opacity=".55" />
-              </g>
-              <g class="rys__wym" fill="currentColor">
-                <path d="M194 300 H616" stroke="currentColor" stroke-width=".8" />
-                <path d="M194 294 V306 M616 294 V306" stroke="currentColor" stroke-width=".8" />
-                <text x="405" y="318" text-anchor="middle">2 841</text>
-                <path d="M776 88 V232" stroke="currentColor" stroke-width=".8" />
-                <path d="M770 88 H782 M770 232 H782" stroke="currentColor" stroke-width=".8" />
-                <text x="790" y="164" transform="rotate(90 790 164)" text-anchor="middle">1 456</text>
-              </g>
-            </svg>
-            {S.strefy.map((z, i) => (
-              <button type="button" class:list={['rys__pkt', { 'is-on': i === 0 }]} style={`left:${z.x}%;top:${z.y}%`} data-strefa={z.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="objawPanel">
-                <span class="rys__nr">{String(i + 1).padStart(2, '0')}</span><span class="sr">{z.t}</span>
-              </button>
-            ))}
-            </div>
-            <figcaption>{S.fig}</figcaption>
-          </figure>
-          <div class="objaw reveal" id="objawPanel" aria-live="polite">
-            {S.strefy.map((z, i) => (
-              <div class="objaw__karta" data-karta={z.id} hidden={i !== 0}>
-                <p class="objaw__nr">{String(i + 1).padStart(2, '0')} / {String(S.strefy.length).padStart(2, '0')}</p>
-                <h3 class="objaw__t">{z.t}</h3>
-                <p class="objaw__lab">{S.sym}</p>
-                <ul class="objaw__lista">{z.s.map((x) => <li>{x}</li>)}</ul>
-                <p class="objaw__lab">{S.chk}</p>
-                <p class="objaw__chk">{z.c}</p>
-                <button type="button" class="btn btn--light objaw__btn" data-dodaj={z.u} data-added={S.added}>{S.add} →</button>
-              </div>
-            ))}
-            <nav class="objaw__lista-s" aria-label={S.h}>
-              {S.strefy.map((z, i) => <button type="button" data-strefa={z.id} class:list={[{ 'is-on': i === 0 }]}>{String(i + 1).padStart(2, '0')} {z.t}</button>)}
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ KALKULATOR WYCENY ============ -->
     <section id="wycena" class="band band--mid">
       <div class="wrap">
         <div class="reveal" style="max-width:60ch">
-          <p class="label">{t.kLab}</p>
           <h2 class="h2">{t.kH}</h2>
           <p class="lede">{t.kLede}</p>
         </div>
@@ -401,11 +378,18 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
       </div>
     </section>
 
+    <!-- ============ PYTANIA PRZEZ TELEFON ============ -->
+    <section class="band">
+      <div class="wrap">
+        <h2 class="h2 reveal">{t.nieH}</h2>
+        <table class="nie"><tbody>{t.nie.map(([q, k, o]) => <tr><th scope="row">{q}</th><td class="nie__k">{k}</td><td>{o}</td></tr>)}</tbody></table>
+      </div>
+    </section>
+
     <!-- ============ CENNIK ============ -->
     <section id="cennik" class="band band--light">
       <div class="wrap cennik-blok">
         <div class="reveal">
-          <p class="label">{t.cLab}</p>
           <h2 class="h2">{t.cH}</h2>
           <p class="lede">{t.cLede}</p>
         </div>
@@ -425,48 +409,16 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
 
     <!-- ============ REALIZACJE / GALERIA ============ -->
     <section id="realizacje" class="band">
-      <div class="wrap reveal" style="max-width:60ch">
-        <p class="label">{t.gLab}</p>
+      <div class="wrap reveal">
         <h2 class="h2">{t.gH}</h2>
         <p class="lede">{t.gLede}</p>
       </div>
       <div class="wrap galeria reveal" id="galeria">
         {t.galeria.map(([plik, opis], i) => (
           <button class="galeria__kafel reveal" data-opis={opis} type="button">
-            <Foto src={plik} alt={opis} ratio={i % 3 === 0 ? '3/4' : '4/3'} label={opis} />
+            <Foto src={plik} alt={opis} ratio="4/3" label={opis} />
           </button>
         ))}
-      </div>
-    </section>
-
-    <!-- ============ OPINIE ============ -->
-    <section class="band band--mid">
-      <div class="wrap">
-        <p class="label reveal">{t.oLab}</p>
-        <div class="opinie">
-          {t.opinie.map(([tx, a]) => (
-            <figure class="reveal">
-              <blockquote><p>{tx}</p></blockquote>
-              <figcaption>{a}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="onote">{t.oNote}</p>
-      </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="band">
-      <div class="wrap--narrow">
-        <p class="label reveal">{t.fLab}</p>
-        <div class="faq reveal">
-          {t.faq.map(([p, o], i) => (
-            <details open={i === 0}>
-              <summary>{p}<span class="faq__znak" aria-hidden="true"></span></summary>
-              <p>{o}</p>
-            </details>
-          ))}
-        </div>
       </div>
     </section>
 
@@ -474,7 +426,6 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     <section id="kontakt" class="band band--light">
       <div class="wrap kontakt">
         <div class="reveal">
-          <p class="label">{t.kontaktLab}</p>
           <h2 class="h2">{t.kontaktH[0]}<br />{t.kontaktH[1]}</h2>
           <a class="kontakt__tel" href={`tel:${tel}`}>{biz.phone}</a>
           <p class="lede" style="margin-top:1rem">{t.kontaktLede}</p>
@@ -542,14 +493,14 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     border-bottom: 1px solid transparent;
   }
   .hdr.is-stuck {
-    background: rgba(233, 230, 224, 0.94);
+    background: rgba(244, 247, 245, 0.94);
     backdrop-filter: blur(14px);
     padding-block: 0.9rem;
     border-bottom-color: var(--line);
   }
   .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
   .hdr__name { font-family: var(--serif); font-size: 1.45rem; letter-spacing: 0.01em; display: block; line-height: 1; }
-  .hdr__sub { font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
+  .hdr__sub { font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
   .hdr__nav { display: none; gap: 2.4rem; }
   .hdr__nav a { font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); transition: color 0.3s var(--ease); }
   .hdr__nav a:hover { color: var(--bone); }
@@ -557,39 +508,6 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   @media (min-width: 1000px) { .hdr__nav, .hdr__tel { display: flex; } }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 2.5rem; }
-  .hero__media { position: absolute; inset: 0; }
-  .hero__media :global(.ph), .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto !important; border: 0; }
-  /* Zaślepka w hero jest tłem, nie treścią — jej opis nie może wchodzić na nagłówek.
-     Po podmianie na prawdziwe zdjęcie ta reguła przestaje mieć znaczenie. */
-  .hero__media :global(.ph) { font-size: 0; padding: 0; }
-  .hero__veil {
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(90deg, rgba(233,230,224,0.95) 0%, rgba(233,230,224,0.78) 45%, rgba(233,230,224,0.2) 100%),
-      linear-gradient(180deg, rgba(233,230,224,0.6) 0%, rgba(233,230,224,0) 40%, rgba(233,230,224,0.95) 100%);
-  }
-  .hero__in { position: relative; padding-top: 9rem; }
-  .hero__kicker { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.74rem; color: var(--bone); margin-bottom: 1.6rem; padding: 0.45rem 0.8rem; border: 1px solid var(--line); border-radius: 4px; background: rgba(14, 16, 18, 0.55); }
-  .hero__kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #7bd88f; box-shadow: 0 0 0 3px rgba(123, 216, 143, 0.18); }
-  .hero__h1 { font-size: clamp(2.5rem, 7vw, 5.6rem); max-width: 14ch; }
-  .hero__lede { margin-top: 1.75rem; max-width: 46ch; color: var(--dim); font-size: clamp(1rem, 1.7vw, 1.18rem); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2.5rem; }
-
-  .hero__facts {
-    position: relative;
-    margin-top: clamp(3rem, 8vw, 5.5rem);
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.75rem 1rem;
-  }
-  @media (min-width: 820px) { .hero__facts { grid-template-columns: repeat(4, 1fr); } }
-  .hero__facts span { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1; letter-spacing: -0.04em; }
-  .hero__facts small { display: block; margin-top: 0.5rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
-
-  /* ---------- pasek marek ---------- */
   .marki { border-block: 1px solid var(--line); padding-block: 1.5rem; overflow: hidden; }
   .marki__tor { display: flex; width: max-content; animation: przesuw 38s linear infinite; }
   .marki__zestaw { display: flex; gap: 4rem; padding-right: 4rem; }
@@ -610,7 +528,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     .zakres__foto :global(img) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto !important; }
   }
   .zakres__lista { list-style: none; margin: 0; padding: 0; }
-  .zakres__lista li { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; padding: 2.25rem 0; border-top: 1px solid var(--line); }
+  .zakres__lista li { display: grid; gap: 1.5rem; padding: 2.25rem 0; border-top: 1px solid var(--line); }
   .zakres__lista li:last-child { border-bottom: 1px solid var(--line); }
   .zakres__n { font-family: var(--serif); font-size: 0.95rem; color: var(--brass); padding-top: 0.5rem; }
   .zakres__lista p { color: var(--dim); margin-top: 0.75rem; font-size: 0.97rem; }
@@ -619,7 +537,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .kalk { margin-top: 3.5rem; display: grid; gap: 2rem; align-items: start; }
   @media (min-width: 1000px) { .kalk { grid-template-columns: 1.35fr 0.85fr; gap: 3rem; } }
   .kalk__grupa { border: 0; margin: 0 0 2.5rem; padding: 0; }
-  .kalk__grupa legend { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); padding: 0 0 1.1rem; }
+  .kalk__grupa legend { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); padding: 0 0 1.1rem; }
   .kalk__opcje { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
   .kalk__opcje--lista { grid-template-columns: 1fr; }
   @media (min-width: 660px) { .kalk__opcje--lista { grid-template-columns: 1fr 1fr; } }
@@ -632,14 +550,14 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
     height: 100%;
   }
   .opcja__box--rzad { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .opcja input:checked + .opcja__box { border-color: var(--brass); background: rgba(176, 141, 87, 0.09); }
+  .opcja input:checked + .opcja__box { border-color: var(--brass); background: rgba(12, 122, 69, 0.09); }
   .opcja input:focus-visible + .opcja__box { outline: 2px solid var(--brass); outline-offset: 3px; }
   .opcja__t { display: block; font-size: 0.94rem; font-weight: 500; }
   .opcja__d { display: block; font-size: 0.78rem; color: var(--dim); margin-top: 0.2rem; }
-  .opcja__cena { font-size: 0.8rem; color: var(--brass); white-space: nowrap; }
+  .opcja__cena { font-size: 0.86rem; font-weight: 500; color: #0a623a; white-space: nowrap; }
 
   .kalk__wynik { border: 1px solid var(--line); padding: 2rem 1.75rem; position: sticky; top: 6rem; }
-  .kalk__etykieta { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  .kalk__etykieta { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
   .kalk__kwota { font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 3.1rem); line-height: 1.05; margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
   .kalk__meta { margin: 1.75rem 0 0; display: grid; gap: 0; }
   .kalk__meta > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-top: 1px solid var(--line); font-size: 0.82rem; }
@@ -669,7 +587,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .porownanie__uchwyt span::before { left: 0.75rem; border-right: 7px solid var(--bone); transform: translateY(-50%); }
   .porownanie__uchwyt span::after { right: 0.75rem; border-left: 7px solid var(--bone); transform: translateY(-50%); }
   .porownanie__suwak { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-  .porownanie__opisy { display: flex; justify-content: space-between; margin-top: 0.9rem; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  .porownanie__opisy { display: flex; justify-content: space-between; margin-top: 0.9rem; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
 
   /* ---------- cennik ---------- */
   .cennik-blok { display: grid; gap: 3rem; }
@@ -692,6 +610,8 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .galeria { margin-top: 3rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 900px) { .galeria { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
   .galeria__kafel { padding: 0; display: block; overflow: hidden; }
+  .galeria__kafel:first-child, .galeria__kafel:last-child { grid-column: span 2; }
+  @media (min-width: 900px) { .galeria__kafel:first-child { grid-row: span 2; } .galeria__kafel:last-child { grid-column: auto; } .galeria__kafel :global(.foto) { height: 100%; object-fit: cover; } }
   .galeria__kafel :global(img), .galeria__kafel :global(.ph) { transition: transform 0.7s var(--ease); width: 100%; }
   .galeria__kafel:hover :global(img), .galeria__kafel:hover :global(.ph) { transform: scale(1.04); }
 
@@ -732,7 +652,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   }
   .kontakt__dane { display: grid; gap: 2rem; margin-top: 3rem; }
   @media (min-width: 600px) { .kontakt__dane { grid-template-columns: 1fr 1fr; } }
-  .kontakt__dane h3 { font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim-dark); margin-bottom: 0.9rem; }
+  .kontakt__dane h3 { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim-dark); margin-bottom: 0.9rem; }
   .kontakt__dane p { font-size: 0.95rem; }
   .kontakt__link { display: inline-block; margin-top: 0.9rem; font-size: 0.85rem; border-bottom: 1px solid var(--line-dark); padding-bottom: 2px; }
 
@@ -753,7 +673,8 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   /* ---------- pasek mobilny ---------- */
   .pasek { position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: rgba(14,16,18,0.95); backdrop-filter: blur(10px); }
   .pasek a { padding: 1rem 0.5rem; text-align: center; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
-  .pasek a:first-child { background: var(--bone); color: var(--graphite); }
+  .pasek a { color: #f0f6f3; }
+  .pasek a:first-child { background: #f0f6f3; color: #11211a; }
   body { padding-bottom: 3.4rem; }
   @media (min-width: 1000px) { .pasek { display: none; } body { padding-bottom: 0; } }
 
@@ -781,34 +702,19 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .reveal.is-in :global(.foto) { transform: scale(1); }
   /* galeria: hover-zoom już jest; przy wejściu też delikatnie */
   .galeria__kafel :global(.foto) { transition: transform 0.7s var(--ease); }
-  /* ---------- hero: ciemny, zdjęcie widoczne ---------- */
-  .hero { color: #efede8; background: #121416; }
-  .hero__veil { background: linear-gradient(90deg, rgba(14,16,18,0.92) 0%, rgba(14,16,18,0.7) 42%, rgba(14,16,18,0.15) 100%), linear-gradient(180deg, rgba(14,16,18,0.55) 0%, rgba(14,16,18,0) 35%, rgba(14,16,18,0.94) 100%) !important; }
-  .hero__lede, .hero__facts small { color: rgba(239,237,232,0.74) !important; }
-  .hero__kicker { color: #efede8 !important; border-color: rgba(239,237,232,0.2) !important; }
-  .hero .btn--light { background: #efede8; color: #17191b; }
-  .hero .btn--light:hover { background: #c89a52; color: #17191b; }
-  .hero .btn--outline { border-color: rgba(239,237,232,0.35); color: #efede8; }
-  .hero .btn--outline:hover { border-color: #efede8; }
-  .hero__facts { border-color: rgba(239,237,232,0.18) !important; }
-  .hero__facts > div { border-color: rgba(239,237,232,0.18) !important; }
-  .hdr:not(.is-stuck) { color: #efede8; }
-  .hdr:not(.is-stuck) .hdr__nav a, .hdr:not(.is-stuck) .hdr__sub, .hdr:not(.is-stuck) .hdr__tel { color: rgba(239,237,232,0.82); }
-  @media (max-width: 640px) { .hero__veil { background: linear-gradient(180deg, rgba(14,16,18,0.5) 0%, rgba(14,16,18,0.75) 40%, rgba(14,16,18,0.96) 75%) !important; } }
-
   /* ---------- gdzie stuka ---------- */
   .objawy { background: var(--graphite); }
   .objawy__head { max-width: 60ch; }
   .objawy__in { display: grid; gap: 2rem; margin-top: 3rem; }
   @media (min-width: 1000px) { .objawy__in { grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: stretch; } }
-  .rys { position: relative; margin: 0; color: var(--bone); border: 1px solid var(--line); background-color: var(--graphite-2); background-image: linear-gradient(rgba(23,25,27,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(23,25,27,.06) 1px, transparent 1px); background-size: 22px 22px; display: flex; flex-direction: column; justify-content: center; }
+  .rys { position: relative; margin: 0; color: var(--bone); border: 1px solid var(--line); background-color: var(--graphite-2); background-image: linear-gradient(rgba(17, 33, 26,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 33, 26,.06) 1px, transparent 1px); background-size: 22px 22px; display: flex; flex-direction: column; justify-content: center; }
   .rys__plot { position: relative; }
   .rys__svg { display: block; width: 100%; height: auto; }
   .rys__l { stroke-dasharray: 1; stroke-dashoffset: 0; }
   :global(html.js) .rys:not(.is-in) .rys__l { stroke-dashoffset: 1; }
   .rys.is-in .rys__l { transition: stroke-dashoffset 1.8s var(--ease); }
   .rys__wym { font: 500 11px var(--mono); opacity: 0.6; }
-  .rys figcaption { padding: 0 1rem 0.9rem; font: 0.68rem var(--mono); letter-spacing: 0.06em; color: var(--dim); }
+  .rys figcaption { padding: 0 1rem 0.9rem; font: 0.82rem var(--sans, inherit); letter-spacing: 0.06em; color: var(--dim); }
   .rys__pkt { position: absolute; transform: translate(-50%, -50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--bone); background: var(--graphite); color: var(--bone); font: 500 0.72rem var(--mono); cursor: pointer; display: grid; place-items: center; transition: transform 0.25s var(--ease), background-color 0.2s, color 0.2s; }
   .rys__pkt::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--brass); opacity: 0; animation: pkt 2.6s var(--ease) infinite; }
   .rys__pkt:nth-of-type(2)::after { animation-delay: 0.5s; } .rys__pkt:nth-of-type(3)::after { animation-delay: 1s; } .rys__pkt:nth-of-type(4)::after { animation-delay: 1.5s; } .rys__pkt:nth-of-type(5)::after { animation-delay: 2s; }
@@ -818,26 +724,71 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
   .rys__pkt.is-on::after { animation: none; opacity: 1; transform: scale(1.15); }
   .rys__pkt:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 640px) { .rys__pkt { width: 1.85rem; height: 1.85rem; font-size: 0.6rem; } .rys__wym { display: none; } }
-  .objaw { background: var(--bone); color: #efede8; padding: clamp(1.5rem, 3vw, 2.2rem); display: flex; flex-direction: column; box-shadow: 0 24px 48px -28px rgba(23, 25, 27, 0.45); }
+  @media (max-width: 640px) { .rys__pkt { width: 1.85rem; height: 1.85rem; font-size: 0.74rem; } .rys__wym { display: none; } }
+  .objaw { background: var(--bone); color: #f0f6f3; padding: clamp(1.5rem, 3vw, 2.2rem); display: flex; flex-direction: column; box-shadow: 0 24px 48px -28px rgba(17, 33, 26, 0.45); }
   .objaw__karta { animation: kartaIn 0.45s var(--ease); }
   .objaw__karta[hidden] { display: none; }
   @keyframes kartaIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .objaw__nr { font: 0.72rem var(--mono); color: #c89a52; letter-spacing: 0.08em; }
+  .objaw__nr { font: 0.72rem var(--mono); color: #7ed8a8; letter-spacing: 0.08em; }
   .objaw__t { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; margin: 0.4rem 0 1.4rem; letter-spacing: -0.02em; }
-  .objaw__lab { font: 0.68rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(239,237,232,0.6); margin: 1.1rem 0 0.5rem; }
+  .objaw__lab { font: 0.82rem var(--sans, inherit); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(240, 246, 243,0.6); margin: 1.1rem 0 0.5rem; }
   .objaw__lista { list-style: none; padding: 0; margin: 0; }
-  .objaw__lista li { padding: 0.5rem 0; border-bottom: 1px solid rgba(239,237,232,0.14); font-size: 0.96rem; }
-  .objaw__chk { color: rgba(239,237,232,0.84); line-height: 1.55; font-size: 0.96rem; }
-  .objaw__btn { margin-top: 1.6rem; background: #efede8 !important; color: #17191b !important; white-space: nowrap; }
-  .objaw__btn:hover { background: #c89a52 !important; }
-  .objaw__btn.is-done { background: #c89a52 !important; }
+  .objaw__lista li { padding: 0.5rem 0; border-bottom: 1px solid rgba(240, 246, 243,0.14); font-size: 0.96rem; }
+  .objaw__chk { color: rgba(240, 246, 243,0.84); line-height: 1.55; font-size: 0.96rem; }
+  .objaw__btn { margin-top: 1.6rem; background: #f0f6f3 !important; color: #11211a !important; white-space: nowrap; }
+  .objaw__btn:hover { background: #7ed8a8 !important; }
+  .objaw__btn.is-done { background: #7ed8a8 !important; }
   .objaw__lista-s { margin-top: auto; padding-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .objaw__lista-s button { font: 0.7rem var(--mono); color: rgba(239,237,232,0.7); background: none; border: 1px solid rgba(239,237,232,0.2); padding: 0.4rem 0.6rem; cursor: pointer; white-space: nowrap; }
-  .objaw__lista-s button.is-on { color: #17191b; background: #efede8; border-color: #efede8; }
+  .objaw__lista-s button { font: 0.8rem var(--sans, inherit); color: rgba(240, 246, 243,0.7); background: none; border: 1px solid rgba(240, 246, 243,0.2); padding: 0.4rem 0.6rem; cursor: pointer; white-space: nowrap; }
+  .objaw__lista-s button.is-on { color: #11211a; background: #f0f6f3; border-color: #f0f6f3; }
   .opcja.is-flash :global(.opcja__box), .opcja.is-flash .opcja__box { animation: flash 1.1s var(--ease); }
-  @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(138, 102, 48, 0); } 30% { box-shadow: 0 0 0 4px rgba(138, 102, 48, 0.45); } }
+  @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(12, 122, 69, 0); } 30% { box-shadow: 0 0 0 4px rgba(12, 122, 69, 0.45); } }
   @media (prefers-reduced-motion: reduce) { .rys__pkt::after { animation: none; } .rys.is-in .rys__l { transition: none; } .objaw__karta { animation: none; } }
+
+  /* ---------- pierwszy ekran: rysunek auta ---------- */
+  .objawy { padding: clamp(6.4rem, 13vh, 8rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .top { display: grid; gap: 1.4rem 3rem; }
+  @media (min-width: 1000px) { .top { grid-template-columns: 1.55fr 1fr; align-items: end; } }
+  .top__h { font-size: clamp(2.3rem, 4.3vw, 3.9rem); line-height: 1; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+  .top__p { margin: 0; color: var(--dim); max-width: 44ch; }
+  .top__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .top__q { font-size: 1.15rem; line-height: 1.4; margin: 1.8rem 0 0; letter-spacing: -0.01em; }
+  .top__q span { color: var(--dim); font-weight: 400; }
+  .objawy__in { margin-top: 0.9rem !important; }
+  @media (min-width: 1000px) { .objawy__in { gap: 1.2rem !important; } }
+  .objaw { padding: 1.4rem 1.6rem; box-shadow: none; } .objaw__t { margin: 0 0 0.4rem; } .objaw__lista li { padding: 0.35rem 0; } .objaw__btn { margin-top: 1rem; } .objaw__lista-s { padding-top: 1.1rem; }
+  .objaw__lab { font: 600 0.86rem/1.3 var(--sans, inherit); letter-spacing: 0; text-transform: none; margin: 0.8rem 0 0.25rem; }
+  .hdr__sub, .hdr__nav a, .hdr__tel { letter-spacing: 0; text-transform: none; font-size: 0.92rem; } .hdr__sub { font-size: 0.82rem; }
+  :global(.btn) { letter-spacing: 0 !important; text-transform: none !important; font-size: 0.98rem !important; }
+  .hala { display: grid; background: #11211a; color: #f0f6f3; }
+  .hala :global(.hala__film) { aspect-ratio: 4 / 3; --film-pos: 40% 40%; }
+  .hala__f { margin: 0; padding: 2rem clamp(1.4rem, 5vw, 4.5rem); display: grid; align-content: center; }
+  .hala__f div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; padding: 1.2rem 0; border-bottom: 1px solid rgba(240, 246, 243, 0.18); } .hala__f div:last-child { border: 0; }
+  .hala__f dt { font-size: 2rem; letter-spacing: -0.03em; white-space: nowrap; } .hala__f dd { margin: 0; color: rgba(240, 246, 243, 0.8); }
+  @media (min-width: 900px) { .hala { grid-template-columns: 1.4fr 1fr; } .hala :global(.hala__film) { aspect-ratio: auto; min-height: 34rem; } }
+
+  @media (max-width: 760px) { .objaw__lista-s button { min-height: 44px; } }
+
+  .pasek a:first-child { background: #0c7a45; color: #fff; }
+
+  .objaw__lab { text-transform: none; letter-spacing: 0; }
+  .rys figcaption { letter-spacing: 0; }
+
+  /* ---------- pytania przez telefon ---------- */
+  .nie { width: 100%; border-collapse: collapse; margin-top: 2.5rem; text-align: left; }
+  .nie tr { border-top: 1px solid var(--line); }
+  .nie th, .nie td { padding: 1.05rem 1.5rem 1.05rem 0; vertical-align: baseline; }
+  .nie th { font-weight: 500; font-size: 1.1rem; width: 32%; }
+  .nie__k { font-family: var(--serif); font-size: 1.35rem; width: 24%; }
+  .nie td:last-child { color: var(--dim); padding-right: 0; }
+  @media (max-width: 760px) { .nie tr { display: block; padding: 1rem 0; } .nie th, .nie td { display: block; width: auto; padding: 0; } .nie__k { margin: 0.1rem 0 0.25rem; } }
+  /* the car is painted, so it reads as a car and not as a blueprint */
+  .rys__bud { fill: #1f9a5d; } .rys__szk { fill: #d9ebe3; } .rys__kol { fill: #1a2a23; } .rys__fel { fill: #cfd9d4; }
+  @media (max-width: 999px) {
+    .objawy > .wrap { display: flex; flex-direction: column; }
+    .top, .top > div { display: contents; }
+    .top__h { order: 1; } .top__q { order: 2; margin-top: 1rem; } .objawy__in { order: 3; } .top__p { order: 4; margin-top: 1.6rem; } .top__cta { order: 5; }
+  }
 </style>
 
 <script>
@@ -886,7 +837,7 @@ const nav = ['#zakres', '#wycena', '#cennik', '#realizacje', '#kontakt'].map((hr
 
     if (!zaznaczone.length) {
       if (kwotaEl) kwotaEl.textContent = EN ? 'Pick a job' : 'Wybierz usługę';
-      if (czasEl) czasEl.textContent = '—';
+      if (czasEl) czasEl.textContent = EN ? 'after you pick' : 'po wyborze';
       if (ileEl) ileEl.textContent = '0';
       return;
     }

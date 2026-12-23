@@ -17,7 +17,7 @@ const t = en ? {
   title: 'Book a table · Ogrodowa 3, Wołomin',
   desc: 'Book a table at Ogrodowa 3 in Wołomin. By phone from 15:00 or through the form; we confirm the same day.',
   kicker: 'Reservations', h1: 'Book your evening',
-  lede: 'With just over a dozen tables, calling is quickest. We answer from 15:00. Prefer to book online? Fill in the form and we will confirm by phone the same working day.',
+  lede: 'With twelve tables, calling is quickest. We answer from 15:00. Prefer to book online? Fill in the form and we will confirm by phone the same working day.',
   osoby: ['1 person', '2 people', '3 people', '4 people', '5 people', '6 people', '7 people', '8 people', 'more than 8'],
   guests: 'Guests', choose: 'Choose', date: 'Date', time: 'Time', phone: 'Phone', name: 'Full name',
   email: 'Email', optional: '(optional)', notes: 'Notes',
@@ -37,13 +37,13 @@ const t = en ? {
     demo: 'Thank you! (demo mode, the request was not sent anywhere). Add a web3forms key to the business data to enable real sending.',
     sending: 'Sending…', ok: 'Thank you! Your request has arrived; we will confirm by phone the same working day.',
     fail: 'Sending failed. Call {tel} or write to {mail}.', submit: 'Send booking request',
-    subject: 'Booking',
+    subject: 'Booking', table: 'Table',
   },
 } : {
   title: 'Rezerwacja stolika · Ogrodowa 3, Wołomin',
   desc: 'Zarezerwuj stolik w restauracji Ogrodowa 3 w Wołominie. Telefonicznie od 15:00 lub przez formularz, potwierdzamy tego samego dnia.',
   kicker: 'Rezerwacja', h1: 'Zarezerwuj wieczór',
-  lede: 'Przy kilkunastu stolikach najszybszy jest telefon. Odbieramy od 15:00. Wolisz online? Wypełnij formularz, a potwierdzimy termin telefonicznie tego samego dnia roboczego.',
+  lede: 'Przy dwunastu stolikach najszybszy jest telefon. Odbieramy od 15:00. Wolisz online? Wypełnij formularz, a potwierdzimy termin telefonicznie tego samego dnia roboczego.',
   osoby: ['1 osoba', '2 osoby', '3 osoby', '4 osoby', '5 osób', '6 osób', '7 osób', '8 osób', 'więcej niż 8'],
   guests: 'Liczba osób', choose: 'Wybierz', date: 'Data', time: 'Godzina', phone: 'Telefon', name: 'Imię i nazwisko',
   email: 'E-mail', optional: '(opcjonalnie)', notes: 'Uwagi',
@@ -63,7 +63,7 @@ const t = en ? {
     demo: 'Dziękujemy! (tryb demo, prośba nie została nigdzie wysłana). Wpisz klucz web3forms w danych firmy, aby uruchomić realną wysyłkę.',
     sending: 'Wysyłanie…', ok: 'Dziękujemy! Prośba dotarła, potwierdzimy telefonicznie tego samego dnia roboczego.',
     fail: 'Nie udało się wysłać. Zadzwoń: {tel} albo napisz na {mail}.', submit: 'Wyślij prośbę o rezerwację',
-    subject: 'Rezerwacja',
+    subject: 'Rezerwacja', table: 'Stolik',
   },
 };
 ---
@@ -71,7 +71,6 @@ const t = en ? {
 
   <section class="pagehead">
     <div class="wrap">
-      <p class="eyebrow reveal">{t.kicker}</p>
       <h1 class="reveal">{t.h1}</h1>
       <p class="lede reveal">{t.lede}</p>
     </div>
@@ -204,7 +203,6 @@ const t = en ? {
   <section class="band band--tight">
     <div class="wrap split">
       <div class="reveal">
-        <p class="eyebrow">{t.dirKicker}</p>
         <h2 class="h2">{biz.street}<br />{biz.zip} {biz.city}</h2>
         <p class="lede">{t.dirLede}</p>
         <a class="btn btn--outline mt-m" href={biz.mapUrl} target="_blank" rel="noopener">{t.openMaps}</a>
@@ -215,6 +213,9 @@ const t = en ? {
 
   <script define:vars={{ formKey: biz.formKey, mailKontakt: biz.email, nazwa: biz.name, L: t.js }}>
     const form = document.getElementById('rezForm');
+    // table picked on the floor plan of the home page
+    const stolik = parseInt(new URLSearchParams(location.search).get('stolik') || '', 10);
+    if (stolik >= 1 && stolik <= 12) form.elements.uwagi.value = `${L.table} ${stolik}`;
     const dMin = new Date(); document.getElementById('rezDate').min = `${dMin.getFullYear()}-${String(dMin.getMonth() + 1).padStart(2, '0')}-${String(dMin.getDate()).padStart(2, '0')}`;
     const status = document.getElementById('rezStatus');
     const submit = document.getElementById('rezSubmit');

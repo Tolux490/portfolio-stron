@@ -1,0 +1,58 @@
+---
+// Short silent film loop with a still photo underneath. The photo is what loads first and what
+// stays when the visitor saves data, prefers less motion or has no JS; the film only starts
+// while it is on screen. A pause button is always there, because moving pictures that run
+// longer than five seconds need one (WCAG 2.2.2).
+//
+// name: file name in public/film without extension (name.mp4, name-m.mp4, name.webp, name-m.webp)
+// alt: what the picture shows. lazy: set for films below the first screen.
+const { name, alt = '', lang = 'nl', lazy = false, class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'film/' + name;
+const T = { nl: ['Film pauzeren', 'Film afspelen'], en: ['Pause film', 'Play film'], pl: ['Zatrzymaj film', 'Odtwórz film'] }[lang];
+---
+<div class:list={['film', cls]} data-film={base} data-play={T[1]} data-pause={T[0]}>
+  <picture>
+    <source media="(max-width: 700px)" srcset={`${base}-m.webp`} />
+    <img src={`${base}.webp`} alt={alt} width="1280" height="720" loading={lazy ? 'lazy' : 'eager'} fetchpriority={lazy ? undefined : 'high'} />
+  </picture>
+  <button type="button" class="film__b" aria-label={T[0]} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="film__p" d="M8 5v14M16 5v14" /><path class="film__r" d="M8 5l11 7-11 7z" /></svg></button>
+</div>
+
+<style is:global>
+  .film { position: relative; overflow: hidden; }
+  .film picture { display: contents; }
+  .film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--film-pos, 50% 50%); }
+  .film video { opacity: 0; transition: opacity 0.6s ease; }
+  .film.is-on video { opacity: 1; }
+  .film__b { position: absolute; right: 0.8rem; bottom: 0.8rem; z-index: 4; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(10, 10, 10, 0.5); color: #fff; cursor: pointer; }
+  .film__b[hidden] { display: none; }
+  .film__b:hover { background: rgba(10, 10, 10, 0.75); }
+  .film__b svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .film__r, .film.is-paused .film__p { display: none; }
+  .film.is-paused .film__r { display: block; fill: currentColor; }
+</style>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
+  if (!calm) document.querySelectorAll<HTMLElement>('[data-film]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('.film__b')!;
+    let v: HTMLVideoElement | null = null, stopped = false;
+    const start = () => {
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+        v.src = `${box.dataset.film}${innerWidth <= 700 ? '-m' : ''}.mp4`;
+        v.addEventListener('playing', () => { box.classList.add('is-on'); btn.hidden = false; });
+        box.insertBefore(v, btn);
+      }
+      v.play().catch(() => {}); // autoplay refused: the photo stays
+    };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !stopped) start(); else v?.pause(); }, { threshold: 0.15 }).observe(box);
+    btn.addEventListener('click', () => {
+      stopped = !stopped;
+      if (stopped) v?.pause(); else start();
+      box.classList.toggle('is-paused', stopped);
+      btn.setAttribute('aria-label', (stopped ? box.dataset.play : box.dataset.pause)!);
+    });
+  });
+</script>

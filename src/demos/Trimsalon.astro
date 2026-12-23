@@ -1,6 +1,7 @@
 ---
 import DemoLang from '../components/DemoLang.astro';
 import DemoPrivacy from '../components/DemoPrivacy.astro';
+import Film from '../components/Film.astro';
 // Trimsalon Pluis (demo): salon dla psów w Sittard. NL + EN + PL.
 // Fikcyjna firma: adres, ceny i opinie są przykładowe. Strony: src/pages/trimsalon/ (+ en/, pl/).
 
@@ -27,11 +28,12 @@ const T = {
     title: 'Trimsalon Pluis: rustige trimsalon voor honden in Sittard',
     desc: 'Trimmen, wassen en plukken in Sittard. Eén hond tegelijk, geen kooien en geen haast. Bereken direct wat een trimbeurt voor jouw hond kost.',
     nav: ['Prijzen', 'Eerste keer', 'Vaste klanten', 'Afspraak'], book: 'Afspraak maken',
+    alts: ['Hond met een handdoek om zijn oren na het wassen', 'Een kleine hond wordt gewassen in de salon', 'De trimster borstelt een yorkshire terriër'],
     h1: 'Trimmen voor honden die eigenlijk liever thuis blijven.',
-    lede: 'Een rustige trimsalon in Sittard. Eén hond tegelijk, geen kooien en geen haast. Je hond gaat fris, zacht en ontspannen weer naar huis.',
+    lede: 'Rijksweg Zuid in Sittard. Eén hond tegelijk, dus vier of vijf per dag. Een kleine langharige hond knippen we voor €38. Zondag en maandag zijn we dicht.',
     stick1: ['Eén hond', 'tegelijk'], stick2: 'Puppy-kennismaking €15',
     rating: 'Je hond wordt altijd geholpen door Lotte, gediplomeerd hondentrimster.',
-    polH: 'Goed om te weten', pol: [['Vilt en klitten', 'Is de vacht verviltd, dan scheren we liever kort dan dat we je hond urenlang borstelen. Dat is beter voor de huid. We bellen altijd eerst.'], ['Angstige honden', 'We nemen pauzes en werken op het tempo van je hond. Lukt het echt niet, dan stoppen we en betaal je alleen wat er gedaan is.'], ['Puppy’s', 'Welkom vanaf 12 weken, na de tweede vaccinatie. We beginnen met een korte kennismaking.'], ['Vlooien en vaccinaties', 'Je hond moet vlooienvrij en ingeënt zijn. Zien we toch vlooien, dan behandelen we je hond en de salon voor €15.']],
+    polH: 'Wanneer het anders loopt', pol: [['Vilt en klitten', 'Is de vacht verviltd, dan scheren we liever kort dan dat we je hond urenlang borstelen. Dat is beter voor de huid. We bellen altijd eerst.'], ['Angstige honden', 'We nemen pauzes en werken op het tempo van je hond. Lukt het echt niet, dan stoppen we en betaal je alleen wat er gedaan is.'], ['Puppy’s', 'Welkom vanaf 12 weken, na de tweede vaccinatie. We beginnen met een korte kennismaking.'], ['Vlooien en vaccinaties', 'Je hond moet vlooienvrij en ingeënt zijn. Zien we toch vlooien, dan behandelen we je hond en de salon voor €15.'], ['Te laat', 'Meer dan een kwartier? Dan lukt het niet meer, want de volgende hond staat al op de stoep.'], ['Betalen', 'Pin of contant als je je hond ophaalt. Kwijlvlekken op de stoel zijn gratis.']],
     fCoat: 'Hoe is de vacht nu?', coatNow: ['Goed geborsteld', 'Hier en daar klitten', 'Flink verviltd'], fPhoto: 'Foto van je hond (optioneel)', fVacc: 'Mijn hond is ingeënt en vlooienvrij', cancel: 'Kom je niet? Laat het ons 24 uur vooraf weten. Dit is een aanvraag: we bellen om de tijd te bevestigen.',
     cLab: 'Wat kost het?', cH: 'Bereken de prijs voor jouw hond',
     cLede: 'Kies hoe groot je hond is, wat voor vacht hij heeft en wat er moet gebeuren. De prijs is inclusief wassen, föhnen, oren schoonmaken en een strik of bandana.',
@@ -45,10 +47,8 @@ const T = {
     take: 'Plan deze afspraak',
     fLab: 'Eerste keer', fH: 'Nog nooit bij de trimsalon geweest?',
     first: [['Kennismaken', 'Kom 15 minuten langs om te snuffelen en de geluiden te horen. Gratis voor volwassen honden, €15 voor puppy’s inclusief een korte wasbeurt.'], ['Rustig aan', 'We nemen pauzes als dat nodig is. Liever een beurt in twee keer dan een hond die bang de deur uit gaat.'], ['Foto na afloop', 'Je krijgt een WhatsApp-bericht met een foto als je hond klaar is, zodat je niet hoeft te wachten.']],
-    gLab: 'Vaste klanten', gH: 'Ze komen graag terug',
-    dogs: [['tafel.webp', 'Bobbie', 'Franse bulldog · elke 8 weken'], ['corgi.webp', 'Luna', 'Corgi · wassen en ontwollen'], ['aussie.webp', 'Max', 'Australian shepherd · dubbele vacht'], ['speeltje.webp', 'Saar', 'Golden retriever · met haar knuffel'], ['duo.webp', 'Pip en Joep', 'Altijd samen op de afspraak'], ['trui.webp', 'Kees', 'Neemt zijn eigen trui mee']],
-    rLab: 'Reviews', rH: 'Wat baasjes zeggen', rNote: 'Voorbeeldreacties voor deze conceptsite, geen echte klanten.',
-    reviews: [['Onze Joep trilde vroeger al op de parkeerplaats. Nu loopt hij kwispelend naar binnen. Dat zegt genoeg.', 'Ilse, Sittard'], ['Heel duidelijk over de prijs vooraf, en de foto via WhatsApp is echt een leuk extraatje.', 'Ruud, Geleen'], ['Ze nemen de tijd voor onze oude Saar met haar stijve heupen. Ze mag zelfs tussendoor even liggen.', 'Familie Hendriks, Born']],
+    gLab: 'Vaste klanten', gH: 'Vaste klanten, met gebruiksaanwijzing',
+    dogs: [['tafel.webp', 'Bobbie', 'Snurkt onder de föhn. Elke acht weken.'], ['corgi.webp', 'Luna', 'Verliest per keer genoeg haar voor een tweede corgi.'], ['aussie.webp', 'Max', 'Bijt in de föhn, niet in Lotte.'], ['speeltje.webp', 'Saar', 'Gaat alleen op tafel als het knuffelbeest mee mag.'], ['duo.webp', 'Pip en Joep', 'Alleen samen. Apart gaan ze zitten huilen.'], ['trui.webp', 'Kees', 'Neemt zijn eigen trui mee. Haat pootjes doen.']],
     bLab: 'Afspraak', bH: 'Maak een afspraak',
     bLede: 'Laat je gegevens achter, dan bellen we je dezelfde dag terug om een tijd te prikken.',
     fDog: 'Naam van je hond', fBreed: 'Ras of kruising', fName: 'Jouw naam', fPhone: 'Telefoon', fDay: 'Voorkeursdag', anyDay: 'Maakt niet uit', fNote: 'Iets wat we moeten weten?', fNotePh: 'Bijv. bang voor de föhn, gevoelig aan de pootjes', send: 'Afspraak aanvragen',
@@ -61,11 +61,12 @@ const T = {
     title: 'Trimsalon Pluis: a calm dog grooming salon in Sittard',
     desc: 'Grooming, bathing and hand stripping in Sittard. One dog at a time, no cages and no rush. See straight away what a groom costs for your dog.',
     nav: ['Prices', 'First visit', 'Regulars', 'Book'], book: 'Book a groom',
+    alts: ['Dog with a towel around its ears after a bath', 'A small dog being washed in the salon', 'The groomer brushes a Yorkshire terrier'],
     h1: 'Grooming for dogs who’d honestly rather stay home.',
-    lede: 'A calm grooming salon in Sittard. One dog at a time, no cages and no rush. Your dog goes home fresh, soft and relaxed.',
+    lede: 'Rijksweg Zuid in Sittard. One dog at a time, so four or five a day. A full groom for a small long-haired dog is €38. Closed on Sunday and Monday.',
     stick1: ['One dog', 'at a time'], stick2: 'Puppy intro €15',
     rating: 'Your dog is always groomed by Lotte, our qualified groomer.',
-    polH: 'Good to know', pol: [['Matting', 'If the coat is badly matted, we would rather clip it short than brush your dog for hours. It is kinder to the skin. We always call you first.'], ['Nervous dogs', 'We take breaks and work at your dog’s pace. If it really doesn’t work, we stop and you only pay for what was done.'], ['Puppies', 'Welcome from 12 weeks, after the second vaccination. We start with a short hello visit.'], ['Fleas and vaccinations', 'Your dog needs to be flea-free and vaccinated. If we do find fleas, we treat your dog and the salon for €15.']],
+    polH: 'When things go differently', pol: [['Matting', 'If the coat is badly matted, we would rather clip it short than brush your dog for hours. It is kinder to the skin. We always call you first.'], ['Nervous dogs', 'We take breaks and work at your dog’s pace. If it really doesn’t work, we stop and you only pay for what was done.'], ['Puppies', 'Welcome from 12 weeks, after the second vaccination. We start with a short hello visit.'], ['Fleas and vaccinations', 'Your dog needs to be flea-free and vaccinated. If we do find fleas, we treat your dog and the salon for €15.'], ['Late', 'More than fifteen minutes? Then we can’t do it, because the next dog is already on the doorstep.'], ['Paying', 'Card or cash when you pick up your dog. Drool on the chair is free.']],
     fCoat: 'How is the coat right now?', coatNow: ['Well brushed', 'A few tangles', 'Badly matted'], fPhoto: 'Photo of your dog (optional)', fVacc: 'My dog is vaccinated and flea-free', cancel: 'Can’t make it? Let us know 24 hours ahead. This is a request: we call you to confirm the time.',
     cLab: 'What does it cost?', cH: 'Work out the price for your dog',
     cLede: 'Choose how big your dog is, what kind of coat they have and what needs doing. Every price includes a bath, blow-dry, ear cleaning and a bow or bandana.',
@@ -79,10 +80,8 @@ const T = {
     take: 'Book this groom',
     fLab: 'First visit', fH: 'Never been to a groomer?',
     first: [['Say hello', 'Pop in for 15 minutes to sniff around and hear the sounds. Free for adult dogs, €15 for puppies including a short bath.'], ['Taking it slow', 'We take breaks when needed. Better to split a groom in two than have a dog leave scared.'], ['Photo when done', 'You get a WhatsApp message with a photo when your dog is ready, so there’s no waiting around.']],
-    gLab: 'Regulars', gH: 'They like coming back',
-    dogs: [['tafel.webp', 'Bobbie', 'French bulldog · every 8 weeks'], ['corgi.webp', 'Luna', 'Corgi · bath and de-shed'], ['aussie.webp', 'Max', 'Australian shepherd · double coat'], ['speeltje.webp', 'Saar', 'Golden retriever · with her cuddly toy'], ['duo.webp', 'Pip and Joep', 'Always come in together'], ['trui.webp', 'Kees', 'Brings his own jumper']],
-    rLab: 'Reviews', rH: 'What owners say', rNote: 'Sample comments for this concept site, not real clients.',
-    reviews: [['Our Joep used to shake in the car park. Now he trots in wagging his tail. That says it all.', 'Ilse, Sittard'], ['Very clear about the price upfront, and the WhatsApp photo is a lovely little extra.', 'Ruud, Geleen'], ['They take their time with our old Saar and her stiff hips. She’s even allowed to lie down for a bit halfway through.', 'The Hendriks family, Born']],
+    gLab: 'Regulars', gH: 'Regulars, and how to handle them',
+    dogs: [['tafel.webp', 'Bobbie', 'Snores under the dryer. Every eight weeks.'], ['corgi.webp', 'Luna', 'Sheds enough each time to make a second corgi.'], ['aussie.webp', 'Max', 'Bites the dryer, not Lotte.'], ['speeltje.webp', 'Saar', 'Only gets on the table if the cuddly toy comes too.'], ['duo.webp', 'Pip and Joep', 'Only together. Apart they sit and howl.'], ['trui.webp', 'Kees', 'Brings his own jumper. Hates having his paws done.']],
     bLab: 'Book', bH: 'Book a groom',
     bLede: 'Leave your details and we’ll call you back the same day to pick a time.',
     fDog: 'Your dog’s name', fBreed: 'Breed or cross', fName: 'Your name', fPhone: 'Phone', fDay: 'Preferred day', anyDay: 'Any day', fNote: 'Anything we should know?', fNotePh: 'E.g. scared of the dryer, sensitive paws', send: 'Request a groom',
@@ -95,11 +94,12 @@ const T = {
     title: 'Trimsalon Pluis: spokojny salon pielęgnacji psów w Sittard',
     desc: 'Strzyżenie, kąpiel i trymowanie w Sittard. Jeden pies naraz, bez klatek i bez pośpiechu. Sprawdź od razu, ile kosztuje wizyta Twojego psa.',
     nav: ['Cennik', 'Pierwsza wizyta', 'Stali klienci', 'Wizyta'], book: 'Umów wizytę',
+    alts: ['Pies z ręcznikiem na uszach po kąpieli', 'Mały pies podczas kąpieli w salonie', 'Groomerka czesze yorka'],
     h1: 'Strzyżenie dla psów, które najchętniej zostałyby w domu.',
-    lede: 'Spokojny salon w Sittard. Jeden pies naraz, bez klatek i bez pośpiechu. Twój pies wraca do domu czysty, puszysty i zrelaksowany.',
+    lede: 'Rijksweg Zuid w Sittard. Jeden pies naraz, czyli cztery, pięć dziennie. Pełne strzyżenie małego długowłosego psa kosztuje 38 €. W niedzielę i poniedziałek zamknięte.',
     stick1: ['Jeden pies', 'naraz'], stick2: 'Wizyta zapoznawcza szczeniaka 15 €',
     rating: 'Twoim psem zawsze zajmuje się Lotte, dyplomowana groomerka.',
-    polH: 'Dobrze wiedzieć', pol: [['Kołtuny', 'Jeśli sierść jest mocno skołtuniona, wolimy ją krótko ostrzyc niż godzinami czesać psa. To lepsze dla skóry. Zawsze najpierw dzwonimy.'], ['Lękliwe psy', 'Robimy przerwy i pracujemy w tempie psa. Jeśli naprawdę się nie uda, przerywamy, a płacisz tylko za to, co zrobiliśmy.'], ['Szczeniaki', 'Zapraszamy od 12. tygodnia, po drugim szczepieniu. Zaczynamy od krótkiego zapoznania.'], ['Pchły i szczepienia', 'Pies musi być zaszczepiony i wolny od pcheł. Jeśli jednak znajdziemy pchły, odpchlimy psa i salon za 15 €.']],
+    polH: 'Kiedy coś idzie inaczej', pol: [['Kołtuny', 'Jeśli sierść jest mocno skołtuniona, wolimy ją krótko ostrzyc niż godzinami czesać psa. To lepsze dla skóry. Zawsze najpierw dzwonimy.'], ['Lękliwe psy', 'Robimy przerwy i pracujemy w tempie psa. Jeśli naprawdę się nie uda, przerywamy, a płacisz tylko za to, co zrobiliśmy.'], ['Szczeniaki', 'Zapraszamy od 12. tygodnia, po drugim szczepieniu. Zaczynamy od krótkiego zapoznania.'], ['Pchły i szczepienia', 'Pies musi być zaszczepiony i wolny od pcheł. Jeśli jednak znajdziemy pchły, odpchlimy psa i salon za 15 €.'], ['Spóźnienie', 'Ponad kwadrans? Wtedy się nie uda, bo następny pies stoi już pod drzwiami.'], ['Płatność', 'Kartą lub gotówką przy odbiorze psa. Ślina na krześle gratis.']],
     fCoat: 'W jakim stanie jest teraz sierść?', coatNow: ['Dobrze wyczesana', 'Gdzieniegdzie kołtuny', 'Mocno skołtuniona'], fPhoto: 'Zdjęcie psa (opcjonalnie)', fVacc: 'Mój pies jest zaszczepiony i wolny od pcheł', cancel: 'Nie możesz przyjść? Daj znać 24 godziny wcześniej. To zgłoszenie: zadzwonimy, żeby potwierdzić termin.',
     cLab: 'Ile to kosztuje?', cH: 'Oblicz cenę dla swojego psa',
     cLede: 'Wybierz wielkość psa, rodzaj sierści i zabieg. Każda cena obejmuje kąpiel, suszenie, czyszczenie uszu oraz kokardkę albo bandanę.',
@@ -113,10 +113,8 @@ const T = {
     take: 'Umów tę wizytę',
     fLab: 'Pierwsza wizyta', fH: 'Pies jeszcze nigdy nie był u groomera?',
     first: [['Zapoznanie', 'Wpadnijcie na 15 minut, żeby pies mógł wszystko obwąchać i osłuchać się z dźwiękami. Dla dorosłych psów gratis, dla szczeniąt 15 € razem z krótką kąpielą.'], ['Bez pośpiechu', 'Robimy przerwy, kiedy trzeba. Lepiej podzielić wizytę na dwie niż wypuścić przestraszonego psa.'], ['Zdjęcie na koniec', 'Kiedy pies jest gotowy, dostajesz wiadomość na WhatsAppie ze zdjęciem, więc nie musisz czekać na miejscu.']],
-    gLab: 'Stali klienci', gH: 'Lubią do nas wracać',
-    dogs: [['tafel.webp', 'Bobbie', 'Buldog francuski · co 8 tygodni'], ['corgi.webp', 'Luna', 'Corgi · kąpiel i wyczesanie'], ['aussie.webp', 'Max', 'Owczarek australijski · z podszerstkiem'], ['speeltje.webp', 'Saar', 'Golden retriever · ze swoją przytulanką'], ['duo.webp', 'Pip i Joep', 'Zawsze przychodzą razem'], ['trui.webp', 'Kees', 'Przychodzi we własnym sweterku']],
-    rLab: 'Opinie', rH: 'Co mówią właściciele', rNote: 'Przykładowe opinie na potrzeby strony koncepcyjnej, nie prawdziwi klienci.',
-    reviews: [['Nasz Joep kiedyś trząsł się już na parkingu. Teraz wchodzi do środka, merdając ogonem. To mówi samo za siebie.', 'Ilse, Sittard'], ['Cena jasno podana z góry, a zdjęcie na WhatsAppie to bardzo miły dodatek.', 'Ruud, Geleen'], ['Mają cierpliwość do naszej starszej Saar i jej sztywnych bioder. Może nawet w trakcie na chwilę się położyć.', 'Rodzina Hendriks, Born']],
+    gLab: 'Stali klienci', gH: 'Stali klienci i instrukcja obsługi',
+    dogs: [['tafel.webp', 'Bobbie', 'Chrapie pod suszarką. Co osiem tygodni.'], ['corgi.webp', 'Luna', 'Za każdym razem gubi sierści na drugiego corgi.'], ['aussie.webp', 'Max', 'Gryzie suszarkę, nie Lotte.'], ['speeltje.webp', 'Saar', 'Wchodzi na stół tylko z pluszakiem.'], ['duo.webp', 'Pip i Joep', 'Tylko razem. Osobno siedzą i wyją.'], ['trui.webp', 'Kees', 'Przynosi własny sweter. Nie znosi robienia łapek.']],
     bLab: 'Wizyta', bH: 'Umów wizytę',
     bLede: 'Zostaw dane, a oddzwonimy jeszcze tego samego dnia, żeby ustalić godzinę.',
     fDog: 'Imię psa', fBreed: 'Rasa lub mieszaniec', fName: 'Imię i nazwisko', fPhone: 'Telefon', fDay: 'Preferowany dzień', anyDay: 'Obojętnie', fNote: 'Coś, o czym powinniśmy wiedzieć?', fNotePh: 'Np. boi się suszarki, ma wrażliwe łapy', send: 'Poproś o termin',
@@ -152,11 +150,11 @@ const cfg = {
     <meta property="og:image" content={new URL(img('hero.webp'), Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#fff4e8" />
+    <meta name="theme-color" content="#fff3d6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" />
   </head>
   <body>
     <DemoLang lang={lang} links={[['nl', root('nl')], ['en', root('en')], ['pl', root('pl')]]} />
@@ -168,25 +166,22 @@ const cfg = {
 
     <main id="top">
       <section class="hero">
-        <div class="hero__txt">
-          <h1>{t.h1}</h1>
-          <p class="lede">{t.lede}</p>
-          <div class="hero__cta">
-            <a class="btn btn--orange" href="#afspraak">{t.book}</a>
-            <a class="btn btn--blue" href="#prijzen">{t.cH}</a>
-          </div>
-          <p class="rating">{t.rating}</p>
+        <h1>{t.h1}</h1>
+        <p class="lede">{t.lede}</p>
+        <div class="hero__cta">
+          <a class="btn btn--orange" href="#prijzen">{t.cH}</a>
+          <a class="btn btn--blue" href="#afspraak">{t.book}</a>
         </div>
-        <div class="hero__pic">
-          <div class="blob"><img src={img('hero.webp')} alt="" fetchpriority="high" /></div>
-          <p class="stick stick--a"><b>{t.stick1[0]}</b>{t.stick1[1]}</p>
-          <p class="stick stick--b">{t.stick2}</p>
+        <div class="trio">
+          <figure class="trio__a"><Film name="trimsalon-bad" lang={lang} alt={t.alts[1]} /></figure>
+          <figure class="trio__b"><img src={img('handdoek.webp')} alt={t.alts[0]} width="1200" height="800" fetchpriority="high" /><p class="stick">{t.stick1[0]} {t.stick1[1]}</p></figure>
+          <figure class="trio__c"><Film name="trimsalon-borstel" lang={lang} alt={t.alts[2]} /></figure>
         </div>
+        <p class="rating">{t.rating} {t.stick2}.</p>
       </section>
 
       <section class="sec sec--calc" id="prijzen">
         <div class="wrap">
-          <p class="lab">{t.cLab}</p>
           <h2 class="h2">{t.cH}</h2>
           <p class="lede">{t.cLede}</p>
           <form class="calc" data-calc>
@@ -224,9 +219,15 @@ const cfg = {
         </div>
       </section>
 
+      <section class="sec sec--dogs" id="vaste-klanten">
+        <div class="wrap">
+          <h2 class="h2 rv">{t.gH}</h2>
+          <div class="dogs">{t.dogs.map(([f, n, d], i) => <figure class="rv" style={`--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg`}><img src={img(f)} alt={n} loading="lazy" /><figcaption><b>{n}</b><span>{d}</span></figcaption></figure>)}</div>
+        </div>
+      </section>
+
       <section class="sec" id="eerste-keer">
         <div class="wrap">
-          <p class="lab rv">{t.fLab}</p>
           <h2 class="h2 rv">{t.fH}</h2>
           <ol class="first">{t.first.map(([h, p], i) => <li class="rv"><span>{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
           <h3 class="pol__h rv">{t.polH}</h3>
@@ -234,27 +235,9 @@ const cfg = {
         </div>
       </section>
 
-      <section class="sec sec--dogs" id="vaste-klanten">
-        <div class="wrap">
-          <p class="lab rv">{t.gLab}</p>
-          <h2 class="h2 rv">{t.gH}</h2>
-          <div class="dogs">{t.dogs.map(([f, n, d], i) => <figure class="rv" style={`--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg`}><img src={img(f)} alt={n} loading="lazy" /><figcaption><b>{n}</b><span>{d}</span></figcaption></figure>)}</div>
-        </div>
-      </section>
-
-      <section class="sec">
-        <div class="wrap">
-          <p class="lab rv">{t.rLab}</p>
-          <h2 class="h2 rv">{t.rH}</h2>
-          <div class="revs">{t.reviews.map(([q, w]) => <blockquote class="rv"><p>{q}</p><cite>{w}</cite></blockquote>)}</div>
-          <p class="rnote">{t.rNote}</p>
-        </div>
-      </section>
-
       <section class="sec sec--book" id="afspraak">
         <div class="wrap book">
           <div>
-            <p class="lab">{t.bLab}</p>
             <h2 class="h2">{t.bH}</h2>
             <p class="lede">{t.bLede}</p>
             <div class="info">
@@ -304,7 +287,7 @@ const cfg = {
 </html>
 
 <style is:global>
-  :root { --bg: #fff4e8; --paper: #fffaf4; --ink: #22314a; --mut: #6a6f7c; --orange: #ff7a3d; --blue: #22314a; --sky: #cfe4f7; --butter: #ffd977; --line: rgba(34, 49, 74, 0.13); --ff-d: 'Fredoka', system-ui, sans-serif; --ff: 'Nunito Sans', system-ui, sans-serif; }
+  :root { --bg: #ffffff; --paper: #fff9ec; --ink: #22314a; --mut: #565d6d; --orange: #ff7a3d; --blue: #22314a; --sky: #cfe4f7; --butter: #ffd977; --line: rgba(34, 49, 74, 0.13); --ff-d: 'Fredoka', system-ui, sans-serif; --ff: 'Nunito Sans', system-ui, sans-serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
@@ -318,7 +301,7 @@ const cfg = {
   .lede { color: var(--mut); max-width: 36rem; margin-top: 1rem; font-size: 1.06rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.4rem; border-radius: 999px; font: 600 1rem/1 var(--ff-d); text-decoration: none; border: 0; cursor: pointer; transition: transform 0.15s, box-shadow 0.2s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn--orange { background: var(--orange); color: #fff; box-shadow: 0 6px 0 #d85a22; }
+  .btn--orange { background: var(--orange); color: #1b2942; box-shadow: 0 6px 0 #d85a22; }
   .btn--orange:active { transform: translateY(3px); box-shadow: 0 3px 0 #d85a22; }
   .btn--blue { background: var(--sky); color: var(--ink); }
   .btn--full { width: 100%; }
@@ -335,24 +318,26 @@ const cfg = {
   @media (max-width: 999px) { .hd__cta { display: none; } }
   @media (min-width: 940px) { .hd__nav { display: flex; } }
 
-  .hero { display: grid; gap: 2.8rem; align-items: center; padding: clamp(2rem, 5vw, 4rem) clamp(1.2rem, 4vw, 3rem) clamp(3.6rem, 7vw, 6rem); max-width: 82rem; margin-inline: auto; }
-  @media (min-width: 960px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
-  .hero > * { min-width: 0; }
-  .hero h1 { font: 700 clamp(2.4rem, 6vw, 4.6rem)/1.02 var(--ff-d); letter-spacing: -0.02em; text-wrap: balance; }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.9rem; }
-  .rating { margin-top: 1.6rem; font-weight: 700; font-size: 0.92rem; }
-  .rating span { color: var(--orange); letter-spacing: 0.06em; }
-  .hero__pic { position: relative; padding: 1rem; }
-  .blob { border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; overflow: hidden; aspect-ratio: 1 / 1; background: var(--sky); box-shadow: 14px 16px 0 var(--butter); }
-  .blob img { width: 100%; height: 100%; object-fit: cover; }
-  .stick { position: absolute; font: 600 0.95rem/1.2 var(--ff-d); background: #fff; padding: 0.8rem 1rem; border-radius: 18px; box-shadow: 0 14px 30px -18px rgba(34, 49, 74, 0.6); }
-  .stick--a { top: 0.4rem; right: 0.4rem; text-align: center; transform: rotate(6deg); background: var(--orange); color: #fff; display: grid; }
-  .stick--a b { font-size: 1.25rem; }
-  .stick--b { left: 0; bottom: 1.4rem; transform: rotate(-4deg); }
+  .hero { padding: clamp(1.8rem, 3.6vw, 3rem) 0 clamp(3rem, 6vw, 5rem); text-align: center; overflow: hidden; }
+  .hero > * { margin-inline: auto; width: min(100% - 2.4rem, 60rem); }
+  .hero .lede { max-width: 40rem; margin-top: 1rem; }
+  .hero__cta { justify-content: center; }
+  .trio { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 2rem; }
+  .hero .trio { width: min(100% - 1.6rem, 92rem); }
+  .trio figure { position: relative; }
+  .trio .film, .trio img { width: 100%; height: 100%; border-radius: 28px; object-fit: cover; }
+  .trio .film img, .trio .film video { border-radius: 0; }
+  .trio__b { grid-column: 1 / -1; order: -1; aspect-ratio: 5 / 4; } .trio__a, .trio__c { aspect-ratio: 1; }
+  .trio__b .film { --film-pos: 26% 40%; } .trio__c .film { --film-pos: 62% 40%; } .trio__a img { object-position: 40% 40%; }
+  @media (min-width: 860px) { .trio { grid-template-columns: 1fr 1.7fr 1fr; gap: 1.4rem; align-items: center; } .trio__b { grid-column: auto; order: 0; aspect-ratio: 16 / 10.4; } .trio__a, .trio__c { aspect-ratio: 4 / 4.6; } .trio__a { transform: rotate(-2deg); } .trio__c { transform: rotate(2deg); } .trio__b .film { --film-pos: 40% 40%; } }
+  .stick { position: absolute; left: 50%; bottom: -1.1rem; transform: translateX(-50%); font: 600 1.1rem/1 var(--ff-d); background: var(--butter); color: var(--ink); padding: 0.75rem 1.3rem; border-radius: 999px; white-space: nowrap; }
+  .hero h1 { font: 700 clamp(2.4rem, 5vw, 4.4rem)/1.02 var(--ff-d); letter-spacing: -0.02em; text-wrap: balance; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+  .rating { margin-top: 2.6rem; font-weight: 700; font-size: 0.92rem; }
 
   .sec { padding: clamp(4.5rem, 9vw, 7rem) 0; }
   .sec--calc { background: var(--ink); color: #fff; border-radius: clamp(28px, 5vw, 56px) clamp(28px, 5vw, 56px) 0 0; }
-  .sec--calc .lede { color: #c6cfdc; }
+  .sec--calc .lede { color: #3e4a62; }
   .calc { display: grid; gap: 1.6rem; margin-top: 2.6rem; }
   @media (min-width: 1000px) { .calc { grid-template-columns: 1.4fr 0.8fr; gap: 2.4rem; align-items: start; } }
   .calc > * { min-width: 0; }
@@ -416,12 +401,6 @@ const cfg = {
   .dogs b { display: block; font: 600 1.15rem var(--ff-d); }
   .dogs span { font-size: 0.82rem; color: var(--mut); }
 
-  .revs { display: grid; gap: 1rem; margin-top: 2.4rem; }
-  @media (min-width: 880px) { .revs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .revs blockquote { background: var(--paper); border-radius: 24px 24px 24px 6px; padding: 1.5rem; border: 2px solid var(--line); }
-  .revs span { color: var(--orange); letter-spacing: 0.08em; }
-  .revs p { margin: 0.6rem 0 0.8rem; font-size: 1.02rem; }
-  .revs cite { font-style: normal; font-weight: 700; color: var(--mut); font-size: 0.88rem; }
 
   .sec--book { background: var(--paper); border-top: 2px solid var(--line); }
   .book { display: grid; gap: 2.4rem; }
@@ -463,9 +442,26 @@ const cfg = {
   .rv.is-in { opacity: 1; translate: 0 0; }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; translate: 0 0; } html { scroll-behavior: auto; } }
   .ic { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; vertical-align: -0.15em; margin-right: 0.35rem; }
-  .rnote { margin-top: 1.2rem; font-size: 0.84rem; color: var(--mut); }
   .mbar a { grid-auto-flow: column; gap: 0.35rem; }
   .mbar a .ic { margin-right: 0; }
+
+  .calc__nums p:first-child b, .hours tr.is-today th, .hours tr.is-today td { color: #b8430f; }
+
+  .hero { background: linear-gradient(#fff3d6, #fff3d6); }
+  .hd { background: #fff3d6; }
+  .sec--calc { background: var(--sky); color: var(--ink); border-radius: 0; }
+  .opt span, .ex span { background: #fff; color: var(--ink); border-color: transparent; }
+  .ex span { border-color: rgba(34, 49, 74, 0.12); }
+  .opt input:checked + span { border-color: var(--orange); }
+  .ex:has(input:checked) span { background: var(--ink); color: #fff; }
+  .pol div { border-left: 0; padding: 0.3rem 0; }
+  .sec--dogs { background: var(--butter); }
+  .dogs span { font-size: 0.92rem; line-height: 1.4; display: block; margin-top: 0.15rem; }
+  /* Fredoka has no Polish letters such as ż and ę */
+  html[lang='pl'] { --ff-d: 'Baloo 2', system-ui, sans-serif; }
+  /* the towel dog leads: it is the friendliest picture of the three */
+  .trio__a .film { --film-pos: 24% 40%; } .trio__b img { object-position: 40% 40%; }
+  @media (max-width: 859px) { .hero { display: flex; flex-direction: column; } .hero .trio { order: 1; margin-top: 1.3rem; } .hero > .lede { order: 2; } .hero__cta { order: 3; } .hero > .rating { order: 4; } }
 </style>
 
 <script>

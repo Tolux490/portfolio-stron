@@ -25,13 +25,13 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
     <main class="e404 wrap">
       <p class="lab mono">Error 404 · Vervo Studio</p>
       <h1 class="e404__h"><span>Row</span><span class="o">not</span><span class="a">found.</span></h1>
-      <p class="e404__p">The link may be out of date or the address was mistyped. Head back to the homepage, you can reach everything from there.</p>
-      <p class="e404__p e404__pl" lang="pl">Ta strona nie istnieje. <a href={`${b}/pl/`}>Wróć na stronę główną</a>.</p>
-      <p class="e404__p e404__pl" lang="nl">Deze pagina bestaat niet (meer). <a href={`${b}/nl/`}>Ga naar de homepage</a>.</p>
+      <p class="e404__p">That page is gone or the address was mistyped. The offer is simple: we make a free preview of your website, and you pay only if you want it live.</p>
       <div class="e404__cta">
-        <a class="btn btn--acc" href={`${b}/`}><span>Homepage</span><span aria-hidden="true">→</span></a>
-        <a class="btn btn--line" href={`${b}/work/`}><span>See my work</span></a>
+        <a class="btn btn--acc" href={`${b}/#contact`}><span>Get my free preview</span><span aria-hidden="true">→</span></a>
+        <a class="btn btn--line" href={`${b}/websites/`}><span>See the work</span></a>
       </div>
+      <p class="e404__p e404__pl" lang="pl">Tej strony już nie ma. <a href={`${b}/pl/#contact`}>Zamów bezpłatny podgląd</a> albo <a href={`${b}/pl/`}>wróć na stronę główną</a>.</p>
+      <p class="e404__p e404__pl" lang="nl">Deze pagina bestaat niet meer. <a href={`${b}/nl/#contact`}>Vraag je gratis voorbeeld aan</a> of <a href={`${b}/nl/`}>ga naar de homepage</a>.</p>
     </main>
     <style>
       .e404 { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem; }

@@ -139,14 +139,6 @@ const COFFEE = [
   { name: "Zestaw prezentowy", variant: "ziarno + kartka", weight: "500 g", price: "59 zł", desc: "Kawa w ozdobnym opakowaniu z życzeniami. Gotowy prezent." }
 ];
 
-/* --------  OPINIE (podsumowanie z wizytówki Google — do podmiany)  -------- */
-const REVIEWS_SUMMARY = { rating: 4.8, count: 1240, url: "" };
-const REVIEWS = [
-  { author: "Magda K.", text: "Najlepsze lody w okolicy. Pistacja smakuje jak we Włoszech, a porcje są ogromne.", stars: 5 },
-  { author: "Piotr W.", text: "Przyjeżdżamy całą rodziną z Warszawy specjalnie po te lody. Zawsze świeże i naturalne.", stars: 5 },
-  { author: "Ola S.", text: "Sorbet mango i marakuja to mistrzostwo. Do tego kawa z ich palarni. Polecam w ciemno.", stars: 5 },
-  { author: "Tomek R.", text: "Codziennie inne smaki, więc zawsze jest po co wracać. Obsługa mila, kolejka schodzi szybko.", stars: 4 }
-];
 
 /* --------  FAQ  -------- */
 const FAQ = [
